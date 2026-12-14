@@ -38,6 +38,14 @@ def shapes(frame):
         for chain in [a['chains'][2],a['chains'][4]]:path([p[k] for k in chain],lw,BACK,.15)
         for chain in [a['chains'][0],a['chains'][1],a['chains'][3],a['chains'][5]]:path([p[k] for k in chain],lw,WHITE,.25)
         disc(*p['head'],r,WHITE,.33,72)
+        # Minimal profile cue, only for the phone/turn/walk actor. A 6px nose
+        # follows the independent head direction; no new eyes or facial style.
+        if a['name']=='motivation' and a['phone']['visible']:
+            face=a['head_facing'];x,y=p['head'];side=1 if face>=0 else -1
+            if abs(face)>.03:poly([(x+side*(r-4),y-6),(x+side*(r+7*abs(face)),y+1),(x+side*(r-4),y+8)],WHITE,.34)
+            # Feet visibly point in the new travel direction after the pivot.
+            for k in ('l','r'):
+                x,y=p['ankle_'+k];dx=17*a['facing'];path([(x,y),(x+dx,y+2)],13,BACK if k=='l' else WHITE,.24 if k=='l' else .31)
         # Flat palms on the court, actual contact point is the wrist center.
         for k in a['contacts']:
             if k.startswith('wrist'):

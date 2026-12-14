@@ -60,6 +60,21 @@ class Episode04(original.Renderer):
             c.drawOval(skia.Rect.MakeLTRB(cx-h,1564,cx+h,1578),paint((4,5,7),.39,blur=5))
             for k in a['contacts']:
                 x,y=p[k];c.drawOval(skia.Rect.MakeLTRB(x-14,1568,x+14,1576),paint((6,7,9),.42,blur=2))
+        # Speed/impact accent is driven by actual pose displacement. Draw only
+        # short translucent motion streaks behind the true Blender silhouette.
+        if n>0:
+            prev=ep04.evaluate_frame(n-1)
+            old={a['name']:a for a in prev['actors']} if prev['day']==f['day'] else {}
+            for a in f['actors']:
+                if a['name']=='motivation' or a['name'] not in old:continue
+                p=a['points'];q=old[a['name']]['points'];power=math.hypot(p['chest'][0]-q['chest'][0],p['chest'][1]-q['chest'][1])
+                if power>5 and p['chest'][1]<q['chest'][1]:
+                    amount=min(.32,(power-5)/75)
+                    for key in ('head','chest','pelvis'):
+                        x,y=p[key];xx,yy=q[key];c.drawLine(x,y,xx+(xx-x)*.8,yy+(yy-y)*.8,paint((228,226,230),amount,9,blur=3))
+                for key in ('wrist_r','ankle_r'):
+                    if key in a['contacts'] and key not in old[a['name']]['contacts']:
+                        x,y=p[key];c.drawOval(skia.Rect.MakeLTRB(x-25,1566,x+25,1575),skia.Paint(Color=rgba((193,185,170),.32),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=2))
         arr=np.asarray(im);alpha=Image.fromarray(np.where(arr[:,:,:3].min(axis=2)>175,arr[:,:,3],0).astype(np.uint8));glow=Image.new('RGBA',im.size,(235,235,235,0));glow.putalpha(alpha.filter(ImageFilter.GaussianBlur(8)).point(lambda x:round(x*.12)))
         for layer in (glow,im):c.drawImage(skia.Image.fromarray(np.asarray(layer),colorType=skia.ColorType.kRGBA_8888_ColorType,alphaType=skia.AlphaType.kUnpremul_AlphaType),0,TOP)
         for a in f['actors']:

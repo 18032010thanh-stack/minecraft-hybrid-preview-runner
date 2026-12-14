@@ -54,8 +54,8 @@ jobs:
           blender --version
       - name: Render real scene samples
         run: |
-          python render_ep04.py --frames 60,112,214,245,285,335,750,778,810,845,900,1100,1375,1415,1770,1800,1840,1880,1940,2220,2805,2960 --output out/proof --save-scene
-          python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 6 --max-frames 22 --title 'EP04 real Blender scenes'
+          python render_ep04.py --frames 24,32,40,52,60,112,214,245,285,335,742,750,758,766,774,782,794,810,825,845,900,1100,1375,1415,1770,1800,1840,1880,1940,2220,2805,2960 --output out/proof --save-scene
+          python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 6 --max-frames 32 --title 'EP04 real Blender scenes'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ep04-proof-${{ github.run_id }}

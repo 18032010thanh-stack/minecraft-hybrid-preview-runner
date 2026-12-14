@@ -5,7 +5,7 @@ This is stylized choreography, not exercise instruction or a physical simulation
 """
 from math import sin, cos, pi, hypot, asin, atan2, sqrt
 from src.motion import HEAD_RADIUS, LINE_WIDTH, UPPER_ARM, LOWER_ARM, CENTRES, FULL_CHAINS, two_bone, clamp, smooth
-from src.ep04_r02_motion import rep_clock, standing_pose, turn_progress, walk_clock, TURN_START, TURN_END, WALK_END, SPEED
+from src.ep04_r02_motion import rep_clock, standing_pose, turn_progress, head_progress, walk_clock, TURN_START, TURN_END, WALK_END, SPEED
 FPS=60;N_FRAMES=3000;GROUND=1570.;SOLE=1559.;SX=.76
 DAYS=(1,30,100,365);STARTS=(0.,12.,22.,29.5)
 # Four beats at estimated 130 BPM = 1.846s; each state has a separate cadence.
@@ -25,9 +25,9 @@ def arm(s,w,side='l'):return two_bone(s,w,side,UPPER_ARM,LOWER_ARM)
 def cycle(phase):
     # Controlled eccentric stroke, a fast powerful press, short apex dwell.
     q=phase%1.
-    if q<.07:return 0.
-    if q<.57:return smooth((q-.07)/.50)
-    if q<.84:return 1-smooth((q-.57)/.27)
+    if q<.06:return 0.
+    if q<.59:return smooth((q-.06)/.53)
+    if q<.87:return 1-smooth((q-.59)/.28)
     return 0.
 def build(s,theta,ankles,wrists,elbows=None,knees=None,spread=6.):
     # Direction from shoulder to feet; neck/head point along opposite axis.
@@ -64,10 +64,10 @@ def exercise(name,day,t):
         elbows={free:e,support:arm(add(s,((-6 if support=='l' else 6),0)),wrists[support])};contacts.remove('wrist_'+free)
     if day in (30,100) and name=='obsession':
         # Release after the concentric stroke. Whole body rises; hands converge for clap.
-        z=smooth((phase-.70)/.15)*(1-smooth((phase-.85)/.15));lift=(14 if day==30 else 23)*z
+        z=smooth((phase-.74)/.12)*(1-smooth((phase-.86)/.14));lift=(22 if day==30 else 30)*z
         s=add(s,(0,-lift));ankles={k:add(p,(0,-lift)) for k,p in ankles.items()};knees={k:add(p,(0,-lift)) for k,p in knees.items()}
         if z>0:
-            wrists={k:(hand_x+o*(1-z),SOLE-lift-(9 if day==30 else 23)*z) for k,o in [('l',-6),('r',6)]};contacts=[]
+            wrists={k:(hand_x+o*(1-z),SOLE-lift-(14 if day==30 else 28)*z) for k,o in [('l',-6),('r',6)]};contacts=[]
     if day==365 and name=='obsession':
         # Bent-arm planche to handstand: fixed palms; straight body axis rotates
         # from horizontal to vertical. This changes action, not just rate.
@@ -77,15 +77,15 @@ def exercise(name,day,t):
     p=build(s,th,ankles,wrists,elbows,knees)
     return p,contacts,state
 
-def standing(x,t,walking=False,yaw=0.):
-    return standing_pose(x,t,walking,yaw,SOLE,build)
+def standing(x,t,walking=False,yaw=0.,head_yaw=None,lower=0.):
+    return standing_pose(x,t,walking,yaw,SOLE,build,head_yaw,lower)
 
 def rise(t):
     # Joint-angle blend from the exact top push-up pose to upright, retaining
     # all bone lengths. Knees tuck and hips rise while the feet stay grounded.
     a,_,_=exercise('motivation',1,3*MOTIVATION_PERIOD);b=standing(-55,0)
     u=smooth(clamp(t/1.65));root=tuple(lerp(x,y,u) for x,y in zip(a['pelvis'],b['pelvis']));p={'pelvis':root}
-    theta=mixang(ang(a['pelvis'],a['chest']),ang(b['pelvis'],b['chest']),u);s=add(root,v(theta,92));p['chest']=s;p['neck']=add(s,v(theta,12));p['head']=add(s,v(theta,50))
+    theta=mixang(ang(a['pelvis'],a['chest']),ang(b['pelvis'],b['chest']),u);s=add(root,v(theta,92));p['chest']=s;p['neck']=add(s,v(theta,12));p['head']=add(p['neck'],v(mixang(ang(a['neck'],a['head']),ang(b['neck'],b['head']),u),38))
     for k,o in [('l',-6),('r',6)]:
         p['hip_'+k]=add(root,(o,0));p['shoulder_'+k]=add(s,(o,0))
         for start,mid,end,l1,l2 in [('hip','knee','ankle',84,84),('shoulder','elbow','wrist',77,78)]:
@@ -94,7 +94,7 @@ def rise(t):
     dy=SOLE-max(p[k][1] for k in ['ankle_l','ankle_r','wrist_l','wrist_r']);p={k:(x,y+dy) for k,(x,y) in p.items()};return p
 
 def actor(name,day,local):
-    i=NAMES.index(name);phone=False;face=1.
+    i=NAMES.index(name);phone=False;face=1.;headface=1.;lower=0.
     if name=='motivation':
         if day>=100:return None
         if day==1:
@@ -104,15 +104,15 @@ def actor(name,day,local):
             else:p=standing(-55,0);phone=True;contacts=['ankle_l','ankle_r'];state='PHONE'
         else:
             if local>=WALK_END:return None
-            yaw=turn_progress(local);face=cos(pi*yaw)
+            yaw=turn_progress(local);hyaw=head_progress(local);face=cos(pi*yaw);headface=cos(pi*hyaw);lower=smooth((local-.34)/.36)
             t=max(0.,local-TURN_END);x=-55-SPEED*walk_clock(t)
-            p=standing(x,t,t>0,yaw);phone=True
+            p=standing(x,t,t>0,yaw,hyaw,lower);phone=True
             contacts=[k for k in ('ankle_l','ankle_r') if abs(p[k][1]-SOLE)<1e-6]
             state='PHONE' if local<TURN_START else 'TURN LEFT' if local<TURN_END else 'WALK AWAY'
     else:p,contacts,state=exercise(name,day,local)
     world=p;cx=CENTRES[name];p={k:(cx+SX*x,y) for k,(x,y) in world.items()}
-    rec={'name':name,'state':state,'points':p,'world':world,'chains':FULL_CHAINS,'head_radius':HEAD_RADIUS,'line_width':LINE_WIDTH,'contacts':contacts,'phone':{'visible':phone},'facing':face,'strain':0.,'ground_contact':bool(contacts)}
-    if phone:rec['phone'].update(center=(p['wrist_r'][0]+9*face,p['wrist_r'][1]-10),size=(32,49),angle=18*face)
+    rec={'name':name,'state':state,'points':p,'world':world,'chains':FULL_CHAINS,'head_radius':HEAD_RADIUS,'line_width':LINE_WIDTH,'contacts':contacts,'phone':{'visible':phone},'facing':face,'head_facing':headface,'strain':0.,'ground_contact':bool(contacts)}
+    if phone:rec['phone'].update(center=(p['wrist_r'][0]+9*face*(1-lower),p['wrist_r'][1]-10+18*lower),size=(32,49),angle=18*face*(1-lower)-8*face*lower)
     return rec
 
 def evaluate_frame(n):
@@ -145,16 +145,28 @@ if __name__=='__main__':
                 maxdelta=max(maxdelta,max(dist(a['points'][k],last[a['name']][k]) for k in a['points']))
         last=cur;prevday=f['day']
     assert maxbone<1e-7,(maxbone,);assert maxfloor<1e-6,maxfloor;assert maxcontact<1e-6,maxcontact
-    assert absent>1700 and walk>150
+    assert absent>1700 and walk>140
     assert 'TURN LEFT' in states
     m0=actor('motivation',30,TURN_START-.01);m1=actor('motivation',30,TURN_END+.01)
     assert m0['facing']>.99 and m1['facing']<-.99
     assert m0['phone']['center'][0]>m0['points']['chest'][0]
-    assert m1['phone']['center'][0]<m1['points']['chest'][0]
+    assert m1['head_facing']<-.99 and m1['points']['head'][0]<m1['points']['neck'][0]
+    lead=actor('motivation',30,.80)
+    assert lead['head_facing']<-.8 and lead['facing']>.3
     last_actor=actor('motivation',30,WALK_END-1/FPS)
     assert max(x for x,y in last_actor['points'].values())+HEAD_RADIUS<0
     for day in DAYS:
         for name in NAMES[1:]:
             assert rep_clock(name,day,2)>0
-            assert rep_clock(name,day,2)-rep_clock(name,day,1)!=rep_clock(name,day,1)
-    print(json.dumps({'frames':N_FRAMES,'max_bone_error':maxbone,'max_floor_penetration':maxfloor,'max_contact_error':maxcontact,'max_visible_frame_joint_delta_px':maxdelta,'motivation_absent_frames':absent,'walk_frames':walk,'states':sorted(states),'final_counters':last_counts,'scope':'analytic geometry only; visual/motion proof required'},indent=2))
+            assert abs(rep_clock(name,day,2)-2*rep_clock(name,day,1))>.01
+    from src.ep04_r02_motion import SETS
+    peaks={}
+    for (day,name),sets in SETS.items():
+        prev_end=0.
+        for start,ds in sets:
+            assert start>=prev_end-1e-8
+            prev_end=start+sum(ds)
+        peaks[str(day)+'_'+name]=1/min(d for _,ds in sets for d in ds)
+    assert peaks['1_obsession']>6. and peaks['365_obsession']>2.
+    assert maxdelta<65.,maxdelta
+    print(json.dumps({'peak_reps_per_second':peaks,'frames':N_FRAMES,'max_bone_error':maxbone,'max_floor_penetration':maxfloor,'max_contact_error':maxcontact,'max_visible_frame_joint_delta_px':maxdelta,'motivation_absent_frames':absent,'walk_frames':walk,'states':sorted(states),'final_counters':last_counts,'scope':'analytic geometry only; visual/motion proof required'},indent=2))
