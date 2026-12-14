@@ -63,8 +63,10 @@ jobs:
       - name: Render only requested frame interval
         run: |
           set -euo pipefail
-          python3 -m py_compile "kay_falling_bridge/produce.py"
-          xvfb-run -a blender -b --threads 4 --python-exit-code 1 --python kay_falling_bridge/produce.py -- --lane "$LANE" --first "$FIRST" --last "$LAST" --out output/shard
+          SOURCE=kay_falling_bridge/produce.py
+          if [ "$LANE" = 0 ]; then SOURCE=kay_falling_bridge/produce_r03_madness.py; elif [ "$LANE" = 2 ]; then SOURCE=kay_falling_bridge/produce_r02_endings.py; fi
+          python3 -m py_compile "$SOURCE"
+          xvfb-run -a blender -b --threads 4 --python-exit-code 1 --python "$SOURCE" -- --lane "$LANE" --first "$FIRST" --last "$LAST" --out output/shard
           START=$FIRST
           PATTERN=output/shard/frames/%06d.png
           COUNT=$((LAST-FIRST+1))

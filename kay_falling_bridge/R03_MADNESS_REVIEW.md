@@ -1,0 +1,2 @@
+# R03 MADNESS targeted correction
+Based on side-by-side review of supplied reference and rendered R02, especially 19–23.5 s (rope, bridge fragment, camera zoom) and 23.9–27.1 s (guard blocking pause, lunge, impact). Preserve original R02 source and assembled review. New source: native Blender geometry, semantic pose keys and fixed-length IK, no reference video/images in Blender. Three disjoint shards, total 504 frames. Runtime/visual QA required before assembly/acceptance.
