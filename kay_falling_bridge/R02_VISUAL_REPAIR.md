@@ -1,0 +1,5 @@
+# R02: targeted visual correction after R01 lane 0 and lane 2 review
+
+Evidence: source/actual R01 comparison at 27,28,30,32,34,35 seconds. Madness's final head radius in R01 was 10.5 px instead of about 18 px; platform proportions were too spread, guard stayed on the platform, and gate stayed horizontal. Discipline's pouch incorrectly transferred to the guard, barrier rotated upward instead of downward, dialogue was too small. R02 corrects those specific behaviors and the stage proportions; prior bridge run animation and rig are retained.
+
+Only lane 0 frames 1020–2135 and lane 2 frames 1650–2135 are rendered again. Preserve decoded R01 prefix frames bit-for-bit by lossless lane assembly, verify framemd5, then visually check the transition and ending. R01 run 49239954971 is unchanged; lanes 1 and 3 remain on their original independent run. The revised native scene still needs actual render acceptance and subsequent full-video comparison. Do not label R02 final merely because it renders.

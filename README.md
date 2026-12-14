@@ -1,3 +1,3 @@
-# WILLFORGE EP04 production repository
+# Falling Bridge — Kay native Blender 2D production
 
-This repository is the destination selected for the EP04 R02 production recovery. The original production source and render evidence remain separate. The dedicated production branch is `willforge-ep04-pushups-v1`. No private reference audio is published here.
+Migrated from 18032010thanh-stack/watermelon-zack-cloud at 3ea1481816617f6a8be5a7e3a6944efa5e083a20. Completed assembled review: https://github.com/18032010thanh-stack/watermelon-zack-cloud/actions/runs/49298846992 (artifact 16761826787). Preserve existing renders. No reference video/audio is committed. Original workflows are archived for provenance, not executed. Source for original R02 Madness and Discipline ending patch: kay_falling_bridge/produce_r02_endings.py. To request a targeted correction commit kay_falling_bridge/render_request.json containing a nonempty shards array with lane, first, last integer properties (zero-based, no overlapping frames, at most 540 frames per shard). Visual acceptance pending; no redundant rerender on migration.

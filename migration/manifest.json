@@ -1,0 +1,73 @@
+{
+  "source_repository": "18032010thanh-stack/watermelon-zack-cloud",
+  "source_ref": "3ea1481816617f6a8be5a7e3a6944efa5e083a20",
+  "source_artifact": "49298846992 / artifact 16761826787 (falling-bridge-r02-assembled-review)",
+  "source_files": [
+    {
+      "path": "kay_structured/structured_rig.py",
+      "blob_sha": "2181e544dedd8f336f134654a747f83e583976b1"
+    },
+    {
+      "path": "kay_foundation/native_motion_probe.py",
+      "blob_sha": "8b8b8bb1687ed84f207d97fcd85200500c41984e"
+    },
+    {
+      "path": "shredder/render_control/runtime/setup-blender.sh",
+      "blob_sha": "eb169188a04eb3d0c18ac5ecee624948d2063235"
+    },
+    {
+      "path": "kay_calibration/calibrated_run.py",
+      "blob_sha": "846d120b2a8ca220a7bd12823df515668510e7a1"
+    },
+    {
+      "path": "kay_direction/run_pan_study.py",
+      "blob_sha": "f3881163f81bcc347bebe40f5daf74c486badd26"
+    },
+    {
+      "path": "kay_machine/machine_study.py",
+      "blob_sha": "05bcb530ffacac267c01ddcbdb3da7f8a92e60f9"
+    },
+    {
+      "path": "kay_falling_bridge/produce.py",
+      "blob_sha": "f4ec83c3a5ca1d53d9d163fc8639cca6d1bf9158"
+    },
+    {
+      "path": "kay_falling_bridge/PRODUCTION_SPEC.md",
+      "blob_sha": "825a54adc65c9c1ac4dbca6f7558a4372c058116"
+    },
+    {
+      "path": "kay_falling_bridge/R02_VISUAL_REPAIR.md",
+      "blob_sha": "4bfb2ed6842a28e0d7a236425642f2ebb9513d31"
+    },
+    {
+      "path": ".github/workflows/kay-falling-bridge-native.yml",
+      "blob_sha": "f6a6cb3f85fac8476d6ad61fa6ef14ef69b63571"
+    },
+    {
+      "path": ".github/workflows/kay-falling-bridge-r02.yml",
+      "blob_sha": "a29ba3dd35a8108534215670d5391ea52673b3d0"
+    },
+    {
+      "path": ".github/workflows/kay-bridge-obsession-recovery.yml",
+      "blob_sha": "e9e086d38d23bf43dea5d6f5e468dcc1219c264c"
+    },
+    {
+      "path": ".github/workflows/kay-bridge-motivation-recovery.yml",
+      "blob_sha": "98c83521a52e4e88ca488b1f8aafd69cfee7c4d2"
+    },
+    {
+      "path": ".github/workflows/kay-bridge-r02-assembly-recovery.yml",
+      "blob_sha": "3cc5455b4cd554bb718d647d63df6dd17d4c7a13"
+    },
+    {
+      "path": "kay_falling_bridge/produce_r02_endings.py",
+      "blob_sha": "33385bbe623e292f33e9d714d1d1f306534672d0"
+    }
+  ],
+  "new_repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "new_branch": "kay-falling-bridge-r02-native-20261215",
+  "production_render": "completed on old repository",
+  "new_render_requested": false,
+  "reference_media": "kept private; not copied",
+  "acceptance": "technical completion verified, artistic acceptance pending"
+}

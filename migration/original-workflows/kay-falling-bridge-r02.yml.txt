@@ -1,0 +1,88 @@
+name: Falling Bridge R02 targeted ending repairs
+on:
+  push:
+    branches: [kay-falling-bridge-native-20261214]
+    paths: ['.github/workflows/kay-falling-bridge-r02.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kay-falling-bridge-r02
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.repository == '18032010thanh-stack/watermelon-zack-cloud' && github.ref == 'refs/heads/kay-falling-bridge-native-20261214'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lane: 0
+            first: 1020
+          - lane: 2
+            first: 1650
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LANE: ${{ matrix.lane }}
+      FIRST: ${{ matrix.first }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/bo-blender-5.0.1
+          key: bo-blender-5.0.1-linux-x64-official-archive-v1
+      - name: Reuse original validated lane prefix
+        run: gh run download 49239954971 --repo "$GITHUB_REPOSITORY" --name "falling-bridge-lane-$LANE" --dir original
+      - name: Reuse Blender runtime
+        env:
+          RC1_BLENDER_ARTIFACT_ID: '0'
+        run: bash shredder/render_control/runtime/setup-blender.sh
+      - name: Render only revised ending frames
+        run: |
+          set -euo pipefail
+          python3 -m py_compile kay_falling_bridge/produce.py
+          xvfb-run -a blender -b --threads 4 --python-exit-code 1 --python kay_falling_bridge/produce.py -- --lane "$LANE" --first "$FIRST" --last 2135 --out output/lane
+      - name: Encode patch and preserve original prefix
+        run: |
+          set -euo pipefail
+          COUNT=$((2136-FIRST))
+          test "$(find output/lane/frames -name '*.png' | wc -l)" = "$COUNT"
+          ffmpeg -nostdin -v error -y -framerate 60 -start_number "$FIRST" -i output/lane/frames/%06d.png -frames:v "$COUNT" -an -c:v libx264 -preset fast -crf 12 -pix_fmt yuv420p output/lane/patch.mp4
+          ffmpeg -nostdin -v error -y -i original/lane.mp4 -i output/lane/patch.mp4 -filter_complex "[0:v]trim=end_frame=$FIRST,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]" -map '[v]' -frames:v 2136 -an -c:v libx264 -preset fast -crf 0 -pix_fmt yuv420p -movflags +faststart output/lane/lane.mp4
+          ffprobe -v error -count_frames -show_entries stream=width,height,nb_read_frames,r_frame_rate,duration -of json output/lane/lane.mp4 > output/lane/ffprobe.json
+          ffmpeg -nostdin -v error -i original/lane.mp4 -vf "trim=end_frame=$FIRST,setpts=PTS-STARTPTS" -f framemd5 original.md5
+          ffmpeg -nostdin -v error -i output/lane/lane.mp4 -vf "trim=end_frame=$FIRST,setpts=PTS-STARTPTS" -f framemd5 revised.md5
+          python3 - <<'PY'
+          import json,os,hashlib,shutil
+          from pathlib import Path
+          p=Path('output/lane');r=json.loads((p/'receipt.json').read_text());s=json.loads((p/'ffprobe.json').read_text())['streams'][0]
+          assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_read_frames']))==(1080,378,'60/1',2136),s
+          def hashes(path):return [l.rsplit(',',1)[-1].strip() for l in Path(path).read_text().splitlines() if not l.startswith('#')]
+          assert hashes('original.md5')==hashes('revised.md5')
+          assert len(hashes('original.md5'))==int(os.environ['FIRST'])
+          assert r['blend_sha256']==hashlib.sha256((p/'lane.blend').read_bytes()).hexdigest()
+          r.update(original_run=49239954971,original_prefix_frames=int(os.environ['FIRST']),decoded_prefix_preserved=True,visual_review='pending')
+          (p/'receipt.json').write_text(json.dumps(r,indent=2))
+          q=p/'review';q.mkdir(exist_ok=True)
+          for n in (int(os.environ['FIRST']),1080,1200,1320,1440,1560,1620,1680,1740,1800,1920,1980,2040,2100,2135):
+              f=p/'frames'/f'{n:06d}.png'
+              if f.exists():shutil.copy2(f,q/f.name)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: falling-bridge-r02-lane-${{ matrix.lane }}
+          path: |
+            output/lane/lane.mp4
+            output/lane/patch.mp4
+            output/lane/lane.blend
+            output/lane/receipt.json
+            output/lane/ffprobe.json
+            output/lane/review/*.png
+          if-no-files-found: error
+          retention-days: 14

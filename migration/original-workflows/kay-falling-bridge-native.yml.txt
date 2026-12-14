@@ -1,0 +1,113 @@
+name: Kay native Falling Bridge production
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kay-falling-bridge-native
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == '18032010thanh-stack/watermelon-zack-cloud' && github.ref == 'refs/heads/kay-falling-bridge-native-20261214'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/bo-blender-5.0.1
+          key: bo-blender-5.0.1-linux-x64-official-archive-v1
+      - name: Reuse verified EP01 Blender runtime
+        timeout-minutes: 8
+        env:
+          RC1_BLENDER_ARTIFACT_ID: '0'
+          GH_TOKEN: ${{ github.token }}
+        run: bash shredder/render_control/runtime/setup-blender.sh
+      - name: Build, reopen, verify and render complete lane
+        run: |
+          python3 -m py_compile kay_falling_bridge/produce.py
+          xvfb-run -a blender -b --threads 4 --python-exit-code 1 --python kay_falling_bridge/produce.py -- --lane "$LANE" --out output/lane
+      - name: Encode lane and verify all 2136 decoded frames
+        run: |
+          ffmpeg -nostdin -v error -y -framerate 60 -start_number 0 -i output/lane/frames/%06d.png -frames:v 2136 -an -c:v libx264 -preset fast -crf 12 -pix_fmt yuv420p -movflags +faststart output/lane/lane.mp4
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames,r_frame_rate,duration -of json output/lane/lane.mp4 > output/lane/ffprobe.json
+          python3 - <<'PY'
+          import json,hashlib,shutil
+          from pathlib import Path
+          p=Path('output/lane');r=json.loads((p/'receipt.json').read_text());s=json.loads((p/'ffprobe.json').read_text())['streams'][0]
+          assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_read_frames']))==(1080,378,'60/1',2136),s
+          assert r['planar_only'] and r['no_reference_images'] and r['max_sampled_limb_length_error_world']<.15
+          assert hashlib.sha256((p/'lane.blend').read_bytes()).hexdigest()==r['blend_sha256']
+          assert len(list((p/'frames').glob('*.png')))==2136
+          q=p/'review';q.mkdir()
+          for n in (0,240,360,420,600,900,1020,1080,1200,1320,1440,1560,1620,1680,1800,1920,2040,2100,2135):
+              shutil.copy2(p/'frames'/f'{n:06d}.png',q/f'{n:06d}.png')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: falling-bridge-lane-${{ matrix.lane }}
+          path: |
+            output/lane/lane.blend
+            output/lane/lane.mp4
+            output/lane/receipt.json
+            output/lane/ffprobe.json
+            output/lane/review/*.png
+            output/lane/header.png
+            output/lane/header_end.png
+            output/lane/footer.png
+          if-no-files-found: error
+          retention-days: 14
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download the four completed native Blender lanes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'falling-bridge-lane-*' --dir lanes
+      - name: Assemble exact full portrait composition
+        run: |
+          mkdir -p output
+          ffmpeg -nostdin -v error -y \
+            -loop 1 -framerate 60 -i lanes/falling-bridge-lane-0/header.png \
+            -loop 1 -framerate 60 -i lanes/falling-bridge-lane-0/header_end.png \
+            -i lanes/falling-bridge-lane-0/lane.mp4 \
+            -i lanes/falling-bridge-lane-1/lane.mp4 \
+            -i lanes/falling-bridge-lane-2/lane.mp4 \
+            -i lanes/falling-bridge-lane-3/lane.mp4 \
+            -loop 1 -framerate 60 -i lanes/falling-bridge-lane-0/footer.png \
+            -filter_complex "[0:v][1:v]overlay=enable='gte(t,34.7)',format=yuv420p[head];[5:v]split=3[m0][m1][m2];[m0]crop=1080:46:0:0[mt];[m1]crop=1080:300:0:46,hue=s='if(lt(t,16.9),1,if(gte(t,17.3),0,(17.3-t)/0.4))'[mb];[m2]crop=1080:32:0:346[mp];[mt][mb][mp]vstack=inputs=3[mot];[6:v]format=yuv420p[foot];[head][2:v][3:v][4:v][mot][foot]vstack=inputs=6:shortest=1,format=yuv420p[v]" \
+            -map '[v]' -frames:v 2136 -r 60 -an -c:v libx264 -preset medium -crf 12 -movflags +faststart output/KAY_FALLING_BRIDGE_NATIVE_SILENT_REVIEW.mp4
+          ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames,r_frame_rate,duration -of json output/KAY_FALLING_BRIDGE_NATIVE_SILENT_REVIEW.mp4 > output/ffprobe.json
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('output');s=json.loads((p/'ffprobe.json').read_text())['streams'][0]
+          assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_read_frames']))==(1080,1920,'60/1',2136),s
+          receipts=[json.loads((Path('lanes')/f'falling-bridge-lane-{i}'/'receipt.json').read_text()) for i in range(4)]
+          assert all(r['lane']==i and r['frames']==2136 and r['planar_only'] and r['no_reference_images'] for i,r in enumerate(receipts))
+          f=p/'KAY_FALLING_BRIDGE_NATIVE_SILENT_REVIEW.mp4'
+          (p/'manifest.json').write_text(json.dumps({'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'lanes':receipts,'technical_gate':'pass','visual_motion_audio_acceptance':'pending real comparison and private source audio mux'},indent=2))
+          PY
+          mkdir -p output/review
+          for t in 0 4 6 7 10 15 17 18 20 22 24 26 27 28 30 32 34 35; do
+            ffmpeg -nostdin -v error -ss "$t" -i output/KAY_FALLING_BRIDGE_NATIVE_SILENT_REVIEW.mp4 -frames:v 1 "output/review/t$t.png"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: falling-bridge-full-native-review
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
