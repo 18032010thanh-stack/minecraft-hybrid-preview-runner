@@ -1,0 +1,3 @@
+# R04 Madness: targeted action correction
+
+Compared actual R03 frames with supplied reference at 18 time points; inspected reference motion at 10-frame intervals, frames 1530–1680. R03 improved rope attachment and climb but the reference changes from a close confrontation to a left-facing kick, not a repeated arm push. R04 introduces authored fixed-length limb pose keys, stable foot contact, guard reaction tied to the actual foot, camera zoom knots, and impact rings at the contact point. Render only 1518–1691 inclusive (174 frames). Keep R03 rope segment and all unaffected R02 frames. Review frame boundaries 1517/1518,1604/1605,1691/1692 and full motion before acceptance. No reference image/textures used in Blender.

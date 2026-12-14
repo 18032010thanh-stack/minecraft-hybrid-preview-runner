@@ -1,21 +1,16 @@
 {
-  "revision": "R03",
-  "reason": "Observed rope rescue and blocking/impact staging mismatch in R02. Preserve all other frames.",
+  "revision": "R04",
+  "reason": "R03 actual frame audit: reference uses close-up turn and kick at 25.3–28.2; preserve rope patch.",
   "shards": [
     {
       "lane": 0,
-      "first": 1140,
-      "last": 1307
+      "first": 1518,
+      "last": 1604
     },
     {
       "lane": 0,
-      "first": 1308,
-      "last": 1475
-    },
-    {
-      "lane": 0,
-      "first": 1476,
-      "last": 1643
+      "first": 1605,
+      "last": 1691
     }
   ]
 }
