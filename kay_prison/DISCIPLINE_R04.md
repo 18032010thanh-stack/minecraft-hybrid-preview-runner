@@ -1,0 +1,3 @@
+# Discipline R04: targeted lock and exit patch
+
+Compared 4 Hz reference strip 25–28.75 seconds with actual R03. R03 arm was straight instead of bent backwards; tool was attached at its end and lock was 20–30 px too low/left. R04 uses measured angle knots, stable near hand, two insertion phases, centered grip, corrected lock height/door position and rightward gate opening. Directional warm left beam, dust and brief lock sparkle are native planar geometry and vertex color lighting. Only frames 1500–2099 are candidates for replacement. Preserve the preceding R03 decoded frames and other lanes. Visual acceptance still requires actual renders and motion comparison.

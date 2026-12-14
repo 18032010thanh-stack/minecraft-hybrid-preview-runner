@@ -1,0 +1,82 @@
+name: Prison R02 and R03 assembly recovery
+on:
+  push:
+    branches: [kay-prison-native-20261214]
+    paths: ['.github/workflows/kay-prison-assembly-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kay-prison-assembly-recovery
+  cancel-in-progress: false
+jobs:
+  assemble:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        version: [R02, R03]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ matrix.version }}
+    steps:
+      - name: Install missing FFmpeg before artifact assembly
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+      - name: Download completed lanes and assemble without Blender rerender
+        run: |
+          set -euo pipefail
+          mkdir -p inputs output
+          for lane in 0 1 2 3; do
+            mkdir -p "inputs/lane-$lane"
+            if [ "$VERSION" = R03 ] && [ "$lane" = 2 ]; then
+              for part in 0 1 2 3; do
+                gh run download 49254161698 --repo "$GITHUB_REPOSITORY" --name "prison-r03-discipline-part-$part" --dir "inputs/lane-$lane/$part"
+                printf "file '%s'\n" "$PWD/inputs/lane-$lane/$part/part.mp4" >> "inputs/lane-$lane/list.txt"
+              done
+            else
+              for part in 0 1; do
+                gh run download 49243011066 --repo "$GITHUB_REPOSITORY" --name "prison-lane-$lane-$part" --dir "inputs/lane-$lane/$part"
+                printf "file '%s'\n" "$PWD/inputs/lane-$lane/$part/lane.mp4" >> "inputs/lane-$lane/list.txt"
+              done
+            fi
+            ffmpeg -nostdin -v error -y -f concat -safe 0 -i "inputs/lane-$lane/list.txt" -c copy "inputs/lane-$lane.mp4"
+            ffprobe -v error -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames,duration -of json "inputs/lane-$lane.mp4" > "inputs/lane-$lane.json"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for i in range(4):
+              s=json.loads(Path(f'inputs/lane-{i}.json').read_text())['streams'][0]
+              assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_read_frames']))==(1080,378,'60/1',2100),s
+          PY
+          P=inputs/lane-0/0
+          ffmpeg -nostdin -v error -y -filter_complex_threads 3 -loop 1 -framerate 60 -i "$P/header.png" -loop 1 -framerate 60 -i "$P/header_end.png" -i inputs/lane-0.mp4 -i inputs/lane-1.mp4 -i inputs/lane-2.mp4 -i inputs/lane-3.mp4 -loop 1 -framerate 60 -i "$P/footer.png" -filter_complex "[0:v][1:v]overlay=enable='gte(t,34.10)'[h];[h][2:v][3:v][4:v][5:v][6:v]vstack=inputs=6:shortest=1[v]" -map '[v]' -frames:v 2100 -r 60 -an -c:v libx264 -threads 4 -preset fast -crf 15 -pix_fmt yuv420p -movflags +faststart "output/KAY_PRISON_${VERSION}_REVIEW_SILENT.mp4"
+          ffprobe -v error -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames,duration -of json "output/KAY_PRISON_${VERSION}_REVIEW_SILENT.mp4" > output/ffprobe.json
+          python3 - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          p=Path('output');s=json.loads((p/'ffprobe.json').read_text())['streams'][0]
+          assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_read_frames']))==(1080,1920,'60/1',2100),s
+          f=next(p.glob('*.mp4'))
+          (p/'manifest.json').write_text(json.dumps({'version':os.environ['VERSION'],'source_runs':[49243011066,49254161698] if os.environ['VERSION']=='R03' else [49243011066],'blender_rerendered_frames':0,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'visual_and_audio_acceptance':'pending'},indent=2))
+          PY
+          mkdir -p output/review
+          for t in 0 4 7 10 15 16 18 20 23 24 26 28 29 30 32 34; do
+            ffmpeg -nostdin -v error -y -ss "$t" -i "output/KAY_PRISON_${VERSION}_REVIEW_SILENT.mp4" -frames:v 1 "output/review/t$t.png"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prison-${{ matrix.version }}-assembled-review
+          path: output/
+          if-no-files-found: error
+          retention-days: 14

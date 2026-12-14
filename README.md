@@ -1,3 +1,5 @@
-# WILLFORGE EP04 production repository
+# Prison — Kay native Blender 2D production
 
-This repository is the destination selected for the EP04 R02 production recovery. The original production source and render evidence remain separate. The dedicated production branch is `willforge-ep04-pushups-v1`. No private reference audio is published here.
+Migrated from the exact public source commit [a31db946f4c57f79de1b2bfbbe0a9d4ada129c1f] (https://github.com/18032010thanh-stack/watermelon-zack-cloud/tree/a31db946f4c57f79de1b2bfbbe0a9d4ada129c1f). Previous full assembled silent review: https://github.com/18032010thanh-stack/watermelon-zack-cloud/actions/runs/49301307536 (49301307536 / artifact 16760851814 (prison-r04-assembled-review)).
+
+Original rendered artifacts remain in the old repository. Do not rerender accepted or completed shots merely because ownership changed. The source and its dependencies are preserved here; reference MP4/audio are not committed. Archived workflows are provenance only and are intentionally disabled because they refer to old repository artifacts. To request a targeted correction on this branch, commit `kay_prison/render_request.json` with a JSON object containing a nonempty `shards` array: each shard has integer `lane`, `first`, `last`; a single shard may contain at most 540 frames. All frames use zero-based indices. See the new workflow for independent native render jobs and verification. No duplicate full render is launched by this migration. Visual review remains pending.

@@ -1,0 +1,69 @@
+{
+  "source_repository": "18032010thanh-stack/watermelon-zack-cloud",
+  "source_ref": "a31db946f4c57f79de1b2bfbbe0a9d4ada129c1f",
+  "source_artifact": "49301307536 / artifact 16760851814 (prison-r04-assembled-review)",
+  "source_files": [
+    {
+      "path": "kay_structured/structured_rig.py",
+      "blob_sha": "2181e544dedd8f336f134654a747f83e583976b1"
+    },
+    {
+      "path": "kay_foundation/native_motion_probe.py",
+      "blob_sha": "8b8b8bb1687ed84f207d97fcd85200500c41984e"
+    },
+    {
+      "path": "shredder/render_control/runtime/setup-blender.sh",
+      "blob_sha": "eb169188a04eb3d0c18ac5ecee624948d2063235"
+    },
+    {
+      "path": "kay_prison/production.py",
+      "blob_sha": "66409fd958772de517ab8dfb0d4ffd2fc8a2e35f"
+    },
+    {
+      "path": "kay_prison/motion.json",
+      "blob_sha": "c44561739001b1b821271dcacc101bf331b58307"
+    },
+    {
+      "path": "kay_prison/discipline_r03.py",
+      "blob_sha": "17e56e1735c690a460f971838c882538d05da3b3"
+    },
+    {
+      "path": "kay_prison/discipline_r04.py",
+      "blob_sha": "241705641ca3ed460fbda4df6733558190504fb4"
+    },
+    {
+      "path": "kay_prison/PRODUCTION_SPEC.md",
+      "blob_sha": "ef8800ebccb845478204e97dd0d63a3ee3eeb011"
+    },
+    {
+      "path": "kay_prison/DISCIPLINE_R03.md",
+      "blob_sha": "bc6b4369d4631c62ee2d8faf813ee89b61a392a1"
+    },
+    {
+      "path": "kay_prison/DISCIPLINE_R04.md",
+      "blob_sha": "49200587ede680c93350b835d40e79bd9c35dab1"
+    },
+    {
+      "path": ".github/workflows/kay-prison-native.yml",
+      "blob_sha": "3191c6112383ad38eca84c2ae0bd34f9960cb238"
+    },
+    {
+      "path": ".github/workflows/kay-prison-discipline-r03.yml",
+      "blob_sha": "d02f90fbe766c93a02d4def4bc002475102e7465"
+    },
+    {
+      "path": ".github/workflows/kay-prison-discipline-r04.yml",
+      "blob_sha": "cd605a51e70b1c5b59be943f57f3efa0f4bdb053"
+    },
+    {
+      "path": ".github/workflows/kay-prison-assembly-recovery.yml",
+      "blob_sha": "ebdb638bc68ada7ee1662b9b583492d9d4d455ce"
+    }
+  ],
+  "new_repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "new_branch": "kay-prison-r04-native-20261215",
+  "production_render": "completed on old repository",
+  "new_render_requested": false,
+  "reference_media": "kept private; not copied",
+  "acceptance": "technical completion verified, artistic acceptance pending"
+}

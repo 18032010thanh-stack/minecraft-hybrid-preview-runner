@@ -1,0 +1,3 @@
+# Discipline R03 contact and stage repair
+
+Compared actual R02 renders against the supplied reference: 20s chain tension / hanger, 24s stair silhouette, 26–28s lock interaction, 29–35s resting stance and door beam. Only Discipline will be rebuilt. Native fixed-length rig controllers are retained with revised torso and leg lengths. Stair rise and camera landmarks are corrected, foot contact uses bounded two-link IK, and the hanger has distinct fall/retrieval/straightened-tool states. Golden door spill follows its opening. Existing R02 lanes and source remain unchanged. The revised art is a candidate; inspect rendered frames and continuous motion before acceptance.

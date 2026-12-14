@@ -1,0 +1,138 @@
+name: Kay Prison native 2D corrected frame evaluation
+on:
+  push:
+    branches: [kay-prison-native-20261214]
+    paths: ['kay_prison/production.py', 'kay_prison/motion.json', '.github/workflows/kay-prison-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kay-prison-corrected
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == '18032010thanh-stack/watermelon-zack-cloud' && github.ref == 'refs/heads/kay-prison-native-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+        part: [0, 1]
+    env:
+      LANE: ${{ matrix.lane }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/bo-blender-5.0.1
+          key: bo-blender-5.0.1-linux-x64-official-archive-v1
+      - name: Reuse verified Blender runtime
+        timeout-minutes: 8
+        env:
+          RC1_BLENDER_ARTIFACT_ID: '0'
+          GH_TOKEN: ${{ github.token }}
+        run: bash shredder/render_control/runtime/setup-blender.sh
+      - name: Reuse verified native scene from original render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile kay_prison/production.py
+          FIRST=$((PART*1050))
+          LAST=$((FIRST+1049))
+          echo "FIRST=$FIRST" >> "$GITHUB_ENV"
+          echo "LAST=$LAST" >> "$GITHUB_ENV"
+          mkdir -p output/prison
+          gh run download 49236509764 --repo "$GITHUB_REPOSITORY" --name "prison-risk-$LANE-0" --dir output/prison
+          python3 - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          p=Path('output/prison');f=p/'receipt.json';r=json.loads(f.read_text())
+          lane=int(os.environ['LANE']);part=int(os.environ['PART'])
+          assert r['lane']==lane and r['native_planar'] and r['no_reference_images']
+          assert hashlib.sha256((p/f'lane_{lane}.blend').read_bytes()).hexdigest()==r['blend_sha256']
+          r.update(first=part*1050,last=(part+1)*1050-1,frames=1050,reused_run_id=49236509764,effects_evaluation='explicit frame_set + view-layer update + native effects + still render')
+          f.write_text(json.dumps(r,indent=2))
+          PY
+          if [ "$LANE" = 0 ] && [ "$PART" = 0 ]; then
+            gh run download 49236509764 --repo "$GITHUB_REPOSITORY" --name prison-lane-0-0 --dir previous-header
+            cp previous-header/header.png previous-header/header_end.png previous-header/footer.png output/prison/
+          fi
+      - name: Render all 1050 frames with explicit native effects evaluation
+        run: |
+          set -euo pipefail
+          xvfb-run -a blender -b --threads 4 --python-exit-code 1 --python kay_prison/production.py -- --lane "$LANE" --first "$FIRST" --last "$LAST" --out output/prison --render-saved
+          test "$(find output/prison/frames -type f -name 'frame_*.png' | wc -l)" = 1050
+      - name: Encode and decode-check lane segment
+        run: |
+          set -euo pipefail
+          ffmpeg -nostdin -v error -y -framerate 60 -start_number "$((FIRST+1))" -i output/prison/frames/frame_%04d.png -frames:v 1050 -an -c:v libx264 -threads 4 -preset veryfast -crf 14 -pix_fmt yuv420p -movflags +faststart output/prison/lane.mp4
+          ffprobe -v error -count_frames -show_entries stream=width,height,nb_read_frames,r_frame_rate,duration -of json output/prison/lane.mp4 > output/prison/ffprobe.json
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('output/prison')
+          s=json.loads((p/'ffprobe.json').read_text())['streams'][0]
+          r=json.loads((p/'receipt.json').read_text())
+          assert s['width']==1080 and s['height']==378 and s['r_frame_rate']=='60/1' and int(s['nb_read_frames'])==1050
+          assert r['native_planar'] and r['no_reference_images']
+          assert hashlib.sha256(next(p.glob('*.blend')).read_bytes()).hexdigest()==r['blend_sha256']
+          PY
+      - name: Publish verified lane segment
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prison-lane-${{ matrix.lane }}-${{ matrix.part }}
+          path: |
+            output/prison/lane.mp4
+            output/prison/receipt.json
+            output/prison/ffprobe.json
+            output/prison/header.png
+            output/prison/header_end.png
+            output/prison/footer.png
+          if-no-files-found: error
+          retention-days: 14
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the eight verified lane segments
+        run: |
+          set -euo pipefail
+          mkdir -p input output
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'prison-lane-*' --dir input
+          for i in 0 1 2 3; do
+            printf "file '%s'\nfile '%s'\n" "$PWD/input/prison-lane-$i-0/lane.mp4" "$PWD/input/prison-lane-$i-1/lane.mp4" > "input/lane-$i.txt"
+            ffmpeg -nostdin -v error -y -f concat -safe 0 -i "input/lane-$i.txt" -c copy "input/lane-$i.mp4"
+          done
+      - name: Stack the four Blender lanes, native title and footer
+        run: |
+          set -euo pipefail
+          P=input/prison-lane-0-0
+          ffmpeg -nostdin -v error -y -filter_complex_threads 3 -loop 1 -framerate 60 -i "$P/header.png" -loop 1 -framerate 60 -i "$P/header_end.png" -i input/lane-0.mp4 -i input/lane-1.mp4 -i input/lane-2.mp4 -i input/lane-3.mp4 -loop 1 -framerate 60 -i "$P/footer.png" -filter_complex "[0:v][1:v]overlay=enable='gte(t,34.10)'[h];[h][2:v][3:v][4:v][5:v][6:v]vstack=inputs=6:shortest=1[v]" -map "[v]" -frames:v 2100 -an -c:v libx264 -preset fast -crf 15 -pix_fmt yuv420p -movflags +faststart output/KAY_WHO_ESCAPES_PRISON_CORRECTED_SILENT_REVIEW.mp4
+          ffprobe -v error -count_frames -show_entries stream=width,height,nb_read_frames,r_frame_rate,duration -of json output/KAY_WHO_ESCAPES_PRISON_CORRECTED_SILENT_REVIEW.mp4 > output/ffprobe.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('output');s=json.loads((p/'ffprobe.json').read_text())['streams'][0]
+          assert s['width']==1080 and s['height']==1920 and s['r_frame_rate']=='60/1' and int(s['nb_read_frames'])==2100
+          assert abs(float(s['duration'])-35)<.001
+          PY
+          for n in 0 120 240 420 600 840 1080 1320 1500 1740 1860 1980 2099; do
+            ffmpeg -nostdin -v error -y -i output/KAY_WHO_ESCAPES_PRISON_CORRECTED_SILENT_REVIEW.mp4 -vf "select=eq(n\,${n})" -frames:v 1 "output/review-$n.png"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: KAY_WHO_ESCAPES_PRISON_CORRECTED_REVIEW_2100
+          path: output/
+          if-no-files-found: error
+          retention-days: 14

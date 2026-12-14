@@ -1,0 +1,100 @@
+name: Kay Prison targeted native render
+on:
+  push:
+    branches: [kay-prison-r04-native-20261215]
+    paths: ['kay_prison/render_request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    if: github.repository == 'lufyffq/T-m-t-i-nguy-n-x-n' && github.ref == 'refs/heads/kay-prison-r04-native-20261215'
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          rows=json.loads(Path('kay_prison/render_request.json').read_text())['shards']
+          assert isinstance(rows,list) and 0<len(rows)<=32
+          seen=set()
+          for r in rows:
+              assert set(r)=={'lane','first','last'} and all(type(v)==int for v in r.values())
+              assert 0<=r['lane']<=3 and 0<=r['first']<=r['last']<2100 and r['last']-r['first']+1<=540
+              for f in range(r['first'],r['last']+1):
+                  k=(r['lane'],f)
+                  assert k not in seen, 'Duplicate frame request'
+                  seen.add(k)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('shards='+json.dumps(rows,separators=(',',':'))+'\n')
+          PY
+  render:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.shards) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      LANE: ${{ matrix.lane }}
+      FIRST: ${{ matrix.first }}
+      LAST: ${{ matrix.last }}
+      GH_TOKEN: ${{ github.token }}
+      RC1_BLENDER_ARTIFACT_ID: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/bo-blender-5.0.1
+          key: bo-blender-5.0.1-linux-x64-official-archive-v1
+      - name: Install verified Blender and FFmpeg
+        run: bash shredder/render_control/runtime/setup-blender.sh
+      - name: Render only requested frame interval
+        run: |
+          set -euo pipefail
+          python3 -m py_compile "kay_prison/discipline_r04.py"
+          xvfb-run -a blender -b --threads 4 --python-exit-code 1 --python "kay_prison/discipline_r04.py" -- --lane "$LANE" --first "$FIRST" --last "$LAST" --out output/shard --preview-only
+          xvfb-run -a blender -b --threads 4 --python-exit-code 1 --python "kay_prison/discipline_r04.py" -- --lane "$LANE" --first "$FIRST" --last "$LAST" --out output/shard --render-saved
+          START=$((FIRST+1))
+          PATTERN=output/shard/frames/frame_%04d.png
+          COUNT=$((LAST-FIRST+1))
+          test "$(find output/shard/frames -name '*.png' | wc -l)" = "$COUNT"
+          ffmpeg -nostdin -v error -y -framerate 60 -start_number "$START" -i "$PATTERN" -frames:v "$COUNT" -an -c:v libx264 -threads 4 -preset fast -crf 12 -pix_fmt yuv420p output/shard/part.mp4
+          ffprobe -v error -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames,duration -of json output/shard/part.mp4 > output/shard/ffprobe.json
+          python3 - <<'PY'
+          import os,json,hashlib,shutil
+          from pathlib import Path
+          p=Path('output/shard')
+          r=json.loads((p/'receipt.json').read_text());s=json.loads((p/'ffprobe.json').read_text())['streams'][0]
+          a=int(os.environ['FIRST']);b=int(os.environ['LAST'])
+          assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_read_frames']))==(1080,378,'60/1',b-a+1)
+          assert r['lane']==int(os.environ['LANE']) and r['first']==a and r['last']==b
+          assert r['no_reference_images'] and r.get('planar_only',r.get('native_planar'))
+          assert hashlib.sha256(next(p.glob('*.blend')).read_bytes()).hexdigest()==r['blend_sha256']
+          q=p/'review';q.mkdir(exist_ok=True)
+          for n in {a,b,*range(a,b+1,120)}:
+              f=p/'frames'/('frame_%04d.png'%(n+1))
+              shutil.copy2(f,q/f.name)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kay-lane-${{ matrix.lane }}-frames-${{ matrix.first }}-${{ matrix.last }}
+          path: |
+            output/shard/*.blend
+            output/shard/part.mp4
+            output/shard/receipt.json
+            output/shard/ffprobe.json
+            output/shard/review/*.png
+          if-no-files-found: error
+          retention-days: 14
