@@ -1,0 +1,2 @@
+# R03 preview only
+Supersedes the arm-loss screenplay. Both arms remain present. Derive Day 1 and 30 cadence directly from EP01 pose peak arrays. New rooftop skyline vector backdrop, same 2D body rig and layout. Day365 two-hand triple-under speed burst instead of injury. Only stills and short native Blender clips; no full render. Cumulative counts fictional; one rep per completed landing. Retain original audio for future private review; rights unverified.

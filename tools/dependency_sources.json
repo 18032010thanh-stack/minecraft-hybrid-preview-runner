@@ -1,0 +1,41 @@
+{
+  "verified_on": "2026-12-11",
+  "actions": [
+    {
+      "repository": "actions/checkout",
+      "tag": "v6.1.0",
+      "sha": "d23441a48e516b6c34aea4fa41551a30e30af803",
+      "source_url": "https://api.github.com/repos/actions/checkout/git/ref/tags/v6.1.0"
+    },
+    {
+      "repository": "actions/setup-python",
+      "tag": "v7.1.0",
+      "sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "source_url": "https://api.github.com/repos/actions/setup-python/git/ref/tags/v7.1.0"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "tag": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "source_url": "https://api.github.com/repos/actions/upload-artifact/git/ref/tags/v7.0.2"
+    },
+    {
+      "repository": "actions/download-artifact",
+      "tag": "v8.0.2",
+      "sha": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "source_url": "https://api.github.com/repos/actions/download-artifact/git/ref/tags/v8.0.2"
+    }
+  ],
+  "python": "3.12",
+  "python_packages": {
+    "skia-python": "144.1",
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "verification": "Action tag refs resolved to commit objects using GitHub REST API; package Linux CPython 3.12 wheels observed on PyPI. FFmpeg is supplied by ubuntu-24.04 apt and its actual version is recorded in each assembly report.",
+  "package_sources": {
+    "skia-python": "https://pypi.org/project/skia-python/144.1/",
+    "Pillow": "https://pypi.org/project/Pillow/13.0.0/",
+    "numpy": "https://pypi.org/project/numpy/2.3.5/"
+  }
+}

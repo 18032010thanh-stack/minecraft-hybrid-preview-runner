@@ -1,0 +1,8 @@
+Asset: wire-mesh fence seamless pattern
+Author: yamachem
+Source page: https://openclipart.org/detail/256731/wiremesh-fence-seamless-pattern
+Downloaded SVG: https://openclipart.org/download/256731
+License: CC0 1.0 Universal / public domain
+Official site license statement: https://openclipart.org/share
+License text: Pinhead-CC0.txt (same CC0 1.0 Universal legal instrument)
+Modifications: recolored white, rasterized at half scale, tiled and cropped; alpha reduced. Frame rails/posts from Pinhead barred_fence.svg.

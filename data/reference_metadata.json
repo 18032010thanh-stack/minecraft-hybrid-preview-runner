@@ -1,0 +1,11 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "frames": 2999,
+  "image_duration": 49.983333333333334,
+  "audio_container_duration": 50.039002,
+  "source_sha256": "7b0216f54797660951907ef8b8f82c6692120a42ff8d16ae4314ce96b28fa49f",
+  "source_code_available": false,
+  "motion_boundaries_precision_seconds": 0.1
+}

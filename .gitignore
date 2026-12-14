@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+out/
+outputs/
+render-output/
+*.mp4
+*.wav
+*.m4a
+
+assets/Anton-Regular.ttf
+assets/originals/openclipart_fence.svg

@@ -1,0 +1,647 @@
+{
+  "episode": "EP02",
+  "revision": "R03_EVOLUTION",
+  "title": "365 Days of Muscle-Ups",
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "frame_count": 2999,
+  "source_audio": {
+    "source": "approved EP01 MP4",
+    "packet_sha256": "70f254363fa2d41d93c16e3b6c81399884996f65f96f98057e1cbaa18c40f97e",
+    "duration": 50.039002,
+    "rights": "UNVERIFIED_PRIVATE_REVIEW_ONLY",
+    "estimated_bpm": 129.8,
+    "subdivision_seconds": 0.231
+  },
+  "count_rule": "Cumulative successful top support lockouts. Chapter bases are fictional intervening training totals; each visible completed lockout adds one; no cap.",
+  "chapters": [
+    {
+      "day": 1,
+      "start": 0,
+      "end": 16.22,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "events": {
+        "motivation": [
+          {
+            "lock": 0.788,
+            "rise": 0.66,
+            "hold": 0.1,
+            "down": 0.52,
+            "style": "standard"
+          },
+          {
+            "lock": 2.175,
+            "rise": 0.66,
+            "hold": 0.1,
+            "down": 0.52,
+            "style": "standard"
+          },
+          {
+            "lock": 3.562,
+            "rise": 0.66,
+            "hold": 0.1,
+            "down": 0.52,
+            "style": "standard"
+          }
+        ],
+        "discipline": [
+          {
+            "lock": 0.788,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 2.175,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 3.562,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 4.959,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 6.346,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 7.732,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 11.205,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 12.591,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          },
+          {
+            "lock": 13.978,
+            "rise": 0.68,
+            "hold": 0.09,
+            "down": 0.53,
+            "style": "standard"
+          }
+        ],
+        "obsession": [
+          {
+            "lock": 0.788,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 1.706,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 2.644,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 3.562,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 4.49,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 5.418,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 6.346,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 7.263,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 8.191,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 9.119,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 10.047,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 10.977,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 11.893,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 12.831,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          },
+          {
+            "lock": 13.749,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "standard"
+          }
+        ]
+      }
+    },
+    {
+      "day": 30,
+      "start": 16.22,
+      "end": 25.1,
+      "bases": [
+        3,
+        348,
+        1820
+      ],
+      "events": {
+        "motivation": [],
+        "discipline": [
+          {
+            "lock": 17.221,
+            "rise": 0.78,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 18.847,
+            "rise": 0.78,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 20.463,
+            "rise": 0.78,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 22.08,
+            "rise": 0.78,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          }
+        ],
+        "obsession": [
+          {
+            "lock": 16.991,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "wide"
+          },
+          {
+            "lock": 17.919,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "wide"
+          },
+          {
+            "lock": 18.847,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "wide"
+          },
+          {
+            "lock": 19.775,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "wide"
+          },
+          {
+            "lock": 20.693,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "wide"
+          },
+          {
+            "lock": 21.611,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "wide"
+          },
+          {
+            "lock": 22.539,
+            "rise": 0.48,
+            "hold": 0.065,
+            "down": 0.34,
+            "style": "wide"
+          }
+        ]
+      }
+    },
+    {
+      "day": 100,
+      "start": 25.1,
+      "end": 36.6,
+      "bases": [
+        3,
+        1284,
+        8756
+      ],
+      "events": {
+        "motivation": [],
+        "discipline": [
+          {
+            "lock": 26.25,
+            "rise": 0.77,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 27.867,
+            "rise": 0.77,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 29.493,
+            "rise": 0.77,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 31.119,
+            "rise": 0.77,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 32.726,
+            "rise": 0.77,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          },
+          {
+            "lock": 34.352,
+            "rise": 0.77,
+            "hold": 0.1,
+            "down": 0.62,
+            "style": "standard"
+          }
+        ],
+        "obsession": [
+          {
+            "lock": 26.021,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          },
+          {
+            "lock": 27.168,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          },
+          {
+            "lock": 28.326,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          },
+          {
+            "lock": 29.493,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          },
+          {
+            "lock": 30.65,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          },
+          {
+            "lock": 31.808,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          },
+          {
+            "lock": 32.965,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          },
+          {
+            "lock": 34.122,
+            "rise": 0.58,
+            "hold": 0.08,
+            "down": 0.46,
+            "style": "lsit"
+          }
+        ]
+      }
+    },
+    {
+      "day": 365,
+      "start": 36.6,
+      "end": 49.983333333333334,
+      "bases": [
+        3,
+        5860,
+        48720
+      ],
+      "events": {
+        "motivation": [],
+        "discipline": [
+          {
+            "lock": 37.595,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          },
+          {
+            "lock": 39.211,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          },
+          {
+            "lock": 40.827,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          },
+          {
+            "lock": 42.454,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          },
+          {
+            "lock": 44.08,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          },
+          {
+            "lock": 45.696,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          },
+          {
+            "lock": 47.312,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          },
+          {
+            "lock": 48.939,
+            "rise": 0.77,
+            "hold": 0.09,
+            "down": 0.63,
+            "style": "standard"
+          }
+        ],
+        "obsession": [
+          {
+            "lock": 37.595,
+            "rise": 0.58,
+            "hold": 0.07,
+            "down": 0.43,
+            "style": "lsit"
+          },
+          {
+            "lock": 38.742,
+            "rise": 0.58,
+            "hold": 0.07,
+            "down": 0.43,
+            "style": "lsit"
+          },
+          {
+            "lock": 40.598,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 41.526,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 42.454,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 43.611,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 44.768,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 45.926,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 47.083,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 48.24,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          },
+          {
+            "lock": 49.398,
+            "rise": 0.52,
+            "hold": 0.07,
+            "down": 0.32,
+            "style": "one_arm"
+          }
+        ]
+      }
+    }
+  ],
+  "transition": {
+    "start": 39.3,
+    "end": 39.93,
+    "description": "Left hand releases voluntarily; right hand stays anchored, legs return to neutral, left arm remains visible. No dismemberment."
+  },
+  "captions": [
+    [
+      0.26,
+      2.25,
+      "global",
+      "365 DAYS OF MUSCLE-UPS"
+    ],
+    [
+      6.6,
+      8.9,
+      "motivation",
+      "MAYBE TOMORROW."
+    ],
+    [
+      10.05,
+      11.5,
+      "obsession",
+      "KEEP GOING."
+    ],
+    [
+      25.9,
+      27.4,
+      "motivation",
+      "HE WAS LUCKY."
+    ],
+    [
+      31.12,
+      33.1,
+      "obsession",
+      "RAISE THE STANDARD."
+    ],
+    [
+      39.44,
+      41.5,
+      "obsession",
+      "A NEW LEVEL."
+    ],
+    [
+      44.08,
+      46.6,
+      "obsession",
+      "BUILT, NOT GIVEN."
+    ],
+    [
+      47.7,
+      49.983333333333334,
+      "global",
+      "WHICH ONE ARE YOU?"
+    ]
+  ],
+  "ending": {
+    "motivation": 3,
+    "discipline": 5868,
+    "obsession": 48731
+  },
+  "notes": "Fictional progression; not training guidance. No defeat of Obsession. Original reference soundtrack kept private; source video/audio never committed."
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "purpose": "Native2D reference recreation asset inputs. Existing external assets only for props; crops/scales/recolors are recorded. No source-video frame embedded.",
+  "sources": {
+    "pull_up_bar.svg": {
+      "author": "Quincy Morgan / Pinhead contributors",
+      "url": "https://raw.githubusercontent.com/waysidemapping/pinhead/413724164277403b9390a64ed5bcd307521eecc2/icons/pull_up_bar.svg",
+      "page": "https://github.com/waysidemapping/pinhead",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/Pinhead-CC0.txt",
+      "path": "assets/originals/pull_up_bar.svg",
+      "sha256": "52631926d5f3a05f38209393c93a1d3c859805ad3da98df5dc0349ab6c560789",
+      "bytes": 227
+    },
+    "street_lamp_arm.svg": {
+      "author": "Quincy Morgan / Pinhead contributors",
+      "url": "https://raw.githubusercontent.com/waysidemapping/pinhead/413724164277403b9390a64ed5bcd307521eecc2/icons/street_lamp_arm.svg",
+      "page": "https://github.com/waysidemapping/pinhead",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/Pinhead-CC0.txt",
+      "path": "assets/originals/street_lamp_arm.svg",
+      "sha256": "680606e4492b6aaf2ad00acabd492e6e56fd4a2ee69e7e8c88f9129fae1bd8da",
+      "bytes": 325
+    },
+    "low_shrub.svg": {
+      "author": "Quincy Morgan / Pinhead contributors",
+      "url": "https://raw.githubusercontent.com/waysidemapping/pinhead/413724164277403b9390a64ed5bcd307521eecc2/icons/low_shrub.svg",
+      "page": "https://github.com/waysidemapping/pinhead",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/Pinhead-CC0.txt",
+      "path": "assets/originals/low_shrub.svg",
+      "sha256": "99a8df5ba96a1955690d09697b7822bbb5ec0fc4d518da12b0cf324c65f21170",
+      "bytes": 408
+    },
+    "barred_fence.svg": {
+      "author": "Quincy Morgan / Pinhead contributors",
+      "url": "https://raw.githubusercontent.com/waysidemapping/pinhead/413724164277403b9390a64ed5bcd307521eecc2/icons/barred_fence.svg",
+      "page": "https://github.com/waysidemapping/pinhead",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/Pinhead-CC0.txt",
+      "path": "assets/originals/barred_fence.svg",
+      "sha256": "67d6a68624ffe09fec550425acaa5f87b91a4ce608bc604381705aae976926fe",
+      "bytes": 361
+    },
+    "openclipart_fence.svg": {
+      "author": "yamachem",
+      "url": "https://openclipart.org/download/256731",
+      "page": "https://openclipart.org/detail/256731/wiremesh-fence-seamless-pattern",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/Openclipart-source.txt",
+      "path": "assets/originals/openclipart_fence.svg",
+      "sha256": "c5710db883211cad7933b2586c9ce15682344bd368445e18eec69fff44cc94c6",
+      "bytes": 855614
+    },
+    "smartphone.svg": {
+      "author": "Delapouite",
+      "url": "https://raw.githubusercontent.com/game-icons/icons/master/delapouite/smartphone.svg",
+      "page": "https://game-icons.net/1x1/delapouite/smartphone.html",
+      "license": "CC-BY-3.0",
+      "license_file": "assets/licenses/Game-icons-attribution.txt",
+      "path": "assets/originals/smartphone.svg",
+      "sha256": "82a14a9771fb847e70cf3d5e5ec0ce17635b1d88cfc4a25b1bc5ae050b353b1e",
+      "bytes": 330
+    }
+  },
+  "assets": {
+    "bar": {
+      "sources": [
+        "pull_up_bar.svg"
+      ],
+      "transform": "Nine-slice crop/scale of original path; remove pole caps above crossbar; white alpha. Source path geometry unchanged.",
+      "target_top_left": [
+        20,
+        815
+      ],
+      "anchors": {
+        "bar_top_y": 0,
+        "bar_bottom_y": 16,
+        "left_post_width": 15,
+        "right_post_x": 1025,
+        "ground_y": 765
+      },
+      "usage": "drawImageRect at1040x765; colorize alpha mask. No replacement geometry needed.",
+      "path": "assets/prepared/bar.png",
+      "dimensions": [
+        1040,
+        765
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1040,
+        765
+      ],
+      "sha256": "0bbc61d9428f26f66b82037d8470ce3dcfe40f9e26f6d024742a9ad2812e4ca6",
+      "bytes": 4791,
+      "visual_check": "Checked extracted source artwork and prepared asset in inspection board; not a rendered scene/proof."
+    },
+    "fence": {
+      "sources": [
+        "openclipart_fence.svg",
+        "barred_fence.svg"
+      ],
+      "transform": "Wiremesh source scaled600→396 then tiled/cropped1080x200; alpha0.28; horizontal mesh period≈22px. Rails/posts cropped from Pinhead existing fence icon then scaled/positioned; five posts centered60/300/540/780/1020. White alpha.",
+      "target_top_left": [
+        0,
+        1380
+      ],
+      "anchors": {
+        "top_rail_y": 0,
+        "bottom_rail_y": 195,
+        "post_x": [
+          57,
+          297,
+          537,
+          777,
+          1017
+        ],
+        "post_centers_x": [
+          60,
+          300,
+          540,
+          780,
+          1020
+        ],
+        "post_width": 6
+      },
+      "usage": "drawImageRect1080x200; colorize alpha mask with dark gray.",
+      "path": "assets/prepared/fence.png",
+      "dimensions": [
+        1080,
+        200
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1080,
+        200
+      ],
+      "sha256": "9a2f00770f73bb7fce7e364de3accd2979784372fa26c8811144979b23900d7b",
+      "bytes": 11513,
+      "visual_check": "Source/GitHub proof QA: source mesh period≈22px vs prior proof16.67px, source five posts≈60/300/540/780/1020; revised existing asset scale/placement accordingly. No local scene render."
+    },
+    "lamp": {
+      "sources": [
+        "street_lamp_arm.svg"
+      ],
+      "transform": "Crop source head viewBox4,1,9,4→54x24; crop pole4,5,2,7→12x506. Omit decorative base. White alpha.",
+      "target_top_left": [
+        140,
+        1045
+      ],
+      "anchors": {
+        "emitter_xy": [
+          39,
+          18
+        ],
+        "pole_x": [
+          0,
+          12
+        ],
+        "ground_y": 530
+      },
+      "usage": "Two instances; right instance may be mirrored. Add lighting VFX separately. Geometry comes from downloaded source.",
+      "path": "assets/prepared/lamp.png",
+      "dimensions": [
+        54,
+        530
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        54,
+        530
+      ],
+      "sha256": "353354a7844f8ef0ba1b424b6adcf39cbafbb41980ed2993b5500256b1de43dd",
+      "bytes": 1206,
+      "visual_check": "Checked extracted source artwork and prepared asset in inspection board; not a rendered scene/proof."
+    },
+    "phone": {
+      "sources": [
+        "smartphone.svg"
+      ],
+      "transform": "Crop128,32,256,448; clip background by original outer path; dark recolor; raster96x168. Original SVG subpaths retained.",
+      "target_top_left": null,
+      "anchors": {
+        "center": [
+          48,
+          84
+        ]
+      },
+      "usage": "Use RGBA colors as supplied; do NOT uniformly tint phone.png because screen/case contrast matters. phone_mask.png is optional white-alpha outline.",
+      "path": "assets/prepared/phone.png",
+      "dimensions": [
+        96,
+        168
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        96,
+        168
+      ],
+      "sha256": "647a49ccc7329e135f9a0257593d8b0eeb4e730cf5e9e634bb2b97203d3ec5f4",
+      "bytes": 1291,
+      "visual_check": "Checked extracted source artwork and prepared asset in inspection board; not a rendered scene/proof."
+    },
+    "shrub": {
+      "sources": [
+        "low_shrub.svg"
+      ],
+      "transform": "Crop0,3,15,10; scale300x100; recolor white alpha.",
+      "target_top_left": null,
+      "anchors": {
+        "baseline_y": 100
+      },
+      "usage": "Low-contrast distant foliage instances; flatten/reposition as background, not foreground rounded shrubs.",
+      "path": "assets/prepared/shrub.png",
+      "dimensions": [
+        300,
+        100
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        300,
+        100
+      ],
+      "sha256": "ca577e604f2a3e52f77561918bf75d53ff57d0bf18bf3088c6ecd96c0e05e3f3",
+      "bytes": 2631,
+      "visual_check": "Checked extracted source artwork and prepared asset in inspection board; not a rendered scene/proof."
+    }
+  },
+  "font": {
+    "path": "assets/Anton-Regular.ttf",
+    "family": "Anton",
+    "style": "Regular",
+    "author": "Vernon Adams / Anton font contributors",
+    "source": "https://raw.githubusercontent.com/google/fonts/e0a8124cf36bb7c32ca68e5d46d6acdbc3df866a/ofl/anton/Anton-Regular.ttf",
+    "license": "SIL-OFL-1.1",
+    "license_file": "assets/licenses/Anton-OFL.txt",
+    "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    "bytes": 170812,
+    "selection": "Very bold condensed glyph silhouette visually compared; nearest current candidate, not identified original font. Additional tracking needed for source widths.",
+    "source_commit": "e0a8124cf36bb7c32ca68e5d46d6acdbc3df866a"
+  },
+  "notes": [
+    "Asset preparation/inspection only, no local production scene render.",
+    "Pinhead source pinned to commit413724164277403b9390a64ed5bcd307521eecc2; other exact inputs identified by SHA256.",
+    "Smartphone CC BY3.0 requires attribution in distributed package and published video description/credits."
+  ]
+}
