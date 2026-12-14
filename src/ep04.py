@@ -25,10 +25,8 @@ def arm(s,w,side='l'):return two_bone(s,w,side,UPPER_ARM,LOWER_ARM)
 def cycle(phase):
     # Controlled eccentric stroke, a fast powerful press, short apex dwell.
     q=phase%1.
-    if q<.06:return 0.
-    if q<.59:return smooth((q-.06)/.53)
-    if q<.87:return 1-smooth((q-.59)/.28)
-    return 0.
+    if q<.57:return smooth(q/.57)
+    return 1-smooth((q-.57)/.43)
 def build(s,theta,ankles,wrists,elbows=None,knees=None,spread=6.):
     # Direction from shoulder to feet; neck/head point along opposite axis.
     hip=add(s,v(theta,92));neck=add(s,v(theta,-12));head=add(s,v(theta,-50));p={'head':head,'neck':neck,'chest':s,'pelvis':hip}
@@ -72,7 +70,7 @@ def exercise(name,day,t):
         # Bent-arm planche to handstand: fixed palms; straight body axis rotates
         # from horizontal to vertical. This changes action, not just rate.
         # At top the head is below the shoulder, feet high above the ground.
-        q=smooth((phase-.04)/.49) if phase<.53 else 1-smooth((phase-.53)/.43);th=pi+pi/2*(1-q);height=145-66*q
+        q=smooth(phase/.54) if phase<.54 else 1-smooth((phase-.54)/.46);th=pi+pi/2*(1-q);height=145-66*q
         s=(hand_x+67*q,SOLE-height);ankles={k:add(add(s,(o,0)),v(th,260)) for k,o in [('l',-6),('r',6)]};knees={k:add(add(s,(o,0)),v(th,176)) for k,o in [('l',-6),('r',6)]};wrists={k:(hand_x+o,SOLE) for k,o in [('l',-6),('r',6)]};contacts=['wrist_l','wrist_r']
     p=build(s,th,ankles,wrists,elbows,knees)
     return p,contacts,state
@@ -159,14 +157,18 @@ if __name__=='__main__':
         for name in NAMES[1:]:
             assert rep_clock(name,day,2)>0
             assert abs(rep_clock(name,day,2)-2*rep_clock(name,day,1))>.01
-    from src.ep04_r02_motion import SETS
-    peaks={}
-    for (day,name),sets in SETS.items():
-        prev_end=0.
-        for start,ds in sets:
-            assert start>=prev_end-1e-8
-            prev_end=start+sum(ds)
-        peaks[str(day)+'_'+name]=1/min(d for _,ds in sets for d in ds)
-    assert peaks['1_obsession']>6. and peaks['365_obsession']>2.
+    from src.ep04_r02_motion import RATE_KNOTS
+    peaks={};minimum={};max_frozen=0
+    for (day,name),knots in RATE_KNOTS.items():
+        key=str(day)+'_'+name
+        peaks[key]=max(r for t,r in knots);minimum[key]=min(r for t,r in knots)
+        assert minimum[key]>0
+        last_phase=rep_clock(name,day,0.);frozen=0
+        for n in range(1,round(knots[-1][0]*FPS)+1):
+            phase=rep_clock(name,day,n/FPS)
+            assert phase>last_phase
+            last_phase=phase
+        assert abs(rep_clock(name,day,knots[-1][0])-rep_clock(name,day,0))>1
+    assert peaks['1_obsession']>5. and peaks['365_obsession']>1.8
     assert maxdelta<65.,maxdelta
-    print(json.dumps({'peak_reps_per_second':peaks,'frames':N_FRAMES,'max_bone_error':maxbone,'max_floor_penetration':maxfloor,'max_contact_error':maxcontact,'max_visible_frame_joint_delta_px':maxdelta,'motivation_absent_frames':absent,'walk_frames':walk,'states':sorted(states),'final_counters':last_counts,'scope':'analytic geometry only; visual/motion proof required'},indent=2))
+    print(json.dumps({'peak_reps_per_second':peaks,'minimum_reps_per_second':minimum,'continuous_phase':True,'frames':N_FRAMES,'max_bone_error':maxbone,'max_floor_penetration':maxfloor,'max_contact_error':maxcontact,'max_visible_frame_joint_delta_px':maxdelta,'motivation_absent_frames':absent,'walk_frames':walk,'states':sorted(states),'final_counters':last_counts,'scope':'analytic geometry only; visual/motion proof required'},indent=2))

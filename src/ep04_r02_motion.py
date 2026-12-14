@@ -4,28 +4,27 @@ Preserves the original skeleton dimensions, chapter cuts and planted geometry.
 from math import sin, cos, pi
 from src.motion import clamp, smooth, two_bone
 
-# Discrete EP01-style sets: distinct explosive bursts and real pauses at the top.
-# Values are cycle durations in seconds, not playback speed multipliers.
-SETS = {
-    (1,'discipline'): ((.22,(.48,.43,.40,.39,.43,.52,.65,.80)),(5.30,(.76,.65,.55,.47,.42)),(9.15,(.51,.45,.39,.36,.36,.40))),
-    (1,'obsession'): ((.22,(.23,.20,.18,.165,.16,.16,.17,.18,.16,.15,.16,.17,.19,.21,.24,.26)),(4.10,(.39,.33,.28,.25,.22,.19,.18,.17,.16,.17,.18,.22)),(8.75,(.28,.24,.21,.19,.18,.17,.16,.16,.17,.18,.18,.19,.21,.24))),
-    (30,'discipline'): ((.30,(.48,.44,.40,.37,.37,.40,.48)),(4.65,(.70,.57,.49,.43,.38)),(7.85,(.46,.39,.36,.34,.36))),
-    (30,'obsession'): ((.25,(.28,.24,.21,.19,.18,.18,.19,.20,.21,.23,.25)),(3.65,(.35,.29,.24,.22,.20,.19,.20,.23)),(7.05,(.27,.23,.21,.19,.18,.18,.19,.21,.24,.28))),
-    (100,'discipline'): ((.25,(.72,.63,.55,.49,.45,.47)),(4.30,(.64,.54,.47,.42,.45))),
-    (100,'obsession'): ((.25,(.43,.37,.32,.29,.27,.25,.25,.27)),(3.50,(.39,.34,.30,.27,.25,.24,.25,.28)),(6.25,(.34,.29,.25,.24))),
-    (365,'discipline'): ((.35,(.92,.82,.73,.65,.58,.56)),(6.15,(.80,.65,.56,.49,.46,.46,.50)),(12.00,(.73,.60,.51,.47,.45,.43,.45)),(17.20,(.63,.54,.47,.43,.42,.44))),
-    (365,'obsession'): ((.28,(1.30,1.12,.98,.88)),(5.50,(1.02,.85,.76,.72)),(10.05,(.82,.73,.65,.59,.56,.55)),(15.20,(.72,.66,.58,.54,.51,.49,.48,.49,.52))),
+# R04: continuous cadence, not sets. Each rate transition is smooth and
+# integrated exactly; no stopped phase or resets within a chapter.
+RATE_KNOTS = {
+    (1,'discipline'): ((0,1.40),(1.5,1.95),(4.3,2.25),(6.9,1.30),(9.2,1.75),(12,2.45)),
+    (1,'obsession'): ((0,2.55),(1.4,4.25),(3.2,5.55),(5.0,3.05),(7.3,2.40),(9.4,4.20),(12,5.80)),
+    (30,'discipline'): ((0,1.35),(2.3,2.25),(5.3,1.40),(8.0,1.95),(10,2.65)),
+    (30,'obsession'): ((0,2.45),(2.0,3.85),(4.7,2.25),(7.4,3.10),(10,4.35)),
+    (100,'discipline'): ((0,1.18),(2.2,1.75),(4.7,1.20),(7.5,2.05)),
+    (100,'obsession'): ((0,1.55),(1.8,2.65),(4.3,1.85),(6.0,2.35),(7.5,3.05)),
+    (365,'discipline'): ((0,1.05),(3.5,1.60),(7.0,1.22),(11.0,1.82),(15.3,1.45),(20.5,2.25)),
+    (365,'obsession'): ((0,.88),(3.5,1.25),(6.8,1.05),(10.2,1.45),(13.8,1.20),(17.3,1.68),(20.5,1.95)),
 }
 
-def rep_clock(name, day, t):
+def rep_clock(name,day,t):
     if name == 'motivation':return max(0.,t)/.82 if day==1 else 0.
-    done=0
-    for start,durations in SETS[day,name]:
-        if t<=start:return float(done)
-        for duration in durations:
-            if t<start+duration-1e-10:return done+(t-start)/duration
-            start+=duration;done+=1
-    return float(done)
+    t=max(0.,t);knots=RATE_KNOTS[day,name];done=0.
+    for (a,r),(b,s) in zip(knots,knots[1:]):
+        dt=b-a;u=clamp((t-a)/dt)
+        done+=dt*(r*u+(s-r)*(u**3-.5*u**4))
+        if t<=b:return done
+    return done+(t-knots[-1][0])*knots[-1][1]
 
 TURN_START=.38
 TURN_END=1.25

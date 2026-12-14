@@ -1,0 +1,96 @@
+name: WILLFORGE 560x720 review only
+on:
+  push:
+    branches: [willforge-preview-560]
+    paths: ['src/ep04*', 'src/ep05*', 'tools/preview560.py', '.github/workflows/preview560.yml', 'preview560.sha256']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: willforge-preview-560
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify source, continuous cadence, and preview-only gate
+        run: |
+          sha256sum -c preview560.sha256
+          python -m src.ep04
+          python -m src.ep05
+          python tools/preview560.py --episode 04 --start 0 --end 1 --output /tmp/check --check
+          python tools/preview560.py --episode 05 --start 0 --end 1 --output /tmp/check --check
+  preview:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {ep: '04', start: 0, end: 750}
+          - {ep: '04', start: 750, end: 1500}
+          - {ep: '04', start: 1500, end: 2250}
+          - {ep: '04', start: 2250, end: 3000}
+          - {ep: '05', start: 78, end: 258}
+          - {ep: '05', start: 2570, end: 2750}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install Blender and verified compositor
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - name: Render low-resolution native Blender preview only
+        env:
+          EP: ${{ matrix.ep }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          python tools/preview560.py --episode "$EP" --start "$START" --end "$END" --output out/frames
+          mkdir -p out/deliver
+          python -c 'import os,json; from pathlib import Path; from PIL import Image; a=int(os.environ["START"]); b=int(os.environ["END"]); p=Path("out/frames"); assert sorted(int(x.stem) for x in p.glob("*.png"))==list(range(a,b)); assert all(Image.open(x).size==(560,720) for x in p.glob("*.png")); r=json.loads((p/"blender_receipt.json").read_text()); assert r["engine"]=="CYCLES" and r["width"]==405 and r["height"]==180 and r["samples"]==2'
+          ffmpeg -v error -framerate 60 -start_number "$START" -i out/frames/%06d.png -frames:v "$((END-START))" -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -movflags +faststart "out/deliver/EP${EP}_s${START}.mp4"
+          cp out/frames/blender_receipt.json out/deliver/
+          ffmpeg -v error -i "out/deliver/EP${EP}_s${START}.mp4" -f null -
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: preview-ep${{ matrix.ep }}-s${{ matrix.start }}
+          path: out/deliver/
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: preview
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: preview-ep*
+          path: inputs
+      - name: Assemble full EP04 and EP05 proof clips
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          mkdir -p out/review
+          for n in 0 750 1500 2250; do printf "file '%s'\n" "$PWD/inputs/preview-ep04-s$n/EP04_s$n.mp4"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/review/WILLFORGE_EP04_R04_PREVIEW_560x720.mp4
+          cp inputs/preview-ep05-s78/EP05_s78.mp4 out/review/EP05_DAY1_PROOF_560x720.mp4
+          cp inputs/preview-ep05-s2570/EP05_s2570.mp4 out/review/EP05_DAY365_PROOF_560x720.mp4
+          for f in out/review/*.mp4; do ffmpeg -v error -i "$f" -f null -; ffprobe -v error -show_streams -of json "$f" > "$f.json"; done
+          python -c 'import json; from pathlib import Path; a=list(Path("out/review").glob("*.mp4.json")); assert len(a)==3; vs=[(p,json.loads(p.read_text())["streams"][0]) for p in a]; assert all(v["width"]==560 and v["height"]==720 and v["r_frame_rate"]=="60/1" and int(v["nb_frames"])==(3000 if "EP04" in p.name else 180) for p,v in vs)'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: WILLFORGE-560x720-review
+          path: out/review/
+          if-no-files-found: error
+          retention-days: 14
