@@ -4,7 +4,7 @@ Reuses EP01 full chain lengths and white/gray stroke identity; no external art.
 from math import sin,cos,pi,hypot,floor,exp
 from src.ep16 import S,R,SCREEN_X,ground,grade,ease,PRIZE_AT
 from src.motion import FULL_CHAINS,HEAD_RADIUS,LINE_WIDTH,clamp
-from src import ep16_weather as wx
+from src import ep16_weather as weatherfx
 TOP=0;H=1920;W=1080
 # Fixed irregular Voronoi surface cells, clipped to the rolling collider.
 # Distinct stone patches rotate with the rock, not a radial wheel pattern.
@@ -63,7 +63,7 @@ def shapes(f):
         for a,b in zip(p,p[1:]):line(a,b,w,c,z)
         for a in p:disc(*a,w/2,c,z+.0001,20)
     def mix(a,b,t):return tuple(x+(y-x)*t for x,y in zip(a,b))
-    t=f['time'];w=wx.state(t);d=w['warm'];camx,camy=f['camera'];pr=f['project']
+    t=f['time'];w=weatherfx.state(t);d=w['warm'];camx,camy=f['camera'];pr=f['project']
     # Art direction R04: teal-blue twilight -> bruised crimson setback ->
     # radiant amber summit. Every layer is Blender geometry, world keyed.
     storm=clamp(.31*w['twister']+.80*w['lava'])
@@ -79,7 +79,7 @@ def shapes(f):
     # All sky gradients are per-corner color on real Blender mesh faces.
     sunx=790-.047*camx;suny=565.
     nx,ny=30,42
-    table=[[wx.sky_field(i*W/nx,j*H/ny,t,camx,w,sunx,suny) for i in range(nx+1)] for j in range(ny+1)]
+    table=[[weatherfx.sky_field(i*W/nx,j*H/ny,t,camx,w,sunx,suny) for i in range(nx+1)] for j in range(ny+1)]
     for j in range(ny):
         for i in range(nx):
             x=i*W/nx;y=j*H/ny;xx=(i+1)*W/nx;yy=(j+1)*H/ny
@@ -87,8 +87,8 @@ def shapes(f):
     if d>.025:
         # Actual visible golden sun emerges only after the goal plate triggers.
         rr=149*ease(46.05,47.40,t)
-        disc(sunx,suny,rr,wx.rgb(mix((177,169,147),(255,246,199),d)),-3.86,128)
-    wx.bolt(t,w,camx,poly,line)
+        disc(sunx,suny,rr,weatherfx.rgb(mix((177,169,147),(255,246,199),d)),-3.86,128)
+    weatherfx.bolt(t,w,camx,poly,line)
     # Four depth bands with irregular crags and facets. The distant layer
     # is light and desaturated; the near layer remains dark behind the hero.
     bands=[
@@ -105,7 +105,7 @@ def shapes(f):
             pts.append((wx-offset,val))
             pts.append((wx+spacing*.43-offset,val+amp*(.26+.20*noise(j,layer+8))))
         z=-3.55+layer*.53
-        col=wx.mountain_fog(mood(night,day,red),layer,w)
+        col=weatherfx.mountain_fog(mood(night,day,red),layer,w)
         poly(pts+[(pts[-1][0],H),(pts[0][0],H)],col,z)
         for j in range(0,len(pts)-2,2):
             peak,valley,nxt=pts[j:j+3]
@@ -123,7 +123,7 @@ def shapes(f):
                 if layer==0 and noise(j+first,9)>.33 and w['fog']<.55:
                     ridge=(peak[0]-spacing*.28,peak[1]+amp*.48)
                     poly([peak,u,(peak[0]-spacing*.06,peak[1]+amp*.31),ridge],mood((179,191,192),(242,200,166),(167,103,113)),z+.021)
-    wx.hazards(f,w,out,poly,line,path,disc)
+    weatherfx.hazards(f,w,out,poly,line,path,disc)
     # The path is the top edge of a fractured cliff, not a highway. Its
     # contact line uses exactly the same ground and projection as the actor.
     worldleft=camx-SCREEN_X/S;worldright=camx+(W-SCREEN_X)/S
@@ -144,7 +144,7 @@ def shapes(f):
         path([(gx-49,gy+43),(gx+24,gy+31+v),(gx+45,gy+99)],2.5,mood((75,95,108),(152,102,65),(107,53,56)),-.54)
         r=9+8*noise(i,18)
         poly([(gx-r,gy+8),(gx-r*.30,gy+2),(gx+r*.85,gy+6),(gx+r,gy+13),(gx-r*.4,gy+18)],mood((86,117,130),(181,125,76),(139,64,61)),-.53)
-    wx.rain_and_wind(f,w,poly,line,disc)
+    weatherfx.rain_and_wind(f,w,poly,line,disc)
     # Boulder contact shadow follows slope. Rotating, faceted original stone.
     x,y=f['stone'];r=R*S;anchor=f['anchor'];gx,gy=pr((anchor,ground(anchor)))
     poly([(gx+122*cos(i*pi/24),gy+10*sin(i*pi/24)+3) for i in range(48)],(15,18,22),-.3)
