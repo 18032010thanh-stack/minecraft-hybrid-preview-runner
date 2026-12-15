@@ -1,0 +1,16 @@
+{
+  "parent_run_id": 49594826669,
+  "parent_artifact_id": 16908015167,
+  "parent_artifact_name": "stickman-audio-mastered-49594826669",
+  "parent_artifact_sha256": "ddfc933d0c8f24f995ff6550346825d2ba32c7fc88322336ebf471d6719eb9b6",
+  "parent_commit": "9e30d3193229b64612464a54e7dfc480cb925099",
+  "parent_index_sha256": "002d2a13e81bb92c7cb7819941cba258163979f8477a7d1d41e8bd0b60487c50",
+  "episode": "05",
+  "clap_shift_seconds": 0.12,
+  "expected_clap_count": 17,
+  "expected_event_count": 104,
+  "original_generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+  "master_helper_sha256": "e29a094d58453fcde2071549d0d5e864181c0ee820e41b59a13c10c95f6bbdc2",
+  "gain_db": 5,
+  "limit_dbfs": -2
+}

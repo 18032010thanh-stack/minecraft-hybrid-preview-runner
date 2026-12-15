@@ -4,8 +4,9 @@ on:
   push:
     branches: [stickman-originals-5-20261215]
     paths:
-      - '.github/workflows/stickman_audio_master.yml'
-      - 'delivery_tools/**'
+      - 'delivery_tools/master_audio.py'
+      - 'delivery_tools/overlay_native.py'
+      - 'delivery_tools/verify_ep05_equivalence.py'
       - 'audio_master_request.json'
 
 permissions:
