@@ -4,6 +4,7 @@ Reuses EP01 full chain lengths and white/gray stroke identity; no external art.
 from math import sin,cos,pi,hypot,floor,exp
 from src.ep16 import S,R,SCREEN_X,ground,grade,ease,PRIZE_AT
 from src.motion import FULL_CHAINS,HEAD_RADIUS,LINE_WIDTH,clamp
+from src import ep16_weather as wx
 TOP=0;H=1920;W=1080
 # Fixed irregular Voronoi surface cells, clipped to the rolling collider.
 # Distinct stone patches rotate with the rock, not a radial wheel pattern.
@@ -62,10 +63,10 @@ def shapes(f):
         for a,b in zip(p,p[1:]):line(a,b,w,c,z)
         for a in p:disc(*a,w/2,c,z+.0001,20)
     def mix(a,b,t):return tuple(x+(y-x)*t for x,y in zip(a,b))
-    t=f['time'];d=f['dawn'];camx,camy=f['camera'];pr=f['project']
+    t=f['time'];w=wx.state(t);d=w['warm'];camx,camy=f['camera'];pr=f['project']
     # Art direction R04: teal-blue twilight -> bruised crimson setback ->
     # radiant amber summit. Every layer is Blender geometry, world keyed.
-    storm=ease(17.9,20.0,t)*(1-ease(23.8,28.0,t))
+    storm=clamp(.31*w['twister']+.80*w['lava'])
     def mood(night,day,red=None):
         c=mix(night,day,d)
         return mix(c,red,storm) if red is not None else c
@@ -74,34 +75,20 @@ def shapes(f):
         for (a,c),(b,z) in zip(stops,stops[1:]):
             if q<=b:return mix(c,z,(q-a)/(b-a))
         return stops[-1][1]
-    night_sky=((0,(7,18,38)),(.27,(19,49,78)),(.48,(40,88,111)),(.65,(109,139,148)),(.82,(238,150,98)),(1,(107,79,79)))
-    day_sky=((0,(20,26,54)),(.25,(68,66,108)),(.47,(156,98,119)),(.62,(246,152,101)),(.82,(255,208,133)),(1,(176,105,70)))
-    red_sky=((0,(16,13,30)),(.27,(42,26,54)),(.5,(105,44,65)),(.7,(183,75,67)),(1,(102,41,51)))
-    def sky(q):return mood(sample(night_sky,q),sample(day_sky,q),sample(red_sky,q))
-    # A continuous per-corner sky color field: radial light is blended
-    # with the LOCAL atmospheric gradient, so there is no solid halo ring.
-    sunx=790-.047*camx;suny=690-125*d+18*storm
-    glow=mood((255,181,117),(255,219,148),(228,98,77))
-    def sky_vertex(x,y):
-        rr=hypot(x-sunx,y-suny)
-        strength=.83*exp(-(max(0.,rr-118)/112)**2)
-        return tuple(int(clamp(v,0,255)) for v in mix(sky(y/H),glow,strength))
-    nx,ny=24,40
-    table=[[sky_vertex(i*W/nx,j*H/ny) for i in range(nx+1)] for j in range(ny+1)]
+    # Overcast, fog, storm and warm sun are controlled by one weather clock.
+    # All sky gradients are per-corner color on real Blender mesh faces.
+    sunx=790-.047*camx;suny=565.
+    nx,ny=30,42
+    table=[[wx.sky_field(i*W/nx,j*H/ny,t,camx,w,sunx,suny) for i in range(nx+1)] for j in range(ny+1)]
     for j in range(ny):
         for i in range(nx):
             x=i*W/nx;y=j*H/ny;xx=(i+1)*W/nx;yy=(j+1)*H/ny
             out.append(([(x,y),(xx,y),(xx,yy),(x,yy)],(table[j][i],table[j][i+1],table[j+1][i+1],table[j+1][i]),-4))
-    disc(sunx,suny,151,mood((255,215,171),(255,242,194),(231,118,91)),-3.86,128)
-    # Long broken clouds are softly tinted toward the sun. They do not cover
-    # the central character; offsets follow the world rather than the screen.
-    for i,(wx,y,w,h) in enumerate(((190,425,250,24),(850,465,335,39),(470,585,190,23),(1170,525,220,29),(-90,710,360,44),(1360,350,275,21))):
-        xx=((wx-camx*.085+180)%1560)-180
-        top=[(xx+w*q,y-h*(.22+.65*sin(pi*q))*(.86+.14*sin(i*4+q*17))) for q in [k/16 for k in range(17)]]
-        bot=[(xx+w*q,y+h*(.22+.26*sin(pi*q))) for q in [k/16 for k in range(16,-1,-1)]]
-        c=mood((49,79,108),(115,79,111),(66,32,54))
-        poly(top+bot,mix(sky(y/H),c,.43),-3.81+i*.0004)
-        poly([(x,z+2.6*sin(pi*k/16)) for k,(x,z) in enumerate(bot)]+[(x,z) for x,z in reversed(bot)],mix(sky(y/H),mood((149,152,154),(253,181,123),(162,67,67)),.35),-3.80+i*.0004)
+    if d>.025:
+        # Actual visible golden sun emerges only after the goal plate triggers.
+        rr=149*ease(46.05,47.40,t)
+        disc(sunx,suny,rr,wx.rgb(mix((177,169,147),(255,246,199),d)),-3.86,128)
+    wx.bolt(t,w,camx,poly,line)
     # Four depth bands with irregular crags and facets. The distant layer
     # is light and desaturated; the near layer remains dark behind the hero.
     bands=[
@@ -118,24 +105,25 @@ def shapes(f):
             pts.append((wx-offset,val))
             pts.append((wx+spacing*.43-offset,val+amp*(.26+.20*noise(j,layer+8))))
         z=-3.55+layer*.53
-        col=mood(night,day,red)
+        col=wx.mountain_fog(mood(night,day,red),layer,w)
         poly(pts+[(pts[-1][0],H),(pts[0][0],H)],col,z)
         for j in range(0,len(pts)-2,2):
             peak,valley,nxt=pts[j:j+3]
             dx=valley[0]-peak[0];dy=valley[1]-peak[1]
             low=(peak[0]-spacing*.16,peak[1]+amp*1.42)
             fold=(valley[0]+spacing*.14,basey+amp*.60)
-            shadow=mix(col,mood((9,22,40),(34,27,47),(24,15,30)),.36+.08*layer)
-            lit=mix(col,mood((165,181,181),(240,175,125),(172,76,75)),.26 if layer<2 else .19)
+            shadow=mix(col,mood((9,22,40),(34,27,47),(24,15,30)),(.36+.08*layer)*(1-.58*w['fog']))
+            lit=mix(col,mood((165,181,181),(240,175,125),(172,76,75)),(.26 if layer<2 else .19)*(1-.50*w['fog']))
             poly([peak,valley,fold,low],shadow,z+.007)
             poly([peak,(peak[0]-spacing*.40,peak[1]+amp*.85),low],lit,z+.012)
             # Broken edge highlights; no uniform repeating neon outlines.
             if layer<2:
                 u=(peak[0]+dx*.32,peak[1]+dy*.32)
                 line(peak,u,2.5,lit,z+.016)
-                if layer==0 and noise(j+first,9)>.33:
+                if layer==0 and noise(j+first,9)>.33 and w['fog']<.55:
                     ridge=(peak[0]-spacing*.28,peak[1]+amp*.48)
                     poly([peak,u,(peak[0]-spacing*.06,peak[1]+amp*.31),ridge],mood((179,191,192),(242,200,166),(167,103,113)),z+.021)
+    wx.hazards(f,w,out,poly,line,path,disc)
     # The path is the top edge of a fractured cliff, not a highway. Its
     # contact line uses exactly the same ground and projection as the actor.
     worldleft=camx-SCREEN_X/S;worldright=camx+(W-SCREEN_X)/S
@@ -146,7 +134,7 @@ def shapes(f):
     for j,(h,night,day,red) in enumerate([(26,(58,71,80),(122,82,53),(81,39,49)),(70,(44,54,66),(91,60,46),(62,31,45)),(165,(28,39,53),(63,43,40),(40,27,40)),(330,(15,25,39),(36,29,34),(25,20,32))]):
         edge=[(x,y+h+(10+j*7)*sin((worldleft+(worldright-worldleft)*i/48)/78+j*1.83)) for i,(x,y) in enumerate(road)]
         poly(edge+[(W,H),(0,H)],mood(night,day,red),-.90+j*.03)
-    path(road,5.0,mood((122,173,185),(245,180,104),(225,115,98)),-.68)
+    path(road,5.0,mood((79,115,145),(245,190,112),(161,94,86)),-.68)
     # Large fractured planes, tapering seams, and stable gravel at the lip.
     for i in range(floor(worldleft/100)-2,floor(worldright/100)+3):
         wx=i*100;gx,gy=pr((wx,ground(wx)));v=11+9*noise(i,14)
@@ -156,6 +144,7 @@ def shapes(f):
         path([(gx-49,gy+43),(gx+24,gy+31+v),(gx+45,gy+99)],2.5,mood((75,95,108),(152,102,65),(107,53,56)),-.54)
         r=9+8*noise(i,18)
         poly([(gx-r,gy+8),(gx-r*.30,gy+2),(gx+r*.85,gy+6),(gx+r,gy+13),(gx-r*.4,gy+18)],mood((86,117,130),(181,125,76),(139,64,61)),-.53)
+    wx.rain_and_wind(f,w,poly,line,disc)
     # Boulder contact shadow follows slope. Rotating, faceted original stone.
     x,y=f['stone'];r=R*S;anchor=f['anchor'];gx,gy=pr((anchor,ground(anchor)))
     poly([(gx+122*cos(i*pi/24),gy+10*sin(i*pi/24)+3) for i in range(48)],(15,18,22),-.3)
@@ -177,7 +166,7 @@ def shapes(f):
         ang=-2.55+j*.15;aa=(x+(r-3)*cos(ang),y+(r-3)*sin(ang));bb=(x+(r-3)*cos(ang+.14),y+(r-3)*sin(ang+.14))
         line(aa,bb,4.2,mood((238,205,153),(255,223,162),(240,137,110)),.06)
     # Same EP01 white silhouette; far arm/leg muted. Joint geometry is native Blender.
-    p=f['points'];lw=LINE_WIDTH*S;white=mood((249,249,244),(255,245,217),(255,235,229));back=mood((157,190,203),(192,161,135),(184,137,143))
+    p=f['points'];lw=LINE_WIDTH*S;white=mood((236,241,247),(255,248,220),(255,232,216));back=mood((157,190,203),(192,161,135),(184,137,143))
     # Thin deep silhouette outline prevents bright sky from swallowing limbs.
     for i,chain in enumerate(FULL_CHAINS):path([p[k] for k in chain],lw+7,(10,19,32),.105+i*.0002)
     disc(*p['head'],HEAD_RADIUS*S+4,(10,19,32),.29,72)
@@ -186,7 +175,7 @@ def shapes(f):
     disc(*p['head'],HEAD_RADIUS*S,white,.33,72)
     # Warm rim only on the source-facing edge of the head.
     rr=HEAD_RADIUS*S-1;hx,hy=p['head'];angles=[-1.55+i*.11 for i in range(14)]
-    path([(hx+rr*cos(a),hy+rr*sin(a)) for a in angles],2.3,mood((186,224,226),(255,209,139),(255,155,131)),.345)
+    path([(hx+rr*cos(a),hy+rr*sin(a)) for a in angles],2.3,mood((169,197,220),(255,212,132),(255,158,111)),.345)
     for k in ('l','r'):
         an=p['ankle_'+k];wx=f['world']['ankle_'+k][0];toe=pr((wx+13,f['world']['ankle_'+k][1]+13*grade(wx)))
         path([an,toe],13*S,back if k=='l' else white,.19 if k=='l' else .32)

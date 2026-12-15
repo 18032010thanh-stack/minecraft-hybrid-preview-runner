@@ -27,14 +27,14 @@ def main():
             text(d,'SUMMIT CHALLENGE',247,15,(255,230,169),1)
         elif t>=47.5:
             text(d,'VICTORY',65,46,(255,224,139),2)
-            text(d,'GOLDEN CUP EARNED',125,18,(255,243,207),1)
+            text(d,'THE STORM IS OVER.',125,18,(255,243,207),1)
         elif t>=46.:
             text(d,'REWARD UNLOCKED',69,30,(255,237,193),2)
             text(d,'THE STONE REACHED THE SUMMIT.',125,15,(248,229,191),1)
         elif t>=43.5:
             text(d,'THE FINAL PUSH',78,35,(255,224,139),2)
         else:
-            events=[(3.8,12,'EVERY STEP COSTS.',30),(12,19.5,'THE WEIGHT GETS HEAVIER.',26),(19.5,23,'BACKWARDS.',39),(23,26.3,'NOT THE END.',35),(26.3,36,'ONE MORE STEP.',35),(36,46,'KEEP GOING.',39)]
+            events=[(3.8,8,'THROUGH THE FOG.',30),(8,16.7,'AGAINST THE STORM.',30),(16.7,19.5,'THE WIND GETS STRONGER.',26),(19.5,23,'BACKWARDS.',39),(23,26.3,'NOT THE END.',35),(26.3,31,'ONE MORE STEP.',35),(31,38,'THROUGH THE FIRE.',30),(38,46,'KEEP GOING.',39)]
             for a,b,msg,size in events:
                 if a<=t<b:
                     text(d,msg,78,size,(255,165,142) if 19.5<=t<23 else (255,245,219),2)

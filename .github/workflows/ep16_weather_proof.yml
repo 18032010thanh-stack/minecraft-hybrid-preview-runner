@@ -1,0 +1,123 @@
+name: WILLFORGE EP16 R07 weather proof 560x720 only
+on:
+  push:
+    branches: [willforge-ep16-the-weight-preview-560]
+    paths: ['src/ep16*', 'tools/ep16*', '.github/workflows/ep16_weather_proof.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep16-r07-weather-proof
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify unchanged R06 rig, 3000 weather states and sampled mesh geometry
+        run: |
+          mkdir -p out/check
+          sha256sum -c ep16_preview.sha256
+          PYTHONPATH=. python tools/ep16_weather_qa.py > out/check/R07_QA.json
+          python -m py_compile src/ep16.py src/ep16_weather.py src/ep16_geometry.py tools/ep16_render.py tools/ep16_blender.py
+          git archive --format=zip --output=out/check/source.zip HEAD
+          cat out/check/R07_QA.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep16-r07-check-${{ github.run_id }}
+          path: out/check/
+          if-no-files-found: error
+  stills:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install Blender and licensed font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+          python tools/fetch_fonts.py
+      - name: Native Blender visual proof of all six story beats
+        run: |
+          PYTHONPATH=. python tools/ep16_render.py --frames 90,360,660,720,1158,1260,1440,1800,2070,2400,2759,2810,2900,2999 --out out/proof --save-scene
+          python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          p=sorted(Path('out/proof').glob('*.png'))
+          assert len(p)==14 and all(Image.open(x).size==(560,720) for x in p)
+          s=Image.new('RGB',(5*202,3*300),(19,21,25));d=ImageDraw.Draw(s)
+          for i,x in enumerate(p):
+              with Image.open(x) as im:s.paste(im.crop((77,0,482,720)).resize((156,277)),(i%5*202+23,i//5*300+23))
+              d.text((i%5*202+8,i//5*300+3),f'{int(x.stem)/60:.2f}s / F{x.stem}',fill='white')
+          s.save('out/proof/CONTACT.jpg',quality=94)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep16-r07-stills-${{ github.run_id }}
+          path: out/proof/
+          if-no-files-found: error
+  motion:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {start: 720, end: 840, label: rain}
+          - {start: 1200, end: 1320, label: tornado}
+          - {start: 1980, end: 2100, label: volcano}
+          - {start: 2760, end: 3000, label: victory}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install Blender and licensed font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+          python tools/fetch_fonts.py
+      - name: Render reusable native low-resolution motion canary
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          PYTHONPATH=. python tools/ep16_render.py --start "$START" --end "$END" --out out/frames
+          mkdir -p out/deliver
+          python - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          from PIL import Image
+          p=Path('out/frames');a=int(os.environ['START']);b=int(os.environ['END'])
+          m=json.loads((p/'manifest.json').read_text());r=json.loads((p/'receipt.json').read_text())
+          assert [m['width'],m['height'],m['fps']]==[560,720,60]
+          assert [r['width'],r['height'],r['samples']]==[405,720,4] and r['engine']=='CYCLES'
+          assert [q['frame'] for q in m['frames']]==list(range(a,b))
+          for q in m['frames']:
+              f=p/f'{q["frame"]:06d}.png'
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==q['sha256']
+              with Image.open(f) as im: assert im.size==(560,720)
+          PY
+          ffmpeg -v error -xerror -framerate 60 -start_number "$START" -i out/frames/%06d.png -frames:v "$((END-START))" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -g 60 -keyint_min 60 -sc_threshold 0 -video_track_timescale 60000 -movflags +faststart "out/deliver/EP16_s${START}.mp4"
+          ffmpeg -v error -xerror -i "out/deliver/EP16_s${START}.mp4" -f null -
+          cp out/frames/manifest.json out/frames/receipt.json out/deliver/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep16-r07-canary-${{ github.run_id }}-s${{ matrix.start }}
+          path: out/deliver/
+          if-no-files-found: error
+          retention-days: 14
