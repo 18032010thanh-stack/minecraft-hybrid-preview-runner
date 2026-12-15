@@ -64,7 +64,7 @@ def trace(rgb, video, frame, fps, background=None):
     for x0, y0, x1, y1 in rois(video, frame / fps):
         allowed[y0:y1, x0:x1] = 1
     white = (rr > 220) & (gg > 220) & (bb > 220) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 25) & allowed.astype(bool)
-    black = (np.maximum.reduce((rr, gg, bb)) < 29) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 12) & allowed.astype(bool)
+    black = (np.maximum.reduce((rr, gg, bb)) < 11) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 9) & allowed.astype(bool)
     orange = (rr > 225) & (gg > 90) & (gg < 190) & (bb > 30) & (bb < 140) & allowed.astype(bool)
     blue = (rr < 115) & (gg > 85) & (gg < 185) & (bb > 210) & allowed.astype(bool)
     # Large, approximately round white regions are the visible white faces.
@@ -73,31 +73,29 @@ def trace(rgb, video, frame, fps, background=None):
     accepted_faces = []
     for idx, stat, centroid in face_components:
         x,y,ww,hh,area = map(int, stat)
-        if .48 < ww/max(1,hh) < 2.1 and .38 < area/max(1,ww*hh) < .94:
+        clipped=(x<=1 or x+ww>=w-1)
+        if ((.48 < ww/max(1,hh) < 2.1) or (clipped and .18<ww/max(1,hh)<3)) and .30 < area/max(1,ww*hh) < .97:
             seeds[face_labels == idx] = 1
             accepted_faces.append([x,y,ww,hh,area])
     colors = orange | blue
     color_components, color_labels = connected(colors, 100 if video == 6 else 350)
     for idx, stat, centroid in color_components:
-        if any(abs(centroid[0]-(f[0]+f[2]/2)) < f[2] * 1.4 and f[1] < centroid[1] < f[1]+f[3]*2.7 for f in accepted_faces):
+        if any(abs(centroid[0]-(f[0]+f[2]/2)) < f[2] * .35 and f[1]+f[3]*.7 < centroid[1] < f[1]+f[3]*2.3 for f in accepted_faces):
             seeds[color_labels == idx] = 1
     # A continuous black silhouette surrounds the face and connects limbs. Keep
     # only that stroke component, not arbitrary black terrain pixels.
     seed_reach = cv2.dilate(seeds, np.ones((11,11),np.uint8))
+    if video==5 and frame/fps>=22.8:
+        seed_reach[1060:1280,525:765]=1
     black_components, black_labels = connected(black, 20)
     selection = seeds.copy()
     for idx, stat, centroid in black_components:
         region = black_labels == idx
         if np.any(seed_reach[region]):
             selection[region] = 1
-    # Fill silhouette holes to retain internal facial strokes; outer silhouette
-    # remains a deterministic traced region.
-    contours, _ = cv2.findContours(selection, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    solid = np.zeros_like(selection)
-    for contour in contours:
-        if cv2.contourArea(contour) > 80:
-            cv2.drawContours(solid, [contour], 0, 1, -1)
-    solid = cv2.morphologyEx(solid, cv2.MORPH_CLOSE, np.ones((3,3),np.uint8))
+    # Keep negative space between limbs. An external-contour fill would falsely
+    # bridge legs whenever a source background edge touches the silhouette.
+    solid = cv2.morphologyEx(selection, cv2.MORPH_CLOSE, np.ones((3,3),np.uint8))
     # Palette region shapes. A neutral very dark shape uses true author ink;
     # the remaining palette regions use their source median colors.
     shapes=[]

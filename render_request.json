@@ -1,8 +1,8 @@
 {
   "authorized": true,
-  "phase": "protected_color_and_thin_line_fix_plus_environment_canaries",
+  "phase": "exact_vector_region_boundary_and_room_material_recovery",
   "quality_gate": "NOT_REVIEWED",
-  "maximum_parallel_jobs": 4,
+  "maximum_parallel_jobs": 2,
   "tasks": [
     {
       "video": "video04",
@@ -11,20 +11,8 @@
       "save_blend": false
     },
     {
-      "video": "video11",
-      "frames": "412",
-      "renderer": "native",
-      "save_blend": false
-    },
-    {
-      "video": "video01",
-      "frames": "0,94",
-      "renderer": "native",
-      "save_blend": false
-    },
-    {
-      "video": "video06",
-      "frames": "27",
+      "video": "video05",
+      "frames": "150",
       "renderer": "native",
       "save_blend": false
     }
@@ -34,6 +22,6 @@
     "source_frame": 0,
     "source_timestamp": 0.0,
     "inspection": "VideoTool full frame reviewed at native aspect ratio. Blue sedan frontal composition, white title margin, orange driver, blue bunny passenger, translucent windshield and highlights retained by native traced contours.",
-    "remaining_risk": "Corrected rare character colors and thin antialias regions; area-conservation assertions pass. Recheck final native pixels. New environment canaries compare exact reference frame0 and94(Cushions) and27(Trees). No canary equals final."
+    "remaining_risk": "Native region boundary algorithm changed to exact pixel-cell polygons with area conservation per color; source drawing reconstruction must render without seams. VIDEO05 foreground negative space and room materials corrected against source150. No final claims."
   }
 }

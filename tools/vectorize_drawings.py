@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import time
 import sys
+import shutil
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.common.vector_codec import write as write_vector_mesh
 
@@ -35,57 +36,35 @@ def trace_frame(rgb, colors=256, epsilon=0.35):
     protected = np.asarray(special.getpalette(), dtype=np.uint8).reshape((-1,3))[:32]
     palette = np.unique(np.concatenate([palette, protected]), axis=0)
     labels = cKDTree(palette).query(rgb.reshape(-1,3), workers=2)[1].reshape(height,width)
-    shapes, vertices = [], 0
+    # Trace the actual cell boundaries, not paths through boundary-pixel centers.
+    # Every source sample belongs to exactly one closed region. Adjacent regions
+    # share an edge, so native meshes need neither overlap nor expanding buffers.
+    from rasterio.features import shapes as polygonize
     counts = np.bincount(labels.ravel(), minlength=len(palette))
-    # Larger regions first. Individual paths include directed hole contours.
-    for idx in np.argsort(-counts):
-        if counts[idx] == 0:
-            continue
-        mask = (labels == idx).astype(np.uint8)
-        contours, hierarchy = cv2.findContours(mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
-        loops, coordinates, triangles = [], [], []
-        if hierarchy is None:
-            continue
-        hierarchy = hierarchy[0]
-        for ci, contour in enumerate(contours):
-            if hierarchy[ci][3] != -1:
-                continue
-            flat = contour.reshape(-1,2)
-            outer = cv2.approxPolyDP(contour, epsilon, True).reshape(-1, 2)
-            holes, child = [], hierarchy[ci][2]
-            while child != -1:
-                h = cv2.approxPolyDP(contours[child], epsilon, True).reshape(-1, 2)
-                if len(h) >= 3:
-                    holes.append(h)
-                child = hierarchy[child][0]
-            # Source contours run through boundary pixel centers. A half pixel
-            # geometric expansion restores pixel cells and avoids white seams.
-            if len(flat) == 1:
-                geom = Point(flat[0]).buffer(.55, cap_style=3)
-            elif len(outer) < 3 or abs(cv2.contourArea(contour)) < .8:
-                geom = LineString(flat).buffer(.55, cap_style=3, join_style=2)
-            else:
-                geom = Polygon(outer, holes).buffer(.55, join_style=2, mitre_limit=2)
-            polygons = [geom] if geom.geom_type == 'Polygon' else list(geom.geoms)
-            for poly in polygons:
-                if poly.is_empty or poly.area < .1:
-                    continue
-                rings = [np.asarray(poly.exterior.coords[:-1], np.float64)]
-                rings += [np.asarray(r.coords[:-1], np.float64) for r in poly.interiors]
-                xy = np.concatenate(rings)
-                ends = np.cumsum([len(r) for r in rings], dtype=np.uint32)
-                tri = mapbox_earcut.triangulate_float64(xy, ends).reshape(-1, 3)
-                a,b,c = xy[tri[:,0]],xy[tri[:,1]],xy[tri[:,2]]
-                triangle_area = np.abs((b[:,0]-a[:,0])*(c[:,1]-a[:,1])-(b[:,1]-a[:,1])*(c[:,0]-a[:,0])).sum()/2
-                assert abs(triangle_area-poly.area) < max(1,poly.area*1e-6), 'Invalid triangulation area'
-                offset = len(coordinates)
-                coordinates.extend(np.round(xy, 3).tolist())
-                triangles.extend((tri + offset).tolist())
-                loops.extend(np.round(r, 3).tolist() for r in rings)
-        if triangles:
-            vertices += len(coordinates)
-            shapes.append({"rgb": palette[idx].tolist(), "loops": loops,
-                           "vertices": coordinates, "triangles": triangles})
+    regions = {int(i): {"rgb": palette[i].tolist(), "loops": [],
+                       "vertices": [], "triangles": []}
+               for i in np.argsort(-counts) if counts[i]}
+    areas = np.zeros(len(palette), dtype=np.float64)
+    for feature, value in polygonize(labels.astype(np.int16), connectivity=4):
+        idx = int(value)
+        rings = [np.asarray(r[:-1], dtype=np.float64)-.5 for r in feature['coordinates']]
+        xy = np.concatenate(rings)
+        ends = np.cumsum([len(r) for r in rings], dtype=np.uint32)
+        tri = mapbox_earcut.triangulate_float64(xy, ends).reshape(-1, 3)
+        a,b,c = xy[tri[:,0]],xy[tri[:,1]],xy[tri[:,2]]
+        area = np.abs((b[:,0]-a[:,0])*(c[:,1]-a[:,1])-(b[:,1]-a[:,1])*(c[:,0]-a[:,0])).sum()/2
+        poly_area = abs(cv2.contourArea(rings[0].astype(np.float32)))
+        poly_area -= sum(abs(cv2.contourArea(r.astype(np.float32))) for r in rings[1:])
+        assert abs(area-poly_area) < .001, 'Invalid exact-region triangulation'
+        areas[idx] += area
+        region = regions[idx]
+        offset = len(region['vertices'])
+        region['vertices'].extend(xy.tolist())
+        region['triangles'].extend((tri+offset).tolist())
+        region['loops'].extend(r.tolist() for r in rings)
+    assert np.array_equal(areas, counts), 'Native regions do not conserve source-cell coverage'
+    shapes = list(regions.values())
+    vertices = sum(len(s['vertices']) for s in shapes)
     quant = palette[labels]
     err = np.abs(rgb.astype(np.float32) - quant.astype(np.float32))
     return {
@@ -94,7 +73,8 @@ def trace_frame(rgb, colors=256, epsilon=0.35):
         "source_decoded_sha256": hashlib.sha256(rgb.tobytes()).hexdigest(),
         "settings": {"palette_colors": colors, "epsilon_pixels": epsilon,
                      "dither": False, "raster_planes": False,
-                     "triangulation": "component-earcut-with-holes", "edge_expansion_pixels": .55},
+                     "triangulation": "exact-cell-boundary-earcut", "polygon_boundary": "pixel-cell-edges",
+                     "edge_expansion_pixels": 0, "reconstruction_version": 4},
         "diagnostics": {"palette_mae_255": round(float(err.mean()), 5),
                         "vertices": vertices, "colors": len(shapes),
                         "loops": sum(len(s["loops"]) for s in shapes)}
@@ -108,6 +88,9 @@ def main():
     p.add_argument("--frames", help="Comma-separated zero-based frames; omitted=all")
     p.add_argument("--colors", type=int, default=256)
     p.add_argument("--epsilon", type=float, default=.35)
+    p.add_argument("--resume", action="store_true", help="Reuse matching existing native geometry")
+    p.add_argument("--compact-only", action="store_true", help="Keep the compact editable geometry without duplicate debug JSON")
+    p.add_argument("--index-name", default="index.json")
     args = p.parse_args()
     wanted = set(map(int, args.frames.split(','))) if args.frames else None
     args.out.mkdir(parents=True, exist_ok=True)
@@ -126,18 +109,35 @@ def main():
             continue
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         src_hash = hashlib.sha256(rgb.tobytes()).hexdigest()
+        compact = args.out / f'{index:06d}.vmesh'
+        if args.resume and compact.exists():
+            with gzip.open(compact, 'rb') as handle:
+                existing = json.loads(handle.readline())
+            settings = existing.get('settings', {})
+            if (existing.get('source_decoded_sha256') == src_hash
+                and settings.get('palette_colors') == args.colors
+                and settings.get('epsilon_pixels') == args.epsilon
+                and settings.get('reconstruction_version') == 4):
+                seen[src_hash] = compact.name
+                mapping.append({'frame': index, 'drawing': compact.name, 'reused': True})
+                report.append({'frame':index,**existing.get('diagnostics',{}),'bytes':compact.stat().st_size,'reused':True})
+                print(json.dumps(report[-1]), flush=True)
+                index += 1
+                continue
         if src_hash in seen:
             mapping.append({"frame": index, "drawing": seen[src_hash]})
+            shutil.copyfile(args.out / seen[src_hash], compact)
             index += 1
             continue
         data = trace_frame(rgb, args.colors, args.epsilon)
         data["source_frame"] = index
         data["source_fps"] = fps
-        name = f"{index:06d}.json.gz"
-        payload = json.dumps(data, separators=(',', ':')).encode()
-        with open(args.out / name, 'wb') as handle:
-            handle.write(gzip.compress(payload, compresslevel=6, mtime=0))
-        write_vector_mesh(args.out / f'{index:06d}.vmesh', data)
+        name = compact.name
+        if not args.compact_only:
+            payload = json.dumps(data, separators=(',', ':')).encode()
+            with open(args.out / f'{index:06d}.json.gz', 'wb') as handle:
+                handle.write(gzip.compress(payload, compresslevel=6, mtime=0))
+        write_vector_mesh(compact, data)
         seen[src_hash] = name
         mapping.append({"frame": index, "drawing": name})
         report.append({"frame": index, **data["diagnostics"],
@@ -148,7 +148,7 @@ def main():
     summary = {"fps": fps, "decoded_frames": index, "selected_frames": len(mapping),
                "unique_drawings": len(report), "elapsed_seconds": time.monotonic()-start,
                "mapping": mapping, "drawings": report, "status": "NOT_RENDERED_NOT_QA"}
-    (args.out / "index.json").write_text(json.dumps(summary, indent=2))
+    (args.out / args.index_name).write_text(json.dumps(summary, indent=2))
     print(json.dumps({k:v for k,v in summary.items() if k not in ('mapping','drawings')}))
 
 

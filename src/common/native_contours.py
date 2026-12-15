@@ -80,11 +80,14 @@ def build_contours(data_path, reset=True):
     width, height = data['size']
     scene = reset_scene(width, height, int(data['source_fps'])) if reset else bpy.context.scene
     if data['schema'] == 'native-drawing-contours/2':
+        exact = data.get('settings', {}).get('polygon_boundary') == 'pixel-cell-edges'
+        if exact and scene.render.engine == 'BLENDER_WORKBENCH':
+            scene.display.render_aa = 'OFF'
         vertices, faces, face_materials = [], [], []
         mesh = bpy.data.meshes.new('SourceDrawingGeometry')
         for number, shape in enumerate(data['shapes']):
             offset = len(vertices)
-            vertices.extend(((x+.5-width/2)/100, (height/2-y-.5)/100, number*.001)
+            vertices.extend(((x+.5-width/2)/100, (height/2-y-.5)/100, (0 if exact else number*.001))
                             for x,y in shape['vertices'])
             faces.extend(tuple(offset+i for i in face) for face in shape['triangles'])
             face_materials.extend([number] * len(shape['triangles']))

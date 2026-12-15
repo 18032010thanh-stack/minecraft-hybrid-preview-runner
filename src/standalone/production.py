@@ -144,6 +144,7 @@ def texture(name,dim=1):
     tex=ns.new('ShaderNodeTexImage');tex.image=image;tex.interpolation='Closest'
     multiply=ns.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY';multiply.inputs[0].default_value=1
     tint={'oak_leaves':(.42,.65,.20),'spruce_leaves':(.33,.56,.40),'acacia_leaves':(.65,.67,.23),
+          'oak_planks':(.85,1.15,1.34),'polished_andesite':(.79,1.03,1.10),
           'birch_leaves':(.46,.64,.32),'grass_block_top':(.53,.72,.35)}.get(name,(1,1,1))
     multiply.inputs[2].default_value=tuple(dim*v for v in tint)+(1,)
     m.node_tree.links.new(tex.outputs['Color'],multiply.inputs[1])
@@ -244,13 +245,15 @@ def draw_contours(path,depth=.35):
     s['drawing_method']='Editable native closed curves, foreground only'
 
 
-def laptop(loc=(0,-.05,1.035),angle=0):
+def laptop(loc=(0,-.05,1.035),angle=math.pi):
     empty=bpy.data.objects.new('Laptop',None);bpy.context.collection.objects.link(empty);empty.location=loc;empty.rotation_euler.z=angle
     silver=solid((190,194,186));rim=solid((218,222,215));screen=solid((89,95,88));key=solid((99,103,97))
     base=cube('LaptopBase',(0,0,0),(.49,.30,.018),silver);base.parent=empty
-    panel=cube('LaptopScreenShell',(0,.119,.128),(.50,.022,.265),rim);panel.rotation_euler.x=math.radians(-12);panel.parent=empty
-    back=cube('LaptopBack',(0,.135,.128),(.458,.009,.225),silver);back.rotation_euler.x=math.radians(-12);back.parent=empty
-    display=cube('LaptopDisplay',(0,.101,.128),(.452,.007,.218),screen);display.rotation_euler.x=math.radians(-12);display.parent=empty
+    panel=cube('LaptopScreenShell',(0,.119,.095),(.55,.022,.19),rim);panel.rotation_euler.x=math.radians(-23);panel.parent=empty
+    back=cube('LaptopBack',(0,.135,.095),(.51,.009,.16),silver);back.rotation_euler.x=math.radians(-23);back.parent=empty
+    display=cube('LaptopDisplay',(0,.101,.095),(.50,.007,.15),screen);display.rotation_euler.x=math.radians(-23);display.parent=empty
+    for piece in (panel,back,display):
+        for vertex in piece.data.vertices:vertex.co.x*=1.13 if vertex.co.z>0 else .90
     for row in range(4):
         for col in range(10):
             k=cube('LaptopKey',(-.195+col*.043,-.045+row*.026,.012),(.033,.018,.005),key);k.parent=empty
@@ -275,14 +278,17 @@ def painting(loc=(-2.06,1.105,1.63),size=(.75,.055,1.45)):
 def room05(t):
     # Canary at 5 s: front face width ~313 px, table bottom ~1305 px,
     # source horizon ~767 px. The camera uses those measured constraints.
-    planks=texture('oak_planks');logs=texture('oak_log',.63);floor=texture('polished_andesite',.83)
+    planks=texture('oak_planks',.25);logs=texture('oak_log',.07);floor=texture('polished_andesite',.62)
     base_stone=texture('stone_bricks',.83)
     rear=1.13;roof=3
     for x in range(-5,5):
         for y in range(-8,3):
             cube('FloorTile',(x+.5,y+.5,-.05),(1,1,.1),floor)
+            seam=solid((98,107,93),'StoneTilePaleBorder')
+            cube('StoneTileJointX',(x+.5,y,.002),(1,.035,.004),seam)
+            cube('StoneTileJointY',(x,y+.5,.002),(.035,1,.004),seam)
     # A 1.32 m by .80 m two-pane window in the back wall.
-    for x0,x1,z0,z1 in [(-3,-.66,.55,roof),(.66,3,.55,roof),(-.66,.66,.55,.76),(-.66,.66,1.56,roof)]:
+    for x0,x1,z0,z1 in [(-3,-1.08,.55,roof),(.32,3,.55,roof),(-1.08,.32,.55,.82),(-1.08,.32,1.58,roof)]:
         # Split large wall pieces into texture-sized planks without stretch.
         n=max(1,math.ceil((x1-x0)/.67));m=max(1,math.ceil((z1-z0)/.67))
         for i in range(n):
@@ -294,22 +300,27 @@ def room05(t):
             cube('SideStoneBase',(side*3,y+.5,.275),(.17,1,.55),base_stone)
     for x in range(-5,5):
         for y in range(-8,3):cube('LogCeiling',(x+.5,y+.5,roof+.1),(1,1,.2),logs)
+    # Hanging crossbeam creates the frontal bark band in the upper third.
+    for x in range(-5,5):
+        beam_ob=cube('OverheadOakCrossbeam',(x+.5,-1.65,3.2),(1,.5,1.2),logs)
+        for uv in beam_ob.data.uv_layers.active.data:
+            uv.uv=(uv.uv.y,1-uv.uv.x)
     # Glass intentionally uses light blue tint and narrow blue-gray mullions.
     border=solid((109,123,111));glass=solid((126,173,224));beam=solid((139,158,148))
-    cube('WindowSky',(0,rear+.075,1.16),(1.30,.025,.80),ink((113,166,238)))
-    for x in (-.68,0,.68):cube('WindowVertical',(x,rear-.087,1.16),(.032,.03,.85),border)
-    for z in (.74,1.58):cube('WindowHorizontal',(0,rear-.087,z),(1.39,.03,.035),border)
-    cube('DistantHorizon',(0,rear+.055,.79),(1.3,.015,.23),ink((171,204,216)))
+    cube('WindowSky',(-.38,rear+.075,1.20),(1.40,.025,.76),ink((113,166,238)))
+    for x in (-1.10,-.38,.34):cube('WindowVertical',(x,rear-.087,1.20),(.032,.03,.80),border)
+    for z in (.80,1.60):cube('WindowHorizontal',(-.38,rear-.087,z),(1.48,.03,.035),border)
+    cube('DistantHorizon',(-.38,rear+.055,.87),(1.4,.015,.23),ink((171,204,216)))
     for x,z,ww,hh in [(-.48,.85,.18,.21),(-.27,.89,.20,.30),(.32,.88,.18,.18),(.54,.91,.22,.30)]:
-        cube('WindowDistantLeaves',(x,rear+.04,z),(ww,.015,hh),texture('oak_leaves'))
+        cube('WindowDistantLeaves',(x-.38,rear+.04,z+.08),(ww,.015,hh),texture('oak_leaves'))
     # Window reflection pixels seen at the upper-left of the right pane.
-    for n in range(3):cube('WindowReflection',(.14+n*.025,rear-.105,1.44+n*.029),(.025,.006,.03),beam)
-    craft=['oak_planks','crafting_table_top','crafting_table_front','crafting_table_side','crafting_table_front','crafting_table_side']
-    block('CraftingTable',(0,0,.5),1,craft)
+    for n in range(3):cube('WindowReflection',(-.24+n*.025,rear-.105,1.44+n*.029),(.025,.006,.03),beam)
+    craft=[texture('oak_planks',.15),texture('crafting_table_top',.24),texture('crafting_table_side',.085),texture('crafting_table_front',.085),texture('crafting_table_side',.085),texture('crafting_table_front',.085)]
+    cube('CraftingTable',(0,0,.5),(1,1,1),craft)
     laptop()
     # Furnace left / note block right are visible at frame 150 margins.
-    block('Furnace',(-1.81,.57,.40),.8,['furnace_side','furnace_side','furnace_front_off','furnace_side','furnace_side','furnace_side'])
-    block('NoteBlock',(1.75,.57,.4),.8,['note_block']*6)
+    block('Furnace',(-1.95,1.25,.40),.8,['furnace_side','furnace_side','furnace_front_off','furnace_side','furnace_side','furnace_side'],dim=.40)
+    block('NoteBlock',(2.02,1.25,.4),.8,['note_block']*6,dim=.40)
     painting()
     # Cactus on a short oak shelf on the right wall (visible in reverse angle).
     cube('OakShelf',(2.47,.68,1.63),(.60,.58,.13),planks)
@@ -326,6 +337,9 @@ def room05(t):
     lid=cube('ChestLid',(2.34,-.12,.85),(.96,.86,.10),chest)
     if t>=21:
         lid.location=(2.34,.25,1.12);lid.rotation_euler.x=math.radians(-75)
+    if t<20.1:
+        for obj in bpy.context.scene.objects:
+            if obj.name.startswith('Chest'):obj.hide_render=True
     # Shot-specific camera; calibrated frontal canary is the primary test.
     if t<1.8:camera((2.48,-3.55,1.82),(-.10,.20,1.65),lens=36,shift_y=-.105)
     elif t<2.333 or 10.166667<=t<11.5:camera((0,-1.44,.63),(0,1.1,1.88),lens=27,shift_y=.03)
@@ -343,6 +357,8 @@ def build(video_id:int,t:float,ctx:dict):
     video_id=int(video_id);frame=int(ctx.get('frame',round(t*ctx.get('fps',30))))
     if video_id==5:
         room05(t)
+        from .signature import signature
+        signature(t)
         if 2.333333<=t<3.9 or 9.166667<=t<10.166667:
             from .crafting_ui import crafting_ui
             crafting_ui(t)

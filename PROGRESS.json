@@ -1,0 +1,216 @@
+{
+  "status": "IN_PRODUCTION_NOT_FINAL",
+  "accepted_final_videos": 0,
+  "required_final_videos": 11,
+  "github": {
+    "repo": "lufyffq/T-m-t-i-nguy-n-x-n",
+    "branch": "minecraft-hybrid-11-20261215",
+    "latest_commit": "f55053e39917c14ea163345c19f2507233b2399b",
+    "latest_run": 49502649670
+  },
+  "rules": {
+    "comprehensive_qa_rounds_per_video": 1,
+    "canary_and_batch_checks": "continuous",
+    "reference_media_publication": false
+  },
+  "videos": [
+    {
+      "id": 1,
+      "key": "video01",
+      "title": "Cushions be like",
+      "required_frames": 269,
+      "fps": 30,
+      "picture_seconds": 8.966667,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 2,
+      "key": "video02",
+      "title": "Crunchy leaves",
+      "required_frames": 205,
+      "fps": 30,
+      "picture_seconds": 6.833333,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 3,
+      "key": "video03",
+      "title": "Seatbelt Singe",
+      "required_frames": 264,
+      "fps": 30,
+      "picture_seconds": 8.8,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 4,
+      "key": "video04",
+      "title": "Every car sunshade ever",
+      "required_frames": 229,
+      "fps": 30,
+      "picture_seconds": 7.633333,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 5,
+      "key": "video05",
+      "title": "More like cobblestone pickaxe",
+      "required_frames": 734,
+      "fps": 30,
+      "picture_seconds": 24.466667,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 6,
+      "key": "video06",
+      "title": "Minecraft trees be like",
+      "required_frames": 489,
+      "fps": 30,
+      "picture_seconds": 16.3,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 7,
+      "key": "video07",
+      "title": "The coolest Minecraft server ever",
+      "required_frames": 1973,
+      "fps": 60,
+      "picture_seconds": 32.883333,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 8,
+      "key": "video08",
+      "title": "Animating your Minecraft Ideas pt 16",
+      "required_frames": 1121,
+      "fps": 30,
+      "picture_seconds": 37.366667,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 9,
+      "key": "video09",
+      "title": "Animating your Minecraft Ideas pt 17",
+      "required_frames": 1045,
+      "fps": 30,
+      "picture_seconds": 34.833333,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 10,
+      "key": "video10",
+      "title": "Animating your Minecraft Ideas pt 18",
+      "required_frames": 861,
+      "fps": 30,
+      "picture_seconds": 28.7,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 11,
+      "key": "video11",
+      "title": "Animating your Minecraft Ideas pt 19",
+      "required_frames": 1006,
+      "fps": 30,
+      "picture_seconds": 33.533333,
+      "reference_analysis": "timestamped shot specification exists",
+      "production": "native reconstruction in progress",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    }
+  ],
+  "evidence": [
+    {
+      "run": 49499670302,
+      "video": "video04",
+      "frames": [
+        0
+      ],
+      "result": "rendered; rejected compound-curve topology"
+    },
+    {
+      "run": 49501016828,
+      "video": "video04",
+      "frames": [
+        0,
+        120,
+        180
+      ],
+      "result": "rendered; rejected rare-color palette and thin-region omissions"
+    },
+    {
+      "run": 49501016828,
+      "video": "video05",
+      "frames": [
+        150
+      ],
+      "result": "rendered; foreground mask and material/camera corrections in progress"
+    },
+    {
+      "run": 49501016828,
+      "video": "video11",
+      "frames": [
+        412
+      ],
+      "result": "rendered; palette and thin-region corrections sent to R3"
+    },
+    {
+      "run": 49502649670,
+      "videos": {
+        "video01": [
+          0,
+          94
+        ],
+        "video04": [
+          0
+        ],
+        "video06": [
+          27
+        ],
+        "video11": [
+          412
+        ]
+      },
+      "result": "rendering"
+    }
+  ]
+}
