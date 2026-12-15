@@ -28,6 +28,7 @@ def progress(t):
 def ground(x):
     q=clamp(x-1500.,0.,230.)
     return -.18*x if x<=1500 else -270.-.18*(q-q*q/460)
+PRIZE_AT=(1810.,ground(1810.)-220.)
 def grade(x):
     return -.18*(1-clamp((x-1500)/230))
 def foot(root,k,stop):
@@ -78,9 +79,11 @@ def evaluate_frame(n):
         hand=(wx,wy)
         swing=sin(2*pi*(root/STRIDE+(0 if k=='l' else .5)))
         relaxed=add(sh,(17+30*swing*(1-retreat),124-14*abs(swing)*(1-retreat)))
-        # A raised fist at the top, not a looped exercise.
-        salute=ease(47.6,48.8,t)*(1-.18*ease(49.4,49.95,t)) if k=='r' else 0.
-        relaxed=(mix(relaxed[0],sh[0]+43,salute),mix(relaxed[1],sh[1]-141,salute))
+        # The right hand takes the unlocked cup by its stem and lifts it.
+        if k=='r' and t>=46.25:
+            lift=ease(47.50,49.10,t)
+            raised=add(sh,(62.,-135.))
+            relaxed=(mix(PRIZE_AT[0],raised[0],lift),mix(PRIZE_AT[1],raised[1],lift))
         wr=(mix(relaxed[0],hand[0],grip),mix(relaxed[1],hand[1],grip))
         if grip<1-1e-8:wr=arm_target(sh,wr)
         else:hands.append('wrist_'+k)
@@ -94,7 +97,7 @@ def evaluate_frame(n):
     angle=anchor*sqrt(1+.18*.18)/R
     if anchor>1500:angle=(1500*sqrt(1+.18*.18)+(anchor-1500)*1.006)/R
     state='APPROACH' if t<2.8 else 'PUSH' if t<19.5 else 'SETBACK' if t<23 else 'RECOVER' if t<26.3 else 'ASCEND' if t<46 else 'SUMMIT'
-    return {'frame':n,'time':t,'anchor':anchor,'camera':(camx,camy),'project':project,'stone_world':(cx,cy),'stone':project((cx,cy)),'rotation':angle,'points':screen,'world':points,'contacts':contacts,'hands':hands,'grip':grip,'state':state,'hero_root':root,'strain':grip*(.5+.25*drive+.25*fatigue),'dawn':ease(25,46,t)}
+    return {'frame':n,'time':t,'anchor':anchor,'camera':(camx,camy),'project':project,'stone_world':(cx,cy),'stone':project((cx,cy)),'rotation':angle,'points':screen,'world':points,'contacts':contacts,'hands':hands,'grip':grip,'state':state,'hero_root':root,'strain':grip*(.5+.25*drive+.25*fatigue),'dawn':ease(25,46,t),'reward_unlocked':ease(46.00,46.40,t),'reward_held':t>=47.5,'prize_world':points['wrist_r'] if t>=47.5 else PRIZE_AT}
 def qa():
     from math import dist
     maxbone=maxstep=maxground=maxcontact=maxdrift=0.;minclear=1e9;minseg=1e9;last=None;states=set();grips=0;steps=0
@@ -126,6 +129,8 @@ def qa():
         last=f
     assert maxbone<1e-7 and maxcontact<1e-6 and maxdrift<1e-6 and maxground<1e-6,(maxbone,maxcontact,maxdrift,maxground)
     assert minclear>=-1e-6 and minseg>=-1e-6 and maxstep<45,(minclear,minseg,maxstep)
+    assert dist(evaluate_frame(2850)['world']['wrist_r'],PRIZE_AT)<1e-7
+    assert evaluate_frame(2999)['reward_held'] and evaluate_frame(2999)['prize_world'][1]<PRIZE_AT[1]-100
     assert states=={'APPROACH','PUSH','SETBACK','RECOVER','ASCEND','SUMMIT'}
     assert progress(19.5)>progress(23) and progress(46)>2000
     return {'frames':N_FRAMES,'max_bone_error':maxbone,'max_hand_contact_error':maxcontact,'max_planted_foot_drift':maxdrift,'max_ground_penetration':maxground,'min_body_stone_clearance':minclear,'min_segment_stone_clearance':minseg,'max_visible_joint_step':maxstep,'gripped_hand_frames':grips,'foot_contact_events':steps,'states':sorted(states),'scope':'analytic QA; visual and listening approval required'}

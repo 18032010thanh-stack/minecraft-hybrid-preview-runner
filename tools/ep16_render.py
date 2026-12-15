@@ -23,10 +23,16 @@ def main():
         d.text((387,18),'EP 16',font=fonts[12],fill=(221,212,184),anchor='ra',stroke_width=1,stroke_fill=(12,20,31))
         if t<3.8:
             text(d,'THE WEIGHT',65,46,(255,247,224),2)
-            text(d,'ONE MORE STEP',126,18,(213,227,230),1)
+            text(d,'ROLL THE STONE. WIN THE CUP.',126,18,(255,222,160),1)
+            text(d,'SUMMIT CHALLENGE',247,15,(255,230,169),1)
+        elif t>=47.5:
+            text(d,'VICTORY',65,46,(255,224,139),2)
+            text(d,'GOLDEN CUP EARNED',125,18,(255,243,207),1)
         elif t>=46.:
-            text(d,'YOU MADE IT.',69,39,(255,237,193),2)
-            text(d,'ONE MORE STEP AT A TIME.',125,18,(248,229,191),1)
+            text(d,'REWARD UNLOCKED',69,30,(255,237,193),2)
+            text(d,'THE STONE REACHED THE SUMMIT.',125,15,(248,229,191),1)
+        elif t>=43.5:
+            text(d,'THE FINAL PUSH',78,35,(255,224,139),2)
         else:
             events=[(3.8,12,'EVERY STEP COSTS.',30),(12,19.5,'THE WEIGHT GETS HEAVIER.',26),(19.5,23,'BACKWARDS.',39),(23,26.3,'NOT THE END.',35),(26.3,36,'ONE MORE STEP.',35),(36,46,'KEEP GOING.',39)]
             for a,b,msg,size in events:
@@ -44,7 +50,7 @@ def main():
         x0,x1,y=66,339,674;d.rounded_rectangle((x0,y,x1,y+4),radius=2,fill=(67,69,75))
         end=round(x0+(x1-x0)*f['anchor']/2010)
         if end>x0:d.rounded_rectangle((x0,y,end,y+4),radius=2,fill=(255,184,105))
-        text(d,'THE SUMMIT',686,11,(196,206,215))
+        text(d,'CHALLENGE COMPLETE' if f['reward_held'] else 'THE SUMMIT',686,11,(255,221,137) if f['reward_held'] else (196,206,215))
         canvas=Image.new('RGB',(560,720));canvas.paste(im,(77,0))
         path=a.out/f'{n:06d}.png';canvas.save(path,compress_level=2)
         records.append({'frame':n,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})

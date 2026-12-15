@@ -2,7 +2,7 @@
 Reuses EP01 full chain lengths and white/gray stroke identity; no external art.
 """
 from math import sin,cos,pi,hypot,floor,exp
-from src.ep16 import S,R,SCREEN_X,ground,grade,ease
+from src.ep16 import S,R,SCREEN_X,ground,grade,ease,PRIZE_AT
 from src.motion import FULL_CHAINS,HEAD_RADIUS,LINE_WIDTH,clamp
 TOP=0;H=1920;W=1080
 # Fixed irregular Voronoi surface cells, clipped to the rolling collider.
@@ -201,4 +201,78 @@ def shapes(f):
             wx=anchor-60-i*13-50*q;xx,yy=pr((wx,ground(wx)-5-30*q))
             disc(xx,yy,1.3+2.5*(1-q),mood((154,185,190),(242,177,96),(220,112,91)),.1,12)
             if i%3==0:line((xx-12*(1-q),yy+4),(xx,yy),1.7,mood((88,145,160),(189,115,69),(169,67,67)),.095)
+    # Reward station, located in the adjacent lane behind the path. A gold
+    # pressure plate at the finish powers the trophy lift. Fixed world anchors.
+    def cup(gx,gy,k,z,lit=1.):
+        gold=(255,196,76);bright=(255,239,161);dark=(153,88,30);mid=(218,139,38)
+        def pp(points,c,depth=0.):poly([(gx+x*k,gy+y*k) for x,y in points],c,z+depth)
+        def ln(a,b,w,c,depth=0.):line((gx+a[0]*k,gy+a[1]*k),(gx+b[0]*k,gy+b[1]*k),w*k,c,z+depth)
+        # Open handles, recognizable flared bowl, narrow stem and stepped base.
+        for side in (-1,1):
+            chain=[(side*30,-78),(side*50,-76),(side*52,-59),(side*44,-43),(side*25,-36)]
+            for a,b in zip(chain,chain[1:]):ln(a,b,7,dark,.001)
+            for a,b in zip(chain,chain[1:]):ln(a,b,4,gold,.002)
+        pp([(-34,-88),(34,-88),(28,-49),(15,-30),(-15,-30),(-28,-49)],gold,.004)
+        pp([(0,-88),(34,-88),(28,-49),(15,-30),(0,-30)],mid,.005)
+        pp([(-29,-83),(-20,-81),(-16,-51),(-7,-37),(-14,-39),(-24,-52)],bright,.007)
+        pp([(-35,-91),(35,-91),(35,-84),(-35,-84)],bright,.008)
+        pp([(-8,-30),(8,-30),(6,10),(-6,10)],gold,.009)
+        pp([(-18,8),(18,8),(22,15),(-22,15)],gold,.010)
+        pp([(-27,15),(27,15),(27,24),(-27,24)],dark,.011)
+        pp([(-24,15),(24,15),(24,19),(-24,19)],bright,.012)
+        # One raised diamond on the bowl, no decorative text baked in.
+        pp([(0,-75),(10,-61),(0,-47),(-10,-61)],(255,247,194),.013)
+    if t<3.8:
+        # A compact objective emblem, visibly a goal cue rather than a prop.
+        u=ease(0,.40,t)*(1-ease(3.48,3.80,t));k=.82*u
+        if k>.01:
+            gx,gy=540,520
+            disc(gx,gy-20*k,84*u,(18,34,51),-.14,72)
+            disc(gx,gy-20*k,79*u,(91,72,46),-.13,72)
+            disc(gx,gy-20*k,75*u,(29,39,49),-.12,72)
+            cup(gx,gy,k,-.10)
+            # Little locked-goal symbol next to the cup.
+            lx=gx+62*u;ly=gy+34*u
+            disc(lx,ly,19*u,(13,24,35),-.07,32)
+            rect(lx-10*u,ly-4*u,20*u,14*u,(243,181,78),-.06)
+            path([(lx-6*u,ly-4*u),(lx-6*u,ly-11*u),(lx+6*u,ly-11*u),(lx+6*u,ly-4*u)],3*u,(243,181,78),-.05)
+    if t>=40.:
+        px,py=pr((2010.,ground(2010.)))
+        unlock=f['reward_unlocked'];rim=mix((104,78,47),(255,207,96),unlock)
+        # Level finish plate is painted into the road, with inlaid contact line.
+        poly([(px-205,py+3),(px+205,py+3),(px+219,py+19),(px-219,py+19)],(70,53,37),-.36)
+        line((px-199,py+5),(px+199,py+5),5,rim,-.35)
+        for side in (-1,1):line((px+side*203,py-10),(px+side*203,py+18),4,rim,-.34)
+        gx,gy=pr(PRIZE_AT);base=pr((PRIZE_AT[0],ground(PRIZE_AT[0])));top=gy+24*S
+        # Stone plinth in the rear lane; a gold circuit connects it to the pad.
+        line((base[0],base[1]+13),(px,py+13),3,rim,-.32)
+        rect(gx-40*S,top,80*S,max(0.,base[1]-top), (48,43,45),-.29)
+        rect(gx-46*S,top,92*S,12*S,rim,-.28)
+        rect(gx-8*S,top+18*S,16*S,max(0.,base[1]-top-22*S),rim,-.27)
+        if not f['reward_held']:
+            # Cup sits in a closed display until the stone reaches the plate.
+            cup(gx,gy,S,-.23)
+            if unlock<.999:
+                # Sliding gold gate halves, never obscure the entire silhouette.
+                shift=unlock*75*S
+                for side in (-1,1):
+                    xx=gx+side*(37*S+shift)
+                    path([(xx,gy-108*S),(xx,gy+24*S)],5*S,rim,-.20)
+                    line((xx,gy-108*S),(gx+side*shift,gy-108*S),4*S,rim,-.20)
+                # Lock icon at the top of the protective cage.
+                lx=gx;ly=gy-110*S-42*S*unlock
+                if unlock<.8:
+                    rect(lx-11*S,ly-5*S,22*S,16*S,rim,-.19)
+                    path([(lx-7*S,ly-5*S),(lx-7*S,ly-13*S),(lx+7*S,ly-13*S),(lx+7*S,ly-5*S)],3*S,rim,-.18)
+        else:
+            gx,gy=pr(f['prize_world']);cup(gx,gy,S,.40)
+            # Fingers wrap around the stem; the cup remains attached to the wrist.
+            disc(gx,gy,LINE_WIDTH*S*.45,white,.425,28)
+            celebration=ease(47.50,48.15,t)*(1-.48*ease(49.4,50.,t))
+            for i in range(14):
+                ang=i*2*pi/14;rad=(65+35*sin(i*2.37)+45*celebration)*S
+                xx=gx+rad*cos(ang);yy=gy-45*S+rad*sin(ang)
+                rr=(2.5+2*sin(i*2.13+t*4)**2)*S*celebration
+                if rr>.2:
+                    poly([(xx,yy-rr*2),(xx+rr,yy),(xx,yy+rr*2),(xx-rr,yy)],(255,221,131),.43)
     return out
