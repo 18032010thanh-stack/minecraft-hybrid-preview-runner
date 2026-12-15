@@ -1,7 +1,7 @@
 """Original cliffside road and rolling rock, entirely planar Blender geometry.
 Reuses EP01 full chain lengths and white/gray stroke identity; no external art.
 """
-from math import sin,cos,pi,hypot,floor
+from math import sin,cos,pi,hypot,floor,exp
 from src.ep16 import S,R,SCREEN_X,ground,grade,ease
 from src.motion import FULL_CHAINS,HEAD_RADIUS,LINE_WIDTH,clamp
 TOP=0;H=1920;W=1080
@@ -45,7 +45,12 @@ def shapes(f):
         return p
     def poly(p,c,z):
         p=clip(p)
-        if len(p)>=3:out.append((p,tuple(int(clamp(x,0,255)) for x in c),z))
+        if len(p)>=3:
+            c=tuple(int(clamp(x,0,255)) for x in c)
+            if -.95<=z<=-.4:
+                # Continuous shading down the cliff face, not a hard black band.
+                c=tuple(tuple(int(v*(1-.57*clamp((y-1450)/470))) for v in c) for x,y in p)
+            out.append((p,c,z))
     def rect(x,y,w,h,c,z):poly([(x,y),(x+w,y),(x+w,y+h),(x,y+h)],c,z)
     def disc(x,y,r,c,z,n=48):poly([(x+r*cos(i*2*pi/n),y+r*sin(i*2*pi/n)) for i in range(n)],c,z)
     def line(a,b,w,c,z):
@@ -73,17 +78,21 @@ def shapes(f):
     day_sky=((0,(20,26,54)),(.25,(68,66,108)),(.47,(156,98,119)),(.62,(246,152,101)),(.82,(255,208,133)),(1,(176,105,70)))
     red_sky=((0,(16,13,30)),(.27,(42,26,54)),(.5,(105,44,65)),(.7,(183,75,67)),(1,(102,41,51)))
     def sky(q):return mood(sample(night_sky,q),sample(day_sky,q),sample(red_sky,q))
-    for j in range(96):
-        rect(0,j*20,W,20,sky((j+.5)/96),-4)
-    # Soft sun halo with subtle radial falloff; the core is ABOVE the ridgeline.
-    sunx=790-0.047*camx;suny=690-125*d+18*storm
-    base=sky(suny/H)
+    # A continuous per-corner sky color field: radial light is blended
+    # with the LOCAL atmospheric gradient, so there is no solid halo ring.
+    sunx=790-.047*camx;suny=690-125*d+18*storm
     glow=mood((255,181,117),(255,219,148),(228,98,77))
-    for j in range(34,0,-1):
-        q=j/34;rr=155+180*q
-        strength=.045+.63*(1-q)**2
-        disc(sunx,suny,rr,mix(base,glow,strength),-3.9+(34-j)*.0006,96)
-    disc(sunx,suny,151,mood((255,206,156),(255,242,194),(225,117,87)),-3.86,128)
+    def sky_vertex(x,y):
+        rr=hypot(x-sunx,y-suny)
+        strength=.83*exp(-(max(0.,rr-118)/112)**2)
+        return tuple(int(clamp(v,0,255)) for v in mix(sky(y/H),glow,strength))
+    nx,ny=24,40
+    table=[[sky_vertex(i*W/nx,j*H/ny) for i in range(nx+1)] for j in range(ny+1)]
+    for j in range(ny):
+        for i in range(nx):
+            x=i*W/nx;y=j*H/ny;xx=(i+1)*W/nx;yy=(j+1)*H/ny
+            out.append(([(x,y),(xx,y),(xx,yy),(x,yy)],(table[j][i],table[j][i+1],table[j+1][i+1],table[j+1][i]),-4))
+    disc(sunx,suny,151,mood((255,215,171),(255,242,194),(231,118,91)),-3.86,128)
     # Long broken clouds are softly tinted toward the sun. They do not cover
     # the central character; offsets follow the world rather than the screen.
     for i,(wx,y,w,h) in enumerate(((190,425,250,24),(850,465,335,39),(470,585,190,23),(1170,525,220,29),(-90,710,360,44),(1360,350,275,21))):
@@ -91,8 +100,8 @@ def shapes(f):
         top=[(xx+w*q,y-h*(.22+.65*sin(pi*q))*(.86+.14*sin(i*4+q*17))) for q in [k/16 for k in range(17)]]
         bot=[(xx+w*q,y+h*(.22+.26*sin(pi*q))) for q in [k/16 for k in range(16,-1,-1)]]
         c=mood((49,79,108),(115,79,111),(66,32,54))
-        poly(top+bot,mix(sky(y/H),c,.58),-3.81+i*.0004)
-        poly([(x,z+7) for x,z in bot]+[(x,z+1) for x,z in reversed(bot)],mood((149,152,154),(253,181,123),(162,67,67)),-3.80+i*.0004)
+        poly(top+bot,mix(sky(y/H),c,.43),-3.81+i*.0004)
+        poly([(x,z+2.6*sin(pi*k/16)) for k,(x,z) in enumerate(bot)]+[(x,z) for x,z in reversed(bot)],mix(sky(y/H),mood((149,152,154),(253,181,123),(162,67,67)),.35),-3.80+i*.0004)
     # Four depth bands with irregular crags and facets. The distant layer
     # is light and desaturated; the near layer remains dark behind the hero.
     bands=[
@@ -127,11 +136,6 @@ def shapes(f):
                 if layer==0 and noise(j+first,9)>.33:
                     ridge=(peak[0]-spacing*.28,peak[1]+amp*.48)
                     poly([peak,u,(peak[0]-spacing*.06,peak[1]+amp*.31),ridge],mood((179,191,192),(242,200,166),(167,103,113)),z+.021)
-    # Valley mist cuts the deep bands horizontally and stays behind the road.
-    for j in range(5):
-        y=1040+j*42;xx=-180+((camx*.14+j*77)%180)
-        c=mood((65,104,125),(149,103,105),(87,44,59))
-        poly([(xx,y),(1080,y-21),(1080,y-9),(xx,y+15)],mix(c,mood((36,71,94),(109,81,94),(62,33,50)),.38),-1.90+j*.002)
     # The path is the top edge of a fractured cliff, not a highway. Its
     # contact line uses exactly the same ground and projection as the actor.
     worldleft=camx-SCREEN_X/S;worldright=camx+(W-SCREEN_X)/S
@@ -152,11 +156,6 @@ def shapes(f):
         path([(gx-49,gy+43),(gx+24,gy+31+v),(gx+45,gy+99)],2.5,mood((75,95,108),(152,102,65),(107,53,56)),-.54)
         r=9+8*noise(i,18)
         poly([(gx-r,gy+8),(gx-r*.30,gy+2),(gx+r*.85,gy+6),(gx+r,gy+13),(gx-r*.4,gy+18)],mood((86,117,130),(181,125,76),(139,64,61)),-.53)
-    # Deliberate dark foreground at the base focuses the eye on the action.
-    for j in range(18):
-        y=1550+j*21
-        c=mix(earth,mood((7,15,29),(21,18,27),(18,12,24)),.22+.70*j/17)
-        rect(0,y,W,21,c,-.41+j*.0003)
     # Boulder contact shadow follows slope. Rotating, faceted original stone.
     x,y=f['stone'];r=R*S;anchor=f['anchor'];gx,gy=pr((anchor,ground(anchor)))
     poly([(gx+122*cos(i*pi/24),gy+10*sin(i*pi/24)+3) for i in range(48)],(15,18,22),-.3)
@@ -176,7 +175,7 @@ def shapes(f):
     # Grazing highlight reads as solid rock, not separate illuminated sectors.
     for j in range(10):
         ang=-2.55+j*.15;aa=(x+(r-3)*cos(ang),y+(r-3)*sin(ang));bb=(x+(r-3)*cos(ang+.14),y+(r-3)*sin(ang+.14))
-        line(aa,bb,4.2,mood((180,219,225),(255,218,155),(240,137,110)),.06)
+        line(aa,bb,4.2,mood((238,205,153),(255,223,162),(240,137,110)),.06)
     # Same EP01 white silhouette; far arm/leg muted. Joint geometry is native Blender.
     p=f['points'];lw=LINE_WIDTH*S;white=mood((249,249,244),(255,245,217),(255,235,229));back=mood((157,190,203),(192,161,135),(184,137,143))
     # Thin deep silhouette outline prevents bright sky from swallowing limbs.

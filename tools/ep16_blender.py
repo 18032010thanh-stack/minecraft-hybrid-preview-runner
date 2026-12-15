@@ -50,7 +50,10 @@ for k in range(0,len(frames),a.atlas):
     attr=mesh.color_attributes.new(name="PlateColor",type="FLOAT_COLOR",domain="CORNER")
     buf=array('f')
     for f,c in zip(mesh.polygons,colors):
-        buf.extend((*map(linear,c),1.)*f.loop_total)
+        if isinstance(c[0],(list,tuple)):
+            assert len(c)==f.loop_total
+            for cc in c:buf.extend((*map(linear,cc),1.))
+        else:buf.extend((*map(linear,c),1.)*f.loop_total)
     attr.data.foreach_set("color",buf)
     mesh.update()
     fname=f"atlas_{k:04d}.png";s.render.filepath=str((a.out/fname).resolve())
