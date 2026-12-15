@@ -1,0 +1,427 @@
+{
+  "scope": "EP05 audio alignment only; no new native image rendering or image reencoding",
+  "status": "PASS_EP05_CLAP_AUDIO_ALIGNMENT",
+  "repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "run": {
+    "id": 49599630459,
+    "name": "Five stickman films - EP05 clap audio alignment",
+    "path": ".github/workflows/stickman_clap_alignment.yml",
+    "head_sha": "44171d89e4ea7be79cdd414462085b5333fbde00",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "created_at": "2026-12-15T17:13:51Z",
+    "updated_at": "2026-12-15T17:15:14Z",
+    "run_started_at": "2026-12-15T17:13:51Z",
+    "html_url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49599630459"
+  },
+  "job": {
+    "id": 152739039990,
+    "name": "align",
+    "run_id": 49599630459,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-15T17:13:52Z",
+    "started_at": "2026-12-15T17:13:54Z",
+    "completed_at": "2026-12-15T17:15:13Z",
+    "html_url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49599630459/job/152739039990",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-15T17:13:55Z",
+        "completed_at": "2026-12-15T17:13:58Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-15T17:13:58Z",
+        "completed_at": "2026-12-15T17:14:01Z"
+      },
+      {
+        "name": "Validate the bounded parent master request",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-15T17:14:01Z",
+        "completed_at": "2026-12-15T17:14:02Z"
+      },
+      {
+        "name": "Install audio and media verification tools",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-15T17:14:02Z",
+        "completed_at": "2026-12-15T17:14:46Z"
+      },
+      {
+        "name": "Download the completed five-film parent master",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-15T17:14:46Z",
+        "completed_at": "2026-12-15T17:14:57Z"
+      },
+      {
+        "name": "Align only clap effects and verify untouched native video",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-15T17:14:57Z",
+        "completed_at": "2026-12-15T17:15:05Z"
+      },
+      {
+        "name": "Preserve alignment audit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-15T17:15:05Z",
+        "completed_at": "2026-12-15T17:15:07Z"
+      },
+      {
+        "name": "Publish only the EP05 audio replacement and updated receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-15T17:15:07Z",
+        "completed_at": "2026-12-15T17:15:11Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-15T17:15:11Z",
+        "completed_at": "2026-12-15T17:15:11Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-15T17:15:11Z",
+        "completed_at": "2026-12-15T17:15:11Z"
+      }
+    ]
+  },
+  "timestamps": {
+    "created_utc": "2026-12-15T17:13:51Z",
+    "created_ict": "2026-12-16 00:13:51 ICT",
+    "completed_utc": "2026-12-15T17:15:14Z",
+    "completed_ict": "2026-12-16 00:15:14 ICT",
+    "job_started_utc": "2026-12-15T17:13:54Z",
+    "job_started_ict": "2026-12-16 00:13:54 ICT",
+    "job_completed_utc": "2026-12-15T17:15:13Z",
+    "job_completed_ict": "2026-12-16 00:15:13 ICT"
+  },
+  "timing": {
+    "workflow_wall_seconds": 83.0,
+    "runner_interval_seconds": 79.0,
+    "job_queue_seconds": 2.0,
+    "alignment_helper_elapsed_seconds": 8.1447,
+    "step_timings": [
+      {
+        "name": "Set up job",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:13:55Z",
+        "completed_utc": "2026-12-15T17:13:58Z",
+        "duration_seconds": 3.0
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:13:58Z",
+        "completed_utc": "2026-12-15T17:14:01Z",
+        "duration_seconds": 3.0
+      },
+      {
+        "name": "Validate the bounded parent master request",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:14:01Z",
+        "completed_utc": "2026-12-15T17:14:02Z",
+        "duration_seconds": 1.0
+      },
+      {
+        "name": "Install audio and media verification tools",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:14:02Z",
+        "completed_utc": "2026-12-15T17:14:46Z",
+        "duration_seconds": 44.0
+      },
+      {
+        "name": "Download the completed five-film parent master",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:14:46Z",
+        "completed_utc": "2026-12-15T17:14:57Z",
+        "duration_seconds": 11.0
+      },
+      {
+        "name": "Align only clap effects and verify untouched native video",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:14:57Z",
+        "completed_utc": "2026-12-15T17:15:05Z",
+        "duration_seconds": 8.0
+      },
+      {
+        "name": "Preserve alignment audit",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:15:05Z",
+        "completed_utc": "2026-12-15T17:15:07Z",
+        "duration_seconds": 2.0
+      },
+      {
+        "name": "Publish only the EP05 audio replacement and updated receipts",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:15:07Z",
+        "completed_utc": "2026-12-15T17:15:11Z",
+        "duration_seconds": 4.0
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:15:11Z",
+        "completed_utc": "2026-12-15T17:15:11Z",
+        "duration_seconds": 0.0
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success",
+        "started_utc": "2026-12-15T17:15:11Z",
+        "completed_utc": "2026-12-15T17:15:11Z",
+        "duration_seconds": 0.0
+      }
+    ],
+    "helper_phase_seconds": {
+      "parent_and_contact_verification_seconds": 0.1333,
+      "original_reproduction_and_aligned_generation_seconds": 0.7684,
+      "master_and_timing_seconds": 1.4027,
+      "mux_and_final_stream_frame_audio_verification_seconds": 5.4595
+    }
+  },
+  "trigger_isolation": {
+    "source_url": "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs?head_sha=44171d89e4ea7be79cdd414462085b5333fbde00&per_page=100",
+    "matching_workflow_count": 1,
+    "workflows": [
+      {
+        "id": 49599630459,
+        "name": "Five stickman films - EP05 clap audio alignment",
+        "path": ".github/workflows/stickman_clap_alignment.yml",
+        "head_sha": "44171d89e4ea7be79cdd414462085b5333fbde00"
+      }
+    ],
+    "confirmed_after_completion": true,
+    "new_native_render_workflow_count": 0,
+    "old_master_workflow_count": 0
+  },
+  "artifacts": [
+    {
+      "id": 16908812256,
+      "name": "stickman-clap-alignment-check-49599630459-1",
+      "size_in_bytes": 10696,
+      "digest": "sha256:177148d1381daa1b8adb121e498e893af64232f72acf44de8631b39462b72ce5",
+      "created_at": "2026-12-15T17:15:06Z",
+      "updated_at": "2026-12-15T17:15:06Z",
+      "expires_at": "2027-01-14T17:15:05Z",
+      "expired": false,
+      "metadata_url": "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/artifacts/16908812256",
+      "artifact_page": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49599630459/artifacts/16908812256",
+      "created_ict": "2026-12-16 00:15:06 ICT",
+      "expires_ict": "2027-01-15 00:15:05 ICT"
+    },
+    {
+      "id": 16908792477,
+      "name": "stickman-clap-alignment-49599630459",
+      "size_in_bytes": 35314068,
+      "digest": "sha256:a4e21f237307a164d2b18816850226ade0df4b7acbb92546abd4426ce2115dec",
+      "created_at": "2026-12-15T17:15:10Z",
+      "updated_at": "2026-12-15T17:15:10Z",
+      "expires_at": "2027-01-14T17:15:07Z",
+      "expired": false,
+      "metadata_url": "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/artifacts/16908792477",
+      "artifact_page": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49599630459/artifacts/16908792477",
+      "created_ict": "2026-12-16 00:15:10 ICT",
+      "expires_ict": "2027-01-15 00:15:07 ICT"
+    }
+  ],
+  "alignment_provenance": {
+    "alignment_source_commit": "44171d89e4ea7be79cdd414462085b5333fbde00",
+    "alignment_run_id": "49599630459",
+    "alignment_tool_sha256": "0a4acf95b52808af1c3c8654fa97bbf5f8a67a3f3a031952250f4142d1f867cc",
+    "alignment_request_sha256": "aeae6c523ee1b7c2ab5cdaf833cecb4eeeef2f4dabf47a5e8b1ec2f7fba2bf72",
+    "alignment_affects_episodes": [
+      "05"
+    ],
+    "parent_post_source_commit": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "parent_post_run_id": "49594826669",
+    "parent_master_artifact_id": 16908015167,
+    "parent_master_index_sha256": "002d2a13e81bb92c7cb7819941cba258163979f8477a7d1d41e8bd0b60487c50"
+  },
+  "verified_changes": {
+    "original_event_count": 104,
+    "aligned_event_count": 104,
+    "changed_clap_count": 17,
+    "clap_shift_seconds": 0.12,
+    "unchanged_event_count": 87,
+    "original_pcm_reproduced_exactly": true,
+    "original_wav_sha256": "9dfad4c459353d8b75debec492b1631ead6b0c06c2e7df80548da623a0bad5bb",
+    "event_order_and_rng_seeds_preserved": true,
+    "raw_pcm_outside_moved_clap_windows_exactly_unchanged": true,
+    "raw_outside_window_samples_per_channel": 1545456,
+    "authored_quiet_checks": [
+      {
+        "start_seconds": 18.55,
+        "end_seconds": 21.8,
+        "raw_pcm_exactly_unchanged": true
+      }
+    ],
+    "actual_child_contact": {
+      "clap_count": 17,
+      "contact_diameter_world_units": 11.68,
+      "old_wrist_gap_min": 32.120000000000005,
+      "old_wrist_gap_max": 33.07209479734844,
+      "aligned_wrist_gap_min": 7.482499999999163,
+      "aligned_wrist_gap_max": 7.783412318574684,
+      "nearest_native_frame_gap_max": 8.54618784640875,
+      "all_old_claps_outside_contact": true,
+      "all_aligned_claps_inside_contact": true,
+      "all_nearest_native_frames_inside_contact": true
+    },
+    "all_17_mastered_clap_lag_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_abs_clap_lag_samples": 0,
+    "parent_video_stream_sha256": "f6e032ee20040492af7808201ff508b7c8eac5c548ed9d16668f063e2b700541",
+    "aligned_video_stream_sha256": "f6e032ee20040492af7808201ff508b7c8eac5c548ed9d16668f063e2b700541",
+    "encoded_video_stream_unchanged": true,
+    "parent_files_verified": [
+      {
+        "episode": "01",
+        "filename": "EP01_CARRY_EACH_OTHER_1080P30.mp4",
+        "mp4_sha256": "bf0f3df51a953adce4edf439a373b64aca7f8b901bfba358e82247e74dbcf8ee",
+        "original_wav": "source_provenance/EP01_ORIGINAL_SCORE.wav",
+        "original_wav_sha256": "206eb5620eae8e9844a8320a01e5303fba0c4c5935f7fddeaa54e12df72f19e3",
+        "mastered_wav_sha256": "071d3c64e2dd44041061422ee381b3a66c31a4a6c2cf2f5622d0263b8aa99ab7",
+        "master_receipt_sha256": "1c492dbc5c6b2986bb1579068de959a0fb81fbd88ffe3cb343bb395a8babfdcd"
+      },
+      {
+        "episode": "02",
+        "filename": "EP02_FIND_THE_RHYTHM_1080P30.mp4",
+        "mp4_sha256": "a02fbd0e3298d31ce52581c25e1849f9a5b1b775a70cfc4210f8a8a51794a309",
+        "original_wav": "source_provenance/EP02_ORIGINAL_SCORE.wav",
+        "original_wav_sha256": "5c77e5a1f248911b3f440248fe09170233138ae0ae149d2bf282e210c329b1b6",
+        "mastered_wav_sha256": "e1dbbade5ee92593e347a94f2ba2887002b8b13f023b36f0fbd95d6f9b6f2c28",
+        "master_receipt_sha256": "199d982312475342294b21f3b13ec8224384c9799507031d65b8a69e379559dc"
+      },
+      {
+        "episode": "03",
+        "filename": "EP03_NOT_WASTED_1080P30.mp4",
+        "mp4_sha256": "268c7eb5519d6a046f0cc9206b1fdae6a493d1d6b244f164d0279b13e0e15e42",
+        "original_wav": "source_provenance/EP03_ORIGINAL_SCORE.wav",
+        "original_wav_sha256": "71bbe6e1c861eb6161732ef399b130749a2add35b98a3825eaae3d56f7bfc89c",
+        "mastered_wav_sha256": "105128c2c7a69d59184d6ea85a6b9343f086f6192694e820900ff372985db3d0",
+        "master_receipt_sha256": "1e19ea3624ac230e1f902630e309810e25fb94d29a88e655e232eaf37d21124c"
+      },
+      {
+        "episode": "04",
+        "filename": "EP04_THE_WAY_BACK_1080P30.mp4",
+        "mp4_sha256": "780acb832a2fd0d2480d5587da28fb0e9a4daa24d65fc61de418d7a581646c8b",
+        "original_wav": "source_provenance/EP04_ORIGINAL_SCORE.wav",
+        "original_wav_sha256": "77739766cc8fe14f9327b6c99c9cb4b2c8b296407454e06114f0ea25a276ddb9",
+        "mastered_wav_sha256": "6c680ef95c0c413fcf437862e8b224bc51b69ba1f1c73a52b5b427e7cc933453",
+        "master_receipt_sha256": "7bd806e9dd91f80a21e80bcbe575e8aa9e48e9121c2394068f7a080e995cca6b"
+      },
+      {
+        "episode": "05",
+        "filename": "EP05_KEEP_THE_BEAT_1080P30.mp4",
+        "mp4_sha256": "987fd844e546eb1438a220dc732903dc1c4e0d080fe65afd4b0e0ecaa07aea93",
+        "original_wav": "source_provenance/EP05_ORIGINAL_SCORE.wav",
+        "original_wav_sha256": "9dfad4c459353d8b75debec492b1631ead6b0c06c2e7df80548da623a0bad5bb",
+        "mastered_wav_sha256": "0925a052e54c5872d96b0398461060cfa71103a66d1495f684b4762e2569b2d1",
+        "master_receipt_sha256": "11288294ce11e842b2cc908c2643d257003c4ebf8252dde84503d94521565dd3"
+      }
+    ]
+  },
+  "final_ep05": {
+    "filename": "EP05_KEEP_THE_BEAT_1080P30.mp4",
+    "mp4_sha256": "8304a7a36dd497665c1e6c2b77bf36a5ea4272b59847646c823d1305a2070b69",
+    "bytes": 17762191,
+    "validation": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 1200,
+      "video_duration_seconds": 40.0,
+      "audio_duration_seconds": 40.0,
+      "video_start_seconds": 0.0,
+      "audio_start_seconds": 0.0,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "color_range": "tv",
+      "audio_codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "decoded_video_frame_count_verified": true
+    },
+    "final_aac_loudness": {
+      "integrated_lufs": -16.9,
+      "loudness_range_lu": 7.0,
+      "true_peak_dbtp": -1.8,
+      "method": "FFmpeg ebur128=peak=true, measured from this file's decoded audio"
+    },
+    "sample_peak_dbfs": -1.8369295735923115,
+    "mastered_wav_sample_peak_dbfs": -1.8215175095023526,
+    "aac_decoded_samples_per_channel": 1920000,
+    "aac_padding_samples": 0,
+    "aligned_wav_sha256": "44d3e733919d2357b2cce88a37cfa8ff5049ec304b77589eac05313110e2ac56",
+    "mastered_wav_sha256": "b622b31eb10f7bac3e567feadf2c6a5d20eb3b4dc25bb28cd9c3390ad77222de",
+    "original_post_source_commit": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "original_post_run_id": "49594826669",
+    "alignment_source_commit": "44171d89e4ea7be79cdd414462085b5333fbde00",
+    "alignment_run_id": "49599630459"
+  },
+  "downloaded_audit_evidence": {
+    "artifact_id": 16908812256,
+    "zip_size_bytes": 10696,
+    "expected_and_verified_zip_sha256": "177148d1381daa1b8adb121e498e893af64232f72acf44de8631b39462b72ce5",
+    "proof_sha256": "8e8d2ab52a0ac0f5a0b2d29e6d8ee409dad91447743e71b05391d775975fca51",
+    "ep05_master_receipt_sha256": "e24666eeaae15df63698bae7cfcdcf11ec6eaeb156013a697d6a73ea9d98855c",
+    "workflow_context_sha256": "0694fd632a840de2e8279b9ec7617e03143cf6e615d24a43248a774d9dc5f61a",
+    "main_patch_zip_download_verification": "Performed separately by the root delivery step; this monitor downloaded only the small audit artifact."
+  },
+  "source_endpoints": [
+    "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49599630459",
+    "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49599630459/jobs?filter=all&per_page=100",
+    "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49599630459/artifacts?per_page=100",
+    "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs?head_sha=44171d89e4ea7be79cdd414462085b5333fbde00&per_page=100"
+  ],
+  "measurement_limits": {
+    "time_scope": "This completed alignment workflow only; earlier production/render/review/delivery are excluded. Runner interval is elapsed occupied job time, not a billed-minute or token estimate.",
+    "audio": "Actual final AAC EBU R128 measurements from GitHub ffmpeg; do not substitute the local check values. No supported subjective audio audition occurred.",
+    "native_frames": "All1200 EP05 frames are decoded-count-verified at the original profile; video packet-stream identity is exact. Native image rendering and reencoding were not performed.",
+    "delivery_patch": "The artifact contains EP05 replacement media plus an updated five-record index. Apply it to the already verified parent package; EP01–04 media and records stay unchanged.",
+    "retention": "GitHub expiration timestamps describe Actions retention, separately from Library copies.",
+    "secrets": "No signed transport URLs or credentials are included."
+  }
+}

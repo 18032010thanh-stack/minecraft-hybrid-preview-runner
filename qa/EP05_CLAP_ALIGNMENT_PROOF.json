@@ -1,0 +1,1453 @@
+{
+  "status": "PASS_EP05_CLAP_AUDIO_ALIGNMENT",
+  "started_utc": "2026-12-15T17:14:57.277462Z",
+  "completed_utc": "2026-12-15T17:15:05.124164Z",
+  "context": {
+    "alignment_source_commit": "44171d89e4ea7be79cdd414462085b5333fbde00",
+    "alignment_run_id": "49599630459",
+    "alignment_tool_sha256": "0a4acf95b52808af1c3c8654fa97bbf5f8a67a3f3a031952250f4142d1f867cc",
+    "alignment_request_sha256": "aeae6c523ee1b7c2ab5cdaf833cecb4eeeef2f4dabf47a5e8b1ec2f7fba2bf72",
+    "alignment_affects_episodes": [
+      "05"
+    ],
+    "parent_post_source_commit": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "parent_post_run_id": "49594826669",
+    "parent_master_artifact_id": 16908015167,
+    "parent_master_index_sha256": "002d2a13e81bb92c7cb7819941cba258163979f8477a7d1d41e8bd0b60487c50"
+  },
+  "request": {
+    "parent_run_id": 49594826669,
+    "parent_artifact_id": 16908015167,
+    "parent_artifact_name": "stickman-audio-mastered-49594826669",
+    "parent_artifact_sha256": "ddfc933d0c8f24f995ff6550346825d2ba32c7fc88322336ebf471d6719eb9b6",
+    "parent_commit": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "parent_index_sha256": "002d2a13e81bb92c7cb7819941cba258163979f8477a7d1d41e8bd0b60487c50",
+    "episode": "05",
+    "clap_shift_seconds": 0.12,
+    "expected_clap_count": 17,
+    "expected_event_count": 104,
+    "original_generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+    "master_helper_sha256": "e29a094d58453fcde2071549d0d5e864181c0ee820e41b59a13c10c95f6bbdc2",
+    "gain_db": 5,
+    "limit_dbfs": -2
+  },
+  "original_generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+  "alignment_helper_sha256": "0a4acf95b52808af1c3c8654fa97bbf5f8a67a3f3a031952250f4142d1f867cc",
+  "master_helper_sha256": "e29a094d58453fcde2071549d0d5e864181c0ee820e41b59a13c10c95f6bbdc2",
+  "native_pose_source_sha256": {
+    "stickman/ep05.py": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+    "stickman/art.py": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+    "stickman/rig.py": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+    "tools/audio.py": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29"
+  },
+  "parent_files_verified": [
+    {
+      "episode": "01",
+      "filename": "EP01_CARRY_EACH_OTHER_1080P30.mp4",
+      "mp4_sha256": "bf0f3df51a953adce4edf439a373b64aca7f8b901bfba358e82247e74dbcf8ee",
+      "original_wav": "source_provenance/EP01_ORIGINAL_SCORE.wav",
+      "original_wav_sha256": "206eb5620eae8e9844a8320a01e5303fba0c4c5935f7fddeaa54e12df72f19e3",
+      "mastered_wav_sha256": "071d3c64e2dd44041061422ee381b3a66c31a4a6c2cf2f5622d0263b8aa99ab7",
+      "master_receipt_sha256": "1c492dbc5c6b2986bb1579068de959a0fb81fbd88ffe3cb343bb395a8babfdcd"
+    },
+    {
+      "episode": "02",
+      "filename": "EP02_FIND_THE_RHYTHM_1080P30.mp4",
+      "mp4_sha256": "a02fbd0e3298d31ce52581c25e1849f9a5b1b775a70cfc4210f8a8a51794a309",
+      "original_wav": "source_provenance/EP02_ORIGINAL_SCORE.wav",
+      "original_wav_sha256": "5c77e5a1f248911b3f440248fe09170233138ae0ae149d2bf282e210c329b1b6",
+      "mastered_wav_sha256": "e1dbbade5ee92593e347a94f2ba2887002b8b13f023b36f0fbd95d6f9b6f2c28",
+      "master_receipt_sha256": "199d982312475342294b21f3b13ec8224384c9799507031d65b8a69e379559dc"
+    },
+    {
+      "episode": "03",
+      "filename": "EP03_NOT_WASTED_1080P30.mp4",
+      "mp4_sha256": "268c7eb5519d6a046f0cc9206b1fdae6a493d1d6b244f164d0279b13e0e15e42",
+      "original_wav": "source_provenance/EP03_ORIGINAL_SCORE.wav",
+      "original_wav_sha256": "71bbe6e1c861eb6161732ef399b130749a2add35b98a3825eaae3d56f7bfc89c",
+      "mastered_wav_sha256": "105128c2c7a69d59184d6ea85a6b9343f086f6192694e820900ff372985db3d0",
+      "master_receipt_sha256": "1e19ea3624ac230e1f902630e309810e25fb94d29a88e655e232eaf37d21124c"
+    },
+    {
+      "episode": "04",
+      "filename": "EP04_THE_WAY_BACK_1080P30.mp4",
+      "mp4_sha256": "780acb832a2fd0d2480d5587da28fb0e9a4daa24d65fc61de418d7a581646c8b",
+      "original_wav": "source_provenance/EP04_ORIGINAL_SCORE.wav",
+      "original_wav_sha256": "77739766cc8fe14f9327b6c99c9cb4b2c8b296407454e06114f0ea25a276ddb9",
+      "mastered_wav_sha256": "6c680ef95c0c413fcf437862e8b224bc51b69ba1f1c73a52b5b427e7cc933453",
+      "master_receipt_sha256": "7bd806e9dd91f80a21e80bcbe575e8aa9e48e9121c2394068f7a080e995cca6b"
+    },
+    {
+      "episode": "05",
+      "filename": "EP05_KEEP_THE_BEAT_1080P30.mp4",
+      "mp4_sha256": "987fd844e546eb1438a220dc732903dc1c4e0d080fe65afd4b0e0ecaa07aea93",
+      "original_wav": "source_provenance/EP05_ORIGINAL_SCORE.wav",
+      "original_wav_sha256": "9dfad4c459353d8b75debec492b1631ead6b0c06c2e7df80548da623a0bad5bb",
+      "mastered_wav_sha256": "0925a052e54c5872d96b0398461060cfa71103a66d1495f684b4762e2569b2d1",
+      "master_receipt_sha256": "11288294ce11e842b2cc908c2643d257003c4ebf8252dde84503d94521565dd3"
+    }
+  ],
+  "original_pcm_reproduced_exactly": true,
+  "original_wav_sha256": "9dfad4c459353d8b75debec492b1631ead6b0c06c2e7df80548da623a0bad5bb",
+  "original_event_count": 104,
+  "aligned_event_count": 104,
+  "changed_clap_count": 17,
+  "unchanged_event_count": 87,
+  "event_order_and_rng_seeds_preserved": true,
+  "changes": [
+    {
+      "event_index": 49,
+      "foley_rng_seed": 751049,
+      "original_time_seconds": 26.95,
+      "aligned_time_seconds": 27.07,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.3,
+        "pan": -0.5
+      }
+    },
+    {
+      "event_index": 52,
+      "foley_rng_seed": 751052,
+      "original_time_seconds": 27.55,
+      "aligned_time_seconds": 27.67,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.315,
+        "pan": -0.44
+      }
+    },
+    {
+      "event_index": 55,
+      "foley_rng_seed": 751055,
+      "original_time_seconds": 28.15,
+      "aligned_time_seconds": 28.27,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.32999999999999996,
+        "pan": -0.38
+      }
+    },
+    {
+      "event_index": 58,
+      "foley_rng_seed": 751058,
+      "original_time_seconds": 28.75,
+      "aligned_time_seconds": 28.87,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.345,
+        "pan": -0.32
+      }
+    },
+    {
+      "event_index": 61,
+      "foley_rng_seed": 751061,
+      "original_time_seconds": 29.35,
+      "aligned_time_seconds": 29.47,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.36,
+        "pan": -0.26
+      }
+    },
+    {
+      "event_index": 64,
+      "foley_rng_seed": 751064,
+      "original_time_seconds": 29.95,
+      "aligned_time_seconds": 30.07,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.375,
+        "pan": -0.2
+      }
+    },
+    {
+      "event_index": 67,
+      "foley_rng_seed": 751067,
+      "original_time_seconds": 30.55,
+      "aligned_time_seconds": 30.67,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.39,
+        "pan": -0.14
+      }
+    },
+    {
+      "event_index": 70,
+      "foley_rng_seed": 751070,
+      "original_time_seconds": 31.15,
+      "aligned_time_seconds": 31.27,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.40499999999999997,
+        "pan": -0.08000000000000002
+      }
+    },
+    {
+      "event_index": 73,
+      "foley_rng_seed": 751073,
+      "original_time_seconds": 31.75,
+      "aligned_time_seconds": 31.87,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.42,
+        "pan": -0.020000000000000018
+      }
+    },
+    {
+      "event_index": 76,
+      "foley_rng_seed": 751076,
+      "original_time_seconds": 32.35,
+      "aligned_time_seconds": 32.47,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.435,
+        "pan": 0.040000000000000036
+      }
+    },
+    {
+      "event_index": 79,
+      "foley_rng_seed": 751079,
+      "original_time_seconds": 32.95,
+      "aligned_time_seconds": 33.07,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.44999999999999996,
+        "pan": 0.09999999999999998
+      }
+    },
+    {
+      "event_index": 82,
+      "foley_rng_seed": 751082,
+      "original_time_seconds": 33.55,
+      "aligned_time_seconds": 33.67,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.46499999999999997,
+        "pan": 0.15999999999999992
+      }
+    },
+    {
+      "event_index": 85,
+      "foley_rng_seed": 751085,
+      "original_time_seconds": 34.15,
+      "aligned_time_seconds": 34.27,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.48,
+        "pan": 0.21999999999999997
+      }
+    },
+    {
+      "event_index": 88,
+      "foley_rng_seed": 751088,
+      "original_time_seconds": 34.75,
+      "aligned_time_seconds": 34.87,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.495,
+        "pan": 0.28
+      }
+    },
+    {
+      "event_index": 92,
+      "foley_rng_seed": 751092,
+      "original_time_seconds": 35.35,
+      "aligned_time_seconds": 35.47,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.51,
+        "pan": 0.33999999999999997
+      }
+    },
+    {
+      "event_index": 96,
+      "foley_rng_seed": 751096,
+      "original_time_seconds": 35.95,
+      "aligned_time_seconds": 36.07,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.5249999999999999,
+        "pan": -0.5
+      }
+    },
+    {
+      "event_index": 101,
+      "foley_rng_seed": 751101,
+      "original_time_seconds": 36.55,
+      "aligned_time_seconds": 36.67,
+      "unchanged_fields": {
+        "type": "clap",
+        "strength": 0.54,
+        "pan": -0.44
+      }
+    }
+  ],
+  "actual_child_contact_checks": [
+    {
+      "event_index": 49,
+      "original": {
+        "time_seconds": 26.95,
+        "wrist_l": [
+          -214.09288000000006,
+          149.58575999999965
+        ],
+        "wrist_r": [
+          -181.02680000000004,
+          150.21647999999965
+        ],
+        "wrist_center_gap_world_units": 33.07209479734844,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 0.7839999999999947,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 27.07,
+        "wrist_l": [
+          -199.50006903999991,
+          163.54611647999997
+        ],
+        "wrist_r": [
+          -191.7167156000001,
+          163.57639103999995
+        ],
+        "wrist_center_gap_world_units": 7.783412318574684,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 0.9896319999999992,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 812,
+      "nearest_native_frame_pose": {
+        "time_seconds": 27.066666666666666,
+        "wrist_l": [
+          -199.90396306498624,
+          163.385031111111
+        ],
+        "wrist_r": [
+          -191.35785619427304,
+          163.422234074074
+        ],
+        "wrist_center_gap_world_units": 8.54618784640875,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 0.9872592592592581,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 52,
+      "original": {
+        "time_seconds": 27.55,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 27.67,
+        "wrist_l": [
+          -199.25124999999974,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000024,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999504,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 830,
+      "nearest_native_frame_pose": {
+        "time_seconds": 27.666666666666668,
+        "wrist_l": [
+          -199.6026786747683,
+          164.25
+        ],
+        "wrist_r": [
+          -191.4173213252317,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536588,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 55,
+      "original": {
+        "time_seconds": 28.15,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 28.27,
+        "wrist_l": [
+          -199.25124999999997,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000004,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999931,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 848,
+      "nearest_native_frame_pose": {
+        "time_seconds": 28.266666666666666,
+        "wrist_l": [
+          -199.60267867476855,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523146,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.1853573495371,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 58,
+      "original": {
+        "time_seconds": 28.75,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 28.87,
+        "wrist_l": [
+          -199.2512499999998,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000018,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999618,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 866,
+      "nearest_native_frame_pose": {
+        "time_seconds": 28.866666666666667,
+        "wrist_l": [
+          -199.60267867476838,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523163,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536758,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 61,
+      "original": {
+        "time_seconds": 29.35,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 29.47,
+        "wrist_l": [
+          -199.25125000000003,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76874999999995,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482500000000073,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 884,
+      "nearest_native_frame_pose": {
+        "time_seconds": 29.466666666666665,
+        "wrist_l": [
+          -199.6026786747686,
+          164.25
+        ],
+        "wrist_r": [
+          -191.4173213252314,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349537213,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 64,
+      "original": {
+        "time_seconds": 29.95,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 30.07,
+        "wrist_l": [
+          -199.25124999999989,
+          164.25
+        ],
+        "wrist_r": [
+          -191.7687500000001,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.4824999999997885,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 902,
+      "nearest_native_frame_pose": {
+        "time_seconds": 30.066666666666666,
+        "wrist_l": [
+          -199.60267867476844,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523157,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536872,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 67,
+      "original": {
+        "time_seconds": 30.55,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 30.67,
+        "wrist_l": [
+          -199.25124999999974,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000027,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999476,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 920,
+      "nearest_native_frame_pose": {
+        "time_seconds": 30.666666666666668,
+        "wrist_l": [
+          -199.6026786747683,
+          164.25
+        ],
+        "wrist_r": [
+          -191.4173213252317,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536588,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 70,
+      "original": {
+        "time_seconds": 31.15,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 31.27,
+        "wrist_l": [
+          -199.25124999999997,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000004,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999931,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 938,
+      "nearest_native_frame_pose": {
+        "time_seconds": 31.266666666666666,
+        "wrist_l": [
+          -199.60267867476853,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523148,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349537043,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 73,
+      "original": {
+        "time_seconds": 31.75,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 31.87,
+        "wrist_l": [
+          -199.2512499999998,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000018,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999618,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 956,
+      "nearest_native_frame_pose": {
+        "time_seconds": 31.866666666666667,
+        "wrist_l": [
+          -199.60267867476836,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523163,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.18535734953673,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 76,
+      "original": {
+        "time_seconds": 32.35,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 32.47,
+        "wrist_l": [
+          -199.25125000000003,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76874999999998,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482500000000044,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 974,
+      "nearest_native_frame_pose": {
+        "time_seconds": 32.46666666666667,
+        "wrist_l": [
+          -199.6026786747682,
+          164.25
+        ],
+        "wrist_r": [
+          -191.4173213252318,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536417,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 79,
+      "original": {
+        "time_seconds": 32.95,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 33.07,
+        "wrist_l": [
+          -199.25124999999989,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000013,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.48249999999976,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 992,
+      "nearest_native_frame_pose": {
+        "time_seconds": 33.06666666666667,
+        "wrist_l": [
+          -199.60267867476804,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523194,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536105,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 82,
+      "original": {
+        "time_seconds": 33.55,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 33.67,
+        "wrist_l": [
+          -199.25124999999974,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000027,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999476,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 1010,
+      "nearest_native_frame_pose": {
+        "time_seconds": 33.666666666666664,
+        "wrist_l": [
+          -199.60267867476867,
+          164.25
+        ],
+        "wrist_r": [
+          -191.4173213252313,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349537355,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 85,
+      "original": {
+        "time_seconds": 34.15,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 34.27,
+        "wrist_l": [
+          -199.25124999999957,
+          164.25
+        ],
+        "wrist_r": [
+          -191.7687500000004,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999163,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 1028,
+      "nearest_native_frame_pose": {
+        "time_seconds": 34.266666666666666,
+        "wrist_l": [
+          -199.6026786747685,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523148,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349537014,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 88,
+      "original": {
+        "time_seconds": 34.75,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 34.87,
+        "wrist_l": [
+          -199.25125000000017,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76874999999984,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.4825000000003286,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 1046,
+      "nearest_native_frame_pose": {
+        "time_seconds": 34.86666666666667,
+        "wrist_l": [
+          -199.60267867476836,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523163,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.18535734953673,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 92,
+      "original": {
+        "time_seconds": 35.35,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 35.47,
+        "wrist_l": [
+          -199.25125000000003,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76874999999998,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482500000000044,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 1064,
+      "nearest_native_frame_pose": {
+        "time_seconds": 35.46666666666667,
+        "wrist_l": [
+          -199.60267867476819,
+          164.25
+        ],
+        "wrist_r": [
+          -191.4173213252318,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536389,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 96,
+      "original": {
+        "time_seconds": 35.95,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 36.07,
+        "wrist_l": [
+          -199.25124999999986,
+          164.25
+        ],
+        "wrist_r": [
+          -191.76875000000015,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999703,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 1082,
+      "nearest_native_frame_pose": {
+        "time_seconds": 36.06666666666667,
+        "wrist_l": [
+          -199.60267867476804,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523194,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349536105,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    },
+    {
+      "event_index": 101,
+      "original": {
+        "time_seconds": 36.55,
+        "wrist_l": [
+          -211.57,
+          164.25
+        ],
+        "wrist_r": [
+          -179.45,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 32.120000000000005,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "aligned": {
+        "time_seconds": 36.67,
+        "wrist_l": [
+          -199.25124999999971,
+          164.25
+        ],
+        "wrist_r": [
+          -191.7687500000003,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 7.482499999999419,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      },
+      "nearest_native_frame": 1100,
+      "nearest_native_frame_pose": {
+        "time_seconds": 36.666666666666664,
+        "wrist_l": [
+          -199.60267867476864,
+          164.25
+        ],
+        "wrist_r": [
+          -191.41732132523134,
+          164.25
+        ],
+        "wrist_center_gap_world_units": 8.185357349537298,
+        "hand_contact_diameter_world_units": 11.68,
+        "clap_weight": 1.0,
+        "wrist_reach_errors": {
+          "wrist_l": 0.0,
+          "wrist_r": 0.0
+        }
+      }
+    }
+  ],
+  "samples_outside_moved_clap_windows_exactly_unchanged": true,
+  "outside_window_samples_per_channel": 1545456,
+  "authored_quiet_checks": [
+    {
+      "start_seconds": 18.55,
+      "end_seconds": 21.8,
+      "raw_pcm_exactly_unchanged": true
+    }
+  ],
+  "master_timing_validation": {
+    "original_samples_per_channel": 1920000,
+    "mastered_samples_per_channel": 1920000,
+    "event_window_checks": [
+      {
+        "event_time_seconds": 1.2,
+        "event_type": "tom",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 12.675,
+        "event_type": "rim",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 23.15,
+        "event_type": "palm",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 29.35,
+        "event_type": "rim",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 33.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 38.1,
+        "event_type": "applause",
+        "lag_samples": 0
+      }
+    ],
+    "permitted_measurement_tolerance_samples": 2,
+    "authored_silence_windows": [
+      {
+        "start_seconds": 18.55,
+        "end_seconds": 21.8,
+        "original_rms_dbfs": -52.11533788566044,
+        "mastered_rms_dbfs": -47.11683002925665
+      }
+    ],
+    "timeline_edits": false,
+    "source_for_timing": "EP05_ALIGNED_SCORE.wav",
+    "all_17_aligned_clap_windows": [
+      {
+        "event_time_seconds": 27.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 27.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 28.27,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 28.87,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 29.47,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 30.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 30.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 31.27,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 31.87,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 32.47,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 33.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 33.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 34.27,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 34.87,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 35.47,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 36.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 36.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      }
+    ]
+  },
+  "parent_native_video_stream_sha256": "f6e032ee20040492af7808201ff508b7c8eac5c548ed9d16668f063e2b700541",
+  "aligned_native_video_stream_sha256": "f6e032ee20040492af7808201ff508b7c8eac5c548ed9d16668f063e2b700541",
+  "native_video_stream_unchanged": true,
+  "image_rendering": false,
+  "image_reencoding": false,
+  "final_validation": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1200,
+    "video_duration_seconds": 40.0,
+    "audio_duration_seconds": 40.0,
+    "video_start_seconds": 0.0,
+    "audio_start_seconds": 0.0,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "color_space": "bt709",
+    "color_range": "tv",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "decoded_video_frame_count_verified": true
+  },
+  "final_aac_loudness": {
+    "integrated_lufs": -16.9,
+    "loudness_range_lu": 7.0,
+    "true_peak_dbtp": -1.8,
+    "method": "FFmpeg ebur128=peak=true, measured from this file's decoded audio"
+  },
+  "timings": {
+    "parent_and_contact_verification_seconds": 0.1333,
+    "original_reproduction_and_aligned_generation_seconds": 0.7684,
+    "master_and_timing_seconds": 1.4027,
+    "mux_and_final_stream_frame_audio_verification_seconds": 5.4595
+  },
+  "subjective_audio_review": "Not performed: this is event/pose, PCM, timing and media verification."
+}

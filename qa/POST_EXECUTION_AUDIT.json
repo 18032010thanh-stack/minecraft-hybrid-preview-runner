@@ -1,0 +1,383 @@
+{
+  "scope": "Completed bounded EP05 native stream-copy overlay and five-film audio mastering; no image rendering",
+  "repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "source_run_id": 49584188237,
+  "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+  "patch_run_id": 49591721553,
+  "patch_source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+  "post_run": {
+    "id": 49594826669,
+    "html_url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669",
+    "name": "Five stickman films - bounded repair and audio mastering",
+    "path": ".github/workflows/stickman_audio_master.yml",
+    "head_sha": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "created_at": "2026-12-15T16:51:58Z",
+    "updated_at": "2026-12-15T16:55:51Z",
+    "run_started_at": "2026-12-15T16:51:58Z"
+  },
+  "fetched_at": "2026-12-15T16:56:16.625Z",
+  "workflow_wall_seconds": 233,
+  "runner_seconds": 229,
+  "queue_seconds": 3,
+  "job": {
+    "id": 152721823990,
+    "name": "master",
+    "run_id": 49594826669,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-15T16:51:59Z",
+    "started_at": "2026-12-15T16:52:02Z",
+    "completed_at": "2026-12-15T16:55:51Z",
+    "html_url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669/job/152721823990",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-15T16:52:03Z",
+        "completed_at": "2026-12-15T16:52:04Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-15T16:52:04Z",
+        "completed_at": "2026-12-15T16:52:05Z"
+      },
+      {
+        "name": "Validate the native source request",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-15T16:52:05Z",
+        "completed_at": "2026-12-15T16:52:05Z"
+      },
+      {
+        "name": "Install audio and verification tools",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-15T16:52:05Z",
+        "completed_at": "2026-12-15T16:52:51Z"
+      },
+      {
+        "name": "Download the completed native candidates",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-15T16:52:51Z",
+        "completed_at": "2026-12-15T16:52:54Z"
+      },
+      {
+        "name": "Download only the approved native repair compacts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-15T16:52:54Z",
+        "completed_at": "2026-12-15T16:52:55Z"
+      },
+      {
+        "name": "Check original run and commit provenance",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-15T16:52:55Z",
+        "completed_at": "2026-12-15T16:52:55Z"
+      },
+      {
+        "name": "Prove exact geometry for every preserved EP05 frame",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-15T16:52:55Z",
+        "completed_at": "2026-12-15T16:54:53Z"
+      },
+      {
+        "name": "Apply verified native patches without image reencoding",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-15T16:54:53Z",
+        "completed_at": "2026-12-15T16:55:08Z"
+      },
+      {
+        "name": "Master the original audio and verify preserved video",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-15T16:55:08Z",
+        "completed_at": "2026-12-15T16:55:41Z"
+      },
+      {
+        "name": "Preserve mastering audit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-15T16:55:41Z",
+        "completed_at": "2026-12-15T16:55:43Z"
+      },
+      {
+        "name": "Publish mastered films and receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-15T16:55:43Z",
+        "completed_at": "2026-12-15T16:55:49Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-15T16:55:49Z",
+        "completed_at": "2026-12-15T16:55:49Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-15T16:55:49Z",
+        "completed_at": "2026-12-15T16:55:49Z"
+      }
+    ]
+  },
+  "step_timings": [
+    {
+      "name": "Set up job",
+      "conclusion": "success",
+      "seconds": 1
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success",
+      "seconds": 1
+    },
+    {
+      "name": "Validate the native source request",
+      "conclusion": "success",
+      "seconds": 0
+    },
+    {
+      "name": "Install audio and verification tools",
+      "conclusion": "success",
+      "seconds": 46
+    },
+    {
+      "name": "Download the completed native candidates",
+      "conclusion": "success",
+      "seconds": 3
+    },
+    {
+      "name": "Download only the approved native repair compacts",
+      "conclusion": "success",
+      "seconds": 1
+    },
+    {
+      "name": "Check original run and commit provenance",
+      "conclusion": "success",
+      "seconds": 0
+    },
+    {
+      "name": "Prove exact geometry for every preserved EP05 frame",
+      "conclusion": "success",
+      "seconds": 118
+    },
+    {
+      "name": "Apply verified native patches without image reencoding",
+      "conclusion": "success",
+      "seconds": 15
+    },
+    {
+      "name": "Master the original audio and verify preserved video",
+      "conclusion": "success",
+      "seconds": 33
+    },
+    {
+      "name": "Preserve mastering audit",
+      "conclusion": "success",
+      "seconds": 2
+    },
+    {
+      "name": "Publish mastered films and receipts",
+      "conclusion": "success",
+      "seconds": 6
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success",
+      "seconds": 0
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success",
+      "seconds": 0
+    }
+  ],
+  "head_trigger_check": {
+    "head_sha": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "matching_workflow_count": 1,
+    "workflows": [
+      {
+        "id": 49594826669,
+        "name": "Five stickman films - bounded repair and audio mastering",
+        "path": ".github/workflows/stickman_audio_master.yml",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "source_url": "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs?head_sha=9e30d3193229b64612464a54e7dfc480cb925099&per_page=100"
+  },
+  "geometry_proof_from_completed_job_log": {
+    "status": "PASS_EXACT_NATIVE_GEOMETRY_EQUIVALENCE",
+    "base_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+    "base_episode_sha256": "3a7adb5b41226aa0abeb53953dcfa23a9f5ff7a773efe64c523a51fd7959db54",
+    "patch_episode_sha256": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+    "native_profile": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 1200
+    },
+    "patch_ranges": [
+      [
+        300,
+        480
+      ],
+      [
+        780,
+        1020
+      ]
+    ],
+    "range_semantics": "start inclusive, end exclusive",
+    "preserved_frame_count": 780,
+    "preserved_ranges": [
+      [
+        0,
+        300
+      ],
+      [
+        480,
+        780
+      ],
+      [
+        1020,
+        1200
+      ]
+    ],
+    "preserved_geometry_and_labels_exactly_equal": true,
+    "preserved_geometry_sequence_sha256": "d01fb9cc2694bcf80c0f868e03f1f740ddffc3b7a0848554a078ef56af2ae1ba",
+    "changed_frame_count": 248,
+    "changed_ranges": [
+      [
+        345,
+        420
+      ],
+      [
+        449,
+        456
+      ],
+      [
+        799,
+        813
+      ],
+      [
+        840,
+        992
+      ]
+    ],
+    "total_identical_geometry_frames": 952,
+    "audio_and_shot_timeline_unchanged": true,
+    "elapsed_seconds": 117.386417427,
+    "scope": "Exact ordered polygon coordinates, per-vertex colors, z depths and labels for every reused frame. Separate encoded/decoded pixel checks are mandatory during overlay assembly.",
+    "aesthetic_approval": false
+  },
+  "audio_summaries_from_completed_job_log": [
+    {
+      "episode": "01",
+      "status": "TECHNICAL_AUDIO_MASTER_CANDIDATE",
+      "native_video_unchanged": true,
+      "integrated_lufs": -16.1,
+      "true_peak_dbtp": -2,
+      "elapsed_seconds": 6.4341
+    },
+    {
+      "episode": "02",
+      "status": "TECHNICAL_AUDIO_MASTER_CANDIDATE",
+      "native_video_unchanged": true,
+      "integrated_lufs": -15.8,
+      "true_peak_dbtp": -2,
+      "elapsed_seconds": 6.8545
+    },
+    {
+      "episode": "03",
+      "status": "TECHNICAL_AUDIO_MASTER_CANDIDATE",
+      "native_video_unchanged": true,
+      "integrated_lufs": -16.8,
+      "true_peak_dbtp": -1.9,
+      "elapsed_seconds": 6.379
+    },
+    {
+      "episode": "04",
+      "status": "TECHNICAL_AUDIO_MASTER_CANDIDATE",
+      "native_video_unchanged": true,
+      "integrated_lufs": -16.3,
+      "true_peak_dbtp": -2.2,
+      "elapsed_seconds": 6.7661
+    },
+    {
+      "episode": "05",
+      "status": "TECHNICAL_AUDIO_MASTER_CANDIDATE",
+      "native_video_unchanged": true,
+      "integrated_lufs": -17,
+      "true_peak_dbtp": -1.1,
+      "elapsed_seconds": 6.7644
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16908015167,
+      "name": "stickman-audio-mastered-49594826669",
+      "size_in_bytes": 172560773,
+      "digest": "sha256:ddfc933d0c8f24f995ff6550346825d2ba32c7fc88322336ebf471d6719eb9b6",
+      "created_at": "2026-12-15T16:55:49Z",
+      "updated_at": "2026-12-15T16:55:49Z",
+      "expires_at": "2027-01-14T16:55:43Z",
+      "expired": false,
+      "metadata_url": "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/artifacts/16908015167",
+      "artifact_page": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669/artifacts/16908015167"
+    },
+    {
+      "id": 16906771541,
+      "name": "stickman-audio-master-check-49594826669-1",
+      "size_in_bytes": 163768,
+      "digest": "sha256:bf08919cae61924d74955ab4537e5f2b41c3a3ab2ca492cf1ce6bc3d4fa46d1e",
+      "created_at": "2026-12-15T16:55:43Z",
+      "updated_at": "2026-12-15T16:55:43Z",
+      "expires_at": "2027-01-14T16:55:42Z",
+      "expired": false,
+      "metadata_url": "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/artifacts/16906771541",
+      "artifact_page": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669/artifacts/16906771541"
+    }
+  ],
+  "source_endpoints": [
+    "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669",
+    "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669/jobs?filter=all&per_page=100",
+    "https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669/artifacts?per_page=100"
+  ],
+  "log_source_url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49594826669/job/152721823990",
+  "evidence_limits": {
+    "logs": "Only structured verifier/master summaries are copied; no checkout/authentication log content is included.",
+    "artifact_digests": "API metadata. Verify downloaded ZIP bytes and per-file receipt checksums independently.",
+    "frames": "The workflow verifies the 780 preserved and 420 replacement EP05 decoded frames and packet payloads, then keeps all native encoded video streams unchanged during audio muxing. See artifact pixel proof and per-film master receipts for full hash lists.",
+    "audio": "Actual final AAC EBU R128 measurements are reported. EP05 true peak -1.1 dBTP is below clipping; do not substitute the earlier prototype result.",
+    "aesthetic": "Technical success does not replace the separate native visual review. No supported subjective audio audition occurred.",
+    "time": "Workflow wall is created_at to completed updated_at. It excludes earlier native rendering, authoring, review, downloads and final delivery."
+  }
+}

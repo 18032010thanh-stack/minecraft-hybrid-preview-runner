@@ -1,5 +1,7 @@
 # EP03 / EP04 native review checklist
 
+> **Historical planning checklist — superseded for current delivery status.** The R01/R02 status notes and checklist rows below are retained as originally recorded; their pending items are not the current delivery summary and have not been relabeled PASS. Actual later observations are in [EP03_EP04_R03_REVIEW.md](EP03_EP04_R03_REVIEW.md); current scope and limits are in [STICKMAN_5_FILMS_DELIVERY_REPORT.md](../STICKMAN_5_FILMS_DELIVERY_REPORT.md). Subjective audio listening and uninterrupted full-speed audiovisual review are unverified, and overall quality at or above the references is not certified; see [REFERENCE_QUALITY_COMPARISON_FINAL.md](REFERENCE_QUALITY_COMPARISON_FINAL.md).
+
 Status: R01 native still review and the two targeted R01 motion windows are complete. Bounded fixes are in source; focused native R02 rechecks and full integrated audio/story QA remain pending. Do not turn a successful workflow or zero reach errors into a visual quality pass.
 
 ## Verified before native rendering

@@ -1,0 +1,75 @@
+{
+  "status": "PASS_EXACT_NATIVE_GEOMETRY_EQUIVALENCE",
+  "base_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+  "base_episode_sha256": "3a7adb5b41226aa0abeb53953dcfa23a9f5ff7a773efe64c523a51fd7959db54",
+  "patch_episode_sha256": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+  "native_profile": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1200
+  },
+  "patch_ranges": [
+    [
+      300,
+      480
+    ],
+    [
+      780,
+      1020
+    ]
+  ],
+  "range_semantics": "start inclusive, end exclusive",
+  "preserved_frame_count": 780,
+  "preserved_ranges": [
+    [
+      0,
+      300
+    ],
+    [
+      480,
+      780
+    ],
+    [
+      1020,
+      1200
+    ]
+  ],
+  "preserved_geometry_and_labels_exactly_equal": true,
+  "preserved_geometry_sequence_sha256": "d01fb9cc2694bcf80c0f868e03f1f740ddffc3b7a0848554a078ef56af2ae1ba",
+  "changed_frame_count": 248,
+  "changed_ranges": [
+    [
+      345,
+      420
+    ],
+    [
+      449,
+      456
+    ],
+    [
+      799,
+      813
+    ],
+    [
+      840,
+      992
+    ]
+  ],
+  "total_identical_geometry_frames": 952,
+  "audio_and_shot_timeline_unchanged": true,
+  "source_sha256": {
+    "stickman/__init__.py": "6d09e6006bf1e82c97fabccac71ba5fb80c2d22c8bb8c4fe0f4764002e814e3a",
+    "stickman/art.py": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+    "stickman/ep01.py": "7e14e925db74502225cc637e459cd70020dfb5b176ec6beab5c851c3b7d7013a",
+    "stickman/ep02.py": "5a19b5695bbc4342f8e16f5067d9091918625225c9774e0a42a11d8793c577b3",
+    "stickman/ep03.py": "b34a48bb894b2d79d811ccf38135c18b2f6031ffda2edfc4c3fbd2e37b41c769",
+    "stickman/ep04.py": "0db71f52d5ea2a4220c965e356ba3b5bbc6486a0e74834c07785be59f1068490",
+    "stickman/ep05.py": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+    "stickman/rig.py": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+    "stickman/world.py": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059"
+  },
+  "elapsed_seconds": 117.386417427,
+  "scope": "Exact ordered polygon coordinates, per-vertex colors, z depths and labels for every reused frame. Separate encoded/decoded pixel checks are mandatory during overlay assembly.",
+  "aesthetic_approval": false
+}

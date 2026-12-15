@@ -1,0 +1,40 @@
+{
+  "measurement": "numeric loudness only; audio unavailable to active model",
+  "references": [
+    {
+      "reference": "YTSave.to_Shorts_Media_vS8BYQWDlJM_Hard-Work-Beats-Money_003_1080p(1).mp4",
+      "integrated_lufs": -12.0,
+      "loudness_range_lu": 6.3,
+      "true_peak_dbtp": -0.3,
+      "subjective_listening": false
+    },
+    {
+      "reference": "YTSave.to_Shorts_Media_8Wo-dgwme3w_Ego-vs-Discipline-Who-Wins_003_1080p(1).mp4",
+      "integrated_lufs": -11.3,
+      "loudness_range_lu": 3.5,
+      "true_peak_dbtp": -1.1,
+      "subjective_listening": false
+    },
+    {
+      "reference": "YTSave.to_Shorts_Media_qN9EN3MzjOc_Growth-Hurts-Staying-Hurts-More_003_1080p (1)(1).mp4",
+      "integrated_lufs": -10.8,
+      "loudness_range_lu": 6.4,
+      "true_peak_dbtp": 0.2,
+      "subjective_listening": false
+    },
+    {
+      "reference": "YTSave.to_Shorts_Media_QX24GFkGwYs_The-One-Who-Stayed_003_1080p.mp4",
+      "integrated_lufs": -11.6,
+      "loudness_range_lu": 6.0,
+      "true_peak_dbtp": -1.4,
+      "subjective_listening": false
+    },
+    {
+      "reference": "YTSave.to_Shorts_Media_PLfveHG66m8_I-Need-To-Win_003_1080p.mp4",
+      "integrated_lufs": -10.3,
+      "loudness_range_lu": 11.7,
+      "true_peak_dbtp": -1.2,
+      "subjective_listening": false
+    }
+  ]
+}

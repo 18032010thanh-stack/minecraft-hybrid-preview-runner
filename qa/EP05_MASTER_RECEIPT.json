@@ -1,0 +1,365 @@
+{
+  "episode": "05",
+  "title": "KEEP THE BEAT",
+  "filename": "EP05_KEEP_THE_BEAT_1080P30.mp4",
+  "sha256": "8304a7a36dd497665c1e6c2b77bf36a5ea4272b59847646c823d1305a2070b69",
+  "bytes": 17762191,
+  "status": "TECHNICAL_AUDIO_MASTER_CANDIDATE",
+  "context": {
+    "base_render_source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+    "base_render_run_id": "49584188237",
+    "patch_render_source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+    "patch_render_run_id": "49591721553",
+    "base_source_artifact_name": "stickman-full-native-candidates-49584188237",
+    "native_input_stage": "MIXED_NATIVE_BOUNDED_REPAIR",
+    "native_input_index_sha256": "4c65e8e9256e9163e623e8b517bc791331d10e6beed40ae1d2dd021cc0886842",
+    "overlay_provenance": {
+      "base_source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "base_run_id": "49584188237",
+      "patch_source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+      "patch_run_id": "49591721553",
+      "base_index_sha256": "00fe803445fe5134cf32a0914705b1547120d883f4e2d2ce5a21a7a50db05c51",
+      "base_mp4_sha256": "85ad5e33d86f6694b0084b72e7402c91c1b991ee8c9f008bfd9d2937a6472501",
+      "output_mp4_sha256": "2c19352e09bee51b4e23fe8666b48883d2ff4f492d5b4daacc1597eeb61e1af6",
+      "geometry_equivalence_path": "EP05_R04_GEOMETRY_EQUIVALENCE.json",
+      "geometry_equivalence_sha256": "6f7d202e3f21f9c786d17e59a20d1715b91e6e4bdf4b61b82e3eb3199216df80",
+      "pixel_proof_path": "EP05_OVERLAY_PIXEL_PROOF.json",
+      "pixel_proof_sha256": "f3e12f1ac9790fff05d9fe26f2b119d40ca9386cf70c3240003b9fc045114cd3",
+      "preserved_frames_exact": 780,
+      "patch_frames_exact": 420,
+      "encoded_packet_payloads_unchanged": true,
+      "image_reencoding": false,
+      "completed_utc": "2026-12-15T16:55:08.153457Z",
+      "elapsed_seconds": 14.7114
+    },
+    "post_source_commit": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "post_run_id": "49594826669",
+    "post_tool_sha256": "e29a094d58453fcde2071549d0d5e864181c0ee820e41b59a13c10c95f6bbdc2",
+    "request_sha256": "310fd3bc1c7aee3ce8e6584a8ff05cd21c4139cb4b0ce4dac75ce04c125193df",
+    "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "alignment_source_commit": "44171d89e4ea7be79cdd414462085b5333fbde00",
+    "alignment_run_id": "49599630459",
+    "alignment_tool_sha256": "0a4acf95b52808af1c3c8654fa97bbf5f8a67a3f3a031952250f4142d1f867cc",
+    "alignment_request_sha256": "aeae6c523ee1b7c2ab5cdaf833cecb4eeeef2f4dabf47a5e8b1ec2f7fba2bf72",
+    "alignment_affects_episodes": [
+      "05"
+    ],
+    "parent_post_source_commit": "9e30d3193229b64612464a54e7dfc480cb925099",
+    "parent_post_run_id": "49594826669",
+    "parent_master_artifact_id": 16908015167,
+    "parent_master_index_sha256": "002d2a13e81bb92c7cb7819941cba258163979f8477a7d1d41e8bd0b60487c50"
+  },
+  "native_input_mp4_sha256": "2c19352e09bee51b4e23fe8666b48883d2ff4f492d5b4daacc1597eeb61e1af6",
+  "base_r03_mp4_sha256": "85ad5e33d86f6694b0084b72e7402c91c1b991ee8c9f008bfd9d2937a6472501",
+  "original_wav_sha256": "9dfad4c459353d8b75debec492b1631ead6b0c06c2e7df80548da623a0bad5bb",
+  "original_audio_receipt_sha256": "48ac1386d28f1c5c6a4f21b124f39558c24e2c263407447b0c5e8bb7a5445c86",
+  "native_input_assembly_receipt_sha256": "aab5fe65c21f754dd2169485db88020f02cfb60e54eba22db53ff18bbca4872a",
+  "native_input_source_sha256": {
+    "checkpoints/R03/ep05.py": "3a7adb5b41226aa0abeb53953dcfa23a9f5ff7a773efe64c523a51fd7959db54",
+    "delivery_tools/verify_ep05_equivalence.py": "1d2902ca4df561a37f03f9175d06d35447015fb61f343e220dfd2cbe7ffccc22",
+    "stickman/__init__.py": "6d09e6006bf1e82c97fabccac71ba5fb80c2d22c8bb8c4fe0f4764002e814e3a",
+    "stickman/art.py": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+    "stickman/ep01.py": "7e14e925db74502225cc637e459cd70020dfb5b176ec6beab5c851c3b7d7013a",
+    "stickman/ep02.py": "5a19b5695bbc4342f8e16f5067d9091918625225c9774e0a42a11d8793c577b3",
+    "stickman/ep03.py": "b34a48bb894b2d79d811ccf38135c18b2f6031ffda2edfc4c3fbd2e37b41c769",
+    "stickman/ep04.py": "0db71f52d5ea2a4220c965e356ba3b5bbc6486a0e74834c07785be59f1068490",
+    "stickman/ep05.py": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+    "stickman/rig.py": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+    "stickman/world.py": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059",
+    "tools/assemble.py": "2a16e10377feb19f847f5a9e7ba876f42d70458631442a6628958ea024fba9b5",
+    "tools/audio.py": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+    "tools/blend_runtime.py": "6d5ca4e9bf63aa2703e0e082c286bba51beafb99a5e322031bc98fa5f4295b2b",
+    "tools/blender_render.py": "fe54c52821a803134047628102d69eceab2029996950aadf6d188f4e47850594",
+    "tools/preflight.py": "35a0295323232d8321f3a9822a84d71c5610ee6451600e8f5f14e6f7916145a0",
+    "tools/render.py": "e9f5ebb97a5eac5adb0dc5d09c656ca12c0c193cebc8a8a6a11330abb5756cbc"
+  },
+  "base_source_sha256": {
+    "stickman/__init__.py": "6d09e6006bf1e82c97fabccac71ba5fb80c2d22c8bb8c4fe0f4764002e814e3a",
+    "stickman/art.py": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+    "stickman/ep01.py": "7e14e925db74502225cc637e459cd70020dfb5b176ec6beab5c851c3b7d7013a",
+    "stickman/ep02.py": "5a19b5695bbc4342f8e16f5067d9091918625225c9774e0a42a11d8793c577b3",
+    "stickman/ep03.py": "b34a48bb894b2d79d811ccf38135c18b2f6031ffda2edfc4c3fbd2e37b41c769",
+    "stickman/ep04.py": "0db71f52d5ea2a4220c965e356ba3b5bbc6486a0e74834c07785be59f1068490",
+    "stickman/ep05.py": "3a7adb5b41226aa0abeb53953dcfa23a9f5ff7a773efe64c523a51fd7959db54",
+    "stickman/rig.py": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+    "stickman/world.py": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059",
+    "tools/assemble.py": "2a16e10377feb19f847f5a9e7ba876f42d70458631442a6628958ea024fba9b5",
+    "tools/audio.py": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+    "tools/blend_runtime.py": "6d5ca4e9bf63aa2703e0e082c286bba51beafb99a5e322031bc98fa5f4295b2b",
+    "tools/blender_render.py": "fe54c52821a803134047628102d69eceab2029996950aadf6d188f4e47850594",
+    "tools/preflight.py": "35a0295323232d8321f3a9822a84d71c5610ee6451600e8f5f14e6f7916145a0",
+    "tools/render.py": "e9f5ebb97a5eac5adb0dc5d09c656ca12c0c193cebc8a8a6a11330abb5756cbc"
+  },
+  "provenance_range": [
+    {
+      "start": 0,
+      "end": 300,
+      "origin": "base",
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "run_id": "49584188237"
+    },
+    {
+      "start": 300,
+      "end": 480,
+      "origin": "patch",
+      "source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+      "run_id": "49591721553"
+    },
+    {
+      "start": 480,
+      "end": 780,
+      "origin": "base",
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "run_id": "49584188237"
+    },
+    {
+      "start": 780,
+      "end": 1020,
+      "origin": "patch",
+      "source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+      "run_id": "49591721553"
+    },
+    {
+      "start": 1020,
+      "end": 1200,
+      "origin": "base",
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "run_id": "49584188237"
+    }
+  ],
+  "preserved_original_wav": "source_provenance/EP05_ORIGINAL_SCORE.wav",
+  "mastered_wav": "EP05_MASTERED_SCORE.wav",
+  "mastered_wav_sha256": "b622b31eb10f7bac3e567feadf2c6a5d20eb3b4dc25bb28cd9c3390ad77222de",
+  "native_encoded_video_sha256_before": "f6e032ee20040492af7808201ff508b7c8eac5c548ed9d16668f063e2b700541",
+  "native_encoded_video_sha256_after": "f6e032ee20040492af7808201ff508b7c8eac5c548ed9d16668f063e2b700541",
+  "native_video_stream_unchanged": true,
+  "video_identity_scope": "All native video is unchanged from the parent mastered film; only 17 EP05 clap effects move by +0.12 seconds before remastering.",
+  "video_hash_method": "ffmpeg -map 0:v:0 -c:v copy -f hash -hash sha256",
+  "native_input_profile": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1200,
+    "video_duration_seconds": 40.0,
+    "audio_duration_seconds": 40.0,
+    "video_start_seconds": 0.0,
+    "audio_start_seconds": 0.0,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "color_space": "bt709",
+    "color_range": "tv",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "decoded_video_frame_count_verified": false
+  },
+  "validation": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1200,
+    "video_duration_seconds": 40.0,
+    "audio_duration_seconds": 40.0,
+    "video_start_seconds": 0.0,
+    "audio_start_seconds": 0.0,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "color_space": "bt709",
+    "color_range": "tv",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "decoded_video_frame_count_verified": true
+  },
+  "preset": {
+    "gain_db": 5.0,
+    "limiter_dbfs": -2.0,
+    "oversampling_rate": 192000,
+    "attack_ms": 5,
+    "release_ms": 50,
+    "automatic_makeup_level": false,
+    "latency_compensation": true,
+    "output_sample_rate": 48000,
+    "lossless_master_pcm_bits": 24,
+    "aac_bitrate": "256k",
+    "timeline_edits": false
+  },
+  "filter": "aresample=192000,volume=5dB,alimiter=limit=0.794328234724:attack=5:release=50:level=false:latency=true,aresample=48000",
+  "original_wav_loudness": {
+    "integrated_lufs": -21.6,
+    "loudness_range_lu": 7.2,
+    "true_peak_dbtp": -1.8,
+    "method": "FFmpeg ebur128=peak=true, measured from this file's decoded audio"
+  },
+  "final_aac_loudness": {
+    "integrated_lufs": -16.9,
+    "loudness_range_lu": 7.0,
+    "true_peak_dbtp": -1.8,
+    "method": "FFmpeg ebur128=peak=true, measured from this file's decoded audio"
+  },
+  "final_aac_decoded_samples_per_channel": 1920000,
+  "aac_codec_padding_samples_beyond_container_duration": 0,
+  "final_aac_sample_peak_dbfs": -1.8369295735923115,
+  "mastered_wav_sample_peak_dbfs": -1.8215175095023526,
+  "timing_validation": {
+    "original_samples_per_channel": 1920000,
+    "mastered_samples_per_channel": 1920000,
+    "event_window_checks": [
+      {
+        "event_time_seconds": 1.2,
+        "event_type": "tom",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 12.675,
+        "event_type": "rim",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 23.15,
+        "event_type": "palm",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 29.35,
+        "event_type": "rim",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 33.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 38.1,
+        "event_type": "applause",
+        "lag_samples": 0
+      }
+    ],
+    "permitted_measurement_tolerance_samples": 2,
+    "authored_silence_windows": [
+      {
+        "start_seconds": 18.55,
+        "end_seconds": 21.8,
+        "original_rms_dbfs": -52.11533788566044,
+        "mastered_rms_dbfs": -47.11683002925665
+      }
+    ],
+    "timeline_edits": false,
+    "source_for_timing": "EP05_ALIGNED_SCORE.wav",
+    "all_17_aligned_clap_windows": [
+      {
+        "event_time_seconds": 27.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 27.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 28.27,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 28.87,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 29.47,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 30.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 30.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 31.27,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 31.87,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 32.47,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 33.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 33.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 34.27,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 34.87,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 35.47,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 36.07,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 36.67,
+        "event_type": "clap",
+        "lag_samples": 0
+      }
+    ]
+  },
+  "timings": {
+    "parent_and_contact_verification_seconds": 0.1333,
+    "original_reproduction_and_aligned_generation_seconds": 0.7684,
+    "master_and_timing_seconds": 1.4027,
+    "mux_and_final_stream_frame_audio_verification_seconds": 5.4595
+  },
+  "completed_utc": "2026-12-15T17:15:05.421315Z",
+  "aesthetic_approval": "Not implied by technical validation; retain separate image, motion and story/audio review.",
+  "pre_alignment_mp4_sha256": "987fd844e546eb1438a220dc732903dc1c4e0d080fe65afd4b0e0ecaa07aea93",
+  "aligned_wav": "EP05_ALIGNED_SCORE.wav",
+  "aligned_wav_sha256": "44d3e733919d2357b2cce88a37cfa8ff5049ec304b77589eac05313110e2ac56",
+  "aligned_audio_receipt_sha256": "d46cbf5c701ee295a9135a195393c417a267ea1f1869bd18e2f2bde2ad41c7b7",
+  "aligned_wav_loudness": {
+    "integrated_lufs": -21.6,
+    "loudness_range_lu": 7.2,
+    "true_peak_dbtp": -3.5,
+    "method": "FFmpeg ebur128=peak=true, measured from this file's decoded audio"
+  },
+  "audio_alignment": {
+    "status": "PASS_EP05_CLAP_AUDIO_ALIGNMENT",
+    "shift_seconds": 0.12,
+    "clap_count": 17,
+    "proof_path": "EP05_CLAP_ALIGNMENT_PROOF.json",
+    "proof_sha256": "8e8d2ab52a0ac0f5a0b2d29e6d8ee409dad91447743e71b05391d775975fca51",
+    "original_generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+    "alignment_helper_sha256": "0a4acf95b52808af1c3c8654fa97bbf5f8a67a3f3a031952250f4142d1f867cc"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "Public recovery metadata index; no signed URLs or credentials",
+  "repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "native_inventory": {
+    "path": "R03_R04_ARTIFACT_INVENTORY.json",
+    "sha256": "843a44f302f088f3b763e6c3917c33b3b71f4e83f754936fbc78f1e05a056407"
+  },
+  "post_inventory": {
+    "path": "POST_EXECUTION_AUDIT.json",
+    "sha256": "5505302a797de96aac03ea1dbc22843e2d162ee98de86551c37e0839045d71fd"
+  },
+  "native_run_ids": [
+    49584188237,
+    49591721553
+  ],
+  "post_run_id": 49594826669,
+  "requested_native_png_and_compact_retention_days": 14,
+  "requested_source_editable_final_retention_days": 30,
+  "expiry_note": "Use each artifact record expires_at field in the linked JSON; requested retention alone is not an expiry timestamp.",
+  "alignment_inventory": {
+    "path": "CLAP_ALIGNMENT_EXECUTION_AUDIT.json",
+    "sha256": "95dd27bbd5132c2e2b7f8e91a53e3d194ec62983e64fa884284cc5c3ad0c8c4b"
+  },
+  "alignment_run_id": 49599630459,
+  "alignment_patch_artifact_id": 16908792477,
+  "alignment_audit_artifact_id": 16908812256,
+  "offline_pinned_parent_recovery": "Source bundle preserves the pre-alignment EP05 MP4/mastered-WAV/receipt triple and PRE_ALIGNMENT_MASTER_INDEX; combine with unchanged EP01\u201304 final files. See EDITING_AND_RECOVERY.md."
+}

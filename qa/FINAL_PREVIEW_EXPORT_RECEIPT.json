@@ -1,0 +1,832 @@
+{
+  "stage": "FINAL_MP4_PREVIEW_EXPORT",
+  "created_utc": "2026-12-15T17:03:05.722173+00:00",
+  "master_index_path": "/workspace/scratch/7f5a5852b867/analysis/master_final/MASTER_INDEX.json",
+  "master_index_sha256": "002d2a13e81bb92c7cb7819941cba258163979f8477a7d1d41e8bd0b60487c50",
+  "export_tool_sha256": "86d43f2bacc009a0a12d0fe91c2f2c7c53a6218b3ca324a1b165161269ac3905",
+  "pillow_version": "13.0.0",
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "fonts": [
+    {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+    },
+    {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+    }
+  ],
+  "settings": {
+    "jpeg": {
+      "quality": 94,
+      "subsampling": 0,
+      "optimize": true,
+      "progressive": true
+    },
+    "sheet_size": [
+      4320,
+      2418
+    ],
+    "sheet_frame_size": [
+      1080,
+      1920
+    ],
+    "sheet_frame_resizing": false,
+    "poster_size": [
+      2400,
+      3100
+    ],
+    "poster_portrait_size": [
+      792,
+      1408
+    ],
+    "poster_resampling": "Pillow LANCZOS",
+    "poster_aspect_ratio": "9:16 exactly",
+    "frame_crop": false,
+    "new_animation_rendered": false,
+    "source": "Decoded pixels from final indexed MP4s; JPEG exports are lossy at quality 94."
+  },
+  "episodes": [
+    {
+      "episode": "01",
+      "title": "CARRY EACH OTHER",
+      "input_video_path": "/workspace/scratch/7f5a5852b867/analysis/master_final/EP01_CARRY_EACH_OTHER_1080P30.mp4",
+      "input_video_sha256": "bf0f3df51a953adce4edf439a373b64aca7f8b901bfba358e82247e74dbcf8ee",
+      "input_profile": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration_seconds": 40.0,
+        "codec": "h264",
+        "audio_streams": 1,
+        "probe_command": [
+          "ffprobe",
+          "-v",
+          "error",
+          "-show_streams",
+          "-show_format",
+          "-of",
+          "json",
+          "/workspace/scratch/7f5a5852b867/analysis/master_final/EP01_CARRY_EACH_OTHER_1080P30.mp4"
+        ]
+      },
+      "frames": [
+        {
+          "requested_seconds": 4,
+          "decoded_pts_seconds": 4.0,
+          "decoded_pts": 120000,
+          "production_frame_zero_based": 120,
+          "decoded_png_sha256": "8eb254fde26dd1dd77923f2c36d416fa2166bdca2e516df5d8778c007b495852",
+          "decoded_rgb_sha256": "194e2aa329d07a40811eaecff3e954ef8ec2a1da42c7619d9fec1c233ba5ef8c",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 11.5,
+          "decoded_pts_seconds": 11.5,
+          "decoded_pts": 345000,
+          "production_frame_zero_based": 345,
+          "decoded_png_sha256": "5a7fcbe3d4de42b08ee199cf455f61ef02558bc5c4b9e6f73e97f66832ecb61e",
+          "decoded_rgb_sha256": "aea2db2fff6fc78e1c5b90c3ebe073d84801e78456b72ffbc5f70230c474ba9f",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 27,
+          "decoded_pts_seconds": 27.0,
+          "decoded_pts": 810000,
+          "production_frame_zero_based": 810,
+          "decoded_png_sha256": "f939b97781f325aaf413730e732985dc748f4344bd2a83ab1346b7c9641f8a76",
+          "decoded_rgb_sha256": "8e5bfeea17cbf6e4753918ba5e2d28a3a4c9c2f04fc210c19bd0fc64c444ef08",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 36.5,
+          "decoded_pts_seconds": 36.5,
+          "decoded_pts": 1095000,
+          "production_frame_zero_based": 1095,
+          "decoded_png_sha256": "61d5b67f413f94e8ca1c1f8e028a80865a14958bf726d5144d17e486b5cc18b0",
+          "decoded_rgb_sha256": "d17b531e3db581afcaf792d25e9aa3b6c68de2927696bac974eaee0ddda32e26",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        }
+      ],
+      "story_beats": [
+        [
+          "A hurried crossing",
+          "The traveler passes a quiet repairer."
+        ],
+        [
+          "The bridge gives way",
+          "A fall turns haste into a need for help."
+        ],
+        [
+          "A shared lift",
+          "Both take hold of the replacement board."
+        ],
+        [
+          "Across, together",
+          "The repaired bridge carries them both."
+        ]
+      ],
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "info",
+        "-xerror",
+        "-y",
+        "-i",
+        "/workspace/scratch/7f5a5852b867/analysis/master_final/EP01_CARRY_EACH_OTHER_1080P30.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-sn",
+        "-dn",
+        "-vf",
+        "select=eq(n\\,120)+eq(n\\,345)+eq(n\\,810)+eq(n\\,1095),format=rgb24,showinfo",
+        "-fps_mode",
+        "passthrough",
+        "-frames:v",
+        "4",
+        "-c:v",
+        "png",
+        "-pix_fmt",
+        "rgb24",
+        "-compression_level",
+        "3",
+        "/tmp/stickman-final-preview-93f4dbws/EP01_%02d.png"
+      ],
+      "temporary_png_files_retained": false,
+      "preview": {
+        "filename": "EP01_CARRY_EACH_OTHER_PREVIEW.jpg",
+        "sha256": "b427d086be8f8a3c4a244ad27e657bb5349148a7a16d69b7d5a982a55014a1d8",
+        "bytes": 949100,
+        "width": 4320,
+        "height": 2418
+      }
+    },
+    {
+      "episode": "02",
+      "title": "FIND THE RHYTHM",
+      "input_video_path": "/workspace/scratch/7f5a5852b867/analysis/master_final/EP02_FIND_THE_RHYTHM_1080P30.mp4",
+      "input_video_sha256": "a02fbd0e3298d31ce52581c25e1849f9a5b1b775a70cfc4210f8a8a51794a309",
+      "input_profile": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration_seconds": 40.0,
+        "codec": "h264",
+        "audio_streams": 1,
+        "probe_command": [
+          "ffprobe",
+          "-v",
+          "error",
+          "-show_streams",
+          "-show_format",
+          "-of",
+          "json",
+          "/workspace/scratch/7f5a5852b867/analysis/master_final/EP02_FIND_THE_RHYTHM_1080P30.mp4"
+        ]
+      },
+      "frames": [
+        {
+          "requested_seconds": 6,
+          "decoded_pts_seconds": 6.0,
+          "decoded_pts": 180000,
+          "production_frame_zero_based": 180,
+          "decoded_png_sha256": "b51263c28611446a80b12f9fa5cece7fada9243a8a4d4e4498d5c2a0dea90241",
+          "decoded_rgb_sha256": "7dd6b0547751e45d0f5fc11fee8f06a8797a8526b224827910542637ea6e41ea",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 15,
+          "decoded_pts_seconds": 15.0,
+          "decoded_pts": 450000,
+          "production_frame_zero_based": 450,
+          "decoded_png_sha256": "38f5c357df07b93851096d16baca564abc9062a72bb23224f2dec415e9b633dd",
+          "decoded_rgb_sha256": "9fd457f7b5c6bab89f8cb8afe94658b57a48bdf8198a61b38b7572e43cd648de",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 28,
+          "decoded_pts_seconds": 28.0,
+          "decoded_pts": 840000,
+          "production_frame_zero_based": 840,
+          "decoded_png_sha256": "4a949627a629b2fafe2be67e68b890e685c19a607577edeb5ce2894560dc7c27",
+          "decoded_rgb_sha256": "2c1c20b834215d03a01f852231a994cd3451f261f2da662d3b5a212be0255572",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 37.5,
+          "decoded_pts_seconds": 37.5,
+          "decoded_pts": 1125000,
+          "production_frame_zero_based": 1125,
+          "decoded_png_sha256": "d048fd313109de9070b3501c086485f9a6257070393f32a8dc5d37dd02d439d5",
+          "decoded_rgb_sha256": "9e3f4b00bee039e4bd301b5578bc389015d6bd4da506a8bc1a0e75d150f27d18",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        }
+      ],
+      "story_beats": [
+        [
+          "Different strokes",
+          "Two rowers work without a shared rhythm."
+        ],
+        [
+          "A beat to follow",
+          "A quiet tap creates a common starting point."
+        ],
+        [
+          "Through the lock",
+          "Matched strokes turn effort into progress."
+        ],
+        [
+          "A shared finish",
+          "A small salute marks what changed."
+        ]
+      ],
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "info",
+        "-xerror",
+        "-y",
+        "-i",
+        "/workspace/scratch/7f5a5852b867/analysis/master_final/EP02_FIND_THE_RHYTHM_1080P30.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-sn",
+        "-dn",
+        "-vf",
+        "select=eq(n\\,180)+eq(n\\,450)+eq(n\\,840)+eq(n\\,1125),format=rgb24,showinfo",
+        "-fps_mode",
+        "passthrough",
+        "-frames:v",
+        "4",
+        "-c:v",
+        "png",
+        "-pix_fmt",
+        "rgb24",
+        "-compression_level",
+        "3",
+        "/tmp/stickman-final-preview-93f4dbws/EP02_%02d.png"
+      ],
+      "temporary_png_files_retained": false,
+      "preview": {
+        "filename": "EP02_FIND_THE_RHYTHM_PREVIEW.jpg",
+        "sha256": "8a837c5e11394d739e0062536593ab0abd8cfeba38e157b230edc7eac9cda66a",
+        "bytes": 1075417,
+        "width": 4320,
+        "height": 2418
+      }
+    },
+    {
+      "episode": "03",
+      "title": "NOT WASTED",
+      "input_video_path": "/workspace/scratch/7f5a5852b867/analysis/master_final/EP03_NOT_WASTED_1080P30.mp4",
+      "input_video_sha256": "268c7eb5519d6a046f0cc9206b1fdae6a493d1d6b244f164d0279b13e0e15e42",
+      "input_profile": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration_seconds": 40.0,
+        "codec": "h264",
+        "audio_streams": 1,
+        "probe_command": [
+          "ffprobe",
+          "-v",
+          "error",
+          "-show_streams",
+          "-show_format",
+          "-of",
+          "json",
+          "/workspace/scratch/7f5a5852b867/analysis/master_final/EP03_NOT_WASTED_1080P30.mp4"
+        ]
+      },
+      "frames": [
+        {
+          "requested_seconds": 6,
+          "decoded_pts_seconds": 6.0,
+          "decoded_pts": 180000,
+          "production_frame_zero_based": 180,
+          "decoded_png_sha256": "2984fe2e8f1f597b8b9759aa7789ddf0caaba3098d4488c59b7fe4e5cc9c26d4",
+          "decoded_rgb_sha256": "5d8cabbd93c8e9ac1a8976254bae821eda84c479ca53464216a97c37d9e322e1",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 9,
+          "decoded_pts_seconds": 9.0,
+          "decoded_pts": 270000,
+          "production_frame_zero_based": 270,
+          "decoded_png_sha256": "457cbe592562b88b7d44df6f1f8df983c48848b6a02f5eeddf4d371f9060c1b0",
+          "decoded_rgb_sha256": "d070a04e82b077de5c6ce80f2d6b1d047893b602e8f411d258204505e3197d09",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 22,
+          "decoded_pts_seconds": 22.0,
+          "decoded_pts": 660000,
+          "production_frame_zero_based": 660,
+          "decoded_png_sha256": "520d20850ed0fd9368d43a5d003a88bc6d0de2d580171a4886a2a31d7e222a34",
+          "decoded_rgb_sha256": "711cf5029c8cafde4407c59494300a03e93eca2447a272159828cb92d19e47a4",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 33.5,
+          "decoded_pts_seconds": 33.5,
+          "decoded_pts": 1005000,
+          "production_frame_zero_based": 1005,
+          "decoded_png_sha256": "53e6b804345e4c708b0ae328ed818a1f1cc6e1629ad30fb3042bb57a6226a373",
+          "decoded_rgb_sha256": "8a75f7635acfb7429bb5fb32e700eb9678bbd8f270fc2c0333a4d0d288d1555e",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        }
+      ],
+      "story_beats": [
+        [
+          "Reaching too high",
+          "The growing vessel demands a steadier touch."
+        ],
+        [
+          "The form collapses",
+          "The failed shape falls back onto the wheel."
+        ],
+        [
+          "Made from what remains",
+          "Patient hands give the clay another form."
+        ],
+        [
+          "Room for something new",
+          "A flower finds its place in the finished bowl."
+        ]
+      ],
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "info",
+        "-xerror",
+        "-y",
+        "-i",
+        "/workspace/scratch/7f5a5852b867/analysis/master_final/EP03_NOT_WASTED_1080P30.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-sn",
+        "-dn",
+        "-vf",
+        "select=eq(n\\,180)+eq(n\\,270)+eq(n\\,660)+eq(n\\,1005),format=rgb24,showinfo",
+        "-fps_mode",
+        "passthrough",
+        "-frames:v",
+        "4",
+        "-c:v",
+        "png",
+        "-pix_fmt",
+        "rgb24",
+        "-compression_level",
+        "3",
+        "/tmp/stickman-final-preview-93f4dbws/EP03_%02d.png"
+      ],
+      "temporary_png_files_retained": false,
+      "preview": {
+        "filename": "EP03_NOT_WASTED_PREVIEW.jpg",
+        "sha256": "8629f7537ad3f611218a908c8db8b1a2f2c540e1fd6786b7b629e8f791b47261",
+        "bytes": 1196146,
+        "width": 4320,
+        "height": 2418
+      }
+    },
+    {
+      "episode": "04",
+      "title": "THE WAY BACK",
+      "input_video_path": "/workspace/scratch/7f5a5852b867/analysis/master_final/EP04_THE_WAY_BACK_1080P30.mp4",
+      "input_video_sha256": "780acb832a2fd0d2480d5587da28fb0e9a4daa24d65fc61de418d7a581646c8b",
+      "input_profile": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration_seconds": 40.0,
+        "codec": "h264",
+        "audio_streams": 1,
+        "probe_command": [
+          "ffprobe",
+          "-v",
+          "error",
+          "-show_streams",
+          "-show_format",
+          "-of",
+          "json",
+          "/workspace/scratch/7f5a5852b867/analysis/master_final/EP04_THE_WAY_BACK_1080P30.mp4"
+        ]
+      },
+      "frames": [
+        {
+          "requested_seconds": 5.5,
+          "decoded_pts_seconds": 5.5,
+          "decoded_pts": 165000,
+          "production_frame_zero_based": 165,
+          "decoded_png_sha256": "3638a4d23c7c0b37d3915397aa9adf30aa645619c445ff53e607358432e463d7",
+          "decoded_rgb_sha256": "e6589bf377862ed9ff450cabb810a20feaa7b912f10a6ae0d49951518347b9e3",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 13,
+          "decoded_pts_seconds": 13.0,
+          "decoded_pts": 390000,
+          "production_frame_zero_based": 390,
+          "decoded_png_sha256": "e278e233584e8322483dc5222ecb631c6038f57e6522eaa5187309d827087972",
+          "decoded_rgb_sha256": "cc994eebb2452b61de3948ce1bacd49bc448aa0bf8eef31acb3a982636d5bb39",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 26.6,
+          "decoded_pts_seconds": 26.6,
+          "decoded_pts": 798000,
+          "production_frame_zero_based": 798,
+          "decoded_png_sha256": "bba3d45efd9a9bf456eb9499421184c8ab50cd488dda8d1833f14414be2b1f31",
+          "decoded_rgb_sha256": "f24463b9f71353d548b40bf15ba2d2aee8d6edee96d3f8e90964831e07a53b17",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 34,
+          "decoded_pts_seconds": 34.0,
+          "decoded_pts": 1020000,
+          "production_frame_zero_based": 1020,
+          "decoded_png_sha256": "fdd6ed5ea4f79b5e20381110a92de28b67128d133915b81d366c8be965010b5b",
+          "decoded_rgb_sha256": "e83593bd735b80b68ec18167ca2202041722dc7f486fce04fd1cf6fca670b97a",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        }
+      ],
+      "story_beats": [
+        [
+          "A reason to turn back",
+          "A spilled bag interrupts the rush."
+        ],
+        [
+          "Picking up the pieces",
+          "The courier recovers the scattered belongings."
+        ],
+        [
+          "A second chance to arrive",
+          "The offered scooter keeps the delivery moving."
+        ],
+        [
+          "Kindness reaches home",
+          "The plant reaches the window garden."
+        ]
+      ],
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "info",
+        "-xerror",
+        "-y",
+        "-i",
+        "/workspace/scratch/7f5a5852b867/analysis/master_final/EP04_THE_WAY_BACK_1080P30.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-sn",
+        "-dn",
+        "-vf",
+        "select=eq(n\\,165)+eq(n\\,390)+eq(n\\,798)+eq(n\\,1020),format=rgb24,showinfo",
+        "-fps_mode",
+        "passthrough",
+        "-frames:v",
+        "4",
+        "-c:v",
+        "png",
+        "-pix_fmt",
+        "rgb24",
+        "-compression_level",
+        "3",
+        "/tmp/stickman-final-preview-93f4dbws/EP04_%02d.png"
+      ],
+      "temporary_png_files_retained": false,
+      "preview": {
+        "filename": "EP04_THE_WAY_BACK_PREVIEW.jpg",
+        "sha256": "11437eee367358776eaafd8652624066f780325bee7ad16c473700d587e644b9",
+        "bytes": 1247197,
+        "width": 4320,
+        "height": 2418
+      }
+    },
+    {
+      "episode": "05",
+      "title": "KEEP THE BEAT",
+      "input_video_path": "/workspace/scratch/7f5a5852b867/analysis/master_final/EP05_KEEP_THE_BEAT_1080P30.mp4",
+      "input_video_sha256": "987fd844e546eb1438a220dc732903dc1c4e0d080fe65afd4b0e0ecaa07aea93",
+      "input_profile": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration_seconds": 40.0,
+        "codec": "h264",
+        "audio_streams": 1,
+        "probe_command": [
+          "ffprobe",
+          "-v",
+          "error",
+          "-show_streams",
+          "-show_format",
+          "-of",
+          "json",
+          "/workspace/scratch/7f5a5852b867/analysis/master_final/EP05_KEEP_THE_BEAT_1080P30.mp4"
+        ]
+      },
+      "frames": [
+        {
+          "requested_seconds": 5,
+          "decoded_pts_seconds": 5.0,
+          "decoded_pts": 150000,
+          "production_frame_zero_based": 150,
+          "decoded_png_sha256": "683c7283cde9f15b1a83764e3ae4670a4aceaaa4b0d3f3769f166b7299aed27f",
+          "decoded_rgb_sha256": "f19af373eb7f245bd9af7e237a0c052595fe8f661a469f3fe778e9b295b209a7",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 18.6,
+          "decoded_pts_seconds": 18.6,
+          "decoded_pts": 558000,
+          "production_frame_zero_based": 558,
+          "decoded_png_sha256": "9a24a4a16040f4d11316c5fed35a9ae92998b5041e6de53a9862276fa350abfd",
+          "decoded_rgb_sha256": "14370509cd62b38c14e922d4d0eaab140431482d612c0444bb83f47ee654f1d6",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 23,
+          "decoded_pts_seconds": 23.0,
+          "decoded_pts": 690000,
+          "production_frame_zero_based": 690,
+          "decoded_png_sha256": "2d303a87ffaef7962b881c082b01b478aa36d54a3c22b04f1f2b8db55bc8e8a1",
+          "decoded_rgb_sha256": "0ebac5adbf0ccf1198f9c801c0903485766bc594869cecf9478115446b09d986",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        },
+        {
+          "requested_seconds": 38.7,
+          "decoded_pts_seconds": 38.7,
+          "decoded_pts": 1161000,
+          "production_frame_zero_based": 1161,
+          "decoded_png_sha256": "c1a6154b4674c13a9b17622eda3442bc11f624ff70033944981d6e6322cbb6ab",
+          "decoded_rgb_sha256": "cd88eedd3aeae5e79948a153d8f93be57ab61135d969ecbea8a65885ddf573fa",
+          "dimensions": [
+            1080,
+            1920
+          ]
+        }
+      ],
+      "story_beats": [
+        [
+          "Practice in an empty plaza",
+          "The performer keeps time without an audience."
+        ],
+        [
+          "A broken stick",
+          "A sudden interruption leaves the rhythm hanging."
+        ],
+        [
+          "A new way to play",
+          "Empty hands restart the beat."
+        ],
+        [
+          "An audience, at last",
+          "The performer bows to the gathered listeners."
+        ]
+      ],
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "info",
+        "-xerror",
+        "-y",
+        "-i",
+        "/workspace/scratch/7f5a5852b867/analysis/master_final/EP05_KEEP_THE_BEAT_1080P30.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-sn",
+        "-dn",
+        "-vf",
+        "select=eq(n\\,150)+eq(n\\,558)+eq(n\\,690)+eq(n\\,1161),format=rgb24,showinfo",
+        "-fps_mode",
+        "passthrough",
+        "-frames:v",
+        "4",
+        "-c:v",
+        "png",
+        "-pix_fmt",
+        "rgb24",
+        "-compression_level",
+        "3",
+        "/tmp/stickman-final-preview-93f4dbws/EP05_%02d.png"
+      ],
+      "temporary_png_files_retained": false,
+      "preview": {
+        "filename": "EP05_KEEP_THE_BEAT_PREVIEW.jpg",
+        "sha256": "71770a2f0c2706db369594edfdd733593e6d682972c8bfd8a050962660bd2a98",
+        "bytes": 1306035,
+        "width": 4320,
+        "height": 2418
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "filename": "EP01_CARRY_EACH_OTHER_PREVIEW.jpg",
+      "sha256": "b427d086be8f8a3c4a244ad27e657bb5349148a7a16d69b7d5a982a55014a1d8",
+      "bytes": 949100,
+      "width": 4320,
+      "height": 2418
+    },
+    {
+      "filename": "EP02_FIND_THE_RHYTHM_PREVIEW.jpg",
+      "sha256": "8a837c5e11394d739e0062536593ab0abd8cfeba38e157b230edc7eac9cda66a",
+      "bytes": 1075417,
+      "width": 4320,
+      "height": 2418
+    },
+    {
+      "filename": "EP03_NOT_WASTED_PREVIEW.jpg",
+      "sha256": "8629f7537ad3f611218a908c8db8b1a2f2c540e1fd6786b7b629e8f791b47261",
+      "bytes": 1196146,
+      "width": 4320,
+      "height": 2418
+    },
+    {
+      "filename": "EP04_THE_WAY_BACK_PREVIEW.jpg",
+      "sha256": "11437eee367358776eaafd8652624066f780325bee7ad16c473700d587e644b9",
+      "bytes": 1247197,
+      "width": 4320,
+      "height": 2418
+    },
+    {
+      "filename": "EP05_KEEP_THE_BEAT_PREVIEW.jpg",
+      "sha256": "71770a2f0c2706db369594edfdd733593e6d682972c8bfd8a050962660bd2a98",
+      "bytes": 1306035,
+      "width": 4320,
+      "height": 2418
+    },
+    {
+      "filename": "FIVE_STICKMAN_FILMS_POSTER.jpg",
+      "sha256": "52f9d7d480ec96ffba0fca6602622d2bd8c7e78006cb0f33a52786eae841ec97",
+      "bytes": 1076399,
+      "width": 2400,
+      "height": 3100
+    }
+  ],
+  "poster_frames": [
+    {
+      "episode": "01",
+      "seconds": 36.5,
+      "cell": [
+        0,
+        0
+      ],
+      "portrait_box": [
+        4,
+        120,
+        796,
+        1528
+      ],
+      "crop": false
+    },
+    {
+      "episode": "02",
+      "seconds": 28,
+      "cell": [
+        0,
+        1
+      ],
+      "portrait_box": [
+        804,
+        120,
+        1596,
+        1528
+      ],
+      "crop": false
+    },
+    {
+      "episode": "03",
+      "seconds": 33.5,
+      "cell": [
+        0,
+        2
+      ],
+      "portrait_box": [
+        1604,
+        120,
+        2396,
+        1528
+      ],
+      "crop": false
+    },
+    {
+      "episode": "04",
+      "seconds": 34,
+      "cell": [
+        1,
+        0
+      ],
+      "portrait_box": [
+        4,
+        1610,
+        796,
+        3018
+      ],
+      "crop": false
+    },
+    {
+      "episode": "05",
+      "seconds": 38.7,
+      "cell": [
+        1,
+        1
+      ],
+      "portrait_box": [
+        804,
+        1610,
+        1596,
+        3018
+      ],
+      "crop": false
+    }
+  ],
+  "audio_only_delivery_update": {
+    "alignment_run_id": 49599630459,
+    "alignment_commit": "44171d89e4ea7be79cdd414462085b5333fbde00",
+    "observed_export_input_fields_preserved": true,
+    "pre_alignment_master_index_sha256": "002d2a13e81bb92c7cb7819941cba258163979f8477a7d1d41e8bd0b60487c50",
+    "delivered_master_index_sha256": "0d754cbfbabf4c2b4b86b2dde2a8f88bd7845a1fba8ae7b2145cdd5d372e2aaa",
+    "episode": "05",
+    "pre_alignment_mp4_sha256": "987fd844e546eb1438a220dc732903dc1c4e0d080fe65afd4b0e0ecaa07aea93",
+    "delivered_mp4_sha256": "8304a7a36dd497665c1e6c2b77bf36a5ea4272b59847646c823d1305a2070b69",
+    "shared_native_encoded_video_sha256": "f6e032ee20040492af7808201ff508b7c8eac5c548ed9d16668f063e2b700541",
+    "native_video_stream_unchanged": true,
+    "alignment_proof_sha256": "8e8d2ab52a0ac0f5a0b2d29e6d8ee409dad91447743e71b05391d775975fca51",
+    "preview_pixels_unchanged": true,
+    "preview_reexport_performed": false
+  }
+}

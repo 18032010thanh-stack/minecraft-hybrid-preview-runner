@@ -1,0 +1,164 @@
+{
+  "provenance": {
+    "base_source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+    "base_run_id": "49584188237",
+    "patch_source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+    "patch_run_id": "49591721553",
+    "base_index_sha256": "00fe803445fe5134cf32a0914705b1547120d883f4e2d2ce5a21a7a50db05c51",
+    "base_mp4_sha256": "85ad5e33d86f6694b0084b72e7402c91c1b991ee8c9f008bfd9d2937a6472501",
+    "output_mp4_sha256": "2c19352e09bee51b4e23fe8666b48883d2ff4f492d5b4daacc1597eeb61e1af6",
+    "geometry_equivalence_path": "EP05_R04_GEOMETRY_EQUIVALENCE.json",
+    "geometry_equivalence_sha256": "6f7d202e3f21f9c786d17e59a20d1715b91e6e4bdf4b61b82e3eb3199216df80",
+    "pixel_proof_path": "EP05_OVERLAY_PIXEL_PROOF.json",
+    "pixel_proof_sha256": "f3e12f1ac9790fff05d9fe26f2b119d40ca9386cf70c3240003b9fc045114cd3",
+    "preserved_frames_exact": 780,
+    "patch_frames_exact": 420,
+    "encoded_packet_payloads_unchanged": true,
+    "image_reencoding": false,
+    "completed_utc": "2026-12-15T16:55:08.153457Z",
+    "elapsed_seconds": 14.7114
+  },
+  "provenance_range": [
+    {
+      "start": 0,
+      "end": 300,
+      "origin": "base",
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "run_id": "49584188237"
+    },
+    {
+      "start": 300,
+      "end": 480,
+      "origin": "patch",
+      "source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+      "run_id": "49591721553"
+    },
+    {
+      "start": 480,
+      "end": 780,
+      "origin": "base",
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "run_id": "49584188237"
+    },
+    {
+      "start": 780,
+      "end": 1020,
+      "origin": "patch",
+      "source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+      "run_id": "49591721553"
+    },
+    {
+      "start": 1020,
+      "end": 1200,
+      "origin": "base",
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "run_id": "49584188237"
+    }
+  ],
+  "validation": {
+    "frames": 1200,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration_seconds": 40.0,
+    "h264_extradata_sha256": "SHA256:db9d6b6e9dbfbc5c171d520db6a142bab5926ef9c22e429a8cdbb36f286c4460"
+  },
+  "geometry_equivalence": {
+    "status": "PASS_EXACT_NATIVE_GEOMETRY_EQUIVALENCE",
+    "base_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+    "base_episode_sha256": "3a7adb5b41226aa0abeb53953dcfa23a9f5ff7a773efe64c523a51fd7959db54",
+    "patch_episode_sha256": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+    "native_profile": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 1200
+    },
+    "patch_ranges": [
+      [
+        300,
+        480
+      ],
+      [
+        780,
+        1020
+      ]
+    ],
+    "range_semantics": "start inclusive, end exclusive",
+    "preserved_frame_count": 780,
+    "preserved_ranges": [
+      [
+        0,
+        300
+      ],
+      [
+        480,
+        780
+      ],
+      [
+        1020,
+        1200
+      ]
+    ],
+    "preserved_geometry_and_labels_exactly_equal": true,
+    "preserved_geometry_sequence_sha256": "d01fb9cc2694bcf80c0f868e03f1f740ddffc3b7a0848554a078ef56af2ae1ba",
+    "changed_frame_count": 248,
+    "changed_ranges": [
+      [
+        345,
+        420
+      ],
+      [
+        449,
+        456
+      ],
+      [
+        799,
+        813
+      ],
+      [
+        840,
+        992
+      ]
+    ],
+    "total_identical_geometry_frames": 952,
+    "audio_and_shot_timeline_unchanged": true,
+    "source_sha256": {
+      "stickman/__init__.py": "6d09e6006bf1e82c97fabccac71ba5fb80c2d22c8bb8c4fe0f4764002e814e3a",
+      "stickman/art.py": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+      "stickman/ep01.py": "7e14e925db74502225cc637e459cd70020dfb5b176ec6beab5c851c3b7d7013a",
+      "stickman/ep02.py": "5a19b5695bbc4342f8e16f5067d9091918625225c9774e0a42a11d8793c577b3",
+      "stickman/ep03.py": "b34a48bb894b2d79d811ccf38135c18b2f6031ffda2edfc4c3fbd2e37b41c769",
+      "stickman/ep04.py": "0db71f52d5ea2a4220c965e356ba3b5bbc6486a0e74834c07785be59f1068490",
+      "stickman/ep05.py": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+      "stickman/rig.py": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+      "stickman/world.py": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059"
+    },
+    "elapsed_seconds": 117.386417427,
+    "scope": "Exact ordered polygon coordinates, per-vertex colors, z depths and labels for every reused frame. Separate encoded/decoded pixel checks are mandatory during overlay assembly.",
+    "aesthetic_approval": false
+  },
+  "patch_shards": [
+    {
+      "start": 300,
+      "end": 420,
+      "video_sha256": "dbaa4d791f6e9705c283aa6c5594bcb82e38f0240e215f4eb705d57fc8ccc946"
+    },
+    {
+      "start": 420,
+      "end": 480,
+      "video_sha256": "5822ad43edf0441d71ec76f1d571d4f755eafc9f7ccd00491c5390e008df99ba"
+    },
+    {
+      "start": 780,
+      "end": 900,
+      "video_sha256": "e49629c012d26cdd0962a22d29102173dde6c8ab9cc26b94e7529a51e658f534"
+    },
+    {
+      "start": 900,
+      "end": 1020,
+      "video_sha256": "f4fac938b39ece70c6c2fdaa10b14d7e08ce18418fb0c185f57ed231b49125c7"
+    }
+  ],
+  "aesthetic_approval": false
+}

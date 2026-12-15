@@ -69,7 +69,8 @@ def main():
     for episode,item in sorted(editable.items()):
         sources.append((Path(item['path']),f'editable/EP{episode}_EDITABLE.blend'))
     for path in sorted(a.master.rglob('*')):
-        if path.is_file() and path.suffix in {'.json','.wav','.txt'}:
+        historical_ep05=path.relative_to(a.master).as_posix()=='source_provenance/pre_alignment_ep05/EP05_KEEP_THE_BEAT_1080P30.mp4'
+        if path.is_file() and (path.suffix in {'.json','.wav','.txt'} or historical_ep05):
             sources.append((path,'mastering/'+path.relative_to(a.master).as_posix()))
     for revision in ('r03_chunks','r04_chunks'):
         root=a.evidence_root/revision
@@ -88,6 +89,10 @@ def main():
               'patch_render_run_id':index['context']['patch_render_run_id'],
               'master_commit':index['context']['post_source_commit'],
               'master_run_id':index['context']['post_run_id'],
+              'audio_alignment_commit':index['context'].get('alignment_source_commit'),
+              'audio_alignment_run_id':index['context'].get('alignment_run_id'),
+              'master_index_sha256':sha(a.master/'MASTER_INDEX.json'),
+              'audio_alignment_proof':index.get('alignment_proof'),
               'files':[{'path':name,'bytes':path.stat().st_size,'sha256':sha(path)} for path,name in sources],
               'reference_media_included':False,'temporary_signed_urls_included':False,
               'native_png_recovery':'See source/qa/GITHUB_ARTIFACT_INVENTORY.json; source and editable scenes permit regeneration after artifact expiry.'}

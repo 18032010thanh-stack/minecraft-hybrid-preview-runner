@@ -1,0 +1,43 @@
+{
+  "master_filter": "volume=5dB,aresample=192000,alimiter=limit=0.7943282347:attack=5:release=50:level=false:latency=true,aresample=48000",
+  "samples_per_channel": 1920000,
+  "sample_rate": 48000,
+  "events": [
+    {
+      "event_s": 1.2,
+      "lag_samples": 0,
+      "lag_ms": 0.0
+    },
+    {
+      "event_s": 4.9,
+      "lag_samples": 0,
+      "lag_ms": 0.0
+    },
+    {
+      "event_s": 18.4,
+      "lag_samples": 0,
+      "lag_ms": 0.0
+    },
+    {
+      "event_s": 22.15,
+      "lag_samples": 0,
+      "lag_ms": 0.0
+    },
+    {
+      "event_s": 26.65,
+      "lag_samples": 0,
+      "lag_ms": 0.0
+    },
+    {
+      "event_s": 36.3375,
+      "lag_samples": 0,
+      "lag_ms": 0.0
+    }
+  ],
+  "silence_original_rms_dbfs": -55.2434228992454,
+  "silence_master_rms_dbfs": -50.244915810730376,
+  "integrated_lufs": -16.9,
+  "loudness_range_lu": 6.9,
+  "true_peak_dbtp": -1.9,
+  "subjective_listening": false
+}

@@ -1,0 +1,77 @@
+{
+  "status": "numeric_levels_and_decode_review_only",
+  "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+  "episodes": [
+    {
+      "episode": "01",
+      "source_path": "analysis/EP01_ORIGINAL_SCORE_CHECK.wav",
+      "sha256": "50b6881e15d947235b48d1a600a5acb66c95a73d13ffe1831ead483393540a35",
+      "duration_s": 40.0,
+      "events": 36,
+      "generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+      "peak_dbfs": -4.000596262726707,
+      "rms_dbfs": -23.372971472198934,
+      "integrated_lufs": -21.0,
+      "loudness_range_lu": 6.2,
+      "true_peak_dbtp": -3.7,
+      "subjective_listening": false
+    },
+    {
+      "episode": "02",
+      "source_path": "analysis/r03_audio/EP02_ORIGINAL_SCORE.wav",
+      "sha256": "5c77e5a1f248911b3f440248fe09170233138ae0ae149d2bf282e210c329b1b6",
+      "duration_s": 40.0,
+      "events": 56,
+      "generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+      "peak_dbfs": -4.728170435964605,
+      "rms_dbfs": -23.32569438119565,
+      "integrated_lufs": -20.7,
+      "loudness_range_lu": 12.6,
+      "true_peak_dbtp": -4.6,
+      "subjective_listening": false
+    },
+    {
+      "episode": "03",
+      "source_path": "analysis/EP03_ORIGINAL_SCORE_CHECK.wav",
+      "sha256": "71bbe6e1c861eb6161732ef399b130749a2add35b98a3825eaae3d56f7bfc89c",
+      "duration_s": 40.0,
+      "events": 18,
+      "generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+      "peak_dbfs": -7.174534717390521,
+      "rms_dbfs": -24.59355576096447,
+      "integrated_lufs": -21.8,
+      "loudness_range_lu": 6.3,
+      "true_peak_dbtp": -6.1,
+      "subjective_listening": false
+    },
+    {
+      "episode": "04",
+      "source_path": "analysis/EP04_ORIGINAL_SCORE_CHECK.wav",
+      "sha256": "8e98f7d9464fb8cd7291aca25d592b97fa1bd5b89f74dde0e9d8ab693ca12309",
+      "duration_s": 40.0,
+      "events": 35,
+      "generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+      "peak_dbfs": -7.170868980957205,
+      "rms_dbfs": -23.199184356441343,
+      "integrated_lufs": -21.3,
+      "loudness_range_lu": 5.3,
+      "true_peak_dbtp": -7.2,
+      "subjective_listening": false
+    },
+    {
+      "episode": "05",
+      "source_path": "analysis/r03_audio/EP05_ORIGINAL_SCORE.wav",
+      "sha256": "9dfad4c459353d8b75debec492b1631ead6b0c06c2e7df80548da623a0bad5bb",
+      "duration_s": 40.0,
+      "events": 104,
+      "generator_sha256": "31bf1d4b8286a70e094db0fa4c70fb01386942bc4b172ff27837f881de325d29",
+      "peak_dbfs": -2.075744555311313,
+      "rms_dbfs": -24.051917581084062,
+      "integrated_lufs": -21.6,
+      "loudness_range_lu": 7.2,
+      "true_peak_dbtp": -1.8,
+      "subjective_listening": false
+    }
+  ],
+  "limitations": "Active model cannot perceive audio. These measurements do not establish subjective timbre, musical quality or reference superiority."
+}

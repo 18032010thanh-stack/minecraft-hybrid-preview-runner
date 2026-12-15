@@ -33,4 +33,4 @@ The end caption **“STILL PLAYING.”** is visible by 38.867 s and remains full
 
 No new material visual defect was found in these unchanged EP05 action and ending samples. The original R03 audience arrival and listener-establishment defects remain separately documented in `EP05_R03_INDEPENDENT_REVIEW.md`; this report does not override them or approve the prospective repair.
 
-The R04 entrance/crowd repair still requires native review once its compact artifacts are available. Final music, percussion, silence windows and synchronization must be reviewed on the assembled video, because these raw native chunks contain no audio.
+At the time of this unchanged-window review, the R04 entrance/crowd repair was still pending. Subsequent native inspection is now complete in `EP05_R04_REVIEW.md`, which confirms both repairs; the historical R03 observations above remain unchanged. Final music, percussion, silence windows and synchronization must be reviewed on the assembled video, because these raw native chunks contain no audio.

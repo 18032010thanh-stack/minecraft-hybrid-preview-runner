@@ -1,0 +1,37 @@
+{
+  "status": "construction_only_pass",
+  "renderer_called": false,
+  "blender": "4.3.2",
+  "source_commit": "c926a6f4d3067f944bdf6c3b3f3c2b53dfd30428",
+  "episode": "05",
+  "packed_font_bytes": 759720,
+  "frames": [
+    {
+      "blender_frame": 31,
+      "production_frame": 30,
+      "polygons": 2063,
+      "labels": [
+        "KEEP THE BEAT",
+        "05"
+      ],
+      "packed_font_reused": true
+    },
+    {
+      "blender_frame": 661,
+      "production_frame": 660,
+      "polygons": 1903,
+      "labels": [],
+      "packed_font_reused": true
+    },
+    {
+      "blender_frame": 1200,
+      "production_frame": 1199,
+      "polygons": 3442,
+      "labels": [
+        "STILL PLAYING."
+      ],
+      "packed_font_reused": true
+    }
+  ],
+  "scope": "R02 editable timeline architecture; exact full-delivery files still require identity verification."
+}

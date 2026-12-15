@@ -38,10 +38,15 @@ armature. Geometry, camera, text, colors, pose targets and timing are editable.
 
 ## Evidence and status
 
-See PRODUCTION_KNOWLEDGE_MASTER.txt and PROGRESS.json. A successful workflow
-is technical evidence, not an aesthetic acceptance. The three required QA
-reviews cover images, motion/acting, and the complete story/audio experience.
-Do not treat proof clips as final videos. Current final acceptance: 0/5.
+Five full-length films have been rendered and mastered: 200 seconds and 6,000
+native production frame positions. See [the delivery report](STICKMAN_5_FILMS_DELIVERY_REPORT.md),
+[current progress](PROGRESS.json), and [editing/recovery instructions](EDITING_AND_RECOVERY.md).
+The delivery report distinguishes completed media from aesthetic acceptance.
+Native imagery, dense motion samples, full-frame integrity, authored sound
+timing and audio levels have evidence; continuous full-speed playback and
+subjective audio listening were not performed. The target of matching or
+exceeding the references is not certified. Historical proof/checklist records
+are retained as history and do not override the final report.
 
 The supplied reference videos are used privately for study only and are not
 redistributed here. Original music and sound effects are authored in code.

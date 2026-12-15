@@ -1,5 +1,7 @@
 # EP01 / EP02 — native proof QA checklist
 
+> **Historical planning checklist — superseded for current delivery status.** The R01/R02 status notes and checklist rows below are retained as originally recorded; their `PENDING` entries are not the current delivery summary and have not been relabeled PASS. Actual later observations are in [EP01_EP02_R03_REVIEW.md](EP01_EP02_R03_REVIEW.md); current scope and limits are in [STICKMAN_5_FILMS_DELIVERY_REPORT.md](../STICKMAN_5_FILMS_DELIVERY_REPORT.md). Subjective audio listening and uninterrupted full-speed audiovisual review are unverified, and overall quality at or above the references is not certified; see [REFERENCE_QUALITY_COMPARISON_FINAL.md](REFERENCE_QUALITY_COMPARISON_FINAL.md).
+
 Prepared 2026-12-15. Scope: the two original 40-second episodes authored in production/stickman/ep01.py and ep02.py.
 
 **Native review status: R01 reviewed; bounded corrections frozen for R02.** See `analysis/EP01_EP02_R01_REVIEW.md` for all 16 still observations, the two short silent motion windows, concrete failures and exact corrections. The checklist items below remain pending for complete-shot/final acceptance where coverage is partial. Analytic pose/contact sweeps establish consistency only; they do not establish rendered visibility, convincing movement, story clarity, or sound quality.

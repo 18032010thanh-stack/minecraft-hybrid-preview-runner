@@ -1,0 +1,42 @@
+{
+  "status": "PASS_FINAL_ALIGNMENT_INTEGRATION",
+  "completed_utc": "2026-12-15T17:17:25.705727+00:00",
+  "master_index_sha256": "0d754cbfbabf4c2b4b86b2dde2a8f88bd7845a1fba8ae7b2145cdd5d372e2aaa",
+  "source_patch_artifact_id": 16908792477,
+  "source_patch_zip_sha256": "a4e21f237307a164d2b18816850226ade0df4b7acbb92546abd4426ce2115dec",
+  "episodes": [
+    {
+      "episode": "01",
+      "filename": "EP01_CARRY_EACH_OTHER_1080P30.mp4",
+      "sha256": "bf0f3df51a953adce4edf439a373b64aca7f8b901bfba358e82247e74dbcf8ee",
+      "bytes": 15831827
+    },
+    {
+      "episode": "02",
+      "filename": "EP02_FIND_THE_RHYTHM_1080P30.mp4",
+      "sha256": "a02fbd0e3298d31ce52581c25e1849f9a5b1b775a70cfc4210f8a8a51794a309",
+      "bytes": 17700279
+    },
+    {
+      "episode": "03",
+      "filename": "EP03_NOT_WASTED_1080P30.mp4",
+      "sha256": "268c7eb5519d6a046f0cc9206b1fdae6a493d1d6b244f164d0279b13e0e15e42",
+      "bytes": 14259039
+    },
+    {
+      "episode": "04",
+      "filename": "EP04_THE_WAY_BACK_1080P30.mp4",
+      "sha256": "780acb832a2fd0d2480d5587da28fb0e9a4daa24d65fc61de418d7a581646c8b",
+      "bytes": 17626069
+    },
+    {
+      "episode": "05",
+      "filename": "EP05_KEEP_THE_BEAT_1080P30.mp4",
+      "sha256": "8304a7a36dd497665c1e6c2b77bf36a5ea4272b59847646c823d1305a2070b69",
+      "bytes": 17762191
+    }
+  ],
+  "historical_ep05_parent_files_preserved": "analysis/master_final/source_provenance/pre_alignment_ep05",
+  "preview_receipt_original_input_hashes_retained": true,
+  "preview_delivery_mapping_added": true
+}
