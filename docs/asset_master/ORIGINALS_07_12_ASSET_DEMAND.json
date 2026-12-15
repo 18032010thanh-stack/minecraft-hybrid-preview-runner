@@ -1,0 +1,742 @@
+{
+  "schema": "minecraft-asset-demand/1",
+  "observed_at": "2026-12-15T18:58:39.507771+07:00",
+  "source_story_path": "specs/originals_07_12.json",
+  "source_story_sha256": "dca585bdbd9442b3fcd4b82d779a4d387b812388f1513f557099aba6b5b57490",
+  "existing_story_scope_preserved": true,
+  "source_checkout": "/workspace/scratch/8314d0049dea/minecraft_hybrid",
+  "record_type": "SELECTIVE_LOCAL_FILE_PROBE_NOT_ZIP_AUDIT",
+  "rights_evidence": [
+    "assets/textureless/LICENSE.txt",
+    "assets/textureless/DOWNLOAD_RECEIPT.json",
+    "src/ideas/assets/sift_1_1_2/LICENSE",
+    "src/ideas/assets/sift_1_1_2/ASSET_REGISTRY.json"
+  ],
+  "selected_assets": [
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/piston_side.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 742,
+      "sha256": "c46b8e65d92b2fe3585eb660fdbb777408c16aaaeb6037a8ce9f0ae42964ba29",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/piston_top.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 733,
+      "sha256": "3e247f25b45af3430fa2ef7f74a470da83d3199c57374e6210590c4a212eeecf",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/piston_inner.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 731,
+      "sha256": "db8bfa7247849da84b9ae8b0dc04082acc0afaf33070d5bb568402f1c13084b3",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/piston_bottom.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 717,
+      "sha256": "95429db35e9bc329e589d14ac56d45f983963dc893ae5a4ab420acafe7815904",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/lever.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 706,
+      "sha256": "aea29d6d41ff412fef11348718d4b00a0c3d7ca9d2a83dfbc25a275ce1142898",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/redstone_dust_line0.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 750,
+      "sha256": "0d2df5bc2d397c98a712a4451df6e73bd0785e9fffa8a21d599bb2c09e2541ed",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/redstone_dust_dot.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 753,
+      "sha256": "0a2eb4a4d2f498b7f9c35a5f8b9cddea17370b1e39922045bfada320c1a3dc8f",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1120,
+      "sha256": "a270d7e28eeae1579aab028a4326499780919dad5efc6845354d12299f35b9b9",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/cobblestone.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1282,
+      "sha256": "7f15e630cd704b4a042f1c1857d6aacbc05952eb66c2825f6b38497951598e47",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/grass_block_top.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1005,
+      "sha256": "089f3bfa6379c2a31e2f039701601f026df85bbb33751f9ee0421f41da8ecf0a",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1159,
+      "sha256": "0dc068c58f2f161f38da751b99017e2b5e40141daca7db4070884ccbb8e11b5e",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/dirt.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 989,
+      "sha256": "0e4c54c6d9120cd1ad349ba27a6f625c2652e4803549c2d58075b613f603c5fb",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1341,
+      "sha256": "b1b4b7be65e85bbb22eefa67244d06aabda63a1d0f66e1c77484731ab21cb762",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 806,
+      "sha256": "3f640db98510a2b5e47c34e2bbb72a254d05503fd5f4d39ad7542e045ed8d9b4",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/dandelion.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1059,
+      "sha256": "d10bde5a75aaed4253c87333823ce5088c683d98eacf7a6c7fe344ad2d3188ae",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_door_bottom.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1085,
+      "sha256": "5fba5d01ab9b1e7c86c630af7a2b17f6ad1e57e137614c55cf735b5e4aa56e8a",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_door_top.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1076,
+      "sha256": "b69ba79c59f8fe2f06c50f17cc0f0bb87b2c3a25feca02f69cf63bc560914613",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/stone.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1046,
+      "sha256": "9add92a84b27f64c74dab35e1e2cd0ccb245e9cff804e4b8e321e0ff86c752b9",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/item/wheat_seeds.png",
+      "exists": false,
+      "usage_status": "MISSING_NO_DOWNLOAD_REQUESTED",
+      "licence": null
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/rail.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 741,
+      "sha256": "9025d2e121765d5cbb977b3aba16afd0ddf8f785891893035bd7560439cacb5a",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/powered_rail.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 789,
+      "sha256": "4ebe85d78304f3318feca48aa2c42a07645d2a604a744a4a74c9e9829a3afbf7",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/iron_block.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1375,
+      "sha256": "1477ce0d4bfcb4580655377291ef1ae93799544605bc019ac28accd70e0302d4",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/anvil.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 701,
+      "sha256": "19538edf220207c0a432f0b161873ce32f5556441f807d11c0b5c51faa0b058e",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/anvil_top.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 707,
+      "sha256": "87e843dc4cc9b6ca4248056771f5021d2428af9c8c8cd104acce51212651af3b",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/item/name_tag.png",
+      "exists": false,
+      "usage_status": "MISSING_NO_DOWNLOAD_REQUESTED",
+      "licence": null
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/blub.geo.json",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "MIT",
+      "bytes": 4778,
+      "sha256": "bcd4de5c7f7e7ebc36f4d4f5afcfd0b5a75e22942ec4b6dbef1dd18eb08cbee1"
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/blub.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "MIT",
+      "bytes": 1223,
+      "sha256": "037daca215a0716f8b066ab3fca1a8614bdab2029cc83c42fddd623596d8b9a9",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/overgrown_chard.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "MIT",
+      "bytes": 585,
+      "sha256": "ad86b55900da07edc6b4849f250c02da8e979c19036840fcc300b6c3b174281a",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/overgrown_fronds.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "MIT",
+      "bytes": 602,
+      "sha256": "f4247d0614ab804a80a7ebe17890a9f1b56e297eabe9ccc22b59b508271feb2a",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/whisperbloom.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "MIT",
+      "bytes": 490,
+      "sha256": "77e64e6db6a6a18e21023be9bdc7767787adcd4ff0ae8cb4019cd00098462e34",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/siftslate_growth_top.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "MIT",
+      "bytes": 659,
+      "sha256": "b2d625b93f15a1bfb8215f2d9ac18af649ef57eb11bcb13390f48a9c9f010530",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/siftslate_growth_side.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "MIT",
+      "bytes": 711,
+      "sha256": "bc360d06ef61a69bf28d2687252d1bdb72749b2b6ba4e365d848ea67efeab84d",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/entity/chest/normal_left.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 2143,
+      "sha256": "03e880566ded048b84eb8c52207b9e0b9b732d707f833a52200d44a773d205df",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/entity/chest/normal_right.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 2075,
+      "sha256": "0a9d48dc79644e12544896d83d0d72fb35151d23333a39ba695c1e73ad043e7f",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/entity/zombie/zombie.png",
+      "exists": true,
+      "usage_status": "LOCAL_CANDIDATE_NOT_FIDELITY_APPROVED",
+      "licence": "CC0-1.0",
+      "bytes": 1982,
+      "sha256": "32c86986d7587effbb25f54fbf061e6f2ddb720d550707ed9183f47981193d23",
+      "dimensions": [
+        64,
+        64
+      ]
+    }
+  ],
+  "replica_05_06_existing_candidates": {
+    "video05": [
+      "assets/textureless/assets/minecraft/textures/entity/chest/normal_left.png",
+      "assets/textureless/assets/minecraft/textures/entity/chest/normal_right.png"
+    ],
+    "video06": [
+      "assets/textureless/assets/minecraft/textures/entity/zombie/zombie.png"
+    ]
+  },
+  "originals": [
+    {
+      "video_id": "video07",
+      "title": "Piston Back Scratcher",
+      "status": "EXISTING_STORY_PRESERVED_PREPRODUCTION_ONLY",
+      "planned_duration_seconds": 22,
+      "planned_frames": 660,
+      "asset_paths": [
+        "assets/textureless/assets/minecraft/textures/block/piston_side.png",
+        "assets/textureless/assets/minecraft/textures/block/piston_top.png",
+        "assets/textureless/assets/minecraft/textures/block/piston_inner.png",
+        "assets/textureless/assets/minecraft/textures/block/piston_bottom.png",
+        "assets/textureless/assets/minecraft/textures/block/lever.png",
+        "assets/textureless/assets/minecraft/textures/block/redstone_dust_line0.png",
+        "assets/textureless/assets/minecraft/textures/block/redstone_dust_dot.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+        "assets/textureless/assets/minecraft/textures/block/cobblestone.png"
+      ],
+      "proof_plan": {
+        "technique": "contact-driven piston extension, two-bone reach, expression switches",
+        "risk_segment": [
+          330,
+          390
+        ],
+        "canary_frames": [
+          330,
+          342,
+          354,
+          366,
+          389
+        ],
+        "contacts": [
+          "hand-to-lever",
+          "piston-to-back silhouette",
+          "two feet planted"
+        ],
+        "cue_actions": [
+          "lever.click",
+          "piston.extend",
+          "piston.retract",
+          "short breath",
+          "silence before relief"
+        ],
+        "new_controls": [
+          "piston stroke",
+          "chicken peck and hop"
+        ]
+      },
+      "audio_status": "CUE_DESIGN_ONLY_NO_NEW_AUDIO_RIGHTS_ASSUMED",
+      "source_assets_downloaded": 0,
+      "assets_converted": 0,
+      "production_frames_rendered": 0
+    },
+    {
+      "video_id": "video08",
+      "title": "Inventory Magnet",
+      "status": "EXISTING_STORY_PRESERVED_PREPRODUCTION_ONLY",
+      "planned_duration_seconds": 23,
+      "planned_frames": 690,
+      "asset_paths": [
+        "assets/textureless/assets/minecraft/textures/block/cobblestone.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_top.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+        "assets/textureless/assets/minecraft/textures/block/dirt.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/dandelion.png"
+      ],
+      "proof_plan": {
+        "technique": "world-space pickup trajectories, distinct held and placed block states",
+        "risk_segment": [
+          90,
+          150
+        ],
+        "canary_frames": [
+          90,
+          105,
+          120,
+          135,
+          149
+        ],
+        "contacts": [
+          "throwing hand releases block",
+          "feet planted during anticipation"
+        ],
+        "cue_actions": [
+          "item.throw",
+          "item.pickup",
+          "block.place",
+          "silence before pet reveal"
+        ],
+        "new_controls": [
+          "pickup path",
+          "inventory state",
+          "block pet locomotion"
+        ]
+      },
+      "audio_status": "CUE_DESIGN_ONLY_NO_NEW_AUDIO_RIGHTS_ASSUMED",
+      "source_assets_downloaded": 0,
+      "assets_converted": 0,
+      "production_frames_rendered": 0
+    },
+    {
+      "video_id": "video09",
+      "title": "Chicken In Charge",
+      "status": "EXISTING_STORY_PRESERVED_PREPRODUCTION_ONLY",
+      "planned_duration_seconds": 24,
+      "planned_frames": 720,
+      "asset_paths": [
+        "assets/textureless/assets/minecraft/textures/block/oak_door_bottom.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_door_top.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+        "assets/textureless/assets/minecraft/textures/block/stone.png",
+        "assets/textureless/assets/minecraft/textures/item/wheat_seeds.png"
+      ],
+      "proof_plan": {
+        "technique": "door/plate causal timing, hinge geometry and contact lock",
+        "risk_segment": [
+          90,
+          150
+        ],
+        "canary_frames": [
+          90,
+          105,
+          120,
+          135,
+          149
+        ],
+        "contacts": [
+          "foot-to-plate",
+          "door-to-hinge",
+          "nose stop clearance"
+        ],
+        "cue_actions": [
+          "footstep.wood",
+          "plate.click",
+          "door.open",
+          "door.close",
+          "chicken.peck"
+        ],
+        "new_controls": [
+          "plate occupancy",
+          "door angle",
+          "chicken foot contact"
+        ]
+      },
+      "audio_status": "CUE_DESIGN_ONLY_NO_NEW_AUDIO_RIGHTS_ASSUMED",
+      "source_assets_downloaded": 0,
+      "assets_converted": 0,
+      "production_frames_rendered": 0
+    },
+    {
+      "video_id": "video10",
+      "title": "Minecart Cup Holder",
+      "status": "EXISTING_STORY_PRESERVED_PREPRODUCTION_ONLY",
+      "planned_duration_seconds": 26,
+      "planned_frames": 780,
+      "asset_paths": [
+        "assets/textureless/assets/minecraft/textures/block/rail.png",
+        "assets/textureless/assets/minecraft/textures/block/powered_rail.png",
+        "assets/textureless/assets/minecraft/textures/block/iron_block.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_planks.png"
+      ],
+      "proof_plan": {
+        "technique": "native cart motion and world-space straw endpoint constraints",
+        "risk_segment": [
+          360,
+          420
+        ],
+        "canary_frames": [
+          360,
+          375,
+          390,
+          405,
+          419
+        ],
+        "contacts": [
+          "straw-to-mouth",
+          "straw-to-fixed-cup",
+          "wheel-to-rail"
+        ],
+        "cue_actions": [
+          "minecart.rolling",
+          "mug.rattle",
+          "sip",
+          "distant bell"
+        ],
+        "new_controls": [
+          "cart acceleration",
+          "continuous straw curve",
+          "mug tilt"
+        ]
+      },
+      "audio_status": "CUE_DESIGN_ONLY_NO_NEW_AUDIO_RIGHTS_ASSUMED",
+      "source_assets_downloaded": 0,
+      "assets_converted": 0,
+      "production_frames_rendered": 0
+    },
+    {
+      "video_id": "video11",
+      "title": "A Very Good Name",
+      "status": "EXISTING_STORY_PRESERVED_PREPRODUCTION_ONLY",
+      "planned_duration_seconds": 22,
+      "planned_frames": 660,
+      "asset_paths": [
+        "assets/textureless/assets/minecraft/textures/block/anvil.png",
+        "assets/textureless/assets/minecraft/textures/block/anvil_top.png",
+        "assets/textureless/assets/minecraft/textures/item/name_tag.png"
+      ],
+      "proof_plan": {
+        "technique": "text layout as authored physical prop, wolf head/gaze reaction",
+        "risk_segment": [
+          210,
+          270
+        ],
+        "canary_frames": [
+          210,
+          225,
+          240,
+          255,
+          269
+        ],
+        "contacts": [
+          "name bar-to-posts",
+          "paw-to-floor"
+        ],
+        "cue_actions": [
+          "anvil.tap",
+          "typing clicks",
+          "comic stop",
+          "quiet bowl tap"
+        ],
+        "new_controls": [
+          "name width",
+          "wolf run/sit",
+          "bar collision stop"
+        ]
+      },
+      "audio_status": "CUE_DESIGN_ONLY_NO_NEW_AUDIO_RIGHTS_ASSUMED",
+      "source_assets_downloaded": 0,
+      "assets_converted": 0,
+      "production_frames_rendered": 0
+    },
+    {
+      "video_id": "video12",
+      "title": "Echo Flower Choir",
+      "status": "EXISTING_STORY_PRESERVED_PREPRODUCTION_ONLY",
+      "planned_duration_seconds": 24,
+      "planned_frames": 720,
+      "asset_paths": [
+        "src/ideas/assets/sift_1_1_2/blub.geo.json",
+        "src/ideas/assets/sift_1_1_2/blub.png",
+        "src/ideas/assets/sift_1_1_2/overgrown_chard.png",
+        "src/ideas/assets/sift_1_1_2/overgrown_fronds.png",
+        "src/ideas/assets/sift_1_1_2/whisperbloom.png",
+        "src/ideas/assets/sift_1_1_2/siftslate_growth_top.png",
+        "src/ideas/assets/sift_1_1_2/siftslate_growth_side.png"
+      ],
+      "proof_plan": {
+        "technique": "instanced garden with phase-offset flower bending and audio response",
+        "risk_segment": [
+          210,
+          270
+        ],
+        "canary_frames": [
+          210,
+          225,
+          240,
+          255,
+          269
+        ],
+        "contacts": [
+          "hand-to-flower",
+          "cover-to-ground",
+          "Blub-to-lever"
+        ],
+        "cue_actions": [
+          "flower tap",
+          "pitched answer 1",
+          "pitched answer 2",
+          "pitched answer 3",
+          "silence",
+          "small sneeze"
+        ],
+        "new_controls": [
+          "plant bend",
+          "flower response schedule",
+          "Blub lever reach"
+        ]
+      },
+      "audio_status": "CUE_DESIGN_ONLY_NO_NEW_AUDIO_RIGHTS_ASSUMED",
+      "source_assets_downloaded": 0,
+      "assets_converted": 0,
+      "production_frames_rendered": 0
+    }
+  ],
+  "metrics": {
+    "probe_seconds": 0.02506840000205557,
+    "selected_unique_files": 35,
+    "selected_existing_files": 33,
+    "selected_existing_bytes": 36661,
+    "missing_paths": [
+      "assets/textureless/assets/minecraft/textures/item/wheat_seeds.png",
+      "assets/textureless/assets/minecraft/textures/item/name_tag.png"
+    ],
+    "files_copied": 0,
+    "downloads": 0,
+    "conversions": 0,
+    "renders": 0,
+    "credit_usage": null,
+    "credit_note": "Not exposed by available tools; not estimated"
+  }
+}

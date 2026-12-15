@@ -1,0 +1,161 @@
+DRAWING / CHARACTER / EXPRESSION / MOTION NOTES
+Scope: replicas01–06 plus authored new07–12 under the revised user goal.
+Source study: VIDEO01 Cushions,02 Crunchy leaves,03 Seatbelt Singe,04 Sunshade.
+Status: transferable production notes; a successful build is not visual approval.
+
+1. WORKING MODULES AND BOUNDARIES
+
+src/drawn/vector.py: Blender-native Canvas. Each fill is a triangulated mesh;
+each stroke is a flattened Bezier curve with round caps. Coordinate system is
+1080x1920 pixels, x right, y down. Positive layer z comes towards the camera.
+Canvas supports polygon, rect, line, ellipse, smooth closed shape, text, camera.
+The module does not load a source frame, photo or image texture.
+
+src/drawn/characters.py: authored person() and buckle() component drawings.
+API person(c,x,y,r=100,shirt,expression,pose,phase,bunny,angle,arms).
+Anchor x,y is the HEAD CENTRE. r is the head design radius; angle is radians.
+Poses: standing,seated,car,phone,float,fallen,head. Expressions: smile,neutral,
+bunny,pain,cry,worry,anger,shock,bliss,angry_tears. This manual candidate has been
+build-checked in Blender4.3.2; its resemblance has not been approved. Reuse the
+primitives and controls, then inspect an actual new-shot canary.
+
+src/drawn/cars.py and builders.py: manually authored car/interior/side/overhead
+scenes and per-frame scene assembly. Retained as alternative drawing benchmarks.
+These are useful native geometry references, not final replacements for the
+more faithful existing-replica vector pipeline.
+
+src/common/native_contours.py and tools/vectorize_drawings.py: root-owned
+precise native region geometry for EXISTING drawn reference shots. They are
+replication tools, not story or acting generators. Do not copy an entire rendered
+reference frame or composition into a new07–12 video.
+
+src/drawn/cushions_environment.py: real3D blocks, terrain, bridge, coast and
+house with independent native drawing layer for VIDEO01. Its foreground files
+are dedicated replica measurements. New narratives should use an authored rig.
+
+src/ideas/original/rig.py and motion.py are owned by the ideas agent for new
+stories. That agent has been informed of these existing APIs; avoid duplicate
+rig systems. The Blender rendering core remains root-owned.
+
+2. CHARACTER DESIGN RATIOS THAT TRANSFER
+
+Use head r as the unit. Existing person() body shirt is a modest trapezoid:
+shoulders x±.40r around y+.80r; hem x±.49r at y+2.06r. Head outline width is
+.20r; limbs .15–.18r; shirt outline .13r; major face strokes .10–.13r.
+A standing figure extends from head top y-r to feet near y+3.8r. This gives a
+large head, compact shirt and long simple black legs. Keep a strong solid black
+silhouette, white face, and simple blue or orange shirt. These remain drawn
+figures inside Minecraft scenes; they are not Minecraft humanoids.
+
+A smooth outer head contour matters more than adding surface detail. Avoid
+random wobble/noise on a held drawing. The source uses deliberate redraws,
+clear silhouettes and nearly constant stroke weight within a shot.
+
+Three-quarter face: move the eye/mouth group towards the looking direction
+roughly .25–.35r and compress its horizontal spacing modestly. The seated blue
+rider in01 looks right; its feature group is not centred like a frontal portrait.
+Use a dedicated side/profile drawing when turning far enough that the face
+silhouette or visible eye count changes. Rotation of a frontal circle alone is
+not a convincing profile.
+
+Bunny-like passenger in04 has THREE distinct upper lobes, not two generic ears.
+Keep each lobe's angle and overlap, with the head ring drawn over their bases.
+
+3. REDRAW VS PARAMETER CHANGE
+
+Change eyes, brows and mouth on the same head only when the head/view remains
+stable: neutral→worry, grin→shock, watery eyes→angry tears. Separate expression
+controls from body controls. Keep eyes and smile connected where the source
+uses a single black mouth/cheek mass.
+
+Redraw the whole pose when standing→seated, sitting→airborne, front→profile,
+hand grip/contact changes, or an impact deforms the silhouette. Screen-space
+translation/rotation is suitable for a rigid held airborne drawing; it is not
+sufficient for landing, stumbling, climbing or turning.
+
+Prop contact requires an explicit hand-over-prop layer. Draw rear arm first,
+then prop, then grip/fingers. The legacy person(arms=...) is an additive control;
+it does not automatically solve contact or remove old limbs. The new rig should
+expose separate limb layers or replace them with a pose-specific redraw.
+
+4. ACTING AND TIMING
+
+Keep 30fps delivery and deterministic frame addressing. Evaluate t=frame/30;
+never depend on an accumulating scene state. Source drawings often hold two
+frames, but fast smears and transitions can be one frame. Use that cadence on
+purpose rather than forcing every object to the same update rate.
+
+Observed01: large near-camera smear at55, then empty56–66; coast approach
+empty134–143, rapid rider recession144–160; shoreline rider visible173–182 with
+two-frame position holds. Source bridge environment itself advances in whole
+block steps on two-frame holds. Do not add a slow smooth camera glide because
+it seems more cinematic.
+
+Observed02: establish the ordinary walk/phone interaction, show the leaf at
+low angle, make the foot contact readable, then hold the bliss reaction. Reuse
+the comic rhythm, not the literal source leaf/frame, in a new narrative.
+
+Observed03: white flash at87–89; frame90 is deliberately nearly white as the
+car image returns. This is not a rendering failure. Pain develops after contact,
+then the body action, then the stronger facial reaction. Do not make all three
+beats happen on the same frame.
+
+Observed04: shade deformation first pushes the character; the exterior cut
+makes the consequence readable; hold the landed reaction before the return.
+For original stories, use anticipation, clear contact, consequence and a held
+readable reaction, with timing appropriate to the new gag.
+
+5. CAMERA / HYBRID LAYER RULES
+
+Compose native drawing layers in final1080x1920 coordinates. For hybrid scenes,
+measure contact anchors (feet/seat/tool grip) against actual projected3D props.
+Use the same source-camera projection for the whole3D scene; don't compensate
+for a wrong camera by arbitrarily shrinking just the prop.
+
+Example01: source cobble repeat≈301px revealed the old343px native block scale
+was wrong. Correct physical square pad1x1x.25, camera(0,-4,1.15),35mm, level aim,
+shift_y.00463 gives front pad corners(390,1235),(690,1235), backleft(423.3,1175),
+pad bottom1310 and bridge bottom1610. The initial meadow is a zoom out, not a
+wide28mm camera from the start; measured keys infer134→109→32mm.
+
+Near-camera drawing meshes must not be blurred by a world camera focused many
+metres away. Physical DOF is disabled in the current hybrid builder. Add a true
+independent foreground render/compositing pass before enabling world-only DOF.
+Depth haze can currently soften distant environment contrast safely.
+
+6. TECHNICAL LESSONS / FAILURE PREVENTION
+
+Blender4.3.2 tessellate_polygon returned integer indices in this environment;
+accept indices or vector outputs. Compound filled curves with thousands of
+unrelated loops produced massive missing fills. Root now uses explicit regions
+and triangulated native geometry. A render completing does not validate fills.
+
+Bezier strokes are flattened in local z (scale.z=.0001). Otherwise a thick
+cylindrical bevel protrudes in depth and incorrectly covers later face fills.
+Keep stroke caps round, avoid duplicate unwanted old limbs, and inspect holes
+around fingers, ears and props.
+
+reset_scene now purges unused mesh/curve/material/camera/light datablocks after
+objects are removed. This prevents memory growth during many-frame rebuilds.
+
+Canonical colour decode is mandatory: src/common/reference_decode.py honors
+BT.709 limited-range YUV→full RGB. OpenCV VideoCapture silently used BT.601 for
+these attachments. Example01 f94 shirt changed[145,192,251]→[140,190,254]; orange
+resident194[243,153,79]→[252,157,74]. Existing geometry did not need rebuilding:
+measure colours on the true709 source regions. Use source hash and decode info.
+
+Only a small256/512-cell block pattern may be reconstructed as a repeating
+native3D prop material under REFERENCE_DERIVED_RECONSTRUCTION provenance.
+This is distinct from CC0, and distinct from putting a source frame on a plane.
+No Minecraft Java licence is available: no raw game-asset downloads/distribution.
+Use the registered free CC0 assets and explicitly recorded derived reconstructions.
+
+7. PRACTICAL QUALITY GATE UNDER REVISED USER TARGET
+
+The user now accepts roughly70% reference and30% practical adaptation, with
+80–90% overall likeness sufficient. Preserve story, acting, character identity,
+layout and scene method first. Fix visibly wrong anatomy, contacts, missing
+fills, scene order and colour conversion. Once the representative canary and
+motion are broadly sound, produce the full video and use the one comprehensive
+QA pass. Do not spend repeated cycles matching incidental clouds or isolated
+texture pixels while a whole required video remains unproduced.

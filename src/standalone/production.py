@@ -77,6 +77,9 @@ def fallback_pixels(name):
         'note_block':[(104,68,42),(69,44,27),(131,91,54)],
         'furnace_front_off':[(110,111,103),(74,78,72),(133,135,126),(39,42,36)],
         'furnace_side':[(112,115,108),(93,97,90),(130,133,123)],
+        'mud_bricks':[(133,107,94),(143,115,100),(122,96,85),(150,122,107)],
+        'chorus_plant':[(100,73,110),(120,86,123),(89,66,97),(140,108,147)],
+        'chorus_flower':[(153,118,163),(121,88,131),(180,140,186),(97,75,105)],
     }
     pal=palettes.get(name,palettes['stone'])
     rng=random.Random(name)
@@ -93,10 +96,10 @@ def fallback_pixels(name):
     elif name=='oak_log_top':
         for y in range(16):
             for x in range(16):rgb[y][x]=pal[(min(x,y,15-x,15-y)//2)%len(pal)]
-    elif name=='stone_bricks':
+    elif name in ('stone_bricks','mud_bricks'):
         for y in range(16):
             for x in range(16):
-                if y%8==0 or (x+(8 if y//8 else 0))%16==0:rgb[y][x]=[149,151,131]
+                if y%8==0 or (x+(8 if y//8 else 0))%16==0:rgb[y][x]=[149,151,131] if name=='stone_bricks' else [96,73,65]
     elif name=='grass_block_side':
         for y in range(13,16):
             for x in range(16):rgb[y][x]=[91,132,47]
@@ -130,7 +133,7 @@ def texture(name,dim=1):
     m=bpy.data.materials.get(key)
     if m:return m
     image=None
-    asset_name={'furnace_front_off':'furnace_front'}.get(name,name)
+    asset_name={'furnace_front_off':'furnace_front','warped_nylium_side':'warped_nylium_side_overlay'}.get(name,name)
     for directory in TEXTURE_ROOTS:
         for path in (directory/(asset_name+'.png'),directory/'block'/(asset_name+'.png')):
             if path.exists():
@@ -148,6 +151,17 @@ def texture(name,dim=1):
           'birch_leaves':(.46,.64,.32),'grass_block_top':(1.02,1.41,.17)}.get(name,(1,1,1))
     multiply.inputs[2].default_value=tuple(dim*v for v in tint)+(1,)
     m.node_tree.links.new(tex.outputs['Color'],multiply.inputs[1])
+    if name=='warped_nylium_side':
+        # The pack stores this as an overlay, not a full block side. Blend it
+        # over its native netherrack base with alpha; keep the block opaque.
+        base_image=None
+        for directory in TEXTURE_ROOTS:
+            path=directory/'netherrack.png'
+            if path.exists():base_image=bpy.data.images.load(str(path),check_existing=True);break
+        if base_image:
+            base_tex=ns.new('ShaderNodeTexImage');base_tex.image=base_image;base_tex.interpolation='Closest'
+            over=ns.new('ShaderNodeMixRGB');over.blend_type='MIX'
+            m.node_tree.links.new(tex.outputs['Alpha'],over.inputs[0]);m.node_tree.links.new(base_tex.outputs['Color'],over.inputs[1]);m.node_tree.links.new(tex.outputs['Color'],over.inputs[2]);m.node_tree.links.new(over.outputs[0],multiply.inputs[1])
     m.node_tree.links.new(multiply.outputs[0],p.inputs['Base Color'])
     # Very low fill prevents unlit pixels being crushed in software EEVEE.
     m.node_tree.links.new(multiply.outputs[0],p.inputs['Emission Color'])
@@ -276,6 +290,10 @@ def painting(loc=(-2.06,1.105,1.63),size=(.75,.055,1.45)):
 
 
 def room05(t):
+    if t>=20.1:
+        from .chest_room import final_room
+        final_room(t)
+        return
     # Canary at 5 s: front face width ~313 px, table bottom ~1305 px,
     # source horizon ~767 px. The camera uses those measured constraints.
     planks=texture('oak_planks',.25);logs=texture('oak_log',.07);floor=texture('polished_andesite',.62)
@@ -366,7 +384,8 @@ def build(video_id:int,t:float,ctx:dict):
         from .trees import environment06
         environment06(t,ctx)
     elif video_id==7:
-        raise RuntimeError('VIDEO07_BLOCKED_MATCHING_SALTYMC_WORLD: native matching architecture and redistribution provenance not yet available; generic world replacement is disallowed.')
+        from .server import environment07
+        environment07(t,ctx)
     else:raise ValueError(video_id)
     contour=HERE/'data'/f'video{video_id:02d}'/f'{frame:06d}.json.gz'
     if contour.exists():draw_contours(contour)

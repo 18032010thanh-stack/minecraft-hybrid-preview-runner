@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import resource
 
 import bpy
 
@@ -25,24 +26,30 @@ def main():
     assert os.environ.get('GITHUB_ACTIONS') == 'true', 'Production render is GitHub-only'
     args.out.mkdir(parents=True, exist_ok=True)
     records = []
+    begun = time.time()
     for frame in [int(v) for v in args.frames.split(',')]:
         t0 = time.monotonic()
         data = resolve(ROOT, args.video, frame)
+        loaded = time.monotonic()
         scene = build_contours(data)
+        built = time.monotonic()
         scene.frame_set(frame + 1)
         output = args.out / f'{args.video}_{frame:06d}.png'
         scene.render.filepath = str(output)
         bpy.ops.render.render(write_still=True)
-        if args.save_blend:
-            bpy.ops.wm.save_as_mainfile(filepath=str(args.out / f'{args.video}_{frame:06d}.blend'))
+        rendered = time.monotonic()
+        if args.save_blend and not records:
+            bpy.ops.wm.save_as_mainfile(filepath=str(args.out / f'{args.video}_{frame:06d}.blend'), compress=True)
         records.append({'video':args.video,'frame':frame,'seconds':time.monotonic()-t0,
+                        'payload_seconds':loaded-t0,'build_seconds':built-loaded,'render_seconds':rendered-built,
+                        'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                         'image_sha256':hashlib.sha256(output.read_bytes()).hexdigest(),
                         'source_contours_sha256':hashlib.sha256(data.read_bytes()).hexdigest(),
                         'objects':len(scene.objects), 'size':[scene.render.resolution_x,scene.render.resolution_y]})
         (args.out / 'receipt.json').write_text(json.dumps({
             'blender':bpy.app.version_string,'github_sha':os.environ.get('GITHUB_SHA'),
             'run_id':os.environ.get('GITHUB_RUN_ID'),'status':'TECHNICAL_RENDER_ONLY_NOT_FINAL',
-            'frames':records},indent=2))
+            'started_at_unix':begun,'updated_at_unix':time.time(),'frames':records},indent=2))
 
 
 if __name__ == '__main__':

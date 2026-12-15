@@ -1,0 +1,89 @@
+{
+  "video": 11,
+  "frame": 835,
+  "source_fps": 30,
+  "source_metadata": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "transfer": "bt709",
+    "primaries": "bt709"
+  },
+  "r5_geometry": "PASS clean contours, card text and exact pose",
+  "r5_color": "FAIL OpenCV capture RGB differs from BT709 reference playback",
+  "example_pixels": [
+    {
+      "xy": [
+        300,
+        1130
+      ],
+      "opencv_rgb": [
+        74,
+        240,
+        53
+      ],
+      "github_r5_rgb": [
+        73,
+        237,
+        53
+      ],
+      "ffmpeg709_rgb": [
+        62,
+        213,
+        47
+      ],
+      "video_tool_480_rgb_nearby": [
+        60,
+        215,
+        46
+      ]
+    },
+    {
+      "xy": [
+        450,
+        1100
+      ],
+      "opencv_rgb": [
+        245,
+        152,
+        77
+      ],
+      "github_r5_rgb": [
+        245,
+        152,
+        77
+      ],
+      "ffmpeg709_rgb": [
+        254,
+        157,
+        72
+      ],
+      "video_tool_480_rgb_nearby": [
+        252,
+        157,
+        70
+      ]
+    }
+  ],
+  "corrected_data": "src/ideas/canary_data/video11/000835.vmesh",
+  "corrected_bytes": 220877,
+  "settings": {
+    "palette_colors": 256,
+    "epsilon_pixels": 0.35,
+    "dither": false,
+    "raster_planes": false,
+    "triangulation": "exact-cell-boundary-earcut",
+    "polygon_boundary": "pixel-cell-edges",
+    "edge_expansion_pixels": 0,
+    "reconstruction_version": 5,
+    "source_color_decode": "FFmpeg explicit BT709 limited YUV to full RGB24"
+  },
+  "corrected_diagnostics": {
+    "palette_mae_255": 0.07662,
+    "vertices": 207936,
+    "colors": 286,
+    "loops": 43442
+  },
+  "source_decoded_sha256": "8e640f0d30a8205f37bf84ad16d1f0d439b6b134619c07b907938fe5be40d78f",
+  "corrected_GitHub_render": "PENDING",
+  "note": "VideoTool frame was resized to480wide; pixel comparison uses corresponding interior flat regions, not a globally aligned image-MAE. No claim that an OpenCV RGB comparison alone validates source playback color."
+}

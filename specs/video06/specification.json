@@ -360,6 +360,9 @@
     "environment": "Native scene source exists for every specified shot; visual matching remains draft",
     "full_video_rendered": false,
     "full_video_QA_rounds_used": 0,
-    "final_accepted_seconds": 0
+    "final_accepted_seconds": 0,
+    "foreground_frames": 489,
+    "canonical_palette": "BT709 limited reference decoded explicitly; semantic orange/blue medians sampled inside unchanged triangles",
+    "foreground_integrity_errors": []
   }
 }

@@ -23,7 +23,13 @@ if ! check "$archive"; then
  tmp=$(mktemp "$cache/.archive.XXXXXX"); trap 'rm -f "$tmp"' EXIT
  timeout 180 curl -fsSL --connect-timeout 10 --max-time 160 --retry 1 "$url" -o "$tmp"; check "$tmp"; mv "$tmp" "$archive"; trap - EXIT
 fi
-install_dir=$(mktemp -d "${RUNNER_TEMP:-/tmp}/renderctl-blender.XXXXXX")
-tar -xJf "$archive" --strip-components=1 -C "$install_dir"
+install_dir="$cache/installed"
+if [[ ! -x "$install_dir/blender" || ! -f "$install_dir/.verified-$hash" ]]; then
+  install_tmp=$(mktemp -d "$cache/.install.XXXXXX")
+  tar -xJf "$archive" --strip-components=1 -C "$install_tmp"
+  touch "$install_tmp/.verified-$hash"
+  if [[ -d "$install_dir" ]]; then rm -rf "$install_dir"; fi
+  mv "$install_tmp" "$install_dir"
+fi
 "$install_dir/blender" --version | sed -n '1p' | grep -E "^Blender ${version//./\\.}([[:space:]]|$)"
 if [[ -n "${GITHUB_PATH:-}" ]]; then echo "$install_dir" >> "$GITHUB_PATH"; else printf '%s\n' "$install_dir"; fi

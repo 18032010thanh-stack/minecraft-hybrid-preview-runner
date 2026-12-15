@@ -1,0 +1,21 @@
+{
+  "assets": [
+    {
+      "id": "cobble_reference_cells",
+      "path": "src/drawn/data/cobble_reference_cells.json",
+      "source": "VIDEO01 user attachment frame94, one repeated cobble block face and an adjacent top face",
+      "provenance": "REFERENCE_DERIVED_RECONSTRUCTION",
+      "license": "User-authorized reference transformation; not CC0 and not a downloaded Minecraft game asset",
+      "representation": "512 RGB cell measurements drive native3D cube face meshes; no sourceframe rasterplanes",
+      "distribution": "Reconstruction derivative source only, original video/frames/audio excluded",
+      "approved_likeness": false
+    },
+    {
+      "id": "kloofendal48d_hdr_sky",
+      "path": "assets/sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "license": "CC0",
+      "registry": "assets/sky/ASSET_REGISTRY.json",
+      "approved_likeness": false
+    }
+  ]
+}

@@ -18,12 +18,20 @@ def main():
     p.add_argument('--frames', required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--save-blend',action='store_true')
+    p.add_argument('--scope', choices=('replica','original','reference_study'), default='replica')
+    p.add_argument('--samples', type=int)
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
     assert os.environ.get('GITHUB_ACTIONS') == 'true', 'Production render is GitHub-only'
     video=int(args.video.removeprefix('video'))
-    module='src.drawn.cushions_environment' if video == 1 else 'src.drawn.builders' if video <=4 else 'src.standalone.production' if video<=7 else 'src.ideas.scenes'
+    assert 1 <= video <= 12
+    if args.scope == 'original':
+        assert 7 <= video <= 12
+        module='src.ideas.original.scenes'
+    else:
+        assert video <= (6 if args.scope == 'replica' else 11)
+        module='src.drawn.cushions_environment' if video == 1 else 'src.drawn.builders' if video <=4 else 'src.standalone.production' if video<=7 else 'src.ideas.scenes'
     builder=importlib.import_module(module)
-    fps=60 if video==7 else 30
+    fps=60 if video==7 and args.scope == 'reference_study' else 30
     args.out.mkdir(parents=True,exist_ok=True)
     receipts=[]
     for frame in map(int,args.frames.split(',')):
@@ -31,6 +39,12 @@ def main():
         ctx={'frame':frame,'fps':fps,'width':1080,'height':1920}
         builder.build(video,frame/fps,ctx)
         scene=bpy.context.scene
+        if args.samples is not None:
+            assert 1 <= args.samples <= 1024
+            if scene.render.engine == 'BLENDER_EEVEE_NEXT':
+                scene.eevee.taa_render_samples=args.samples
+            elif scene.render.engine == 'CYCLES':
+                scene.cycles.samples=args.samples
         scene.render.resolution_x=1080;scene.render.resolution_y=1920
         scene.render.resolution_percentage=100
         scene.render.image_settings.file_format='PNG'
@@ -42,8 +56,10 @@ def main():
         if args.save_blend:
             bpy.ops.wm.save_as_mainfile(filepath=str(args.out/f'{args.video}_{frame:06d}.blend'))
         receipts.append({'frame':frame,'seconds':time.monotonic()-start,'objects':len(scene.objects),
+                         'engine':scene.render.engine,'samples_override':args.samples,
                          'image_sha256':hashlib.sha256(output.read_bytes()).hexdigest()})
         (args.out/'receipt.json').write_text(json.dumps({'status':'TECHNICAL_PREVIEW_NOT_FINAL','video':video,
+            'scope':args.scope,'fps':fps,
             'run_id':os.environ.get('GITHUB_RUN_ID'),'github_sha':os.environ.get('GITHUB_SHA'),
             'blender':bpy.app.version_string,'frames':receipts},indent=2))
 

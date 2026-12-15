@@ -1,0 +1,49 @@
+{
+  "run_id": "49505447406",
+  "commit": "a77a3b990c7c956325492b2c98868ad52a6c892a",
+  "frame": 27,
+  "renderer": "Blender4.3.2 EEVEE64samples GitHub",
+  "time_seconds_before": 310,
+  "time_seconds_after": 91.396827522,
+  "speedup": 3.3918026304072795,
+  "observations": [
+    "Mouth white interior restored; foreground negative space retained",
+    "Floor opening width close to source after wide tube",
+    "Leaf foreground pixel scale too small because wall only3blocks high",
+    "Axe broad face/angle differs from source near-edge presentation",
+    "Candidate grass and leaf pattern/color still differs strongly; not final approved"
+  ],
+  "next_changed": [
+    "wall height3to6, retains measured floor opening",
+    "ground extended to cover view through upper holes",
+    "axe roll70degrees, width185, localX foreshortening.52"
+  ],
+  "source_rgb709_vs_render_mean": {
+    "grass_clear": {
+      "source": [
+        82.2,
+        108.2,
+        49.7
+      ],
+      "render": [
+        97.9,
+        126.4,
+        52.5
+      ]
+    },
+    "leaf_top": {
+      "source": [
+        44.3,
+        62.9,
+        20.4
+      ],
+      "render": [
+        55,
+        81.6,
+        21.7
+      ]
+    }
+  },
+  "full_video_QA_rounds_used": 0,
+  "final_accepted_seconds": 0
+}

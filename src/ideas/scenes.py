@@ -37,17 +37,20 @@ def add_contours(path,z=2):
 
 
 def _table_chain():
-    N.chain_strip('TopChain',(247,1124),(447,1091),1.8)
-    N.chain_strip('FallingChain',(359,1212),(408,1422),1.8)
-    N.chain_strip('GroundChain',(174,1404),(377,1457),1.8)
+    from .reference_props import chain_on_table
+    chain_on_table('TopChain',(247,1124),(447,1091),'top')
+    chain_on_table('FallingChain',(359,1212),(408,1422),'falling')
+    chain_on_table('GroundChain',(185,1398),(378,1458),'floor')
 
 
 def build(video_id:int,t:float,ctx:dict):
     frame=int(ctx.get('frame',round(t*30)))
+    item_index=HERE/'item_canaries'/f'video{video_id:02d}'/f'{frame:06d}.items.json'
+    native_items=json.loads(item_index.read_text()) if video_id==11 and item_index.exists() else None
     from ..common.native_contours import reset_scene
     scene=reset_scene(ctx.get('width',1080),ctx.get('height',1920),ctx.get('fps',30))
     drawing_only=video_id==11 and (310<=frame<384 or 476<=frame<645 or 771<=frame<1006)
-    scene.render.engine='BLENDER_WORKBENCH' if drawing_only else 'BLENDER_EEVEE_NEXT'
+    scene.render.engine='BLENDER_WORKBENCH' if drawing_only or native_items else 'BLENDER_EEVEE_NEXT'
     if video_id==9 and frame==915:
         from .sift_world import build_pond_world,project_drawing_to_camera
         build_pond_world(t)
@@ -57,7 +60,7 @@ def build(video_id:int,t:float,ctx:dict):
         scene['production_status']='NATIVE_SIFT_CANDIDATE_NOT_APPROVED'
         scene['reference_video_id']=9;scene['reference_frame_zero_based']=915
         return scene
-    contours=ctx.get('contour_path')
+    contours=(item_index.parent/native_items['drawn']) if native_items else ctx.get('contour_path')
     if contours:
         add_contours(contours,z=2)
     elif any((HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.{ext}').exists() for ext in ['vmesh','json.gz']):
@@ -66,7 +69,11 @@ def build(video_id:int,t:float,ctx:dict):
         add_contours(candidate,z=2)
     else:
         raise RuntimeError(f'Ideas {video_id} frame {frame} has no approved drawing layer. Do not substitute a generic figure.')
-    if video_id==11 and frame==90:
+    if native_items:
+        from .pixel_solids import build_pixel_item
+        for item in native_items['items']:
+            build_pixel_item(item_index.parent/item['file'],name=item['name'],depth=item['depth_world'])
+    elif video_id==11 and frame==90:
         from .reference_props import pixel_item
         pixel_item('ChocolateCake','chocolate_cake_f90.json');pixel_item('CarrotCake','carrot_cake_f90.json')
     elif video_id==11 and 384<=frame<476:

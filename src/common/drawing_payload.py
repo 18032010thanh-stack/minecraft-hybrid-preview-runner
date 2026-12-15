@@ -1,6 +1,7 @@
 """Resolve immutable, checksum-verified native geometry bundles."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import zipfile
 
@@ -13,6 +14,9 @@ def entry(root, video, frame):
 
 
 def available(root, video, frame):
+    private_root = os.environ.get('MINECRAFT_PRIVATE_INPUT')
+    if private_root and (Path(private_root)/'data/drawn_vectors'/video/f'{frame:06d}.vmesh').is_file():
+        return True
     item = entry(root,video,frame)
     if item:
         return (Path(root)/item['bundle']).is_file()
@@ -21,6 +25,11 @@ def available(root, video, frame):
 
 
 def resolve(root, video, frame):
+    private_root = os.environ.get('MINECRAFT_PRIVATE_INPUT')
+    if private_root:
+        candidate = Path(private_root)/'data/drawn_vectors'/video/f'{frame:06d}.vmesh'
+        if candidate.is_file():
+            return candidate
     root = Path(root)
     item = entry(root,video,frame)
     if item:

@@ -394,8 +394,8 @@
       "start_frame": 603,
       "end_frame_exclusive": 734,
       "kind": "HYBRID_DRAWN_STONE_GAG",
-      "description": "Chest opens and cartoon cobblestone floods",
-      "action": "Orange in middle-right raises iron axe at20.5–21, reaches chest at21.5. Blue left worries; first outlined cobble appears near23; giant drawn isometric cobble mass spills over orange by24, blue recoils with arms overhead and scream. Stones are drawings, not native Minecraft block texture.",
+      "description": "Far section of closed double chest is mined; outlined cartoon cobblestone floods out",
+      "action": "Orange raises iron axe at20.5–21, lowers it and reaches the closed double chest. Around22.7s the far section is destroyed with orange square chips. The near section remains closed beside the furnace. Gray outlined drawn cobble blocks emerge, stack and cover orange by24s; blue recoils with raised arms.",
       "camera": "Right-wall/chest medium shot",
       "assets": [
         "oak planks and log beam ceiling",
@@ -408,10 +408,10 @@
         "noteblock",
         "Minecraft paintings",
         "cactus pot and oak shelf",
-        "chest with animated lid",
         "iron axe",
         "drawn irregular cobblestone cubes",
-        "orange chip particles"
+        "orange chip particles",
+        "closed double chest; far segment disappears at22.7s"
       ],
       "reference_times": [
         20.5,
@@ -425,7 +425,9 @@
       "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
       "production_status": "NOT_FINAL",
       "start_seconds": 20.1,
-      "end_seconds": 24.466666666666665
+      "end_seconds": 24.466666666666665,
+      "reference_correction": "Direct frame inspection at22.8,23.05,23.3,23.55 confirms mining/destruction rather than lid opening.",
+      "native_builder": "src/standalone/chest_room.py; pending canary f645"
     }
   ],
   "notes": {
@@ -453,6 +455,9 @@
     "environment": "Native scene source exists for every specified shot; visual matching remains draft",
     "full_video_rendered": false,
     "full_video_QA_rounds_used": 0,
-    "final_accepted_seconds": 0
+    "final_accepted_seconds": 0,
+    "canonical_palette": "BT709 limited reference decoded explicitly; semantic orange/blue medians sampled inside unchanged triangles",
+    "foreground_frames": 734,
+    "foreground_integrity_errors": []
   }
 }

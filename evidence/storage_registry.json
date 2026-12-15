@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "branch": "minecraft-hybrid-11-20261215",
+  "stage2_authorized": true,
+  "authorization": "User explicitly confirmed Stage 2 and safe project-scoped cleanup on 2026-12-15.",
+  "protected_artifact_ids": [
+    16862665637,
+    16862600723,
+    16862566202,
+    16862471410,
+    16862225858,
+    16861960347,
+    16861386864,
+    16861237105,
+    16861076893,
+    16860921540,
+    16860722142,
+    16860668859,
+    16860603858,
+    16860513966,
+    16859044086,
+    16858889301,
+    16858709606,
+    16858054410
+  ],
+  "protected_cache_ids": [],
+  "protected_cache_keys": [
+    "minecraft-blender-4.3.2-linux-x64-4da1c956"
+  ],
+  "checkpoints": [
+    {
+      "version": "R5",
+      "commit": "a77a3b990c7c956325492b2c98868ad52a6c892a",
+      "artifact_ids": [
+        16862665637,
+        16862600723,
+        16862566202,
+        16862471410,
+        16862225858,
+        16860668859,
+        16860603858,
+        16860513966
+      ],
+      "latest_recoverable": true,
+      "qa_state": "pending",
+      "expires_at": "2026-12-29T09:14:51Z"
+    }
+  ],
+  "resources": {},
+  "note": "All inherited artifacts remain protected until content QA, manifest coverage and a recoverable replacement have been verified. Unknown is not obsolete."
+}

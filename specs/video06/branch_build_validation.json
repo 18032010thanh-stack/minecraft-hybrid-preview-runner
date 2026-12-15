@@ -1,0 +1,310 @@
+{
+  "rendered": false,
+  "blender": "4.3.2",
+  "cases": [
+    {
+      "video": 5,
+      "frame": 0,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.445,
+      "objects": 787,
+      "vertices": 7054,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 60,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.546,
+      "objects": 808,
+      "vertices": 8620,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 90,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.888,
+      "objects": 1112,
+      "vertices": 7822,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 150,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 2.052,
+      "objects": 808,
+      "vertices": 7648,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 240,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 2.161,
+      "objects": 788,
+      "vertices": 8450,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 285,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.61,
+      "objects": 1109,
+      "vertices": 7822,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 320,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 2.011,
+      "objects": 808,
+      "vertices": 8795,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 375,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.345,
+      "objects": 788,
+      "vertices": 8307,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 425,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.931,
+      "objects": 788,
+      "vertices": 8111,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 470,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.37,
+      "objects": 788,
+      "vertices": 8305,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 510,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.74,
+      "objects": 808,
+      "vertices": 7665,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 540,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.178,
+      "objects": 788,
+      "vertices": 8506,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 580,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.7,
+      "objects": 788,
+      "vertices": 7877,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ]
+    },
+    {
+      "video": 5,
+      "frame": 645,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.392,
+      "objects": 508,
+      "vertices": 5910,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 5,
+      "frame": 724,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 2.645,
+      "objects": 519,
+      "vertices": 119801,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 0,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.646,
+      "objects": 92,
+      "vertices": 61200,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 27,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.233,
+      "objects": 76,
+      "vertices": 90207,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 100,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 2.584,
+      "objects": 529,
+      "vertices": 301756,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 115,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.669,
+      "objects": 75,
+      "vertices": 55428,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 150,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.349,
+      "objects": 19,
+      "vertices": 57740,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 180,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 18.154,
+      "objects": 20,
+      "vertices": 2009211,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 225,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.38,
+      "objects": 477,
+      "vertices": 41788,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 242,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.553,
+      "objects": 476,
+      "vertices": 41274,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 275,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 3.004,
+      "objects": 72,
+      "vertices": 279452,
+      "missing_texture_assets": [
+        "EXACT_AUTUMN_MOD_BIOME"
+      ]
+    },
+    {
+      "video": 6,
+      "frame": 320,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.192,
+      "objects": 459,
+      "vertices": 14492,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 365,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.954,
+      "objects": 19,
+      "vertices": 102115,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 402,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.529,
+      "objects": 173,
+      "vertices": 95739,
+      "missing_texture_assets": [
+        "ZOMBIE_SKIN_MATCH"
+      ]
+    },
+    {
+      "video": 6,
+      "frame": 430,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.565,
+      "objects": 92,
+      "vertices": 47638,
+      "missing_texture_assets": []
+    },
+    {
+      "video": 6,
+      "frame": 470,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.73,
+      "objects": 92,
+      "vertices": 61200,
+      "missing_texture_assets": []
+    }
+  ]
+}

@@ -1,68 +1,49 @@
 {
+  "schema": "minecraft-private-native-request/1",
   "authorized": true,
-  "phase": "motion_canaries_and_scene_fidelity_recovery",
-  "quality_gate": "DRAWN_V4_FRAME_CANARY_PASSED_FULL_VIDEO_NOT_QA",
-  "maximum_parallel_jobs": 8,
+  "phase": "STAGE2_RECOVERED_BT709_CANARIES_AND_INDEPENDENT_RIG_PROOF",
+  "quality_gate": "INPUTS_VERIFIED_NOT_RENDERED_NOT_QA",
+  "maximum_parallel_jobs": 4,
+  "estimated_new_artifact_bytes": 160000000,
+  "max_new_artifact_bytes": 240000000,
+  "created_at_utc": "2026-12-15T13:46:18.790345+00:00",
   "tasks": [
     {
+      "task_id": "v02-canary",
       "video": "video02",
-      "frames": "0,47,86",
       "renderer": "vectors",
-      "save_blend": false
+      "scope": "replica",
+      "frames": "0,47,86,204",
+      "save_blend": true,
+      "input_mode": "private_ephemeral"
     },
     {
+      "task_id": "v03-canary",
       "video": "video03",
-      "frames": "0,90,158",
       "renderer": "vectors",
-      "save_blend": false
+      "scope": "replica",
+      "frames": "0,90,158,263",
+      "save_blend": true,
+      "input_mode": "private_ephemeral"
     },
     {
+      "task_id": "v04-canary",
       "video": "video04",
-      "frames": "108,109,110,111,112,113,114,115,116,117,118,119,120,180",
       "renderer": "vectors",
-      "save_blend": false
+      "scope": "replica",
+      "frames": "0,108,120,180,228",
+      "save_blend": true,
+      "input_mode": "private_ephemeral"
     },
     {
-      "video": "video11",
-      "frames": "412",
+      "task_id": "v07-rig-proof",
+      "video": "video07",
       "renderer": "native",
-      "save_blend": false
-    },
-    {
-      "video": "video11",
-      "frames": "835",
-      "renderer": "native",
-      "save_blend": false
-    },
-    {
-      "video": "video09",
-      "frames": "915",
-      "renderer": "native",
-      "save_blend": false
-    },
-    {
-      "video": "video05",
-      "frames": "150",
-      "renderer": "native",
-      "save_blend": false
-    },
-    {
-      "video": "video06",
-      "frames": "27",
-      "renderer": "native",
-      "save_blend": false
+      "scope": "original",
+      "frames": "0,27,50,61,80",
+      "save_blend": true,
+      "input_mode": "public_sources",
+      "samples": 32
     }
-  ],
-  "pre_render_comparison": {
-    "method": "Reference-frame-specific geometry; exact drawing polygons verified by area conservation, Minecraft scenes use native geometry and targeted licensed or reference-reconstructed assets.",
-    "prior_evidence": {
-      "video04_frame0": "GitHub49503518032, MAE0.674/255, native1080x1920, visual seams resolved"
-    },
-    "remaining_risks": [
-      "Full video timing/audio QA pending",
-      "Minecraft world materials, camera and lighting remain candidates",
-      "16x16 reference-derived prop faces retain observed and inferred cell provenance",
-      "Leaf cutout geometry performance and silhouette must be compared to prior canary"
-    ]
-  }
+  ]
 }

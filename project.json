@@ -1,7 +1,7 @@
 {
-  "schema": "minecraft-hybrid-replica/1",
+  "schema": "minecraft-hybrid-production/2",
   "authorized": true,
-  "objective": "Eleven distinct faithful reconstructions of eleven supplied references",
+  "objective": "Six reference replicas followed by six new original videos using reusable native Blender systems",
   "repository": "lufyffq/T-m-t-i-nguy-n-x-n",
   "branch": "minecraft-hybrid-11-20261215",
   "renderer": "Blender",
@@ -15,6 +15,164 @@
   "source_media_publication": false,
   "final_status": "NOT_COMPLETE",
   "videos": [
+    {
+      "id": 1,
+      "key": "video01",
+      "source_id": "3RIw4bzBB3A",
+      "title": "Cushions be like",
+      "fps": 30,
+      "frames": 269,
+      "owner": "drawn_videos",
+      "technique": "hybrid",
+      "picture_duration_seconds": 8.966667,
+      "width": 1080,
+      "height": 1920,
+      "kind": "replica",
+      "reference_id": 1
+    },
+    {
+      "id": 2,
+      "key": "video02",
+      "source_id": "4QeqthL1hT4",
+      "title": "Crunchy leaves",
+      "fps": 30,
+      "frames": 205,
+      "owner": "drawn_videos",
+      "technique": "drawn_with_leaf_cutout",
+      "picture_duration_seconds": 6.833333,
+      "width": 1080,
+      "height": 1920,
+      "kind": "replica",
+      "reference_id": 2
+    },
+    {
+      "id": 3,
+      "key": "video03",
+      "source_id": "ei-CogBYmVc",
+      "title": "Seatbelt Singe",
+      "fps": 30,
+      "frames": 264,
+      "owner": "drawn_videos",
+      "technique": "drawn_with_software_interface",
+      "picture_duration_seconds": 8.8,
+      "width": 1080,
+      "height": 1920,
+      "kind": "replica",
+      "reference_id": 3
+    },
+    {
+      "id": 4,
+      "key": "video04",
+      "source_id": "rfs286VUk9w",
+      "title": "Every car sunshade ever",
+      "fps": 30,
+      "frames": 229,
+      "owner": "drawn_videos",
+      "technique": "drawn",
+      "picture_duration_seconds": 7.633333,
+      "width": 1080,
+      "height": 1920,
+      "kind": "replica",
+      "reference_id": 4
+    },
+    {
+      "id": 5,
+      "key": "video05",
+      "source_id": "ViL06kxKAc4",
+      "title": "More like cobblestone pickaxe",
+      "fps": 30,
+      "owner": "minecraft_standalone",
+      "technique": "hybrid",
+      "frames": 734,
+      "picture_duration_seconds": 24.466667,
+      "width": 1080,
+      "height": 1920,
+      "kind": "replica",
+      "reference_id": 5
+    },
+    {
+      "id": 6,
+      "key": "video06",
+      "source_id": "Y85K_v2bCq4",
+      "title": "Minecraft trees be like",
+      "fps": 30,
+      "owner": "minecraft_standalone",
+      "technique": "hybrid",
+      "frames": 489,
+      "picture_duration_seconds": 16.3,
+      "width": 1080,
+      "height": 1920,
+      "kind": "replica",
+      "reference_id": 6
+    },
+    {
+      "id": 7,
+      "key": "video07",
+      "kind": "original",
+      "title": "Original story in development",
+      "fps": 30,
+      "width": 1080,
+      "height": 1920,
+      "status": "STORY_AND_REUSABLE_SYSTEM_PREPARATION"
+    },
+    {
+      "id": 8,
+      "key": "video08",
+      "kind": "original",
+      "title": "Original story in development",
+      "fps": 30,
+      "width": 1080,
+      "height": 1920,
+      "status": "STORY_AND_REUSABLE_SYSTEM_PREPARATION"
+    },
+    {
+      "id": 9,
+      "key": "video09",
+      "kind": "original",
+      "title": "Original story in development",
+      "fps": 30,
+      "width": 1080,
+      "height": 1920,
+      "status": "STORY_AND_REUSABLE_SYSTEM_PREPARATION"
+    },
+    {
+      "id": 10,
+      "key": "video10",
+      "kind": "original",
+      "title": "Original story in development",
+      "fps": 30,
+      "width": 1080,
+      "height": 1920,
+      "status": "STORY_AND_REUSABLE_SYSTEM_PREPARATION"
+    },
+    {
+      "id": 11,
+      "key": "video11",
+      "kind": "original",
+      "title": "Original story in development",
+      "fps": 30,
+      "width": 1080,
+      "height": 1920,
+      "status": "STORY_AND_REUSABLE_SYSTEM_PREPARATION"
+    },
+    {
+      "id": 12,
+      "key": "video12",
+      "kind": "original",
+      "title": "Original story in development",
+      "fps": 30,
+      "width": 1080,
+      "height": 1920,
+      "status": "STORY_AND_REUSABLE_SYSTEM_PREPARATION"
+    }
+  ],
+  "required_final_videos": 12,
+  "replica_similarity_goal": "80-90% overall; 70% reference guidance plus 30% practical inference; no quality downgrade",
+  "minecraft_java_license": false,
+  "original_stage_gate": "Complete the first six replica finals; prepare knowledge, stories, rigs and assets in parallel",
+  "replica_finals_completed": 0,
+  "original_finals_completed": 0,
+  "references": [
     {
       "id": 1,
       "key": "video01",
@@ -158,5 +316,13 @@
       "width": 1080,
       "height": 1920
     }
-  ]
+  ],
+  "reference_only_ids": [
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "knowledge_master": "PRODUCTION_KNOWLEDGE_MASTER.txt"
 }

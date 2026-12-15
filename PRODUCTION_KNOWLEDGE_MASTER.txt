@@ -1,0 +1,308 @@
+PRODUCTION_KNOWLEDGE_MASTER
+MINECRAFT HYBRID PRODUCTION — SCOPE VERSION 2
+
+CURRENT AUTHORITY AND DELIVERY
+The latest user instruction supersedes the original eleven-replica scope.
+Deliver twelve separate final videos: six replicas, then six original stories.
+Existing numbering is retained to preserve work:
+01 Cushions be like — 3RIw4bzBB3A — 269 frames, 30 fps
+02 Crunchy leaves — 4QeqthL1hT4 — 205 frames, 30 fps
+03 Seatbelt Singe — ei-CogBYmVc — 264 frames, 30 fps
+04 Every car sunshade ever — rfs286VUk9w — 229 frames, 30 fps
+05 More like cobblestone pickaxe — ViL06kxKAc4 — 734 frames, 30 fps
+06 Minecraft trees be like — Y85K_v2bCq4 — 489 frames, 30 fps
+07–12 New original stories; story specifications are developed separately.
+Reference videos 07–11 are now studies, not required replicas. Their existing
+scene prototypes, asset research and observations remain useful resources.
+Their old specs/video07..11 paths refer to reference studies, not new finals.
+
+Replicas: use 70% reference guidance and 30% practical inference. Overall
+similarity of roughly 80–90% is sufficient. These numbers are a creative target,
+not a certified numerical score. Do not sacrifice drawing, acting or sound
+quality. Stop micro-adjustment when it adds no meaningful improvement.
+New work: reuse source modules, rigs, poses, effects and assets. Do not assemble
+new stories by copying rendered reference frames or splicing old output clips.
+
+Production: Blender; rendering: GitHub Actions; public repository required.
+No Kaggle, no AI image generation. User confirmed no Minecraft Java license.
+Use verified free assets and authorized reconstruction of supplied references.
+Do not download, republish or relabel original game asset packs as free assets.
+One comprehensive QA/correction pass per completed video, followed by targeted
+verification. Pre-render checks and incremental batch checks continue throughout.
+Current accepted final count: consult PROGRESS.json; no final is implied by a
+successful workflow, a completed geometry trace or this knowledge document.
+
+WORKSPACE AND SOURCE OF TRUTH
+Working tree: /workspace/scratch/8314d0049dea/minecraft_hybrid
+Repository: https://github.com/lufyffq/T-m-t-i-nguy-n-x-n
+Branch: minecraft-hybrid-11-20261215 (retained for continuity despite new scope)
+Project mapping and requirements: project.json
+Progress and evidence: PROGRESS.json
+Workflow requests: render_request.json
+Workflow: .github/workflows/minecraft-hybrid.yml
+Runtime pin: runtime.json; setup: render_control/runtime/setup_blender.sh
+Original inputs remain in ../upload. Do not overwrite or publish those files.
+Source audio copies remain private/audio/video01.m4a through video11.m4a.
+Code and assets are separate from this TXT and are linked below.
+Large reproducible caches may be symlinked into task-owned /tmp storage.
+This is scratch storage, not a substitute for GitHub and Library checkpoints.
+
+DRAWING_MASTER — VERIFIED GEOMETRY METHOD
+Implementation:
+- tools/vectorize_drawings.py: colored-region reconstruction from actual drawn
+  source content. Used for replicas; not an authoring rig for original stories.
+- src/common/native_contours.py: native Blender mesh/material construction.
+- src/common/vector_codec.py: compact editable geometry, not raster pixels.
+- src/common/drawing_payload.py: checksum-verified native geometry bundles.
+- tools/bundle_drawings.py: reproducible packages of selected .vmesh files.
+- tools/prepare_drawn_batch.py: incremental geometry preparation and recoloring.
+- render_vectors.py: GitHub-only native drawing render entry point.
+
+Key method: polygonize the boundaries of connected color regions, including
+holes; triangulate each region with earcut; assert triangle area equals region
+area and per-color coverage equals the input cell count. The .vmesh codec stores
+vertices, triangle indices, colors, source hashes and provenance. It stores no
+source image texture. This preserves line art and source cadence while producing
+native editable Blender geometry. Replica scenes must still be classified by
+technique: never use whole-frame drawing reconstruction to flatten a Minecraft
+world that should be rebuilt as an actual environment.
+
+Failed methods and concrete causes:
+1. Many disconnected outlines in one filled Blender curve produced missing or
+   incorrect fills. A simple rectangular-hole test was insufficient coverage.
+2. Low-color median-cut palettes plus approximate lookup lost distinctive orange
+   and blue colors. Protected colors and exact nearest-color assignment helped.
+3. Contours through pixel centers with expanded buffers left edge artifacts.
+   Exact region boundaries removed the need for overlap and expansion.
+4. OpenCV decoded the supplied BT.709 material using a different RGB matrix.
+   Comparing a render only to that decoded frame made a wrong-color result look
+   numerically accurate. Do not reuse those old RGB metrics as final acceptance.
+
+Use Workbench FLAT/MATERIAL, Standard color management and AA OFF for exact
+boundary geometry whose edge colors already encode the source antialiasing.
+Use appropriate shading for genuinely lit 3D environments. A rendering engine
+is selected by actual visual requirements, not by a universal project rule.
+
+COLOR_AND_REFERENCE_MASTER
+All eleven supplied video streams were inspected with ffprobe and declare
+BT.709 primaries/transfer/matrix and limited (tv) range.
+Canonical decoder: src/common/reference_decode.py.
+Use FFmpeg explicit BT.709 limited YUV to full-range RGB. Do not guess matrix
+from resolution and do not silently use an inconsistent decoder for QA.
+Example evidence from reference11 frame835:
+Legacy OpenCV green: [74,240,53]; explicit BT.709: [62,213,47].
+Legacy orange: [245,152,77]; explicit BT.709: [254,157,72].
+The Video Tool displayed the canonical colors within normal image compression
+and resizing differences. Geometry was already correct; color needed correction.
+
+Existing region geometry can be reused when only color decoding changed:
+recover its original region assignment and sample canonical source RGB for each
+region; retain vertices/triangles; update colors, source hashes and diagnostics.
+Source clipping must be resolved from the original decoded YUV, not guessed
+solely from a matrix applied to a clipped old RGB palette.
+New traces use canonical RGB from the start. Final MP4 encoding must explicitly
+use BT.709 output matrix/range and metadata, so color is not changed again.
+
+CHARACTER_MASTER / EXPRESSION_MASTER
+Current native authoring modules:
+- src/drawn/vector.py: vector geometry primitives and stroke utilities.
+- src/drawn/characters.py: authored character, face and pose foundations.
+- src/drawn/cars.py: drawn vehicle geometry.
+- src/drawn/builders.py: drawn scene authoring prototypes.
+- src/ideas/native.py: layered drawing, pixel items and native prop utilities.
+- src/ideas/original/: new story/controller development, separate from reference
+  frame reconstructions. Consult agent notes and the actual modules as they land.
+
+Observed visual language: large white heads with heavy dark contours, expressive
+simple faces, compact colored torso, flexible dark limbs, and strongly readable
+silhouettes. The head, torso and limbs change proportions with viewing angle and
+acting. Do not make one rigid circle-and-stick pose stand in for every drawing.
+Keep source-specific irregularities where they affect expression or silhouette.
+
+Reuse levels:
+- Held body with eye/mouth/eyebrow change for reactions and short dialogue.
+- Partial redraw for a hand, forearm, head tilt or contact adjustment.
+- Whole new pose/silhouette for strong perspective turns, falls, squash/stretch,
+  near-camera action, smears, impact and extreme foreshortening.
+- A transition may switch between these methods. Record the choice per beat.
+
+Original-video rig acceptance must compare actual drawn renders to source acting
+quality. A successful technical build is insufficient. Frame-traced replica
+geometry is a reference and measurement aid; it must not be presented as a
+reusable semantic rig. Build real controls and pose libraries for original work.
+Detailed ratios, views and observed redraw intervals: specs/video01..06,
+docs/master_drawn_notes.txt and docs/master_ideas_notes.txt when updated.
+
+MOTION_MASTER / ACTING_MASTER
+Preserve holds, anticipation, acceleration, impact, overshoot and recovery.
+Avoid constant-speed movement through a gag. Contact points and weight changes
+matter more than microscopic background differences. Hands must reach and grip
+props; feet must contact the intended block or floor; occlusion must be deliberate.
+Source cadence is often held drawings with sudden action and strong smear poses;
+do not assume every frame needs an independent semantic pose or smooth interpolation.
+
+Useful observed examples:
+- Cushions: fast travel, camera-dependent scale changes, large near-camera smear,
+  empty coast intervals and a timed door reaction. Door changes at reference
+  frame194; generic slow opening timing was incorrect.
+- Leaves: a setup, close-up contact/stomp, exaggerated levitation payoff and a
+  second character repeating the action. Golden emphasis is tied to the beat.
+- Seatbelt: software-view zoom/flash is part of the reference; the later car and
+  overhead views change the pose requirements. A white flash is not a failed fill.
+- Sunshade: a stable front setup, side action and return view; camera cuts define
+  different drawing layouts. The bunny passenger silhouette must remain readable.
+- Pickaxe: reaction exchange and Minecraft crafting context; final chest behavior
+  is breaking the far half of the chest and a cobblestone spill, not opening a lid.
+- Trees: rapid changes in tree type, viewpoint and tool action. Use shot-specific
+  layouts, not one forest behind every action.
+
+MINECRAFT_ASSET_MASTER / ENVIRONMENT_MASTER
+Native scene implementations:
+- src/drawn/cushions_environment.py: video01 terrain, cushions, bridge, house.
+- src/drawn/trace_cushions.py and recolor_cushions.py: isolated drawn actors.
+- src/standalone/production.py: shared world/material/camera and video05 room.
+- src/standalone/trees.py: video06 shot-specific worlds and native item geometry.
+- src/standalone/crafting_ui.py: relevant 2D Minecraft interface reconstruction.
+- src/standalone/chest_room.py: final-room construction and chest interaction.
+- src/standalone/server.py: reference07 partial tower study, now reusable research.
+- src/ideas/sift_world.py: genuine 3D Sift terrain, plants and mob study.
+- src/ideas/reference_props.py: inferred native color-cell blocks and pixel items.
+- src/ideas/camera_calibration.py: calibrated cuboid geometry from projected axes.
+
+Verified downloaded asset sources:
+1. Textureless by Null-MC: CC0 declaration and LICENSE retained in assets/textureless.
+   Use only needed files from the downloaded pack. Actual textures differ from
+   vanilla; lighting adjustment alone cannot make a different pattern identical.
+2. Selected Mielon The Sift 1.1.2 assets: MIT license and individual asset registry
+   in src/ideas/assets/sift_1_1_2. Only the checked subset is used, not a blanket
+   assertion that every file in the downloaded mod can be republished.
+3. Poly Haven kloofendal_48d_partly_cloudy_puresky: CC0 HDRI with source URL,
+   authors and SHA256 in assets/sky/ASSET_REGISTRY.json. It is a matching candidate,
+   not evidence that the original video used this exact sky.
+
+Reference-derived native geometry is labeled REFERENCE_DERIVED_RECONSTRUCTION.
+Do not relabel it CC0/MIT. Record observed source frame, inferred or occluded
+cells, camera assumptions and the distinction from downloaded game textures.
+Public redistribution of third-party downloads requires the checked license.
+The user's no-Java-license answer rules out using original vanilla game packs.
+
+CAMERA_MASTER / LIGHTING_MASTER
+Use measurable screen anchors and camera calibration before repeated visual
+micro-tweaks. Keep the difference between perspective, orthographic and projected
+2D layers explicit. Preserve actual Minecraft depth and occlusion in environments.
+
+Examples of evidence:
+- Video01 house camera: pinhole fit against eleven anchors, about2.02px RMSE.
+- Video01 meadow camera: twenty-three anchors, about3.34px RMSE; early long-lens
+  framing changes strongly across the shot. An arbitrary fixed28mm was wrong.
+- A projected table can look right while its depth is only a thin proxy. For
+  reusable prop rotation, fit an orthonormal cuboid or a real perspective camera.
+  The calibrated table study equalizes three axes and documents anchor error.
+
+Lighting should serve the reference: meaningful direction, depth, ground contact
+and restrained highlights. Avoid an overbright crafting table or flat gray
+terrain. Account for color decoding before diagnosing a material as wrong.
+Do not build unseen interiors or off-camera detail without a production need.
+
+VISUAL_EFFECTS_MASTER
+Reuse timed flash, smear, particles, impact lines, light rays, motion blur and
+occlusion methods only when the story calls for them. Each effect must reinforce
+the action and its timing, not conceal weak animation. Prototype a difficult
+contact/impact segment before spreading its method across a full video.
+
+AUDIO_MASTER / SOUND_EFFECTS_MASTER / MUSIC_MASTER
+All supplied reference audio streams were copied privately without transcoding
+for the replica work. Original audio remains the reference for synchronization.
+An ASR draft is for analysis, not evidence that the assistant heard every word.
+Original-video audio must support the new story. Reusing a reference music track
+requires appropriate rights; a source clip is not automatically a reusable music
+license. Preserve the characteristic use of short effects, pauses, accents and
+comic timing. Avoid an arbitrary unrelated music bed.
+Create reusable legally sourced or authored effect assets and a cue timeline.
+Keep dialogue, ambience, effects and music as separate logical tracks; retain
+source/provenance and gain/timing settings. No voice identity should be implied
+merely by copying a creator's visual style.
+Speech-analysis code: tools/transcribe_references.py. Disable external telemetry
+and keep supplied audio processing local. See lessons below for the blocked
+telemetry event; do not silently retry an unapproved external endpoint.
+
+CONTENT_AND_PACING_MASTER
+Learn the mechanism of a gag, not just its objects: clear premise, anticipation,
+physical rule or recognizable inconvenience, escalation, a readable reversal,
+and a clean final reaction. New stories must vary the problem, camera coverage,
+expressions and movement. Reuse a capability without repeating the same gag.
+Original story specifications must list beats, durations, shots, acting demands,
+new controls/effects, sound cues and the source techniques they draw on.
+Stage2 final production follows completion of the six replicas; preparation of
+stories, rigs, assets and difficult technical proofs proceeds in parallel.
+
+RENDER_MASTER / INCREMENTAL_BUILD_MASTER
+Every production frame is rendered by Blender on GitHub. Local operations are
+analysis, source preparation and build-only checks. Entry points require
+GITHUB_ACTIONS=true; do not spoof this variable to render locally.
+Runtime: Blender4.3.2 with official archive SHA256 pinned in runtime.json.
+Use a public existing repo and the current branch. Prefer lufyffq; fallback to
+18032010thanh-stack only for a real access/runner problem.
+
+Batch by measured cost, memory and visual complexity. Preserve valid output and
+rerender only affected frames. Geometry packages and images carry hashes and
+commit/run receipts. Verify each artifact's digest after download.
+A public geometry bundle contains native model data, not the original video.
+Source media and private audio are excluded from public commits.
+
+Measured examples, not universal promises:
+- Exact-region Workbench drawing canary: about2.79s at1080x1920.
+- Drawn-only reference11 canary: about1.74s with Workbench.
+- Video06 original leaf alpha scene: about310s/frame at64samples.
+- Replacing alpha leaf faces with actual cutout geometry and culling hidden faces:
+  about91.40s/frame at the same64samples; roughly3.39times faster.
+Keep a quality comparison for such changes; never lower settings blindly.
+
+GitHub CLI has no usable local credential in this session. The authorized GitHub
+connector works. Do not spend time repeatedly retrying anonymous git push.
+Source trees are published with checked parent SHAs and explicit file lists.
+Native geometry bundles reduce small-file API overhead and preserve checksums.
+
+QUALITY_CONTROL_MASTER
+Replica acceptance: story and beats correspond; silhouettes/expressions remain
+readable; the chosen drawn/Minecraft/hybrid technique matches each shot; motion,
+contact, camera, light and sound support the action. Overall likeness target is
+80–90%, with original references remaining the quality standard.
+Original acceptance: compare drawing, acting, environment, visual effects, sound
+and comic pacing against the original references, not against a weak prototype.
+Reject repetitive shortcut motion and generic low-quality character substitutions.
+
+For every full video perform one comprehensive review and correction pass:
+content/timing; character/expression/pose; world/props; camera; light/material;
+contact/occlusion; effects; sound/sync; resolution/fps/duration/frame continuity.
+Then verify the specific fixes. Do not repeat multiple formal full QA rounds.
+Record built, rendered, reviewed and final as different states in PROGRESS.json.
+
+LESSONS_LEARNED_MASTER / RECOVERY
+- Successful rendering is not final acceptance.
+- Color-space agreement must precede image-error metrics.
+- Missing fill, mouth holes and leg-gap leakage are topology/matte problems,
+  not lighting problems. Test negative space and disconnected facial regions.
+- A false asset match wastes production time. A red-dragon/purple-castle candidate
+  was rejected because the reference had a different dark dragon/ivory tower.
+- Trace and build outputs must be written atomically to avoid partial files.
+- The shared /workspace20GB volume filled while this project was only a small
+  fraction of it. Do not delete other projects. Use task-owned temporary space,
+  preserve source and originals, and checkpoint useful results in GitHub/Library.
+- A disk-full event truncated a source edit and one foreground gzip. Source was
+  restored, damaged outputs identified, and only affected geometry regenerated.
+- Automatic approval review blocked an ASR-library Microsoft telemetry request
+  because its payload/destination were not authorized. Resolve by documented
+  telemetry disablement and offline processing, not by bypassing that rejection.
+- Apply the current user scope rather than continuing obsolete replica jobs.
+
+NEXT LIVING UPDATES
+Add agent notes from docs/master_drawn_notes.txt, master_minecraft_notes.txt and
+master_ideas_notes.txt; integrate proven original rig/expression/motion APIs;
+record six accepted replica results and six new-story results with exact source,
+commit, run, audio provenance and package paths. Keep this file concise enough
+for continued production, while retaining concrete failures and working methods.
+
+
+STAGE2 RECOVERY 2026-12-15
+User confirmed Stage2 and GitHub storage/cleanup policy. Full698native cache recovered through symlink in oldworkspace; allframe sourceRGB BT709 hashes and gzip CRC verified. Never infer cache missing from rglob ignoring symlinks. Private cache/source archives are preserved in Library; publicrepo stores source/manifests only. Ephemeral RSA input transport and authenticated AES256GCM output protect unpublished media. Source checkout stays pinned; dynamic control manifests are bound to run/task/nonce/certificate. No final video newly accepted yet. See evidence and STORAGE_MANAGEMENT.jsonl for actual counts, not prior progress claims.

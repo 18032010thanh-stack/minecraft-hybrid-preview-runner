@@ -1,0 +1,2 @@
+# Core provenance
+Three monitoring/recovery tools are from the supplied V10 archive, source commit b5d3ff6b1523d6359217b9a5a182f50ab5b4d3aa; original embedded blobs verified by VERIFY_SOURCE.py. Adaptation: remove hard-coded repository defaults and require --repo or GITHUB_REPOSITORY. No project-specific author engine, historical artifact IDs, issue destinations, scenes or characters included. The former notification tool and unused legacy vendor setup are intentionally omitted.

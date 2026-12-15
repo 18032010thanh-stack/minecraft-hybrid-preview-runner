@@ -1,0 +1,513 @@
+{
+  "schema": "original07-build-check/1",
+  "status": "PASS_BUILD_ONLY_NOT_RENDERED",
+  "blender": "4.3.2",
+  "frames_built": 90,
+  "seconds": 2.549844386998302,
+  "peak_rss_kb": 254048,
+  "frames_rendered": 0,
+  "checks": [
+    "native Blender API construction",
+    "hand-to-lever anchor distance during grip",
+    "feet fixed in scene coordinates",
+    "projected piston contact during impact hold",
+    "keyframe framing envelope"
+  ],
+  "failures": [],
+  "sampled_frames": [
+    {
+      "expression": "worry",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 0,
+      "hand_contact_expected": false,
+      "piston": {
+        "back_target_pixels": [
+          656.5251089583293,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.51649727925212
+      },
+      "right_hand_to_lever_world_distance": 0.5896178311835507,
+      "time_seconds": 0.0,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.690928041934967
+      ]
+    },
+    {
+      "expression": "worry",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 10,
+      "hand_contact_expected": false,
+      "piston": {
+        "back_target_pixels": [
+          656.5251089583293,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.51649727925212
+      },
+      "right_hand_to_lever_world_distance": 0.5896178311835507,
+      "time_seconds": 0.3333333333333333,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.6909200549125671
+      ]
+    },
+    {
+      "expression": "determined",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 20,
+      "hand_contact_expected": false,
+      "piston": {
+        "back_target_pixels": [
+          656.5251089583293,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.51649727925212
+      },
+      "right_hand_to_lever_world_distance": 0.43087126922098923,
+      "time_seconds": 0.6666666666666666,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.6909200549125671
+      ]
+    },
+    {
+      "expression": "determined",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 27,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          656.5251089583293,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.51649727925212
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 0.9,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.6909200549125671
+      ]
+    },
+    {
+      "expression": "determined",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 35,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          656.5251089583293,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.51649727925212
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 1.1666666666666667,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.6909200549125671
+      ]
+    },
+    {
+      "expression": "skeptical",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 42,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          656.5251089583293,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.51649727925212
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 1.4,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.6909200549125671
+      ]
+    },
+    {
+      "expression": "shock",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 49,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          681.8697327871254,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0.997325432098766,
+        "plate_corner_pixels": [
+          681.2094950675964,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 0.6602377195289364
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 1.6333333333333333,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.6882729530334473
+      ]
+    },
+    {
+      "expression": "shock",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 50,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          683.8293353551103,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": true,
+        "extension_fraction": 1,
+        "plate_corner_pixels": [
+          683.829333782196,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 1.5729142432974186e-06
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 1.6666666666666667,
+      "objects": 45,
+      "camera_envelope": [
+        0.10879631340503693,
+        0.875,
+        0.3023151159286499,
+        0.6880725622177124
+      ]
+    },
+    {
+      "expression": "shock",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 55,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          683.8313691666897,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": true,
+        "extension_fraction": 1,
+        "plate_corner_pixels": [
+          683.8313841819763,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": -1.5015286635389202e-05
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 1.8333333333333333,
+      "objects": 45,
+      "camera_envelope": [
+        0.10843558609485626,
+        0.8750200271606445,
+        0.3021116256713867,
+        0.6880605816841125
+      ]
+    },
+    {
+      "expression": "bliss",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 60,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          683.8313691666897,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": true,
+        "extension_fraction": 1,
+        "plate_corner_pixels": [
+          683.8313841819763,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": -1.5015286635389202e-05
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 2.0,
+      "objects": 43,
+      "camera_envelope": [
+        0.10466361790895462,
+        0.8752297759056091,
+        0.29998382925987244,
+        0.6879374384880066
+      ]
+    },
+    {
+      "expression": "bliss",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 70,
+      "hand_contact_expected": true,
+      "piston": {
+        "back_target_pixels": [
+          656.8172861476405,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0.0011926386612758355,
+        "plate_corner_pixels": [
+          435.27316093444824,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.54412521319227
+      },
+      "right_hand_to_lever_world_distance": 0.0,
+      "time_seconds": 2.3333333333333335,
+      "objects": 43,
+      "camera_envelope": [
+        0.086448073387146,
+        0.8762426972389221,
+        0.2897084355354309,
+        0.6902744174003601
+      ]
+    },
+    {
+      "expression": "smile",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 80,
+      "hand_contact_expected": false,
+      "piston": {
+        "back_target_pixels": [
+          656.5419030399202,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.533291360843
+      },
+      "right_hand_to_lever_world_distance": 1.0453911556421867,
+      "time_seconds": 2.6666666666666665,
+      "objects": 39,
+      "camera_envelope": [
+        0.07533849775791168,
+        0.8768603801727295,
+        0.2834415137767792,
+        0.6899592280387878
+      ]
+    },
+    {
+      "expression": "smile",
+      "feet_pixels": {
+        "L": [
+          660.0,
+          1325.0
+        ],
+        "R": [
+          798.0,
+          1325.0
+        ]
+      },
+      "frame": 89,
+      "hand_contact_expected": false,
+      "piston": {
+        "back_target_pixels": [
+          656.5255532333142,
+          1025.3880023956299
+        ],
+        "contact_is_projected_2_5d": true,
+        "expected_contact": false,
+        "extension_fraction": 0,
+        "plate_corner_pixels": [
+          435.00861167907715,
+          1025.3880023956299
+        ],
+        "silhouette_gap_pixels": 221.51694155423706
+      },
+      "right_hand_to_lever_world_distance": 1.1858417200907563,
+      "time_seconds": 2.966666666666667,
+      "objects": 39,
+      "camera_envelope": [
+        0.07517413049936295,
+        0.8768694996833801,
+        0.28334876894950867,
+        0.6899545192718506
+      ]
+    }
+  ]
+}

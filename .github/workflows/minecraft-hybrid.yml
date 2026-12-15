@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: minecraft-hybrid-${{ github.ref }}-${{ github.run_id }}
@@ -25,29 +26,32 @@ jobs:
         with:
           persist-credentials: false
       - id: scope
-        name: Validate exact authorized reconstruction scope
+        name: Validate twelve-video production scope
+        run: python tools/validate_render_request.py
+      - name: Check live storage and bounded public runner budget
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import json,os,pathlib
-          from src.common.drawing_payload import available
+          import json,subprocess
           r=json.load(open('render_request.json'))
-          assert r['authorized'] is True
-          assert 1 <= len(r['tasks']) <= 64
-          for task in r['tasks']:
-              assert task['video'] in [f'video{i:02d}' for i in range(1,12)]
-              assert task['renderer'] in ['vectors','native']
-              for frame in task['frames'].split(','):
-                  assert frame.isdecimal()
-                  if task['renderer']=='vectors':
-                      assert available('.',task['video'],int(frame))
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              print('matrix='+json.dumps({'include':r['tasks']},separators=(',',':')),file=f)
-              print('parallel='+str(min(r['maximum_parallel_jobs'],8)),file=f)
+          subprocess.run(['python','tools/storage_control.py','preflight',
+            '--incoming-bytes',str(r['estimated_new_artifact_bytes']),
+            '--max-batch-bytes',str(r['max_new_artifact_bytes']),
+            '--runner','ubuntu-24.04','--output','evidence/storage_preflight_live.json'],check=True)
           PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: minecraft-storage-${{ github.run_id }}
+          path: |
+            evidence/storage_preflight_live.json
+            STORAGE_MANAGEMENT.jsonl
+          retention-days: 30
   render:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
@@ -55,33 +59,81 @@ jobs:
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       OMP_NUM_THREADS: '4'
+      TASK_ID: ${{ matrix.task_id }}
+      VIDEO: ${{ matrix.video }}
+      FRAMES: ${{ matrix.frames }}
+      SCOPE: ${{ matrix.scope }}
+      RENDERER: ${{ matrix.renderer }}
+      SAVE_BLEND: ${{ matrix.save_blend }}
+      SAMPLES: ${{ matrix.samples }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Prepare private input challenge
+        if: matrix.input_mode == 'private_ephemeral'
+        run: |
+          python tools/runner_private_input.py init --task-id "$TASK_ID" --challenge-dir "$RUNNER_TEMP/input-challenge" --key-dir "$RUNNER_TEMP/input-key"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.input_mode == 'private_ephemeral'
+        with:
+          name: minecraft-input-challenge-${{ github.run_id }}-${{ matrix.task_id }}
+          path: ${{ runner.temp }}/input-challenge
+          compression-level: 0
+          retention-days: 7
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
-          key: minecraft-blender-4.3.2-linux-x64-4da1c956
-      - name: Install verified Blender
+          key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
+          restore-keys: minecraft-blender-4.3.2-linux-x64-4da1c956
+      - name: Install verified cached Blender
         timeout-minutes: 15
         run: bash render_control/runtime/setup_blender.sh runtime.json
-      - name: Reconstruct native curves and render exact source frames
+      - name: Receive authenticated encrypted task input
+        if: matrix.input_mode == 'private_ephemeral'
         env:
-          VIDEO: ${{ matrix.video }}
-          FRAMES: ${{ matrix.frames }}
-          SAVE_BLEND: ${{ matrix.save_blend }}
-          RENDERER: ${{ matrix.renderer }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          args=()
+          python tools/runner_private_input.py await --challenge-dir "$RUNNER_TEMP/input-challenge" --key-dir "$RUNNER_TEMP/input-key" --destination "$RUNNER_TEMP/private-input" --timeout 900 --max-bytes 600000000
+          echo "MINECRAFT_PRIVATE_INPUT=$RUNNER_TEMP/private-input" >> "$GITHUB_ENV"
+      - name: Render exact authorized native frames
+        run: |
+          mkdir -p outputs
+          args=(--video "$VIDEO" --frames "$FRAMES" --out outputs)
           if [[ "$SAVE_BLEND" == true ]]; then args+=(--save-blend); fi
-          if [[ "$RENDERER" == vectors ]]; then script=render_vectors.py; else script=render_native.py; fi
-          xvfb-run -a blender -b --factory-startup -t 4 --python "$script" -- --video "$VIDEO" --frames "$FRAMES" --out outputs "${args[@]}"
+          if [[ "$RENDERER" == vectors ]]; then
+            script=render_vectors.py
+          else
+            script=render_native.py
+            args+=(--scope "$SCOPE")
+            if [[ -n "$SAMPLES" ]]; then args+=(--samples "$SAMPLES"); fi
+          fi
+          xvfb-run -a blender -b --factory-startup -t 4 --python "$script" -- "${args[@]}"
+      - name: Verify contiguous lossless transport when applicable
+        if: success() && matrix.renderer == 'vectors'
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          r=json.load(open('outputs/receipt.json'))
+          frames=sorted(x['frame'] for x in r['frames'])
+          if len(frames)>8 and frames==list(range(frames[0],frames[-1]+1)):
+              subprocess.run(['python','tools/package_render_segment.py','--folder','outputs','--video',os.environ['VIDEO'],'--fps','30','--prune'],check=True)
+          PY
+      - name: Encrypt output and checkpoint media
+        if: always()
+        run: |
+          mkdir -p outputs delivery
+          python - <<'PY'
+          import json,os,datetime
+          from pathlib import Path
+          Path('outputs/task_status.json').write_text(json.dumps({'task_id':os.environ['TASK_ID'],'video':os.environ['VIDEO'],'frames_requested':os.environ['FRAMES'],'github_sha':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'time_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'final':False}))
+          PY
+          python tools/private_artifact.py pack --source outputs --certificate evidence/private_artifact_recipient.pem --output delivery/private_output.cms --receipt delivery/private_output.receipt.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-${{ matrix.video }}-${{ github.run_id }}-${{ strategy.job-index }}
-          path: outputs
+          name: minecraft-private-${{ github.run_id }}-${{ matrix.task_id }}
+          path: delivery
           compression-level: 0
-          if-no-files-found: warn
-          retention-days: 14
+          if-no-files-found: error
+          retention-days: 30

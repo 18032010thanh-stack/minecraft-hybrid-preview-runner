@@ -1,12 +1,12 @@
 {
   "status": "IN_PRODUCTION_NOT_FINAL",
   "accepted_final_videos": 0,
-  "required_final_videos": 11,
+  "required_final_videos": 12,
   "github": {
     "repo": "lufyffq/T-m-t-i-nguy-n-x-n",
     "branch": "minecraft-hybrid-11-20261215",
-    "latest_commit": "62c7f56235b9dee25c172c39f9fb0a62470cc42c",
-    "latest_run": 49503518032
+    "latest_commit": "a77a3b990c7c956325492b2c98868ad52a6c892a",
+    "latest_run": 49505447406
   },
   "rules": {
     "comprehensive_qa_rounds_per_video": 1,
@@ -25,7 +25,8 @@
       "production": "native reconstruction in progress",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
-      "final_accepted": false
+      "final_accepted": false,
+      "kind": "replica"
     },
     {
       "id": 2,
@@ -38,7 +39,8 @@
       "production": "native reconstruction in progress",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
-      "final_accepted": false
+      "final_accepted": false,
+      "kind": "replica"
     },
     {
       "id": 3,
@@ -51,7 +53,8 @@
       "production": "native reconstruction in progress",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
-      "final_accepted": false
+      "final_accepted": false,
+      "kind": "replica"
     },
     {
       "id": 4,
@@ -64,7 +67,8 @@
       "production": "native reconstruction in progress",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
-      "final_accepted": false
+      "final_accepted": false,
+      "kind": "replica"
     },
     {
       "id": 5,
@@ -77,7 +81,8 @@
       "production": "native reconstruction in progress",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
-      "final_accepted": false
+      "final_accepted": false,
+      "kind": "replica"
     },
     {
       "id": 6,
@@ -90,17 +95,14 @@
       "production": "native reconstruction in progress",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
-      "final_accepted": false
+      "final_accepted": false,
+      "kind": "replica"
     },
     {
       "id": 7,
       "key": "video07",
-      "title": "The coolest Minecraft server ever",
-      "required_frames": 1973,
-      "fps": 60,
-      "picture_seconds": 32.883333,
-      "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "kind": "original",
+      "production": "story, rig, expression and asset preparation",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false
@@ -108,12 +110,8 @@
     {
       "id": 8,
       "key": "video08",
-      "title": "Animating your Minecraft Ideas pt 16",
-      "required_frames": 1121,
-      "fps": 30,
-      "picture_seconds": 37.366667,
-      "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "kind": "original",
+      "production": "story, rig, expression and asset preparation",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false
@@ -121,12 +119,8 @@
     {
       "id": 9,
       "key": "video09",
-      "title": "Animating your Minecraft Ideas pt 17",
-      "required_frames": 1045,
-      "fps": 30,
-      "picture_seconds": 34.833333,
-      "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "kind": "original",
+      "production": "story, rig, expression and asset preparation",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false
@@ -134,12 +128,8 @@
     {
       "id": 10,
       "key": "video10",
-      "title": "Animating your Minecraft Ideas pt 18",
-      "required_frames": 861,
-      "fps": 30,
-      "picture_seconds": 28.7,
-      "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "kind": "original",
+      "production": "story, rig, expression and asset preparation",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false
@@ -147,12 +137,17 @@
     {
       "id": 11,
       "key": "video11",
-      "title": "Animating your Minecraft Ideas pt 19",
-      "required_frames": 1006,
-      "fps": 30,
-      "picture_seconds": 33.533333,
-      "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "kind": "original",
+      "production": "story, rig, expression and asset preparation",
+      "full_video_render_complete": false,
+      "comprehensive_qa_rounds_completed": 0,
+      "final_accepted": false
+    },
+    {
+      "id": 12,
+      "key": "video12",
+      "kind": "original",
+      "production": "story, rig, expression and asset preparation",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false
@@ -221,7 +216,33 @@
       "result": "drawing canary accepted for batch expansion; full video not QA",
       "mean_absolute_error_255": 0.6735685,
       "pixels_max_error_over25_fraction": 0.00082079,
-      "render_seconds": 2.79127
+      "render_seconds": 2.79127,
+      "color_metric_limitation": "Compared to legacy OpenCV RGB; valid for geometry debugging only. Superseded by explicit BT.709 decode."
     }
-  ]
+  ],
+  "scope_version": 2,
+  "scope": "first six existing numbered replicas + six new original videos",
+  "reference_only_work_preserved": [
+    "src/ideas",
+    "src/standalone/server.py",
+    "specs/video07",
+    "specs/video08",
+    "specs/video09",
+    "specs/video10",
+    "specs/video11"
+  ],
+  "stage2_authorized": true,
+  "latest_verified_commit": "a77a3b990c7c956325492b2c98868ad52a6c892a",
+  "latest_verified_run": 49505447406,
+  "updated_at_utc": "2026-12-15T13:47:41.608594+00:00",
+  "current_phase": "FULL_CACHE_RECOVERED_PRIVATE_TRANSPORT_CANARY_READY",
+  "recovered_verified_native_geometry": {
+    "video02": 205,
+    "video03": 264,
+    "video04": 229
+  },
+  "geometry_is_rendered_or_QA": false,
+  "checkpoint_key_library_id": "libfile_523132dccdb08191ad23d60de403ad09",
+  "cache_video02_library_id": "libfile_16ba2c4f274081919a69086938ceed9a",
+  "other_recovery_saves": "IN_PROGRESS"
 }

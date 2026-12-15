@@ -1,0 +1,75 @@
+MINECRAFT PRODUCTION KNOWLEDGE — owned modules VIDEO05/06 and reusable server research
+Date: 2026-12-15, scope revised by user to six replicas01–06 plus six new videos07–12.
+Status: native production sources and GitHub canaries, not approved final videos.
+
+1. Validated architecture and rendering
+Entry point src.standalone.production.build(video_id,t,ctx) resets and builds one frame.
+ctx supplies fps,width,height,frame. VIDEO05=30fps734frames24.4667s; VIDEO06=30fps489frames16.3s.
+All actual renders run on GitHub Blender4.3.2 EEVEE_NEXT. Local work only processes source, edits native construction, checks JSON and compiles Python.
+Scenes contain native editable geometry. No source video/frame bitmap or screenshot plane is loaded into Blender. Drawing layers are triangle meshes, Minecraft parts are UV-textured meshes, UI labels are manual pixel geometry.
+All scene metadata remains TECHNICAL_PREVIEW_NOT_FINAL until the root producer performs the full-video review.
+
+2. Foreground drawing model and failures that were fixed
+src/standalone/trace_foreground.py selects author ink, white faces and semantic orange/blue fills only inside inspected shot ROIs.
+Saved format native-drawing-foreground/2 includes loops, vertices, earcut triangles, source frame, fps, shape names and RGB values; files are gzip JSON.
+Drawn vectors are derived from user-provided references, not generic Minecraft characters. New original videos should reuse the construction technique/rig, not old shot vectors or rendered source frames.
+A RETR_EXTERNAL silhouette fill was wrong: it filled between legs and joined a table edge to the torso. The solution retains negative space, extracts connected semantic regions and triangulates compound polygons with holes.
+A black mouth contains disconnected white islands. The solution recovers white components within each accepted face's convex hull, without filling holes between body limbs.
+Topology numerical checks confirmed two leg gaps stay empty, both leg strokes remain and the spurious table edge disappears. GitHub R5 VIDEO05f150 visually confirmed white mouth interiors and transparent leg gaps.
+Closed white shapes may occur in small/clipped/upside-down poses. ROI must follow actor motion across the entire cut, not just its first frame. Small spruce actor needs80pixel white minimum and20pixel shirt minimum. Upside-down shirt must be allowed above face. Acacia impact frames241–244 have red ink and pink face, so white/black-only selection would wrongly delete the actor.
+Atomic temporary writes plus replace protect a previous gzip if disk fills. A real disk-full event corrupted only VIDEO05f363; it was regenerated and all734+489files passed decompression/JSON checks.
+
+3. Canonical source color — non-negotiable decode detail
+All eleven uploaded source videos declare BT.709 and limited range. OpenCV VideoCapture converted YUV with BT.601 and shifted saturated colors. Do not derive accepted color metrics from that conversion.
+Use src.common.reference_decode.rgb_frames: explicit ffmpeg bt709 limited to fullRGB.
+src/standalone/canonical_palette.py updates only orange/blue semantic median colors inside eroded existing vector regions, keeping all vertices/triangles unchanged.
+VIDEO05f150 canonical orange=[254,157,72], blue=[62,148,254]. VIDEO06f27 canonical orange=[251,157,76]. These are observed frame samples, not one mandatory global palette for every pose/lighting.
+The tracer now uses canonical RGB directly for future work. Existing geometry can stay even when its earlier decode tag was601, because color migration separately corrects palette.
+
+4. Reusable Minecraft mesh implementation
+src/standalone/trees.py exposes Voxels(name), add(loc,size=1,faces=textureName or6names), finish().
+Face order bottom,top,front(-Y),right(+X),back(+Y),left(-X).
+terrain(batch,xrange,yrange,height_fn,top) creates visible block terrain; oak(batch,x,y,z,h,kind,radius) and spruce(batch,x,y,z,h) create block crowns and trunks. Reuse these helpers rather than cloning an engine for new videos.
+No unseen interiors need detail. Current opaque non-leaf cube assembly is straightforward; further face merging can be added only if a measured runner bottleneck remains.
+Leaves: first version used DITHERED texture alpha on deep overlapping cubes and took310seconds for VIDEO06f27.
+Optimized version converts each nontransparent16px alpha row to native opaque quads with original color UV; deduplicates voxel occupancy; culls same-kind touching faces; disconnects material alpha. Same64samples, GitHub R5 time91.3968seconds:3.39x faster,70.5% shorter. This is a measured performance gain, not a quality approval.
+Every material user that depended on block_oak_leaves naming must now also handle opaque_geometry_oak_leaves. Autumn recolor initially missed this and remained green; fixed to replace both forms while keeping opaque geometry.
+
+5. Asset licenses and appearances
+Textureless v115 from https://github.com/Null-MC/Textureless is explicitly author-licensed CC0, with free modification/redistribution stated in README. Root downloaded it and retains the receipt. Files under assets/textureless/assets/minecraft/textures/ are licensed candidates, not exact default Minecraft art.
+Retain only used block/item/entity assets in public distribution. VIDEO05 final shot uses entity/chest/normal.png; native iron axe uses item/iron_axe.png. Free does not mean permission to redistribute an unrelated asset.
+The user has no Minecraft Java license. Do not fetch/publish Mojang vanilla assets or silently call Bedrock samples MIT; official original textures are not covered by their repository code license in that way.
+Native fallback pixel materials are original deterministic reconstruction drafts and add explicit missing-asset metadata. They are acceptable only under current practical approximation direction, not evidence of original asset identity.
+Sky candidate: Poly Haven Kloofendal48d Partly Cloudy Pure Sky; official page https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky, CC0. Authors Greg Zaal original/Jarod Guest sky edits.
+File assets/sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr,5451493bytes,SHA2565244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198.
+Registry assets/sky/ASSET_REGISTRY.json. preview_tonemapped.png is only an asset-inspection preview, not a production background plate. The HDRI is a legitimate environment texture, with sky azimuth still requiring a camera-specific choice.
+An inspected free candidate Dragon's Keep oJamJam xCrystalbu1lds at abfielder product3436 was rejected: red dragon/purple-roof floating castle differs from source black-purple dragon/ivory tower. No unmatched asset was substituted and no redistribution permission inferred.
+
+6. VIDEO05 composition and timeline lessons
+Fourteen cuts, including native room, two native crafting UI inserts, foreground drawn characters, and drawn cartoon cobblestone at the end.
+Frontal wide camera: location(0,-3.95,1.7), target(0,1,1.7),36mm horizontal36mm sensor,shiftY-.178. Native table1unit gives bottom~1300px versus observed1304; ceiling-wall boundary~488 versus source494.
+First canary failed because wood/table were much too bright, a wrong crafting-table face showed huge white tools, laptop faced the wrong direction and beam/window placements differed. R4/R5 fixed these major layout choices. Candidate CC0 texture pattern and manual signature are practical reconstructions, not exact source textures.
+Keep Minecraft native objects separate from the author's thick outlined drawings. Final gray cobble flood is cartoon illustrated material in the source, so it is reproduced with isolated editable gray vector regions, not Minecraft cobble texture.
+Final cut603–733: source shows a CLOSED double chest. Orange raises iron axe, lowers it, then destroys the far chest segment atabout22.7s. Orange square chips appear and outlined cobble spills out. The surviving near chest stays closed. An earlier planned opening lid was incorrect and removed.
+src/standalone/chest_room.py provides final room window/right wall/long beam, native chest atlas geometry, furnace, source-timed mining chips and axe. Native camera/layout awaits f645 GitHub comparison.
+
+7. VIDEO06 timeline lessons and practical limits
+Thirteen cuts: upward oak POV; downward leaf hole; tall birch; dirt pillar; hidden horizontal log; spruce stepping descent; acacia reach/fall/red hit; autumn grove; warped Nether; tall spruce hole; dark oak/zombies; riverside oak; upward POV loop.
+Use exact shot cuts/fps from specs/video06/specification.json. Keep source audio privately muxed; no guessed dialogue or published source soundtrack.
+Downward canopy f27 floor aperture now follows source better; tall inner walls6blocks place camera inside crown and enlarge near leaf pixels naturally. Earlier3block walls gave tiny leaf pixels and blue holes at top. Ground now extends beyond view through leaves.
+Reference grass/leaf textures remain different from the CC0 pack. Do not spend unbounded canaries recoloring every pixel under new70/30practical scope; fix obvious camera, contact, missing character and story errors first.
+Native axe plane is localXZ; image-up Z maps to camera-up Y with rotationX(-90deg), then camera-localZ roll. Earlier+90deg flipped the sprite. Quaternion composition now makes this explicit.
+Acacia axe follows held reach, falling, impact and final sprawled poses; impact palette is red/pink. Autumn uses orange/burgundy materials. Nether sets dark red ambient rather than ordinary blue sky. Zombies are native block limbs with restrained timed reach motion; custom skin is a reconstruction, not original Mojang artwork.
+
+8. GitHub evidence and review status
+Repository lufyffq/T-m-t-i-nguy-n-x-n, branch minecraft-hybrid-11-20261215, managed by root agent.
+R5 run49505447406, commit a77a3b990c7c956325492b2c98868ad52a6c892a.
+VIDEO05f15086.9793seconds,808objects; output outputs/canary05/video05/video05_000150.png.
+VIDEO06f2791.3968seconds,76objects; output outputs/canary05/video06/video06_000027.png.
+These are pre-render/batch inspections, not a completed full-video QA round. Full-video QA rounds used0; final accepted seconds0 at this note.
+R6 requested canaries include VIDEO05f645 and remaining original sources' tests. Before broad final batches inspect representative OTS/reverse room views and spruce/zombie environments.
+
+9. Server reference knowledge retained for new originals
+Old referenceVIDEO07 is research-only after revised user scope. Stop expanding its exact map reconstruction.
+src/standalone/server.py has observed timber/stone façade, block-stepped Xbrace, upper louvers, gravel terraces, visible foreground panels, path/bank/chrous silhouettes, and optional CC0 sky environment. It can be an environment component for a genuinely new story if appropriate, not a claim that SaltyMC world was recovered.
+No downloadable matching SaltyMC world was found; that absence must not be turned into a claim of matching original assets.

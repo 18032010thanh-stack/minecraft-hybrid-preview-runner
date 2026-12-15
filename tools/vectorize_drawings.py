@@ -14,6 +14,7 @@ import sys
 import shutil
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.common.vector_codec import write as write_vector_mesh
+from src.common.reference_decode import rgb_frames, metadata
 
 import cv2
 import numpy as np
@@ -94,20 +95,16 @@ def main():
     args = p.parse_args()
     wanted = set(map(int, args.frames.split(','))) if args.frames else None
     args.out.mkdir(parents=True, exist_ok=True)
-    cap = cv2.VideoCapture(str(args.source))
-    assert cap.isOpened(), args.source
-    fps = cap.get(cv2.CAP_PROP_FPS)
+    meta=metadata(args.source)
+    rate_n,rate_d=map(int,meta['r_frame_rate'].split('/'))
+    fps=rate_n/rate_d
     index, report, mapping = 0, [], []
     seen = {}
     start = time.monotonic()
-    while True:
-        ok, bgr = cap.read()
-        if not ok:
-            break
+    for index,rgb in rgb_frames(args.source):
         if wanted is not None and index not in wanted:
             index += 1
             continue
-        rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         src_hash = hashlib.sha256(rgb.tobytes()).hexdigest()
         compact = args.out / f'{index:06d}.vmesh'
         if args.resume and compact.exists():
@@ -132,6 +129,7 @@ def main():
         data = trace_frame(rgb, args.colors, args.epsilon)
         data["source_frame"] = index
         data["source_fps"] = fps
+        data['source_rgb_policy']='FFmpeg_explicit_BT709_limited_to_RGB_full'
         name = compact.name
         if not args.compact_only:
             payload = json.dumps(data, separators=(',', ':')).encode()
@@ -144,7 +142,6 @@ def main():
                        "bytes": (args.out / name).stat().st_size})
         print(json.dumps(report[-1]), flush=True)
         index += 1
-    cap.release()
     summary = {"fps": fps, "decoded_frames": index, "selected_frames": len(mapping),
                "unique_drawings": len(report), "elapsed_seconds": time.monotonic()-start,
                "mapping": mapping, "drawings": report, "status": "NOT_RENDERED_NOT_QA"}

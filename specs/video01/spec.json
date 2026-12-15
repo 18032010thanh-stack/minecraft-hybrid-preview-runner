@@ -24,7 +24,19 @@
     ],
     "technical_cuts": "Mean absolute differences of ffmpeg-decoded 90x160 RGB frames, visually verified in VideoTool around scene changes",
     "audio_auditioned": false,
-    "transcript_status": "Unverified; no invented dialogue. Root privately extracts original audio for exact timing."
+    "transcript_status": "Unverified; no invented dialogue. Root privately extracts original audio for exact timing.",
+    "tracking_evidence": {
+      "segment_frames": [
+        67,
+        133
+      ],
+      "source94_to95": "dirt/grassfeaturemotion about0–1px; one held environment pose",
+      "source94_to96": "backgroundcliff features move hundreds of pixels left; source bridge texture period approximately301px keeps phase",
+      "method": "canonical709 template correlation plus VideoTool94/104/114/96 source inspection",
+      "conclusion": "Rapid whole-block advances on two-frame holds; original slowcontinuous .055unit/frame candidate incorrect",
+      "native_candidate": "3worldunits per two-frame hold; requires motioncanary;94 geometry origin preserved",
+      "shot_boundary_caution": "94 and120 are analytical environment segments, not confirmed editorial cuts; track may remain continuous."
+    }
   },
   "shots": [
     {
@@ -198,6 +210,29 @@
       "raster_source_planes": false,
       "minecraft_background_included": false,
       "status": "CANDIDATE_NOT_VISUALLY_QA"
+    },
+    "native_canary_correction": {
+      "previous_github_run": "49502649670",
+      "source_frames": [
+        0,
+        94
+      ],
+      "previous_visual_assessment": "FAIL native environment likeness; foreground character and padcontact much closer",
+      "corrected": [
+        "Physical f94 geometry unit pad1×1×.25 and cubebridge1×1×1, lens35, cameraheight1.15, distance4, shift.00463: padfront(390,1235)-(690,1235),backleft(423.3,1175),bottom1310,bridgebottom1610.",
+        "MC texture tile period measured301px; prior camera wrongly made343px. Native16×16 cobblecolorcell geometry now replaces mismatching CC0 cobble on visible bridge.",
+        "Source0/24/48 perspective sourceanchor fits RMSE3.34/3.16/3.92px. Firstvisible source0/24 pad is index1; wide48 revealspad0 andledge. Native camera follows inferred zoom134→109→32mm withphysicalsquarepads.",
+        "Replaced uniform highfrequency procedural cloud field with licensed CC0 PolyHaven HDRI candidate; sourceposition notyetapproved.",
+        "Stronger front/right sun,lower fill,deeper valleyterraces,distant meadowhills,distancehaze. PhysicalDOFdisabled because separate near-camera drawings mustremainsharp."
+      ],
+      "full_video_qa_consumed": false,
+      "likeness_approved": false
+    },
+    "quality_target": {
+      "current_user_scope": "replicas01-06 + original07-12",
+      "reference_practical_ratio": "70/30",
+      "acceptable_overall_target": "80-90 percent; target not measured achievedscore",
+      "rule": "Stop incidental pixel corrections once representative graphics/acting/pacing are broadly sound; perform fullrender and one final comprehensiveQA."
     }
   }
 }

@@ -1,0 +1,203 @@
+{
+  "rendered": false,
+  "blender": "4.3.2",
+  "cases": [
+    {
+      "video": 5,
+      "frame": 240,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.234,
+      "objects": 788,
+      "vertices": 8450,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/crafting_table_front.png",
+        "assets/textureless/assets/minecraft/textures/block/crafting_table_side.png",
+        "assets/textureless/assets/minecraft/textures/block/crafting_table_top.png",
+        "assets/textureless/assets/minecraft/textures/block/furnace_front.png",
+        "assets/textureless/assets/minecraft/textures/block/furnace_side.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+        "assets/textureless/assets/minecraft/textures/block/polished_andesite.png",
+        "assets/textureless/assets/minecraft/textures/block/stone_bricks.png"
+      ],
+      "missing_external_dependencies": []
+    },
+    {
+      "video": 5,
+      "frame": 425,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.856,
+      "objects": 788,
+      "vertices": 8111,
+      "missing_texture_assets": [
+        "note_block",
+        "painting_match_video05"
+      ],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/crafting_table_front.png",
+        "assets/textureless/assets/minecraft/textures/block/crafting_table_side.png",
+        "assets/textureless/assets/minecraft/textures/block/crafting_table_top.png",
+        "assets/textureless/assets/minecraft/textures/block/furnace_front.png",
+        "assets/textureless/assets/minecraft/textures/block/furnace_side.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+        "assets/textureless/assets/minecraft/textures/block/polished_andesite.png",
+        "assets/textureless/assets/minecraft/textures/block/stone_bricks.png"
+      ],
+      "missing_external_dependencies": []
+    },
+    {
+      "video": 5,
+      "frame": 645,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.51,
+      "objects": 508,
+      "vertices": 5910,
+      "missing_texture_assets": [],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/furnace_front.png",
+        "assets/textureless/assets/minecraft/textures/block/furnace_side.png",
+        "assets/textureless/assets/minecraft/textures/block/furnace_top.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+        "assets/textureless/assets/minecraft/textures/block/polished_andesite.png",
+        "assets/textureless/assets/minecraft/textures/block/stone_bricks.png",
+        "assets/textureless/assets/minecraft/textures/entity/chest/normal.png"
+      ],
+      "missing_external_dependencies": []
+    },
+    {
+      "video": 6,
+      "frame": 180,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 15.014,
+      "objects": 20,
+      "vertices": 2009211,
+      "missing_texture_assets": [],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/dirt.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+        "assets/textureless/assets/minecraft/textures/block/mossy_cobblestone.png",
+        "assets/textureless/assets/minecraft/textures/block/podzol_top.png",
+        "assets/textureless/assets/minecraft/textures/block/spruce_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/spruce_log.png",
+        "assets/textureless/assets/minecraft/textures/block/spruce_log_top.png"
+      ],
+      "missing_external_dependencies": []
+    },
+    {
+      "video": 6,
+      "frame": 402,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.185,
+      "objects": 173,
+      "vertices": 95739,
+      "missing_texture_assets": [
+        "ZOMBIE_SKIN_MATCH"
+      ],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/birch_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/birch_log.png",
+        "assets/textureless/assets/minecraft/textures/block/birch_log_top.png",
+        "assets/textureless/assets/minecraft/textures/block/dark_oak_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/dark_oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/dark_oak_log_top.png",
+        "assets/textureless/assets/minecraft/textures/block/dirt.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_top.png"
+      ],
+      "missing_external_dependencies": []
+    },
+    {
+      "video": 6,
+      "frame": 0,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.414,
+      "objects": 92,
+      "vertices": 61200,
+      "missing_texture_assets": [],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log_top.png"
+      ],
+      "missing_external_dependencies": []
+    },
+    {
+      "video": 6,
+      "frame": 300,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 1.646,
+      "objects": 72,
+      "vertices": 279392,
+      "missing_texture_assets": [
+        "EXACT_AUTUMN_MOD_BIOME"
+      ],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/dirt.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log_top.png"
+      ],
+      "missing_external_dependencies": []
+    },
+    {
+      "video": 6,
+      "frame": 450,
+      "status": "BUILT_NO_RENDER",
+      "seconds": 0.334,
+      "objects": 92,
+      "vertices": 47589,
+      "missing_texture_assets": [],
+      "image_files": [
+        "assets/textureless/assets/minecraft/textures/block/dirt.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+        "assets/textureless/assets/minecraft/textures/block/grass_block_top.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+        "assets/textureless/assets/minecraft/textures/block/oak_log_top.png",
+        "assets/textureless/assets/minecraft/textures/block/stone.png"
+      ],
+      "missing_external_dependencies": []
+    }
+  ],
+  "required_image_files": [
+    "assets/textureless/assets/minecraft/textures/block/birch_leaves.png",
+    "assets/textureless/assets/minecraft/textures/block/birch_log.png",
+    "assets/textureless/assets/minecraft/textures/block/birch_log_top.png",
+    "assets/textureless/assets/minecraft/textures/block/crafting_table_front.png",
+    "assets/textureless/assets/minecraft/textures/block/crafting_table_side.png",
+    "assets/textureless/assets/minecraft/textures/block/crafting_table_top.png",
+    "assets/textureless/assets/minecraft/textures/block/dark_oak_leaves.png",
+    "assets/textureless/assets/minecraft/textures/block/dark_oak_log.png",
+    "assets/textureless/assets/minecraft/textures/block/dark_oak_log_top.png",
+    "assets/textureless/assets/minecraft/textures/block/dirt.png",
+    "assets/textureless/assets/minecraft/textures/block/furnace_front.png",
+    "assets/textureless/assets/minecraft/textures/block/furnace_side.png",
+    "assets/textureless/assets/minecraft/textures/block/furnace_top.png",
+    "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+    "assets/textureless/assets/minecraft/textures/block/grass_block_top.png",
+    "assets/textureless/assets/minecraft/textures/block/mossy_cobblestone.png",
+    "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+    "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+    "assets/textureless/assets/minecraft/textures/block/oak_log_top.png",
+    "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+    "assets/textureless/assets/minecraft/textures/block/podzol_top.png",
+    "assets/textureless/assets/minecraft/textures/block/polished_andesite.png",
+    "assets/textureless/assets/minecraft/textures/block/spruce_leaves.png",
+    "assets/textureless/assets/minecraft/textures/block/spruce_log.png",
+    "assets/textureless/assets/minecraft/textures/block/spruce_log_top.png",
+    "assets/textureless/assets/minecraft/textures/block/stone.png",
+    "assets/textureless/assets/minecraft/textures/block/stone_bricks.png",
+    "assets/textureless/assets/minecraft/textures/entity/chest/normal.png"
+  ],
+  "exceptions_note": "MISSING contains visual-identity gaps such as author painting/custom skin, not absent external files. Manual original pixel fallback note_block intentionally has no external dependency.",
+  "source_freeze_note": "After preflight only numeric camera, native log placements and existing-material damage tint changed. No new dependency. V06spruce inverse-projection height fit; dark oak arch/camera corrected to support hanging actor and zombie feet. Compile pass."
+}

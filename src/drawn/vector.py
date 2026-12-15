@@ -155,6 +155,9 @@ class Canvas:
 def reset_scene(ctx=None):
     ctx=ctx or {}
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+    for collection in (bpy.data.meshes,bpy.data.curves,bpy.data.materials,bpy.data.cameras,bpy.data.lights):
+        for data in list(collection):
+            if data.users==0:collection.remove(data)
     s=bpy.context.scene;s.render.engine='BLENDER_EEVEE_NEXT'
     s.render.resolution_x=ctx.get('width',1080);s.render.resolution_y=ctx.get('height',1920)
     s.render.resolution_percentage=100;s.render.fps=ctx.get('fps',30)

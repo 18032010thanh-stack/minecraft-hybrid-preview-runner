@@ -22,7 +22,7 @@ Source: `YTSave.to_Shorts_Media_3RIw4bzBB3A_Cushions-be-like_001_1080p.mp4`. Pic
 
 **Environment/material/light:** Block-pixel grass, lush blade cards, terraced dirt/grass hills, large softly lit blue sky with pale layered clouds.
 
-**Observed samples:** 00.0 empty track; .8 tiny rider; 1.6 wider lens and near cushion right.
+**Observed samples:** Frame0 empty;10 first tiny rider;54 medium rider;55 one-frame near-camera smear with large cropped-right head;56–66 empty after the rider passes.
 
 **Fidelity requirement:** Minecraft geometry mandatory, 2D rider remains flat line art.
 
@@ -62,17 +62,17 @@ Source: `YTSave.to_Shorts_Media_3RIw4bzBB3A_Cushions-be-like_001_1080p.mp4`. Pic
 
 **Environment/material/light:** Pale block sand in foreground, rippled reflective water, distant coastal wooded land.
 
-**Observed samples:** 4.8s representative partly blurred.
+**Observed samples:** Frames134–143 empty;144 rider enters partly clipped left;145–148 rapid recession;149–160 tiny held poses.
 
 **Fidelity requirement:** Need motion blur consistent with fast camera change.
 
 ## V01_S06 — bridge_side_long
 
-**Camera:** Low static shoreline viewpoint; bridge horizontally crosses near upper-middle.
+**Camera:** Low shoreline viewpoint with slight horizontal pan; bridge horizontally crosses at approximately y910px.
 
 **Environment/material/light:** Large sun high in pale blue sky, layered clouds, green birches on left, stepped white sand on right, water reflections.
 
-**Observed samples:** 5.6 and 6.1s representative.
+**Observed samples:** Frames161–172 empty. Rider holds at173–174 on right,175–176 at next cushion left,177–178 center,179–180 left,181–182 clipped left. Frames183–186 empty. The tiny face is shaded gray rather than plain white.
 
 **Fidelity requirement:** Hero lighting/high-risk water/reflection shot.
 
@@ -108,8 +108,14 @@ Source: `YTSave.to_Shorts_Media_3RIw4bzBB3A_Cushions-be-like_001_1080p.mp4`. Pic
 
 ## Reconstruction and validation
 
-The implementation uses native mesh fills, flattened Bezier outline curves, controlled drawing layers, per-shot camera transforms, and deterministic frame-addressable construction. It contains authored control contours rather than input-frame image planes. The manual candidate requires side-by-side render inspection; source-derived native vector contours can retain more precise outlines.
+`src.drawn.cushions_environment.build(1,t,ctx)` now creates genuine Minecraft geometry for all nine shots: visible terrain faces, grass cards, textured bridge blocks, native red cushion shader, block trees, coast, reflective water, and visible wooden house/door geometry. It combines the world with 269 frame-addressed native drawing files, of which222 contain visible character geometry. The47 empty drawing frames match inspected absent-character periods. The renderer reads native vertices and triangles; no original video image plane is used.
+
+Frame94 pad anchors were calibrated in screen coordinates: x390–690, top-front y1237 and bottom y1311. The camera has lens35mm, horizontal sensor36mm and vertical shift.100; pad width.87. These anchor checks do not establish environmental likeness. The MC texture pack is a licensed CC0 candidate, not an approved exact texture match. The manual drawing builder is retained separately as a fallback benchmark.
 
 Build verification completed in Blender4.3.2 for representative shot states. A successful build verifies source validity only. Render is delegated to GitHub. Full-video QA remains at0 of1.
 
 The source audio should be privately synchronized from the original clip; public distribution clearance is handled by the root asset registry. No speech or effects were invented in these specifications.
+
+## Outstanding visual work
+
+GitHub rendered frames are required to judge the world and character together. Major unresolved fidelity items are shot-specific landscape dimensions, sky/cloud structure, lighting and block texture appearance, water/reflections, house/door contact and occlusion, tiny character haze, and isolated motion strokes. Candidate contours and environment geometry must not be described as final replicas. No full QA pass has been consumed.

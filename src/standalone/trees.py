@@ -8,7 +8,7 @@ import random
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Vector,Quaternion
 
 from .production import (ROOT, MISSING, area, block, camera, cube, ink, solid, texture)
 
@@ -37,7 +37,7 @@ class Voxels:
         mask_cache={};opaque_materials={};culled=0;kept=0
         directions=[(0,0,-1),(0,0,1),(0,-1,0),(1,0,0),(0,1,0),(-1,0,0)]
         order=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
-        for loc,size,name in self.leaves:
+        for loc,size,name in sorted(occupancy):
             if name not in mask_cache:
                 mat=texture(name);texnode=next(n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE')
                 im=texnode.image;ww,hh=im.size;px=list(im.pixels)
@@ -149,8 +149,8 @@ def flower(x,y,z,color):
 def leaf_tunnel(kind='oak',depth=3,open_floor=True,wide=False):
     v=Voxels('LeafTunnel')
     if open_floor:
-        for x in range(-4,4):
-            for y in range(-5,5):v.add((x+.5,y+.5,-.5),faces=['dirt','grass_block_top']+['grass_block_side']*4)
+        for x in range(-7,7):
+            for y in range(-9,9):v.add((x+.5,y+.5,-.5),faces=['dirt','grass_block_top']+['grass_block_side']*4)
     for z in range(depth):
         for y in range(-3,3):
             for x in ((-3,3) if wide else (-2,2)):v.add((x,y,z+.5),faces=kind+'_leaves')
@@ -201,9 +201,8 @@ def axe_overlay(x,y,width,roll=0,depth=.5):
     pos=cam.location+cam.rotation_euler.to_quaternion()@local
     item=sprite_item('iron_axe',pos,width/1080*(right-left)*k)
     # Item's original plane is XZ; rotate its Z-up into camera local Y-up.
-    item.rotation_euler=cam.rotation_euler
-    item.rotation_euler.rotate_axis('X',math.pi/2)
-    item.rotation_euler.rotate_axis('Y',roll)
+    item.rotation_mode='QUATERNION'
+    item.rotation_quaternion=(cam.rotation_euler.to_quaternion() @ Quaternion((0,0,1),roll) @ Quaternion((1,0,0),-math.pi/2))
     return item
 
 
@@ -233,7 +232,9 @@ def spruce_landscape():
     for x,y in [(-2,-1),(3,-3),(4,1),(-3,6)]:
         for dx,dy,dz in [(0,0,0),(1,0,0),(0,1,0),(0,0,1)]:v.add((x+dx,y+dy,dz+.5),faces='mossy_cobblestone')
     v.finish();water((-5,-5,-.18),(6,12,.15))
-    camera((.6,-31,21),(0,3,13),lens=37,shift_y=0)
+    # Inverse projection from source trunk top~500px/base~1630px, height23.
+    # The former elevated/far camera made the trunk far too short in frame.
+    camera((-.6,-20.75,12),(-.6,2,13.3),lens=37,shift_y=0)
 
 
 def acacia_scene():
@@ -254,7 +255,7 @@ def acacia_scene():
 
 
 def recolor_leaf_material(name,rgb):
-    base=texture('oak_leaves');m=base.copy();m.name=name
+    base=bpy.data.materials.get('opaque_geometry_oak_leaves') or texture('oak_leaves');m=base.copy();m.name=name
     for node in m.node_tree.nodes:
         if node.type=='MIX_RGB':node.inputs[2].default_value=tuple(c/255 for c in rgb)+(1,)
     return m
@@ -267,8 +268,13 @@ def autumn_scene(t):
     for x,y,h in [(-5,0,6),(5,0,7),(-4,6,6),(4,7,7),(-2,12,8),(1,16,6),(-8,10,9),(8,12,8)]:oak(v,x,y,max(0,int((y-6)*.3)),h,'oak',3)
     ob=v.finish()
     autumn=recolor_leaf_material('AutumnOrangeCandidate',(225,109,25))
+    burgundy=recolor_leaf_material('AutumnBurgundyCandidate',(137,43,50))
+    leaf_slots=[]
     for i,m in enumerate(ob.data.materials):
-        if m.name.startswith('block_oak_leaves'):ob.data.materials[i]=autumn
+        if 'oak_leaves' in m.name:ob.data.materials[i]=autumn;leaf_slots.append(i)
+    ob.data.materials.append(burgundy);burgundy_index=len(ob.data.materials)-1
+    for polygon in ob.data.polygons:
+        if polygon.material_index in leaf_slots and polygon.center.x>2:polygon.material_index=burgundy_index
     for i in range(22):
         rng=random.Random(i+555);x=rng.uniform(-8,8);y=rng.uniform(-2,10);z=1+(i*.41-t*.62)%7
         cube('FallingAutumnLeaf',(x,y,z),(.11,.035,.11),solid((230,135,35)))
@@ -278,6 +284,10 @@ def autumn_scene(t):
 
 
 def warped_scene():
+    s=bpy.context.scene;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.055,.008,.012,1)
+    s.world.node_tree.nodes['Background'].inputs[1].default_value=.3
+    for light in bpy.data.lights:
+        if light.type=='SUN':light.energy=.50;light.color=(1,.62,.52)
     v=Voxels('WarpedForest')
     for x in range(-12,13):
         for y in range(-6,18):
@@ -320,20 +330,32 @@ def zombie(loc,scale=1,angle=0,baby=False):
     return parent
 
 
-def zombie_branch():
+def zombie_branch(t=13.3):
     v=Voxels('DarkOakZombieScene')
     terrain(v,range(-9,10),range(-7,13),lambda x,y:0)
-    for x in (0,1):
+    for x in (1,2):
         for y in (3,4):
-            for z in range(6):v.add((x,y,z+.5),faces=['dark_oak_log_top']*2+['dark_oak_log']*4)
-    for x in range(-2,4):
-        for y in (3,4):v.add((x,y,5.5),faces='dark_oak_log')
+            for z in range(7):v.add((x,y,z+.5),faces=['dark_oak_log_top']*2+['dark_oak_log']*4)
+    # Suspended left limb and cap form the observed rectangular arch around
+    # the hanging actor. A low bar across the hips was a material contact error.
+    for z in (3.9,4.9,5.9):v.add((-1,3,z),faces=['dark_oak_log_top']*2+['dark_oak_log']*4)
+    for x in (-1,0,1):
+        for y in (3,4):v.add((x,y,6.7),faces='dark_oak_log')
     for x in range(-6,7):
-        for y in range(0,9):v.add((x,y,6.5),faces='dark_oak_leaves')
-    oak(v,-4,6,0,4,'birch',2);v.finish()
-    for i,(x,y) in enumerate([(-1.3,0),(-.6,-.6),(.2,-.5),(.9,0),(1.2,.7),(-.5,.7)]):zombie((x,y,0),1,(-.6+i*.3))
-    zombie((.2,-.2,0),.55,.2,True)
-    camera((0,-8.5,2.6),(0,1.8,2.5),lens=35,shift_y=0)
+        for y in range(0,9):v.add((x,y,7.5),faces='dark_oak_leaves')
+    oak(v,-3.1,6,0,4,'birch',2);v.finish()
+    for i,(x,y) in enumerate([(-1.3,0),(-.6,-.6),(.2,-.5),(.9,0),(1.2,.7),(-.5,.7)]):
+        z=zombie((x,y+1,0),1,(-.6+i*.3));z.location.y+=.04*math.sin(t*7+i)
+        for child in z.children:
+            if child.name.startswith('ZombieRaisedArm'):child.rotation_euler.x+=.05*math.sin(t*8+i)
+        if i==5 and (abs(t-13.0)<.09 or abs(t-13.5)<.09):
+            z.location.z=.35
+            for child in z.children:
+                for slot in child.material_slots:
+                    m=slot.material.copy();slot.material=m;p=m.node_tree.nodes.get('Principled BSDF')
+                    old=p.inputs['Base Color'].default_value;p.inputs['Base Color'].default_value=(max(old[0],.42),old[1]*.30,old[2]*.30,1)
+    zombie((.2,.8,0),.55,.2,True)
+    camera((0,-3.5,2.3),(0,1.8,2.2),lens=35,shift_y=0)
 
 
 def river_oak(t):
@@ -368,10 +390,13 @@ def environment06(t,ctx):
             r=random.Random(i);z=4.8-((t*2+i*.17)%1)*3
             cube('FlyingWoodChip',(r.uniform(-.8,.8),r.uniform(-.8,.8),z),(.11,.11,.11),texture('oak_log'))
     elif t<2.3:
-        v=leaf_tunnel('oak',3,wide=True);v.finish()
+        # Source camera sits inside the crown. Taller inner faces preserve the
+        # measured floor aperture while foreground leaf pixels enlarge at edges.
+        v=leaf_tunnel('oak',6,wide=True);v.finish()
         camera((0,-.75,5.9),(0,.1,0),lens=36,shift_y=0)
         shadow((0,-.65,.015),.60)
-        axe_overlay(405,1044,150,roll=math.radians(160))
+        axe=axe_overlay(405,1044,185,roll=math.radians(180))
+        axe.scale.x=.52
     elif t<3.633333:birch_meadow()
     elif t<4.066667:
         v=leaf_tunnel('oak',4)
@@ -386,14 +411,29 @@ def environment06(t,ctx):
         v.finish();camera((.1,-2.1,1.55),(0,2,1.6),lens=25,shift_y=0)
     elif t<6.966667:spruce_landscape()
     elif t<8.3:
-        acacia_scene();axe_overlay(566,590,225,roll=.1+(max(0,t-7.65)*4))
+        acacia_scene()
+        if t<7.8:x,y,roll=566+12*math.sin(t*30),585+8*math.cos(t*30),0
+        elif t<8.033333:
+            a=(t-7.8)/.233333;x=590+85*a;y=585+480*a;roll=math.pi*.5*a
+        elif t<8.133333:x,y,roll=868,1300,math.radians(-65)
+        else:x,y,roll=817,1238,math.radians(0)
+        item=axe_overlay(x,y,150,roll=roll)
+        if 8.033333<=t<8.133333:
+            for child in item.children:
+                for slot in child.material_slots:
+                    m=slot.material.copy();slot.material=m;p=m.node_tree.nodes.get('Principled BSDF')
+                    old=p.inputs['Base Color'].default_value;p.inputs['Base Color'].default_value=(max(old[0],.5),old[1]*.23,old[2]*.23,1)
     elif t<10.133333:autumn_scene(t)
     elif t<11.466667:warped_scene()
     elif t<12.933333:
         v=leaf_tunnel('spruce',7);v.add((1.3,1,6.5),faces=['spruce_log_top']*2+['spruce_log']*4);v.finish()
         cam=camera((0,-.7,10),(0,.2,0),lens=35,shift_y=0);cam.rotation_euler.rotate_axis('Z',math.radians(23))
     elif t<13.9:
-        zombie_branch();axe_overlay(575,845,160,roll=math.radians(120))
+        zombie_branch(t)
+        if t<13.1:x,y,roll=610,506,math.radians(45)
+        elif t<13.43:x,y,roll=575,845,math.radians(225)
+        else:x,y,roll=695,492,math.radians(45)
+        axe_overlay(x,y,160,roll=roll)
     else:
         river_oak(t);axe_overlay(524,841,205,roll=.3*math.sin((t-13.9)*8))
     bpy.context.scene['environment_stage']='REFERENCE_SPECIFIC_NATIVE_BLOCKING; exact terrain, light and assets require visual canary approval'

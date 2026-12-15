@@ -1,0 +1,3 @@
+{"agent_id":"asset_importer","status":"ACTIVE","scope":"on-demand asset import","start_time":"NOT_RECORDED","wait_seconds":"NOT_AVAILABLE","retries":0,"conflicts":0,"recorded_at":"2026-12-15T11:56:56+00:00"}
+{"agent_id":"videos_02_04","status":"ACTIVE","scope":"drawn cache, QA and render payload","start_time":"NOT_RECORDED","wait_seconds":"NOT_AVAILABLE","retries":0,"conflicts":0,"recorded_at":"2026-12-15T11:56:56+00:00"}
+{"agent_id":"entity_rights_originals","status":"ACTIVE","scope":"rights and original rig proof","start_time":"NOT_RECORDED","wait_seconds":"NOT_AVAILABLE","retries":0,"conflicts":0,"recorded_at":"2026-12-15T11:56:56+00:00"}

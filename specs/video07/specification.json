@@ -9,7 +9,7 @@
     "transcript_status": "UNTRANSCRIBED: tool audio was unavailable to the reasoning model; no dialogue invented",
     "delivery": "Privately mux source soundtrack at exact timing; do not commit soundtrack or MP4 reference"
   },
-  "status": "BLOCKED_MATCHING_WORLD_AND_NATIVE_ARCHITECTURE",
+  "status": "RESEARCH_ONLY_AFTER_12_VIDEO_SCOPE_REVISION",
   "qa_rounds_required": 1,
   "checks": [
     "reference graphic style",
@@ -49,7 +49,7 @@
         1.2
       ],
       "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
-      "production_status": "NOT_FINAL",
+      "production_status": "NATIVE_GEOMETRY_READY_FOR_GITHUB_CANARY",
       "start_seconds": 0.0,
       "end_seconds": 1.6
     },
@@ -69,7 +69,7 @@
         2.1
       ],
       "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
-      "production_status": "NOT_FINAL",
+      "production_status": "NATIVE_GEOMETRY_DRAFT",
       "start_seconds": 1.6,
       "end_seconds": 2.8333333333333335
     },
@@ -474,9 +474,9 @@
       "23.167 map transition estimated",
       "29.333 endcard start estimated"
     ],
-    "blocking_reason": "Reference is a sequence of unique authored server builds. A generic village/castle would change content and fail user requirement. Actual native matching architecture or licensed matching world must be obtained/reconstructed.",
+    "blocking_reason": "Matching world not found. Visible first tower reconstructed natively; remaining unique builds still require individually measured native geometry or a licensed matching map.",
     "public_repo_rule": "Do not publish any borrowed server world without verified distribution permission",
-    "code_behavior": "production.build(7,...) intentionally fails clearly rather than creating generic scenery",
+    "code_behavior": "Native source exists for observed tower shots07.01 and07.02; later shots fail clearly until authored",
     "open_issues": [
       "Matching original world and exact architecture unavailable",
       "Shader and moving camera reconstruction unresolved",
@@ -491,8 +491,9 @@
     "known_segmentation_failures": [
       552
     ],
-    "world_native_build": "BLOCKED_MATCHING_MAP",
+    "world_native_build": "Shots07.01 and07.02 authored; no accepted renders",
     "full_video_rendered": false,
-    "final_accepted_seconds": 0
+    "final_accepted_seconds": 0,
+    "scope_note": "Original server reference no longer requested as final replica. Keep source analysis/native environment helpers for new original videos where story fits."
   }
 }

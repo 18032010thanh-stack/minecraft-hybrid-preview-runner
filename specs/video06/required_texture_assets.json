@@ -1,0 +1,57 @@
+{
+  "source": "Null-MC Textureless v115 CC0",
+  "block_names": [
+    "acacia_leaves",
+    "acacia_log",
+    "acacia_log_top",
+    "birch_leaves",
+    "birch_log",
+    "birch_log_top",
+    "coarse_dirt",
+    "cobblestone",
+    "crafting_table_front",
+    "crafting_table_side",
+    "crafting_table_top",
+    "dark_oak_leaves",
+    "dark_oak_log",
+    "dark_oak_log_top",
+    "dirt",
+    "furnace_front",
+    "furnace_side",
+    "furnace_top",
+    "grass_block_side",
+    "grass_block_top",
+    "mossy_cobblestone",
+    "netherrack",
+    "note_block",
+    "oak_leaves",
+    "oak_log",
+    "oak_log_top",
+    "oak_planks",
+    "podzol_top",
+    "polished_andesite",
+    "shroomlight",
+    "spruce_leaves",
+    "spruce_log",
+    "spruce_log_top",
+    "stone_bricks",
+    "warped_nylium",
+    "warped_nylium_side_overlay",
+    "warped_stem",
+    "warped_stem_top",
+    "warped_wart_block"
+  ],
+  "item_names": [
+    "iron_axe"
+  ],
+  "entity_names": [
+    "chest/normal"
+  ],
+  "missing": [
+    "note_block"
+  ],
+  "licensing_status": "CC0 author asset license; appearance reconstruction not original vanilla",
+  "constructed_fallbacks": {
+    "note_block": "Original manual pixel checker pattern in production.fallback_pixels; not downloaded Mojang artwork"
+  }
+}

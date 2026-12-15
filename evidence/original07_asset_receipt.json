@@ -1,0 +1,42 @@
+[
+  {
+    "path": "assets/textureless/assets/minecraft/textures/block/piston_side.png",
+    "sha256": "c46b8e65d92b2fe3585eb660fdbb777408c16aaaeb6037a8ce9f0ae42964ba29",
+    "bytes": 742,
+    "source": "https://github.com/Null-MC/Textureless",
+    "license": "CC0-1.0",
+    "verification": "Source repository CC0-1.0 license verified 2026-12-15 at https://github.com/Null-MC/Textureless"
+  },
+  {
+    "path": "assets/textureless/assets/minecraft/textures/block/piston_top.png",
+    "sha256": "3e247f25b45af3430fa2ef7f74a470da83d3199c57374e6210590c4a212eeecf",
+    "bytes": 733,
+    "source": "https://github.com/Null-MC/Textureless",
+    "license": "CC0-1.0",
+    "verification": "Source repository CC0-1.0 license verified 2026-12-15 at https://github.com/Null-MC/Textureless"
+  },
+  {
+    "path": "assets/textureless/assets/minecraft/textures/block/piston_inner.png",
+    "sha256": "db8bfa7247849da84b9ae8b0dc04082acc0afaf33070d5bb568402f1c13084b3",
+    "bytes": 731,
+    "source": "https://github.com/Null-MC/Textureless",
+    "license": "CC0-1.0",
+    "verification": "Source repository CC0-1.0 license verified 2026-12-15 at https://github.com/Null-MC/Textureless"
+  },
+  {
+    "path": "assets/textureless/assets/minecraft/textures/block/piston_bottom.png",
+    "sha256": "95429db35e9bc329e589d14ac56d45f983963dc893ae5a4ab420acafe7815904",
+    "bytes": 717,
+    "source": "https://github.com/Null-MC/Textureless",
+    "license": "CC0-1.0",
+    "verification": "Source repository CC0-1.0 license verified 2026-12-15 at https://github.com/Null-MC/Textureless"
+  },
+  {
+    "path": "assets/textureless/assets/minecraft/textures/block/lever.png",
+    "sha256": "aea29d6d41ff412fef11348718d4b00a0c3d7ca9d2a83dfbc25a275ce1142898",
+    "bytes": 706,
+    "source": "https://github.com/Null-MC/Textureless",
+    "license": "CC0-1.0",
+    "verification": "Source repository CC0-1.0 license verified 2026-12-15 at https://github.com/Null-MC/Textureless"
+  }
+]

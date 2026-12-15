@@ -1,0 +1,1 @@
+{"time_utc": "2026-12-15T13:47:41.608594+00:00", "task": "stage2-recovery", "baseline": "698 cache reported, not verified", "actual": "698 verified; no regeneration", "decision": "Reuse full prepared geometry; first sparse canary then contiguous batches", "credits": "UNKNOWN", "finals": 0}

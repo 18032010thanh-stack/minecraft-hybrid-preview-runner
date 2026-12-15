@@ -1,0 +1,100 @@
+{
+  "blockers": [],
+  "candidates": [],
+  "preserved": [
+    {
+      "kind": "artifact",
+      "id": 16862665637,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16862600723,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16862566202,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16862471410,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16862225858,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16861960347,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16861386864,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16861237105,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16861076893,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16860921540,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16860722142,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16860668859,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16860603858,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16860513966,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16859044086,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16858889301,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16858709606,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    },
+    {
+      "kind": "artifact",
+      "id": 16858054410,
+      "reason": "explicit protection or recoverable/pending-QA checkpoint"
+    }
+  ],
+  "candidate_bytes": 0,
+  "deleted": [],
+  "confirmed_deleted_bytes": 0,
+  "mode": "dry_run"
+}
