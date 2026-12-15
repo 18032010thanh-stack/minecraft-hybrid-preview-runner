@@ -1,0 +1,126 @@
+name: WILLFORGE EP17 R02 targeted missing shard recovery
+on:
+  push:
+    branches: [willforge-ep17-last-light-preview-560]
+    paths: ['.github/workflows/ep17_recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep17-r02-only-s240-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Exact same approved-for-preview source
+        run: |
+          git diff --exit-code 7930ed1827ba420443e004462ff016e3092ea122 HEAD -- src tools/ep17_blender.py tools/ep17_render.py tools/ep17_qa.py requirements-render.txt render.py assets_manifest.json docs/EP17_READ_GATE.json
+          test -f docs/EP17_PRE_RENDER_GATE.json
+      - name: Check whether original shard appeared
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          u='https://api.github.com/repos/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49566310569/artifacts?per_page=100'
+          req=urllib.request.Request(u,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+          a=json.load(urllib.request.urlopen(req,timeout=20))['artifacts']
+          present=any(x['name']=='ep17-r02-preview-49566310569-s240' and not x['expired'] for x in a)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('present='+str(present).lower()+'\n')
+          PY
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: steps.existing.outputs.present == 'true'
+        with:
+          name: ep17-r02-preview-49566310569-s240
+          run-id: 49566310569
+          github-token: ${{ github.token }}
+          path: out/deliver
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        if: steps.existing.outputs.present != 'true'
+        with:
+          python-version: '3.12'
+      - name: Bounded dependency setup on fresh runner
+        if: steps.existing.outputs.present != 'true'
+        timeout-minutes: 4
+        run: |
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update -qq
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: --timeout 30 --retries 1 Pillow==13.0.0
+          python tools/fetch_fonts.py
+      - name: Render only missing 210 frames
+        if: steps.existing.outputs.present != 'true'
+        env:
+          START: 240
+          END: 450
+        run: |
+          PYTHONPATH=. python tools/ep17_render.py --start "$START" --end "$END" --out out/frames
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from PIL import Image
+          p=Path('out/frames');a=int(os.environ['START']);b=int(os.environ['END'])
+          m=json.loads((p/'manifest.json').read_text());r=json.loads((p/'receipt.json').read_text())
+          assert [m['width'],m['height'],m['fps']]==[560,720,60]
+          assert [r['width'],r['height'],r['samples']]==[405,720,4] and r['engine']=='CYCLES'
+          assert [q['frame'] for q in m['frames']]==list(range(a,b))
+          for q in m['frames']:
+              f=p/f'{q["frame"]:06d}.png'
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==q['sha256']
+              with Image.open(f) as im:assert im.size==(560,720)
+          PY
+          mkdir -p out/deliver
+          ffmpeg -v error -xerror -framerate 60 -start_number "$START" -i out/frames/%06d.png -frames:v "$((END-START))" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -g 60 -keyint_min 60 -sc_threshold 0 -video_track_timescale 60000 -movflags +faststart "out/deliver/EP17_s${START}.mp4"
+          ffmpeg -v error -xerror -i "out/deliver/EP17_s${START}.mp4" -f null -
+          cp out/frames/manifest.json out/frames/receipt.json out/deliver/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep17-r02-recovery-${{ github.run_id }}-s240
+          path: out/deliver/
+          if-no-files-found: error
+          retention-days: 14
+  assemble:
+    needs: recover
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep17-r02-preview-49566310569-s*
+          run-id: 49566310569
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep17-canary-49565355039-s*
+          run-id: 49565355039
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep17-r02-recovery-${{ github.run_id }}-s*
+          path: inputs
+      - name: Assemble exact coverage without rerendering successful shards
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 update -qq
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 install -y --no-install-recommends ffmpeg
+          python tools/ep17_assemble_recovery.py
+          cp docs/EP17_PRE_RENDER_GATE.json out/review/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: WILLFORGE-EP17-R02-560x720-review-recovered
+          path: out/review/
+          if-no-files-found: error
+          retention-days: 14
