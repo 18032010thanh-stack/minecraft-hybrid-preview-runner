@@ -1,49 +1,39 @@
 {
   "schema": "minecraft-private-native-request/1",
   "authorized": true,
-  "phase": "STAGE2_RECOVERED_BT709_CANARIES_AND_INDEPENDENT_RIG_PROOF",
-  "quality_gate": "INPUTS_VERIFIED_NOT_RENDERED_NOT_QA",
-  "maximum_parallel_jobs": 4,
-  "estimated_new_artifact_bytes": 160000000,
+  "phase": "STAGE2_VIDEO04_FULL_NATIVE_229_FRAMES",
+  "quality_gate": "CURRENT_BT709_CANARY_VISUALLY_CHECKED_FULL_VIDEO_NOT_QA",
+  "maximum_parallel_jobs": 3,
+  "estimated_new_artifact_bytes": 150000000,
   "max_new_artifact_bytes": 240000000,
-  "created_at_utc": "2026-12-15T13:46:18.790345+00:00",
+  "created_at_utc": "2026-12-15T13:59:49.832054+00:00",
   "tasks": [
     {
-      "task_id": "v02-canary",
-      "video": "video02",
-      "renderer": "vectors",
-      "scope": "replica",
-      "frames": "0,47,86,204",
-      "save_blend": true,
-      "input_mode": "private_ephemeral"
-    },
-    {
-      "task_id": "v03-canary",
-      "video": "video03",
-      "renderer": "vectors",
-      "scope": "replica",
-      "frames": "0,90,158,263",
-      "save_blend": true,
-      "input_mode": "private_ephemeral"
-    },
-    {
-      "task_id": "v04-canary",
+      "task_id": "v04-b000",
       "video": "video04",
       "renderer": "vectors",
       "scope": "replica",
-      "frames": "0,108,120,180,228",
+      "frames": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79",
       "save_blend": true,
       "input_mode": "private_ephemeral"
     },
     {
-      "task_id": "v07-rig-proof",
-      "video": "video07",
-      "renderer": "native",
-      "scope": "original",
-      "frames": "0,27,50,61,80",
+      "task_id": "v04-b001",
+      "video": "video04",
+      "renderer": "vectors",
+      "scope": "replica",
+      "frames": "80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159",
       "save_blend": true,
-      "input_mode": "public_sources",
-      "samples": 32
+      "input_mode": "private_ephemeral"
+    },
+    {
+      "task_id": "v04-b002",
+      "video": "video04",
+      "renderer": "vectors",
+      "scope": "replica",
+      "frames": "160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228",
+      "save_blend": true,
+      "input_mode": "private_ephemeral"
     }
   ]
 }
