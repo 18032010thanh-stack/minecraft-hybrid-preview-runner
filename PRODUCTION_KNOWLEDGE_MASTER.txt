@@ -1,0 +1,27 @@
+STICKMAN ORIGINALS — PRODUCTION KNOWLEDGE MASTER
+Client date: 2026-12-15, Asia/Bangkok.
+Scope: exactly five new original stickman films. User corrected the reference count to five; the fifth title is The One Who Stayed. The attached master still says four; current user instruction overrides that count.
+Authoritative master SHA256: d2c7e10141f9fe52136237ed736af36343e216a05f92016212d24740963d8a15.
+The Dream House attachment and Car References document contribute transferable methods only. Their replica scope, approval stops, scene counts, render exceptions and project-specific rig prohibitions do not apply.
+
+REFERENCE EVIDENCE
+Four available references have been inspected by Video Tool in sparse overviews and denser risky action windows. I Need To Win failed attachment delivery and has NOT been viewed. User has been asked to reupload. Reference audio tracks exist, but audio listening has not yet been completed.
+Growth Hurts: 39.682902s, 1080x1920,30fps. 3.0s break impact;3.6–4.0s braced push;10–11.25s support-point climbing;28.57s sunrise;35.71–39.29s return to Comfort and flood.
+The One Who Stayed:48.576145s,1080x1920,30fps. Empty seats/one supporter -> seasons -> crowded race ->25.8s stumble ->26.05–26.8s hands/knee hold ->supporter reaction ->recovery ->47.83s reunion.
+Hard Work Beats Money:37.0126s,1080x1920,30fps. Parallel lanes keep relative progress readable;17–18.75s anticipation/impact/debris hammer chain;32s Money falls;35.5–36.5s Hard Work tops wall.
+Ego vs Discipline:39.2417s,1080x1920,30fps. Possession/contact/ball trajectory camera changes;ends on airborne contest at6–6, not a resolved win. Do not misinterpret kneeling mid-action as final defeat.
+Observed visual language: white/grey filled stick silhouettes with black outline and blank circular heads, layered blue environments, visible contact surfaces, selective glow/weather, camera scale used to explain action/emotion. A silhouette skeleton or repeated generic run would not meet this reference.
+Inferred production principles, not claims about author's tools: stable contacts and variable timing; action-specific key poses; atmosphere and aftermath; silent understandable choices; lens/framing changes justified by story.
+
+REUSE
+Source recovered read-only from lufyffq/T-m-t-i-nguy-n-x-n, immutable commit7930ed1827ba420443e004462ff016e3092ea122, run49565355039. Verified five code blobs match current EP17 branch. This repo's EP01 is pull-ups, not Kay staircase; no Kay EP02 was opened.
+Adopt mathematical signed two-link IK with stable bend side; fixed world-space stance contacts; stride phase derived from displacement; absolute frame time. Adapt with attribution, do not import old EP17 story or production gates.
+Existing renderer demonstrates native Blender Cycles emission geometry and per-corner linear colors with Standard view transform. Old cropped405x720 preview settings MUST NOT be carried into1080x1920 output. Native resolution must be checked in renderer receipts.
+Artifact transport proven via authenticated GitHub download_workflow_artifact and returned allowed-host URL. Do not commit rendered frame/base64 batches into Git history.
+
+PRODUCTION RULES
+Blender image generation/rendering only on GitHub Actions, including production proof. No AI images/video and no reference images used as output. Local analytic geometry/QA/encoding allowed.
+New branch from clean main isolates other production. Do not publish reference media/audio. All new geometry and score authored for this project; retain provenance for reused math/fonts/dependencies.
+One real-motion canary per changed foundation before scale-up; preserve passed chunks, recover only failed range, no unlimited dispatch loop.
+Three substantive QA passes per video: image;motion;full content/audio. No quality claim from success status alone. FINAL=0/5 at initialization.
+Track actual unique rendered frames/QA-passed seconds, source+run identity, measured wall-clock vs runner time. Credit/token usage unknown unless telemetry supplied.

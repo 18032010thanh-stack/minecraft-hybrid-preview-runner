@@ -1,0 +1,14 @@
+{
+  "project": "stickman_originals_5",
+  "client_date": "2026-12-15",
+  "reference_count": 5,
+  "references_available": 4,
+  "missing_reference": "I Need To Win",
+  "final_count": 0,
+  "native_rendered_frames": 0,
+  "qa_passed_seconds": 0,
+  "credit_usage": null,
+  "token_usage": null,
+  "episodes": {"01":"specification", "02":"specification", "03":"specification", "04":"specification", "05":"specification"},
+  "status": "source_development"
+}
