@@ -1,0 +1,47 @@
+{
+  "episode": "EP17",
+  "revision": "R01",
+  "scope": "full_560_preview_only",
+  "knowledge": {
+    "repo": "18032010thanh-stack/robot-seed-animation-farm",
+    "commit": "19cfeb993cbdec8954a48fcc14a3d66ac77741d2",
+    "path": "WILLFORGE_PRODUCTION_KNOWLEDGE_MASTER_V2.txt",
+    "blob": "d8d10743fe7182666d18b45f4bf6854e811afe13",
+    "read": true,
+    "read_utc": "2026-12-15T14:27:20Z"
+  },
+  "baseline": {
+    "ep01_commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+    "ep01_motion_blob": "f69b4f5a82334c1abf21f72185e1d30ad9bd4fb3",
+    "ep16_preview_commit": "025e51c124155a02152f3dcbb9cddcc160d2bc65",
+    "ep01_video_opened": true,
+    "ep16_video_opened": true,
+    "reference_frames_seconds": [
+      1,
+      12,
+      26,
+      38,
+      48
+    ],
+    "review_method": "actual extracted frames; no independent EP17 reference; live playback not yet reviewed"
+  },
+  "risk_controls": [
+    "new harbor environment",
+    "nonconstant speed",
+    "seven action beats and power-restoration payoff",
+    "fixed foot/rung/beam contacts",
+    "native low-resolution proof before full batch",
+    "three QA groups",
+    "no 1080p until explicit preview approval"
+  ],
+  "audio": {
+    "track": "DR MØB & Chris Linton - Fearless Funk",
+    "sha256": "4f0d3a67682563bcb50661287a13e069b9393f531e062826f55918247ff5c8aa",
+    "duration_source_s": 138.501224,
+    "private_mix_only": true
+  },
+  "frames": 4200,
+  "fps": 60,
+  "seconds": 70,
+  "approval": "NOT_APPROVED_1080P"
+}
