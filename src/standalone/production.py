@@ -143,9 +143,9 @@ def texture(name,dim=1):
     p.inputs['Specular IOR Level'].default_value=0
     tex=ns.new('ShaderNodeTexImage');tex.image=image;tex.interpolation='Closest'
     multiply=ns.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY';multiply.inputs[0].default_value=1
-    tint={'oak_leaves':(.42,.65,.20),'spruce_leaves':(.33,.56,.40),'acacia_leaves':(.65,.67,.23),
+    tint={'oak_leaves':(.22,.36,.015),'spruce_leaves':(.33,.56,.40),'acacia_leaves':(.65,.67,.23),
           'oak_planks':(.85,1.15,1.34),'polished_andesite':(.79,1.03,1.10),
-          'birch_leaves':(.46,.64,.32),'grass_block_top':(.53,.72,.35)}.get(name,(1,1,1))
+          'birch_leaves':(.46,.64,.32),'grass_block_top':(1.02,1.41,.17)}.get(name,(1,1,1))
     multiply.inputs[2].default_value=tuple(dim*v for v in tint)+(1,)
     m.node_tree.links.new(tex.outputs['Color'],multiply.inputs[1])
     m.node_tree.links.new(multiply.outputs[0],p.inputs['Base Color'])
@@ -283,10 +283,10 @@ def room05(t):
     rear=1.13;roof=3
     for x in range(-5,5):
         for y in range(-8,3):
-            cube('FloorTile',(x+.5,y+.5,-.05),(1,1,.1),floor)
+            cube('FloorTile',(x,y,-.05),(1,1,.1),floor)
             seam=solid((98,107,93),'StoneTilePaleBorder')
-            cube('StoneTileJointX',(x+.5,y,.002),(1,.035,.004),seam)
-            cube('StoneTileJointY',(x,y+.5,.002),(.035,1,.004),seam)
+            cube('StoneTileJointX',(x,y-.5,.002),(1,.035,.004),seam)
+            cube('StoneTileJointY',(x-.5,y,.002),(.035,1,.004),seam)
     # A 1.32 m by .80 m two-pane window in the back wall.
     for x0,x1,z0,z1 in [(-3,-1.08,.55,roof),(.32,3,.55,roof),(-1.08,.32,.55,.82),(-1.08,.32,1.58,roof)]:
         # Split large wall pieces into texture-sized planks without stretch.

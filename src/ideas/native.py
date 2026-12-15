@@ -203,18 +203,54 @@ def crafting_table(origin=(334,1050),scale=1,z=0):
     return parts
 
 
+def textured_pixel_solid(name,filename,origin,u,v,*,crop=(0,0,16,16),depth=(0,0,-.025),shade=1,tint=None):
+    """Native extruded Minecraft texels; licensed image is a per-face material.
+
+    A pixel contributes front/back and exposed side quads. This is geometry,
+    never a full-frame raster plane. Crop selects one part of a Minecraft atlas.
+    """
+    image=bpy.data.images.load(str(TEXTURE_ROOT/filename),check_existing=True)
+    width,height=image.size;pixels=list(image.pixels)
+    x0,y0,x1,y1=crop
+    opaque=set()
+    for y in range(y0,y1):
+        for x in range(x0,x1):
+            if pixels[((height-1-y)*width+x)*4+3]>.5:opaque.add((x,y))
+    O,U,V,D=Vector(origin),Vector(u)/(x1-x0),Vector(v)/(y1-y0),Vector(depth)
+    verts=[];faces=[];uvs=[]
+    def quad(points,coords):
+        offset=len(verts);verts.extend(tuple(p) for p in points);faces.append(tuple(range(offset,offset+4)));uvs.extend(coords)
+    for x,y in sorted(opaque):
+        a=O+U*(x-x0)+V*(y-y0);b=a+U;c=b+V;d=a+V
+        uv=[(x/width,1-y/height),((x+1)/width,1-y/height),((x+1)/width,1-(y+1)/height),(x/width,1-(y+1)/height)]
+        quad((a,b,c,d),uv);quad((d+D,c+D,b+D,a+D),list(reversed(uv)))
+        center=((x+.5)/width,1-(y+.5)/height)
+        for neighbor,edge in (((x,y-1),(a,b)),((x+1,y),(b,c)),((x,y+1),(c,d)),((x-1,y),(d,a))):
+            if neighbor not in opaque:
+                e,f=edge;quad((e,f,f+D,e+D),[center]*4)
+    obj=mesh(name,verts,faces,mats=[licensed_texture_material(filename,shade,tint)])
+    layer=obj.data.uv_layers.new(name='MinecraftPixelUV')
+    for loop,coord in zip(layer.data,uvs):loop.uv=coord
+    obj['geometry_type']='native extruded pixel solid';obj['asset_file']=filename
+    obj['asset_provenance']='Textureless CC0 candidate; no source image plane'
+    return obj
+
+
 def chain_strip(name,start,end,z=1.7):
-    """Three-dimensional rectangular steel links, screen matched to table prop."""
-    dx,dy=end[0]-start[0],end[1]-start[1];length=math.hypot(dx,dy);ux,uy=dx/length,dy/length;nx,ny=-uy,ux
-    for n in range(max(1,int(length/27))):
-        cx=start[0]+ux*(n*27+10);cy=start[1]+uy*(n*27+10)
-        w,h=(30,18) if n%2==0 else (30,10)
-        def q(a,b):return (cx+ux*a+nx*b,cy+uy*a+ny*b)
-        corners=[q(-w/2,-h/2),q(w/2,-h/2),q(w/2,h/2),q(-w/2,h/2)]
-        # Four solid bars leave genuine open hole, no texture/alpha dependency.
-        for k in range(4):
-            p1,p2=corners[k],corners[(k+1)%4]
-            line(name+'_bar',[p1,p2],(73,83,101) if k%2 else (105,117,132),6,z+.002*k)
+    """Real crossed chain strips using the licensed Minecraft atlas cutout.
+
+    Two perpendicular thin pixel solids preserve the block chain's open holes
+    and angular silhouette. Projection is matched to the three observed strips.
+    """
+    dx,dy=end[0]-start[0],end[1]-start[1];length=math.hypot(dx,dy)
+    nx,ny=-dy/length,dx/length
+    V=Vector((dx/100,-dy/100,-.035))
+    O=Vector(point(*start,z))
+    parts=[]
+    for index,(width,depth_axis,columns) in enumerate(((28,.28,(0,0,3,16)),(19,-.19,(3,0,6,16)))):
+        U=Vector((nx*width/100,-ny*width/100,depth_axis))
+        parts.append(textured_pixel_solid(name+str(index),'block/chain_inventory.png',O-U/2,U,V,crop=columns,depth=(0,0,-.012),shade=.91,tint=(142,148,181)))
+    return parts
 
 
 def licensed_block(name,origin,u,v,h,top_texture,side_texture,front_texture=None,z=0):

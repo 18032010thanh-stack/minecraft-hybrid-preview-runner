@@ -49,7 +49,16 @@ def rois(video, time):
                          (10.133,(245,720,530,1275)),(11.466,(600,720,900,1310)),(12.933,(230,800,640,1210)),
                          (13.9,(450,400,770,840)),(15.2,(420,720,680,1310))]:
             if time<end:return [rect]
-    return [(0, 0, 1080, 1920)]
+    if video==7:
+        for end,rects in [
+          (1.6,[(0,350,850,1660)]),(2.833333,[(100,350,1000,1800)]),
+          (6.783333,[(620,570,1060,1370)]),(7.883333,[(250,420,540,810)]),
+          (8.733333,[(850,880,1080,1450)]),(9.783333,[(780,460,1080,920)]),
+          (15.55,[]),(16.75,[(590,440,800,700)]),(18.6,[(150,750,670,1470)]),
+          (22.133333,[(300,630,1020,1520)]),(23.166667,[]),
+          (25.75,[(0,620,700,1510)]),(29.1,[(480,600,1040,1490)]),(33,[])]:
+            if time<end:return rects
+    return []
 
 
 def connected(mask, minimum=100):
@@ -63,24 +72,40 @@ def trace(rgb, video, frame, fps, background=None):
     allowed = np.zeros((h, w), np.uint8)
     for x0, y0, x1, y1 in rois(video, frame / fps):
         allowed[y0:y1, x0:x1] = 1
-    white = (rr > 220) & (gg > 220) & (bb > 220) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 25) & allowed.astype(bool)
+    white_min=247 if video==7 and (2.833333<=frame/fps<6.783333 or frame/fps>=16.75) else 220
+    white = (rr > white_min) & (gg > white_min) & (bb > white_min) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 25) & allowed.astype(bool)
     black = (np.maximum.reduce((rr, gg, bb)) < 11) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 9) & allowed.astype(bool)
     orange = (rr > 225) & (gg > 90) & (gg < 190) & (bb > 30) & (bb < 140) & allowed.astype(bool)
     blue = (rr < 115) & (gg > 85) & (gg < 185) & (bb > 210) & allowed.astype(bool)
     # Large, approximately round white regions are the visible white faces.
     seeds = np.zeros((h,w), np.uint8)
-    face_components, face_labels = connected(white, 450 if video == 6 else 1200)
+    face_components, face_labels = connected(white, 200 if video==7 else 450 if video == 6 else 1200)
     accepted_faces = []
     for idx, stat, centroid in face_components:
         x,y,ww,hh,area = map(int, stat)
         clipped=(x<=1 or x+ww>=w-1)
         if ((.48 < ww/max(1,hh) < 2.1) or (clipped and .18<ww/max(1,hh)<3)) and .30 < area/max(1,ww*hh) < .97:
             seeds[face_labels == idx] = 1
+            # White enclosed inside a black mouth is a disconnected component.
+            # Recover it inside the convex face boundary while retaining the
+            # transparent spaces between the body's limbs.
+            pts=cv2.findNonZero((face_labels==idx).astype(np.uint8))
+            hull=cv2.convexHull(pts);face_hull=np.zeros((h,w),np.uint8)
+            cv2.fillConvexPoly(face_hull,hull,1)
+            seeds[(face_hull>0)&white]=1
             accepted_faces.append([x,y,ww,hh,area])
+    if video==7:
+        # The later sticker poses have a continuous thick white external stroke.
+        # Keep the matching stroke component as editable white regions too.
+        for idx,stat,centroid in face_components:
+            x,y,ww,hh,area=map(int,stat)
+            if area>700 and any(x<f[0] and y<f[1] and x+ww>f[0]+f[2] and y+hh>f[1]+f[3] for f in accepted_faces):
+                seeds[face_labels==idx]=1
     colors = orange | blue
     color_components, color_labels = connected(colors, 100 if video == 6 else 350)
     for idx, stat, centroid in color_components:
-        if any(abs(centroid[0]-(f[0]+f[2]/2)) < f[2] * .35 and f[1]+f[3]*.7 < centroid[1] < f[1]+f[3]*2.3 for f in accepted_faces):
+        x_fraction=.95 if video==7 else .35
+        if any(abs(centroid[0]-(f[0]+f[2]/2)) < f[2] * x_fraction and f[1]+f[3]*.7 < centroid[1] < f[1]+f[3]*2.3 for f in accepted_faces):
             seeds[color_labels == idx] = 1
     # A continuous black silhouette surrounds the face and connects limbs. Keep
     # only that stroke component, not arbitrary black terrain pixels.

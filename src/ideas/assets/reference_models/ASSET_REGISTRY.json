@@ -1,0 +1,46 @@
+{
+  "schema": "asset-registry/1",
+  "category": "REFERENCE_DERIVED_RECONSTRUCTION",
+  "not_cc0": true,
+  "not_mit_for_reconstructed_colors": true,
+  "public_source_images": false,
+  "source": "user-supplied VIDEO11 reference",
+  "models": [
+    {
+      "file": "carrot_cake_f90.json",
+      "sha256": "d65e5982fbc773f0d52e093d4ebc517f8d074a690a60220fc0a2557e98ef5567",
+      "source_video": 11,
+      "source_frame": 90,
+      "provenance": "REFERENCE_DERIVED_RECONSTRUCTION",
+      "method": "Native 16x16 sprite cell grid fitted to observed silhouette, then central color measurements; render as extruded voxel-like item geometry",
+      "uncertainty": "Native grid estimated from observed item projection; not yet GitHub QA approved"
+    },
+    {
+      "file": "chocolate_cake_f90.json",
+      "sha256": "4fb9022d03adc7e35266800aa89355278995cc9933ffdd2a7ad35336f3464fa7",
+      "source_video": 11,
+      "source_frame": 90,
+      "provenance": "REFERENCE_DERIVED_RECONSTRUCTION",
+      "method": "Native 16x16 sprite cell grid fitted to observed silhouette, then central color measurements; render as extruded voxel-like item geometry",
+      "uncertainty": "Native grid estimated from observed item projection; not yet GitHub QA approved"
+    },
+    {
+      "file": "crafting_table_f412.json",
+      "sha256": "2d5fd8069a9ddca3e1610bf2e0d2500152c1d9fc836e881a4c194063fd45eb3a",
+      "source_video": 11,
+      "source_frame": 412,
+      "provenance": "REFERENCE_DERIVED_RECONSTRUCTION",
+      "method": "16x16 face grid inferred from manually inspected corners; visible texel center medians; chain occlusions excluded; hidden cells mirrored/nearest and recorded",
+      "uncertainty": "Exact original source texture and 3D camera unavailable; hidden color cells are inferred and should remain occluded"
+    }
+  ],
+  "license_exceptions": [
+    {
+      "file": "EXTENDED_FOODS_TOPOLOGY_LICENSE.txt",
+      "scope": "existing free cake sprite topology only, not source-derived reconstructed colors",
+      "source": "https://github.com/thinkverse/extended-foods/tree/5919a04adf1cdcb8ba03ec3a6a76488a32c6d49c",
+      "author": "Kim (Thinkverse) Hallberg",
+      "license": "MIT"
+    }
+  ]
+}

@@ -446,5 +446,13 @@
       "UI and cobblestone flood need native-vector reconstruction",
       "No full animation QA yet"
     ]
+  },
+  "production_progress": {
+    "foreground_frames_built": 734,
+    "foreground_method": "Editable earcut vector regions, original background excluded",
+    "environment": "Native scene source exists for every specified shot; visual matching remains draft",
+    "full_video_rendered": false,
+    "full_video_QA_rounds_used": 0,
+    "final_accepted_seconds": 0
   }
 }

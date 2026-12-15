@@ -1,0 +1,165 @@
+{
+  "video_id": 11,
+  "fps": 30,
+  "picture_frames": 1006,
+  "picture_duration_seconds": 33.53333333333333,
+  "frame_policy": [
+    {
+      "start": 0,
+      "end": 71,
+      "shot": "intro",
+      "technique": "HYBRID",
+      "props": [
+        "chocolate_cake"
+      ],
+      "mask": "tracked cake pixel silhouette; preserve sticker white outline and snow drawing",
+      "ready": "PROP_CANDIDATE_TRACK_PENDING"
+    },
+    {
+      "start": 71,
+      "end": 110,
+      "shot": "cake_full",
+      "technique": "HYBRID",
+      "props": [
+        "chocolate_cake",
+        "carrot_cake"
+      ],
+      "mask": "track two16x16 sprite affine grids; keep card occlusion",
+      "ready": "PROP_CANDIDATE_TRACK_PENDING"
+    },
+    {
+      "start": 110,
+      "end": 225,
+      "shot": "cake_rift",
+      "technique": "HYBRID",
+      "props": [
+        "chocolate_cake",
+        "carrot_cake"
+      ],
+      "mask": "track reduced and moving cake grids as hero walks off left",
+      "ready": "PROP_CANDIDATE_TRACK_PENDING"
+    },
+    {
+      "start": 225,
+      "end": 310,
+      "shot": "glass_egg",
+      "technique": "HYBRID",
+      "props": [
+        "oak_plank",
+        "glass",
+        "egg",
+        "glass_shards",
+        "egg_fragments"
+      ],
+      "mask": "static oak/glass grid plus per-frame fragment/egg pixel silhouettes",
+      "ready": "GLASS_CANDIDATE_SHARDS_PENDING"
+    },
+    {
+      "start": 310,
+      "end": 384,
+      "shot": "locator_horse",
+      "technique": "DRAWN_WITH_GAME_UI",
+      "props": [],
+      "mask": null,
+      "ready": "READY_FOR_EXACT_DRAWING_TRACE"
+    },
+    {
+      "start": 384,
+      "end": 476,
+      "shot": "flail",
+      "technique": "HYBRID",
+      "props": [
+        "crafting_table",
+        "chain_top",
+        "chain_falling",
+        "chain_ground"
+      ],
+      "mask": "polygon[(163,1034),(513,1034),(513,1485),(163,1485)] only, fixed native props",
+      "ready": "F412_HYBRID_CANARY_PENDING"
+    },
+    {
+      "start": 476,
+      "end": 517,
+      "shot": "milk_card_throw",
+      "technique": "DRAWN_ONLY",
+      "props": [],
+      "mask": null,
+      "ready": "READY_FOR_EXACT_DRAWING_TRACE"
+    },
+    {
+      "start": 517,
+      "end": 595,
+      "shot": "milk_card_rift",
+      "technique": "DRAWN_ONLY",
+      "props": [],
+      "mask": null,
+      "ready": "READY_FOR_EXACT_DRAWING_TRACE"
+    },
+    {
+      "start": 595,
+      "end": 645,
+      "shot": "cushion_fort",
+      "technique": "DRAWN_ONLY",
+      "props": [],
+      "mask": null,
+      "ready": "READY_FOR_EXACT_DRAWING_TRACE"
+    },
+    {
+      "start": 645,
+      "end": 677,
+      "shot": "weapon_trims",
+      "technique": "HYBRID",
+      "props": [
+        "emerald_trimmed_sword"
+      ],
+      "mask": "tracked rotated pixel sword only; preserve hands foreground",
+      "ready": "NATIVE_SWORD_GRID_PENDING"
+    },
+    {
+      "start": 677,
+      "end": 771,
+      "shot": "wolf_fetch",
+      "technique": "HYBRID",
+      "props": [
+        "bow",
+        "arrow"
+      ],
+      "mask": "tracked pixel bow/arrow; dog and hero remain drawing",
+      "ready": "NATIVE_BOW_ARROW_TRACK_PENDING"
+    },
+    {
+      "start": 771,
+      "end": 954,
+      "shot": "carrot_armor",
+      "technique": "DRAWN_ONLY",
+      "props": [],
+      "mask": null,
+      "ready": "READY_FOR_EXACT_DRAWING_TRACE"
+    },
+    {
+      "start": 954,
+      "end": 1006,
+      "shot": "shock",
+      "technique": "DRAWN_ONLY",
+      "props": [],
+      "mask": null,
+      "ready": "READY_FOR_EXACT_DRAWING_TRACE"
+    }
+  ],
+  "drawing_ready_frames": 478,
+  "hybrid_frames": 528,
+  "full_videos_rendered": 0,
+  "full_video_qa_pass": false,
+  "final": false,
+  "render_engines": {
+    "drawn": "BLENDER_WORKBENCH FLAT/MATERIAL exact pixel boundaries AA OFF, Standard view",
+    "hybrid": "EEVEE canary before scale; Workbench only after all native props use explicit color-cell materials and a GitHub image check"
+  },
+  "blockers": [
+    "Native sprite affine motion still needs all-frame tracking",
+    "Glass shatter/egg fragment motion not implemented",
+    "Exact-cell hybrid f412 GitHub canary not yet reviewed",
+    "Source audio cannot be heard by this agent; private mux and audible QA remain parent tasks"
+  ],
+  "reference_derivative_provenance": "REFERENCE_DERIVED_RECONSTRUCTION; not CC0/MIT unless a third-party downloaded asset explicitly lists that license"
+}

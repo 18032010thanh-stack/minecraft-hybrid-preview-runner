@@ -5,8 +5,8 @@
   "github": {
     "repo": "lufyffq/T-m-t-i-nguy-n-x-n",
     "branch": "minecraft-hybrid-11-20261215",
-    "latest_commit": "f55053e39917c14ea163345c19f2507233b2399b",
-    "latest_run": 49502649670
+    "latest_commit": "62c7f56235b9dee25c172c39f9fb0a62470cc42c",
+    "latest_run": 49503518032
   },
   "rules": {
     "comprehensive_qa_rounds_per_video": 1,
@@ -211,6 +211,17 @@
         ]
       },
       "result": "rendering"
+    },
+    {
+      "run": 49503518032,
+      "video": "video04",
+      "frames": [
+        0
+      ],
+      "result": "drawing canary accepted for batch expansion; full video not QA",
+      "mean_absolute_error_255": 0.6735685,
+      "pixels_max_error_over25_fraction": 0.00082079,
+      "render_seconds": 2.79127
     }
   ]
 }

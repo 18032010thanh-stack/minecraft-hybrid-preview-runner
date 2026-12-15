@@ -1,0 +1,66 @@
+{
+  "type": "Geometry coverage test, no local raster render",
+  "frame": 150,
+  "checks": [
+    {
+      "point": [
+        275,
+        1100
+      ],
+      "expected_ink": false,
+      "actual_ink": false,
+      "label": "blue leg gap",
+      "pass": true
+    },
+    {
+      "point": [
+        220,
+        1100
+      ],
+      "expected_ink": true,
+      "actual_ink": true,
+      "label": "blue left leg",
+      "pass": true
+    },
+    {
+      "point": [
+        800,
+        1100
+      ],
+      "expected_ink": false,
+      "actual_ink": false,
+      "label": "orange leg gap",
+      "pass": true
+    },
+    {
+      "point": [
+        729,
+        1100
+      ],
+      "expected_ink": true,
+      "actual_ink": true,
+      "label": "orange left leg",
+      "pass": true
+    },
+    {
+      "point": [
+        380,
+        1100
+      ],
+      "expected_ink": false,
+      "actual_ink": false,
+      "label": "crafting table left edge leakage",
+      "pass": true
+    },
+    {
+      "point": [
+        697,
+        1100
+      ],
+      "expected_ink": false,
+      "actual_ink": false,
+      "label": "crafting table right edge leakage",
+      "pass": true
+    }
+  ]
+}

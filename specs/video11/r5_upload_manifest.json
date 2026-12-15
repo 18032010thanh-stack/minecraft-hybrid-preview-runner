@@ -1,0 +1,215 @@
+{
+  "canaries": [
+    {
+      "video": 11,
+      "frame": 412,
+      "engine": "BLENDER_EEVEE_NEXT"
+    },
+    {
+      "video": 11,
+      "frame": 835,
+      "engine": "BLENDER_WORKBENCH AA OFF"
+    },
+    {
+      "video": 9,
+      "frame": 915,
+      "engine": "BLENDER_EEVEE_NEXT"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/ideas/__init__.py",
+      "exists": true,
+      "bytes": 229
+    },
+    {
+      "path": "src/ideas/native.py",
+      "exists": true,
+      "bytes": 16257
+    },
+    {
+      "path": "src/ideas/scenes.py",
+      "exists": true,
+      "bytes": 4334
+    },
+    {
+      "path": "src/ideas/reference_props.py",
+      "exists": true,
+      "bytes": 3080
+    },
+    {
+      "path": "src/ideas/sift_world.py",
+      "exists": true,
+      "bytes": 12718
+    },
+    {
+      "path": "src/ideas/canary_data/video11/000412.vmesh",
+      "exists": true,
+      "bytes": 164422
+    },
+    {
+      "path": "src/ideas/canary_data/video11/000835.vmesh",
+      "exists": true,
+      "bytes": 220161
+    },
+    {
+      "path": "src/ideas/canary_data/video09/000915.vmesh",
+      "exists": true,
+      "bytes": 72661
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/chain_inventory.png",
+      "exists": true,
+      "bytes": 1303
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/ASSET_REGISTRY.json",
+      "exists": true,
+      "bytes": 9550
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/LICENSE",
+      "exists": true,
+      "bytes": 1063
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/blub.geo.json",
+      "exists": true,
+      "bytes": 4778
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/blub.png",
+      "exists": true,
+      "bytes": 1223
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/healthy_sculk.png",
+      "exists": true,
+      "bytes": 662
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/healthy_sculk_sprouts.png",
+      "exists": true,
+      "bytes": 307
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/ichor_flow.png",
+      "exists": true,
+      "bytes": 3176482
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/ichor_flow.png.mcmeta",
+      "exists": true,
+      "bytes": 70
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/ichor_still.png",
+      "exists": true,
+      "bytes": 3313570
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/ichor_still.png.mcmeta",
+      "exists": true,
+      "bytes": 70
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/overgrown_chard.png",
+      "exists": true,
+      "bytes": 585
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/overgrown_fronds.png",
+      "exists": true,
+      "bytes": 602
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/overgrown_willow_foliage.png",
+      "exists": true,
+      "bytes": 549
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/overgrown_willow_log.png",
+      "exists": true,
+      "bytes": 511
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/overgrown_willow_vines.png",
+      "exists": true,
+      "bytes": 616
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/sift_portal_mist.png",
+      "exists": true,
+      "bytes": 63417
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/siftslate.png",
+      "exists": true,
+      "bytes": 614
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/siftslate_growth_side.png",
+      "exists": true,
+      "bytes": 711
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/siftslate_growth_top.png",
+      "exists": true,
+      "bytes": 659
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/source_models.json",
+      "exists": true,
+      "bytes": 29405
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/sunburst_plant_1.png",
+      "exists": true,
+      "bytes": 369
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/sunburst_plant_2.png",
+      "exists": true,
+      "bytes": 421
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/sunburst_plant_3.png",
+      "exists": true,
+      "bytes": 234
+    },
+    {
+      "path": "src/ideas/assets/sift_1_1_2/whisperbloom.png",
+      "exists": true,
+      "bytes": 490
+    },
+    {
+      "path": "src/ideas/assets/reference_models/ASSET_REGISTRY.json",
+      "exists": true,
+      "bytes": 2191
+    },
+    {
+      "path": "src/ideas/assets/reference_models/EXTENDED_FOODS_TOPOLOGY_LICENSE.txt",
+      "exists": true,
+      "bytes": 1066
+    },
+    {
+      "path": "src/ideas/assets/reference_models/carrot_cake_f90.json",
+      "exists": true,
+      "bytes": 3809
+    },
+    {
+      "path": "src/ideas/assets/reference_models/chocolate_cake_f90.json",
+      "exists": true,
+      "bytes": 3389
+    },
+    {
+      "path": "src/ideas/assets/reference_models/crafting_table_f412.json",
+      "exists": true,
+      "bytes": 13515
+    }
+  ],
+  "shared_dependencies": [
+    "src/common/native_contours.py",
+    "src/common/vector_codec.py"
+  ]
+}

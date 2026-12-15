@@ -485,5 +485,14 @@
       "Audio transcript not available",
       "No final frames approved"
     ]
+  },
+  "production_progress": {
+    "foreground_representatives_built": 15,
+    "known_segmentation_failures": [
+      552
+    ],
+    "world_native_build": "BLOCKED_MATCHING_MAP",
+    "full_video_rendered": false,
+    "final_accepted_seconds": 0
   }
 }

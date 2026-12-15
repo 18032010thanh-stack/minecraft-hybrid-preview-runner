@@ -29,6 +29,7 @@ jobs:
         run: |
           python - <<'PY'
           import json,os,pathlib
+          from src.common.drawing_payload import available
           r=json.load(open('render_request.json'))
           assert r['authorized'] is True
           assert 1 <= len(r['tasks']) <= 64
@@ -38,7 +39,7 @@ jobs:
               for frame in task['frames'].split(','):
                   assert frame.isdecimal()
                   if task['renderer']=='vectors':
-                      assert any(pathlib.Path('data/drawn_vectors',task['video'],f'{int(frame):06d}'+suffix).is_file() for suffix in ('.vmesh','.json.gz'))
+                      assert available('.',task['video'],int(frame))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('matrix='+json.dumps({'include':r['tasks']},separators=(',',':')),file=f)
               print('parallel='+str(min(r['maximum_parallel_jobs'],8)),file=f)

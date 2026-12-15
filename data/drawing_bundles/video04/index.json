@@ -1,0 +1,76 @@
+{
+  "schema": "native-drawing-bundles/1",
+  "video": "video04",
+  "frames": {
+    "108": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000108.vmesh",
+      "sha256": "84290f15a00cd72022fb9512c746962910fc2a8773895a33ae8efa60b0628988"
+    },
+    "109": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000109.vmesh",
+      "sha256": "064345c9570f073e60b0f555bc878e5b13ab8cb11ee34e82c65191466b10b83d"
+    },
+    "110": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000110.vmesh",
+      "sha256": "e29884b852f6b17973bb4946c4a76ea7af3cd92f3ab7993cac83fba9309688be"
+    },
+    "111": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000111.vmesh",
+      "sha256": "63ac27ef70a2414e755a7ebd2d69929348f864193b1e845164569c9780d8e94f"
+    },
+    "112": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000112.vmesh",
+      "sha256": "0cd9376789477bac99f1432af9ca84f95a25260591037c623168a396bf5eb027"
+    },
+    "113": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000113.vmesh",
+      "sha256": "d85162b2db020f2a4bb6a35b4e64429000e1db61e1407663f7272d92d4d845ff"
+    },
+    "114": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000114.vmesh",
+      "sha256": "e25a2bf08bf0013803db2e5175c22704848a34b6e48e48806941790bf88988f2"
+    },
+    "115": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000115.vmesh",
+      "sha256": "0b6dc8f599f2064030d2ac36125fc7258ada86336a52b2863865827771e56bb4"
+    },
+    "116": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000116.vmesh",
+      "sha256": "086cd8a52b10c86b2c53b3e9c6115710ac6b8f978e9471e4f552937af79195f3"
+    },
+    "117": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000117.vmesh",
+      "sha256": "75ef75565d08de7437fdf87da757cbc30a2c7e44c0f5004211a3367aba10ed5c"
+    },
+    "118": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000118.vmesh",
+      "sha256": "82ae0a7fa11f7a029cb89913198b99585a31ff48ec249a3a18f76fdf95c5f57c"
+    },
+    "119": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000119.vmesh",
+      "sha256": "4229c64921374ec1582f04404668cb2b1dbcbeddffc31433608b377c190ce566"
+    },
+    "120": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000120.vmesh",
+      "sha256": "fa18ac0c35c475b4214b59cf1dfa954495fe414230c37ee6f859d153fa5806d9"
+    },
+    "180": {
+      "bundle": "data/drawing_bundles/video04/motion_canary_108_120_180.zip",
+      "member": "000180.vmesh",
+      "sha256": "007bfd28770be50d550a1250a79d4747b26f5c8cae0e2a4ff5b5431c1b45592d"
+    }
+  }
+}

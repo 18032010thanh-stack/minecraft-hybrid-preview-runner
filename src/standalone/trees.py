@@ -15,10 +15,12 @@ from .production import (ROOT, MISSING, area, block, camera, cube, ink, solid, t
 
 class Voxels:
     def __init__(self,name):
-        self.name=name;self.v=[];self.f=[];self.fm=[];self.material_names=[]
+        self.name=name;self.v=[];self.f=[];self.fm=[];self.material_names=[];self.leaves=[]
 
     def add(self,loc,size=1,faces='grass_block_top'):
         if isinstance(size,(float,int)):size=(size,)*3
+        if isinstance(faces,str) and 'leaves' in faces:
+            self.leaves.append((tuple(loc),tuple(size),faces));return
         sx,sy,sz=[v/2 for v in size];x,y,z=loc
         vertices=[(-sx,-sy,-sz),(sx,-sy,-sz),(sx,sy,-sz),(-sx,sy,-sz),(-sx,-sy,sz),(sx,-sy,sz),(sx,sy,sz),(-sx,sy,sz)]
         off=len(self.v);self.v.extend((a+x,b+y,c+z) for a,b,c in vertices)
@@ -28,13 +30,60 @@ class Voxels:
             if mat not in self.material_names:self.material_names.append(mat)
             self.f.append(tuple(off+q for q in ids));self.fm.append(self.material_names.index(mat))
 
+    def _leaf_geometry(self):
+        # Convert leaf alpha into real opaque pixel quads. This preserves the
+        # same UV colors while eliminating deep alpha-overdraw in software GL.
+        occupancy={(tuple(round(v,4) for v in loc),size,name) for loc,size,name in self.leaves}
+        mask_cache={};opaque_materials={};culled=0;kept=0
+        directions=[(0,0,-1),(0,0,1),(0,-1,0),(1,0,0),(0,1,0),(-1,0,0)]
+        order=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+        for loc,size,name in self.leaves:
+            if name not in mask_cache:
+                mat=texture(name);texnode=next(n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE')
+                im=texnode.image;ww,hh=im.size;px=list(im.pixels)
+                runs=[]
+                for y in range(hh):
+                    x=0
+                    while x<ww:
+                        while x<ww and px[(y*ww+x)*4+3]<.5:x+=1
+                        begin=x
+                        while x<ww and px[(y*ww+x)*4+3]>=.5:x+=1
+                        if x>begin:runs.append((begin/ww,y/hh,x/ww,(y+1)/hh))
+                mask_cache[name]=runs
+                opaque=mat.copy();opaque.name='opaque_geometry_'+name
+                principled=opaque.node_tree.nodes.get('Principled BSDF')
+                for link in list(principled.inputs['Alpha'].links):opaque.node_tree.links.remove(link)
+                principled.inputs['Alpha'].default_value=1
+                opaque_materials[name]=opaque
+            key='opaque_geometry_'+name
+            if key not in self.material_names:self.material_names.append(key)
+            mat_index=self.material_names.index(key)
+            sx,sy,sz=[v/2 for v in size];x,y,z=loc
+            vertices=[(-sx+x,-sy+y,-sz+z),(sx+x,-sy+y,-sz+z),(sx+x,sy+y,-sz+z),(-sx+x,sy+y,-sz+z),
+                      (-sx+x,-sy+y,sz+z),(sx+x,-sy+y,sz+z),(sx+x,sy+y,sz+z),(-sx+x,sy+y,sz+z)]
+            for direction,face in zip(directions,order):
+                neighbor=tuple(round(loc[i]+direction[i]*size[i],4) for i in range(3))
+                if (neighbor,size,name) in occupancy:culled+=1;continue
+                kept+=1;a,b,c,d=[Vector(vertices[i]) for i in face]
+                for u0,v0,u1,v1 in mask_cache[name]:
+                    coords=[]
+                    for uu,vv in [(u0,v0),(u1,v0),(u1,v1),(u0,v1)]:coords.append(a*(1-uu)*(1-vv)+b*uu*(1-vv)+c*uu*vv+d*(1-uu)*vv)
+                    off=len(self.v);self.v.extend(tuple(p)for p in coords);self.f.append((off,off+1,off+2,off+3));self.fm.append(mat_index)
+                    self.leaf_uv.append([(u0,v0),(u1,v0),(u1,v1),(u0,v1)])
+        bpy.context.scene['leaf_optimization']='Native opaque alpha-pixel geometry with same-kind internal face culling'
+        bpy.context.scene['leaf_faces_culled']=culled;bpy.context.scene['leaf_faces_kept']=kept
+        return opaque_materials
+
     def finish(self):
+        self.leaf_uv=[None]*len(self.f)
+        opaque_materials=self._leaf_geometry()
         mesh=bpy.data.meshes.new(self.name);mesh.from_pydata(self.v,[],self.f);mesh.update()
-        for mat in self.material_names:mesh.materials.append(texture(mat))
+        for mat in self.material_names:
+            mesh.materials.append(opaque_materials[mat[len('opaque_geometry_'):]] if mat.startswith('opaque_geometry_') else texture(mat))
         mesh.polygons.foreach_set('material_index',self.fm)
         uv=mesh.uv_layers.new(name='BlockUV')
-        for poly in mesh.polygons:
-            for li,co in zip(poly.loop_indices,[(0,0),(1,0),(1,1),(0,1)]):uv.data[li].uv=co
+        for poly,coordinates in zip(mesh.polygons,self.leaf_uv):
+            for li,co in zip(poly.loop_indices,coordinates or [(0,0),(1,0),(1,1),(0,1)]):uv.data[li].uv=co
         ob=bpy.data.objects.new(self.name,mesh);bpy.context.collection.objects.link(ob)
         return ob
 
@@ -97,16 +146,16 @@ def flower(x,y,z,color):
     cube('FlowerCentre',(x,y,z+.27),(.07,.07,.03),ink((241,180,24)))
 
 
-def leaf_tunnel(kind='oak',depth=3,open_floor=True):
+def leaf_tunnel(kind='oak',depth=3,open_floor=True,wide=False):
     v=Voxels('LeafTunnel')
     if open_floor:
         for x in range(-4,4):
             for y in range(-5,5):v.add((x+.5,y+.5,-.5),faces=['dirt','grass_block_top']+['grass_block_side']*4)
     for z in range(depth):
         for y in range(-3,3):
-            for x in (-2,2):v.add((x,y,z+.5),faces=kind+'_leaves')
-        for x in range(-1,2):
-            for y in (-3,3):v.add((x,y,z+.5),faces=kind+'_leaves')
+            for x in ((-3,3) if wide else (-2,2)):v.add((x,y,z+.5),faces=kind+'_leaves')
+        for x in (range(-2,3) if wide else range(-1,2)):
+            for y in ((-2.5,3) if wide else (-3,3)):v.add((x,y,z+.5),faces=kind+'_leaves')
     for x in range(-3,4):
         for y in (-4,4):v.add((x,y,depth-.5),faces=kind+'_leaves')
     return v
@@ -319,10 +368,10 @@ def environment06(t,ctx):
             r=random.Random(i);z=4.8-((t*2+i*.17)%1)*3
             cube('FlyingWoodChip',(r.uniform(-.8,.8),r.uniform(-.8,.8),z),(.11,.11,.11),texture('oak_log'))
     elif t<2.3:
-        v=leaf_tunnel('oak',3);v.finish()
+        v=leaf_tunnel('oak',3,wide=True);v.finish()
         camera((0,-.75,5.9),(0,.1,0),lens=36,shift_y=0)
         shadow((0,-.65,.015),.60)
-        axe_overlay(398,1040,230,roll=math.radians(105))
+        axe_overlay(405,1044,150,roll=math.radians(160))
     elif t<3.633333:birch_meadow()
     elif t<4.066667:
         v=leaf_tunnel('oak',4)

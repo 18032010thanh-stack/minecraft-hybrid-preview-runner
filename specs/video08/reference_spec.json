@@ -30,14 +30,14 @@
       "shot": "V08S01",
       "key": "intro",
       "first_frame": 0,
-      "last_frame_exclusive": 80,
+      "last_frame_exclusive": 68,
       "time_seconds": [
         0.0,
-        2.6666666666666665
+        2.2666666666666666
       ],
       "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
       "technique": "DRAWN_ONLY",
-      "observed_content": "Flat yellow desert title; blue sky with rectangular pale clouds; outlined ANIMATING your MINECRAFT IDEAS; hero and friendly turquoise creeper sticker. Title rushes towards camera.",
+      "observed_content": "Flat yellow desert title; blue sky with rectangular pale clouds; outlined ANIMATING your MINECRAFT IDEAS; hero and friendly turquoise creeper sticker. Title and sticker slide upward to expose the first scene.",
       "reconstruction_method": "Drawn background, logo and sticker; no Minecraft world plate.",
       "visually_inspected_times_seconds": [
         0,
@@ -54,10 +54,10 @@
     {
       "shot": "V08S02",
       "key": "pillow_fight",
-      "first_frame": 80,
+      "first_frame": 68,
       "last_frame_exclusive": 146,
       "time_seconds": [
-        2.6666666666666665,
+        2.2666666666666666,
         4.866666666666666
       ],
       "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
@@ -269,7 +269,7 @@
     "All uncertain phase boundaries need frame-based confirmation before final range expansion",
     "Exact Minecraft environment layouts/seed remain absent. Targeted MIT Sift1.1.2 assets are verified and native Sift geometry is a canary, not a final match",
     "Source avatar art and logo are reference-derived; do not falsely declare CC0",
-    "Native vector fill triangulation gate pending root",
+    "Exact-cell v4 drawing gate passed VIDEO04; VIDEO11 hybrid canary remains pending",
     "Audio audible review not available to this agent; no claim of transcript or sound QA"
   ],
   "status": "NOT_FINAL"

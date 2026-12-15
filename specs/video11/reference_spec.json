@@ -30,15 +30,15 @@
       "shot": "V11S01",
       "key": "intro",
       "first_frame": 0,
-      "last_frame_exclusive": 79,
+      "last_frame_exclusive": 71,
       "time_seconds": [
         0.0,
-        2.6333333333333333
+        2.3666666666666667
       ],
       "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
-      "technique": "DRAWN_ONLY",
+      "technique": "HYBRID",
       "observed_content": "Flat snow hills, purple/cyan sky and cuboid snowmen. Title ANIMATING your MINECRAFT IDEAS; hero sticker holding chocolate cake.",
-      "reconstruction_method": "Native drawn logo, cake illustration, character, snow landscape.",
+      "reconstruction_method": "Drawn logo, character and snow landscape, with an extruded native Minecraft cake item; observed cake sprite is present from frame 0.",
       "visually_inspected_times_seconds": [
         0,
         1
@@ -54,16 +54,16 @@
     {
       "shot": "V11S02",
       "key": "cake_variants_rift",
-      "first_frame": 79,
-      "last_frame_exclusive": 230,
+      "first_frame": 71,
+      "last_frame_exclusive": 225,
       "time_seconds": [
-        2.6333333333333333,
-        7.666666666666667
+        2.3666666666666667,
+        7.5
       ],
       "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
       "technique": "HYBRID",
       "observed_content": "@xldarkslasher8551: different types of cake. Hero holds chocolate cake left and carrot/white cake right. Camera widens/translates; tiny worried hero on left still holds cakes and rift occupies right.",
-      "reconstruction_method": "Native cake block models, drawn hero/card/rift. Cake motion must track held hands.",
+      "reconstruction_method": "Native extruded pixel cake items, drawn hero/card/rift. Cake motion must track held hands.",
       "visually_inspected_times_seconds": [
         2.818,
         3.333,
@@ -82,10 +82,10 @@
     {
       "shot": "V11S03",
       "key": "eggs_break_windows",
-      "first_frame": 230,
+      "first_frame": 225,
       "last_frame_exclusive": 310,
       "time_seconds": [
-        7.666666666666667,
+        7.5,
         10.333333333333334
       ],
       "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
@@ -156,7 +156,7 @@
       "canary_rendered_frames": [
         412
       ],
-      "canary_qa": "FAIL_VECTOR_FILL_FIX_PENDING",
+      "canary_qa": "R3_FAIL_WHITE_SEAMS_R4_EXACT_CELL_CANARY_PENDING",
       "rendered": false,
       "qa_complete": false,
       "final": false
@@ -238,11 +238,36 @@
     },
     {
       "shot": "V11S09",
-      "key": "wolf_fetch",
+      "key": "weapon_trims",
       "first_frame": 645,
-      "last_frame_exclusive": 771,
+      "last_frame_exclusive": 677,
       "time_seconds": [
         21.5,
+        22.566666666666666
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_WITH_GAME_ITEMS",
+      "observed_content": "@Greysen201: Weapon trims. Closeup hero holds a native pixel sword with dark purple blade and bright emerald green details, alternating expression and tilt.",
+      "reconstruction_method": "Native extruded pixel sword; drawn hero and comment card.",
+      "visually_inspected_times_seconds": [
+        21.5,
+        22.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S10",
+      "key": "wolf_fetch",
+      "first_frame": 677,
+      "last_frame_exclusive": 771,
+      "time_seconds": [
+        22.566666666666666,
         25.7
       ],
       "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
@@ -263,7 +288,7 @@
       "final": false
     },
     {
-      "shot": "V11S10",
+      "shot": "V11S11",
       "key": "carrot_armor",
       "first_frame": 771,
       "last_frame_exclusive": 954,
@@ -290,7 +315,7 @@
       "final": false
     },
     {
-      "shot": "V11S11",
+      "shot": "V11S12",
       "key": "shock_closeup",
       "first_frame": 954,
       "last_frame_exclusive": 1006,
@@ -319,7 +344,7 @@
     "All uncertain phase boundaries need frame-based confirmation before final range expansion",
     "Exact Minecraft environment layouts/seed remain absent. Targeted MIT Sift1.1.2 assets are verified and native Sift geometry is a canary, not a final match",
     "Source avatar art and logo are reference-derived; do not falsely declare CC0",
-    "Native vector fill triangulation gate pending root",
+    "Exact-cell v4 drawing gate passed VIDEO04; VIDEO11 hybrid canary remains pending",
     "Audio audible review not available to this agent; no claim of transcript or sound QA"
   ],
   "status": "NOT_FINAL"

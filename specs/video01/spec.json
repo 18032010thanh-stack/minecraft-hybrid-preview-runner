@@ -18,7 +18,9 @@
     "critical_sample_fps": [
       3,
       4,
-      5
+      5,
+      10,
+      30
     ],
     "technical_cuts": "Mean absolute differences of ffmpeg-decoded 90x160 RGB frames, visually verified in VideoTool around scene changes",
     "audio_auditioned": false,
@@ -36,7 +38,7 @@
       "action": "A row of squat red rectangular cushions recedes through a sunlit Minecraft meadow. Blue-shirt white circular-face drawn rider appears far away and slides seated toward camera. Forward-facing feet remain extended; black arms rest by body.",
       "camera": "3D perspective; very low to ground, line of cushions diagonal from foreground right to distant left; camera travels and widens.",
       "environment_material_light": "Block-pixel grass, lush blade cards, terraced dirt/grass hills, large softly lit blue sky with pale layered clouds.",
-      "observed_samples": "00.0 empty track; .8 tiny rider; 1.6 wider lens and near cushion right.",
+      "observed_samples": "Frame0 empty;10 first tiny rider;54 seated medium head;55 one-frame near-camera smear and large head;56-66 empty after pass.",
       "fidelity_risk": "Minecraft geometry mandatory, 2D rider remains flat line art.",
       "status": "specified_candidate_code",
       "approved": false
@@ -100,7 +102,7 @@
       "action": "Camera angle changes sharply to coastline; rider and red pads recede along a stone line through reflective water.",
       "camera": "Fast lateral movement/whip transition; rider partly off left; perspective vanishing point far right.",
       "environment_material_light": "Pale block sand in foreground, rippled reflective water, distant coastal wooded land.",
-      "observed_samples": "4.8s representative partly blurred.",
+      "observed_samples": "Frames134-143 empty bridge;144 rider enters partly clipped left;145-148 rapidly recedes;149-160 farther tiny held poses.",
       "fidelity_risk": "Need motion blur consistent with fast camera change.",
       "status": "specified_candidate_code",
       "approved": false
@@ -114,9 +116,9 @@
       "time_end_exclusive": 6.233333333333333,
       "method": "HYBRID",
       "action": "Very wide side-on view of horizontal suspended bridge across sky. Red pads spaced regularly; rider travels tiny along it.",
-      "camera": "Low static shoreline viewpoint; bridge horizontally crosses near upper-middle.",
+      "camera": "Low shoreline perspective, slight horizontal pan; bridge remains at y~910px. Native MC3D mandatory.",
       "environment_material_light": "Large sun high in pale blue sky, layered clouds, green birches on left, stepped white sand on right, water reflections.",
-      "observed_samples": "5.6 and 6.1s representative.",
+      "observed_samples": "Frames161-172 empty;173-174 rider on right cushion;175-176 next leftward cushion;177-178 center;179-180 left;181-182 clipped left;183-186 empty.",
       "fidelity_risk": "Hero lighting/high-risk water/reflection shot.",
       "status": "specified_candidate_code",
       "approved": false
@@ -148,7 +150,7 @@
       "action": "Blue rider approaches quickly along centered row of red cushions; seated grin expands from distant small silhouette to close-up.",
       "camera": "Frontal low shot, vanishing point centered; apparent actor scale accelerates near camera.",
       "environment_material_light": "Grass meadow corridor with block banks and tall grass; pale clouded sky.",
-      "observed_samples": "7.433 tiny rider;7.767 mid;8.0 close.",
+      "observed_samples": "Frame214 tiny front-facing head x568..598,y852..882; haze makes ink gray. Grows in discrete hold changes to very large near241.",
       "fidelity_risk": "Use perspective acceleration, not linear 2D scale alone if integrated3D.",
       "status": "specified_candidate_code",
       "approved": false
@@ -171,7 +173,7 @@
     }
   ],
   "production": {
-    "native_builder": "src.drawn.builders.build(video_id,t,ctx)",
+    "native_builder": "src.drawn.cushions_environment.build(video_id=1,t=0,ctx={})",
     "status": "authored_candidate_unrendered_unapproved",
     "render_requirement": "GitHub only, public source repository; source audiovisual media remains private",
     "final_qa": {
@@ -179,10 +181,23 @@
       "completed": false
     },
     "notes": [
-      "Drawing toolkit reads no raster reference imagery and creates native Blender mesh/Bezier geometry.",
-      "Source trace/vector extraction may supersede manual candidate where more faithful.",
-      "No final likeness claim until compared to source and corrected.",
-      "Manual builder01 draws only alpha character overlay. Native 3D Minecraft world assigned to root/MC agent; integration pending."
-    ]
+      "Genuine block mesh terrain, grass cards, bridge, coast, reflective water, visible house geometry and door animation now implemented for every shot.",
+      "Rendering reads CC0 candidate Minecraft block textures and native foreground triangle data; original video and audio remain private.",
+      "Frame0 and94 build verification passed; GitHub canary render delegated to root. Build success is not a visual pass.",
+      "Frame94 calibrated source pad silhouette: x390..690, front-top y1237, lower edge y1311; native camera shift_y=.100 and cushion width .87.",
+      "Foreground masks preserve exact empty timing. Wide coast gray face requires six palette regions and measured local silhouette mask.",
+      "Remaining fidelity work includes environment layout/textures/lighting/clouds, contacts and occlusion, water reflections, distant character anti-aliasing and haze, omitted detached motion strokes. No video final approved."
+    ],
+    "manual_drawing_fallback": "src.drawn.builders.build(video_id=1,t,ctx)",
+    "native_foreground": {
+      "directory": "src/drawn/data/video01",
+      "frames": 269,
+      "nonempty_frames": 222,
+      "format": "native-drawing-foreground/2, mesh vertices and triangles only",
+      "extraction": "src/drawn/trace_cushions.py",
+      "raster_source_planes": false,
+      "minecraft_background_included": false,
+      "status": "CANDIDATE_NOT_VISUALLY_QA"
+    }
   }
 }

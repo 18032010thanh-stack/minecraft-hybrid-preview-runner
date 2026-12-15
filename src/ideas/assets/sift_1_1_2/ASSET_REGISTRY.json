@@ -1,0 +1,211 @@
+[
+  {
+    "path": "sift_1_1_2/siftslate.png",
+    "archive_entry": "assets/the_sift/textures/block/siftslate.png",
+    "sha256": "c9965c69f30f47745b91d25e1e6b80eab5e94a313ee08561bc4702cffff8e0d4",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/siftslate_growth_top.png",
+    "archive_entry": "assets/the_sift/textures/block/siftslate_growth_top.png",
+    "sha256": "b2d625b93f15a1bfb8215f2d9ac18af649ef57eb11bcb13390f48a9c9f010530",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/siftslate_growth_side.png",
+    "archive_entry": "assets/the_sift/textures/block/siftslate_growth_side.png",
+    "sha256": "bc360d06ef61a69bf28d2687252d1bdb72749b2b6ba4e365d848ea67efeab84d",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/healthy_sculk.png",
+    "archive_entry": "assets/the_sift/textures/block/healthy_sculk.png",
+    "sha256": "a74c25eb6d27fc3a47c55bdc18595b2bed0e0878e64618bcc7ec4eacb38ae1ce",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/healthy_sculk_sprouts.png",
+    "archive_entry": "assets/the_sift/textures/block/healthy_sculk_sprouts.png",
+    "sha256": "deeb39162d5ebddd96eae7b7769146a5512633bc0200f99ea602593bf84daaf8",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/overgrown_chard.png",
+    "archive_entry": "assets/the_sift/textures/block/overgrown_chard.png",
+    "sha256": "ad86b55900da07edc6b4849f250c02da8e979c19036840fcc300b6c3b174281a",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/overgrown_fronds.png",
+    "archive_entry": "assets/the_sift/textures/block/overgrown_fronds.png",
+    "sha256": "f4247d0614ab804a80a7ebe17890a9f1b56e297eabe9ccc22b59b508271feb2a",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/sunburst_plant_1.png",
+    "archive_entry": "assets/the_sift/textures/block/sunburst_plant_1.png",
+    "sha256": "914f0d9b245a7a235d3cda438ae8d51fe0c194cbff2f9f2ab0c743301a360122",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/sunburst_plant_2.png",
+    "archive_entry": "assets/the_sift/textures/block/sunburst_plant_2.png",
+    "sha256": "24a9c9b03964cf20c76df67e4224fa962675e8f096bcde7960fa943e6529efe5",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/sunburst_plant_3.png",
+    "archive_entry": "assets/the_sift/textures/block/sunburst_plant_3.png",
+    "sha256": "e02db686b668c1797d07158b00d2c9737e49cf991959e6385f92783f0b3b8665",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/whisperbloom.png",
+    "archive_entry": "assets/the_sift/textures/block/whisperbloom.png",
+    "sha256": "77e64e6db6a6a18e21023be9bdc7767787adcd4ff0ae8cb4019cd00098462e34",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/ichor_still.png",
+    "archive_entry": "assets/the_sift/textures/block/ichor_still.png",
+    "sha256": "09540123e425529cdab74af8c6c1235ec814069ecce26301e6d082e1a15c4700",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/ichor_flow.png",
+    "archive_entry": "assets/the_sift/textures/block/ichor_flow.png",
+    "sha256": "f361e5ddc5392138119603c9d2b889ae66838754ebdf1295bc5842d96923adfe",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/sift_portal_mist.png",
+    "archive_entry": "assets/the_sift/textures/block/sift_portal_mist.png",
+    "sha256": "1368d54513f479f20dcb955742af1eafa6f0eee8613122f56bb1d9e2206a0bca",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "same asset family; exact terrain layout not yet matched",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/overgrown_willow_log.png",
+    "archive_entry": "assets/the_sift/textures/block/overgrown_willow_log.png",
+    "sha256": "476c48bda8a924722c128a9c5aea267b0dec0cd45556524397bb81f0b9871787",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "candidate based on observed source cyan foliage and background blubs",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/overgrown_willow_foliage.png",
+    "archive_entry": "assets/the_sift/textures/block/overgrown_willow_foliage.png",
+    "sha256": "e2653397a399dd91bd6c292cfcbabd5adba74639eb7f9c0c3ef458aacd29829e",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "candidate based on observed source cyan foliage and background blubs",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/overgrown_willow_vines.png",
+    "archive_entry": "assets/the_sift/textures/block/overgrown_willow_vines.png",
+    "sha256": "ae0834fce69e65cc51f7db0a243a46680056ec60753f57006a03017cd54b180f",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "candidate based on observed source cyan foliage and background blubs",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/blub.png",
+    "archive_entry": "assets/the_sift/textures/entity/blub.png",
+    "sha256": "037daca215a0716f8b066ab3fca1a8614bdab2029cc83c42fddd623596d8b9a9",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "candidate based on observed source cyan foliage and background blubs",
+    "included_audio": false
+  },
+  {
+    "path": "sift_1_1_2/blub.geo.json",
+    "archive_entry": "assets/the_sift/geckolib/models/entity/blub.geo.json",
+    "sha256": "bcd4de5c7f7e7ebc36f4d4f5afcfd0b5a75e22942ec4b6dbef1dd18eb08cbee1",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Mielon",
+    "source_version": "1.1.2",
+    "source_url": "https://modrinth.com/mod/mielons-the-sift/version/XH0t8Qsq",
+    "visual_match": "candidate based on observed source cyan foliage and background blubs",
+    "included_audio": false
+  }
+]

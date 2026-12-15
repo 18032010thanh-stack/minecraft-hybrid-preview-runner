@@ -1,0 +1,115 @@
+{
+  "type": "pre_render_canary_check_not_full_video_QA",
+  "reference_frame": 150,
+  "reference_timestamp": 5.0,
+  "github_run_id": "49501016828",
+  "github_commit": "09fa12b2993dd1b6ed4c6db403f4552753fd1473",
+  "blender": "4.3.2",
+  "render_seconds": 86.19411237899999,
+  "status": "REJECTED_SIMILARITY",
+  "evidence": "outputs/canary02/video05/video05_000150.png",
+  "findings": [
+    {
+      "priority": "critical",
+      "issue": "Black region filled between legs and connected to source Minecraft edges",
+      "root_cause": "RETR_EXTERNAL silhouette fill erased negative space; broad black threshold admitted dark background",
+      "fix": "Preserve holes by triangulating raw union of selected regions; black maximum11/chroma9; strict torso alignment; regenerate frame150",
+      "state": "SOURCE_FIXED_AWAITING_GITHUB_CONFIRMATION"
+    },
+    {
+      "priority": "critical",
+      "issue": "Crafting table front has huge white tool symbols and yellow palette",
+      "root_cause": "Wrong texture face mapping and overbright lighting/material response",
+      "fix": "Use crafting_table_side for reference front, material dim .085, top .24",
+      "state": "SOURCE_FIXED_AWAITING_GITHUB_CONFIRMATION"
+    },
+    {
+      "priority": "high",
+      "issue": "Ceiling and oak wall too bright; front beam absent",
+      "fix": "Add hanging crossbeam and darken log/plank shader using sampled RGB targets",
+      "state": "SOURCE_FIXED_AWAITING_GITHUB_CONFIRMATION"
+    },
+    {
+      "priority": "high",
+      "issue": "Laptop front display faces viewer; reference shows lid back",
+      "fix": "Rotate laptop180 degrees, shorten lid, use trapezoid silhouette",
+      "state": "SOURCE_FIXED_AWAITING_GITHUB_CONFIRMATION"
+    },
+    {
+      "priority": "high",
+      "issue": "Window too far right; floor lacks large tile borders",
+      "fix": "Shift window .38m left, add native pale tile-joint geometry",
+      "state": "SOURCE_FIXED_AWAITING_GITHUB_CONFIRMATION"
+    },
+    {
+      "priority": "high",
+      "issue": "Author signature missing",
+      "fix": "Native manually authored curves added, but exact letter shapes not accepted",
+      "state": "SOURCE_FIXED_AWAITING_GITHUB_CONFIRMATION"
+    },
+    {
+      "priority": "high",
+      "issue": "CC0 texture pack remains stylistically different",
+      "fix": "Candidate only; cannot certify final similarity",
+      "state": "OPEN"
+    },
+    {
+      "priority": "medium",
+      "issue": "Exact Minecraft painting unresolved",
+      "fix": "Existing original pixel draft retained as unresolved",
+      "state": "OPEN"
+    }
+  ],
+  "measured_rgb_patch_mean_255": {
+    "oakwall": {
+      "source": [
+        87.0,
+        72.0,
+        43.0
+      ],
+      "render": [
+        176.6,
+        127.8,
+        70.7
+      ]
+    },
+    "ceiling": {
+      "source": [
+        44.1,
+        35.1,
+        19.4
+      ],
+      "render": [
+        120.9,
+        88.3,
+        59.0
+      ]
+    },
+    "floor": {
+      "source": [
+        94.9,
+        103.8,
+        97.2
+      ],
+      "render": [
+        120.9,
+        116.8,
+        106.3
+      ]
+    },
+    "table": {
+      "source": [
+        65.0,
+        53.5,
+        32.5
+      ],
+      "render": [
+        214.0,
+        181.2,
+        115.3
+      ]
+    }
+  },
+  "full_video_QA_rounds_used": 0,
+  "final_accepted_seconds": 0
+}

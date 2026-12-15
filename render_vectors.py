@@ -12,6 +12,7 @@ import bpy
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from src.common.native_contours import build_contours
+from src.common.drawing_payload import resolve
 
 
 def main():
@@ -26,9 +27,7 @@ def main():
     records = []
     for frame in [int(v) for v in args.frames.split(',')]:
         t0 = time.monotonic()
-        data = ROOT / 'data' / 'drawn_vectors' / args.video / f'{frame:06d}.vmesh'
-        if not data.exists():
-            data = ROOT / 'data' / 'drawn_vectors' / args.video / f'{frame:06d}.json.gz'
+        data = resolve(ROOT, args.video, frame)
         scene = build_contours(data)
         scene.frame_set(frame + 1)
         output = args.out / f'{args.video}_{frame:06d}.png'

@@ -1,13 +1,43 @@
 {
   "authorized": true,
-  "phase": "exact_vector_region_boundary_and_room_material_recovery",
-  "quality_gate": "NOT_REVIEWED",
-  "maximum_parallel_jobs": 2,
+  "phase": "motion_canaries_and_scene_fidelity_recovery",
+  "quality_gate": "DRAWN_V4_FRAME_CANARY_PASSED_FULL_VIDEO_NOT_QA",
+  "maximum_parallel_jobs": 8,
   "tasks": [
     {
-      "video": "video04",
-      "frames": "0",
+      "video": "video02",
+      "frames": "0,47,86",
       "renderer": "vectors",
+      "save_blend": false
+    },
+    {
+      "video": "video03",
+      "frames": "0,90,158",
+      "renderer": "vectors",
+      "save_blend": false
+    },
+    {
+      "video": "video04",
+      "frames": "108,109,110,111,112,113,114,115,116,117,118,119,120,180",
+      "renderer": "vectors",
+      "save_blend": false
+    },
+    {
+      "video": "video11",
+      "frames": "412",
+      "renderer": "native",
+      "save_blend": false
+    },
+    {
+      "video": "video11",
+      "frames": "835",
+      "renderer": "native",
+      "save_blend": false
+    },
+    {
+      "video": "video09",
+      "frames": "915",
+      "renderer": "native",
       "save_blend": false
     },
     {
@@ -15,13 +45,24 @@
       "frames": "150",
       "renderer": "native",
       "save_blend": false
+    },
+    {
+      "video": "video06",
+      "frames": "27",
+      "renderer": "native",
+      "save_blend": false
     }
   ],
   "pre_render_comparison": {
-    "source_video": "Every car sunshade ever",
-    "source_frame": 0,
-    "source_timestamp": 0.0,
-    "inspection": "VideoTool full frame reviewed at native aspect ratio. Blue sedan frontal composition, white title margin, orange driver, blue bunny passenger, translucent windshield and highlights retained by native traced contours.",
-    "remaining_risk": "Native region boundary algorithm changed to exact pixel-cell polygons with area conservation per color; source drawing reconstruction must render without seams. VIDEO05 foreground negative space and room materials corrected against source150. No final claims."
+    "method": "Reference-frame-specific geometry; exact drawing polygons verified by area conservation, Minecraft scenes use native geometry and targeted licensed or reference-reconstructed assets.",
+    "prior_evidence": {
+      "video04_frame0": "GitHub49503518032, MAE0.674/255, native1080x1920, visual seams resolved"
+    },
+    "remaining_risks": [
+      "Full video timing/audio QA pending",
+      "Minecraft world materials, camera and lighting remain candidates",
+      "16x16 reference-derived prop faces retain observed and inferred cell provenance",
+      "Leaf cutout geometry performance and silhouette must be compared to prior canary"
+    ]
   }
 }

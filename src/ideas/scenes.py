@@ -13,13 +13,19 @@ HERE=Path(__file__).resolve().parent
 
 
 def add_contours(path,z=2):
-    with gzip.open(path,'rt') as f:data=json.load(f)
+    if str(path).endswith('.vmesh'):
+        from ..common.vector_codec import read
+        data=read(path)
+    else:
+        with gzip.open(path,'rt') as f:data=json.load(f)
     if data['schema']!='native-drawing-contours/2':
         raise ValueError('Ideas layered reconstruction requires triangulated v2 geometry')
     width,height=data['size'];vertices=[];faces=[];materials=[];indices=[]
+    exact=data.get('settings',{}).get('polygon_boundary')=='pixel-cell-edges'
+    if exact and bpy.context.scene.render.engine=='BLENDER_WORKBENCH':bpy.context.scene.display.render_aa='OFF'
     for number,shape in enumerate(data['shapes']):
         offset=len(vertices)
-        vertices.extend(((x+.5-width/2)/100,(height/2-y-.5)/100,z+number*.001) for x,y in shape['vertices'])
+        vertices.extend(((x+.5-width/2)/100,(height/2-y-.5)/100,z+(0 if exact else number*.001)) for x,y in shape['vertices'])
         faces.extend(tuple(offset+i for i in face) for face in shape['triangles'])
         indices.extend([number]*len(shape['triangles']))
         materials.append(N.material(shape['rgb']))
@@ -40,11 +46,13 @@ def build(video_id:int,t:float,ctx:dict):
     frame=int(ctx.get('frame',round(t*30)))
     from ..common.native_contours import reset_scene
     scene=reset_scene(ctx.get('width',1080),ctx.get('height',1920),ctx.get('fps',30))
-    scene.render.engine='BLENDER_EEVEE_NEXT'
+    drawing_only=video_id==11 and (310<=frame<384 or 476<=frame<645 or 771<=frame<1006)
+    scene.render.engine='BLENDER_WORKBENCH' if drawing_only else 'BLENDER_EEVEE_NEXT'
     if video_id==9 and frame==915:
         from .sift_world import build_pond_world,project_drawing_to_camera
         build_pond_world(t)
-        add_contours(HERE/'canary_data'/'video09'/'000915.json.gz',z=2)
+        drawing_path=HERE/'canary_data'/'video09'/'000915.vmesh'
+        add_contours(drawing_path if drawing_path.exists() else drawing_path.with_name('000915.json.gz'),z=2)
         project_drawing_to_camera(bpy.data.objects['IdeasNativeDrawing'])
         scene['production_status']='NATIVE_SIFT_CANDIDATE_NOT_APPROVED'
         scene['reference_video_id']=9;scene['reference_frame_zero_based']=915
@@ -52,15 +60,19 @@ def build(video_id:int,t:float,ctx:dict):
     contours=ctx.get('contour_path')
     if contours:
         add_contours(contours,z=2)
-    elif (HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.json.gz').exists():
-        candidate=HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.json.gz'
+    elif any((HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.{ext}').exists() for ext in ['vmesh','json.gz']):
+        candidate=next(HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.{ext}' for ext in ['vmesh','json.gz'] if (HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.{ext}').exists())
         if not candidate.exists():raise FileNotFoundError('Run trace_layers.py for the canary first')
         add_contours(candidate,z=2)
     else:
         raise RuntimeError(f'Ideas {video_id} frame {frame} has no approved drawing layer. Do not substitute a generic figure.')
-    if video_id==11 and 384<=frame<476:
-        N.crafting_table();_table_chain()
-    elif video_id==11 and 230<=frame<310:
+    if video_id==11 and frame==90:
+        from .reference_props import pixel_item
+        pixel_item('ChocolateCake','chocolate_cake_f90.json');pixel_item('CarrotCake','carrot_cake_f90.json')
+    elif video_id==11 and 384<=frame<476:
+        from .reference_props import crafting_table
+        crafting_table();_table_chain()
+    elif video_id==11 and 225<=frame<310:
         # Wood block visible through / below the breakable glass.
         N.cuboid('OakPlank',(294,1141),(178,85),(-155,90),(0,211),z=.1)
         if frame<285:N.glass_block()
