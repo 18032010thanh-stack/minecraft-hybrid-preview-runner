@@ -1,0 +1,106 @@
+{
+  "format": "minecraft-private-input-staged-v1",
+  "repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "branch": "minecraft-hybrid-11-20261215",
+  "staging_id": "c692a8f9dc49b954427f8ad627890521cc40158aa139df621bd91c493a66650e",
+  "task_ids": [
+    "v04-transfer-canary",
+    "v04-b000",
+    "v04-b001",
+    "v04-b002"
+  ],
+  "created_at": "2026-12-15T15:18:17+00:00",
+  "ciphertext_bytes": 127653404,
+  "ciphertext_sha256": "d8135e75944e8ce1dfc64da87b9fdba5de2a901b937a59128890c405c2de35d3",
+  "chunks": [
+    {
+      "git_blob_sha1": "143bbd3831788702c0736f963d215b51df97059a",
+      "sha256": "8a7d7f04353ad7716c74c93bd3ad9d628b08556abfae5b6ebec5f8650d26cae7",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "8d72438a7644e1bcf05cd851d0826dfa2f6ed585",
+      "sha256": "8254a55483a746f0a084148de2cbe6a143a04d16a21021525d07394483ee3a56",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "145cc937f6ea1ec65fe0de90a1c7421749489f8e",
+      "sha256": "7bc3a16223005ec8290330c504c00e227610a2c8d62d91fbda39a09251751403",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "252aba135258cec41c8be0cadcce0d281da8bc8b",
+      "sha256": "8678038a16d4f80a4fc1587b0cbb16c3bb8172fce5e843e5713349d3409d024e",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "166caf6775eb59ee57ba197d99a62709f2ff3ba1",
+      "sha256": "d1d970e3d0966864e0eddf3051b8f13a95948d4e38eb10ea03d93c4de0c3b814",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "90dd16d1a8133f2275416338e15005c015d5ced4",
+      "sha256": "96e3511e86141a88aaa6ecb05ad878e023b7e2c3f1396394404a3c808986f638",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "084ffe243d82857086fd0412bd439fe276566de6",
+      "sha256": "83f3dcb18ca9a545a3e4a58c8f5af0867bd23516071bab62f887641189606928",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "8021bc3d116fca005af863e9b7d3b3aaf4b8ec68",
+      "sha256": "9f18b497f1da03c6d2e05f7a0a79939c02135aa5771b8ca1955cc670cf05521c",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "161b46e9a29d96e9616f91ae8ad5284657813012",
+      "sha256": "a27887a03d9a0756c623e98b95e16597a488820f1bfb242e60204e5c37e4ff5e",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "44fd8b16d8120509eed1faf72cdbef6d31cd7b66",
+      "sha256": "e46b12d6fe86977119d6fcb01bff0508313b04f0e496a85ba8816d2537ea2204",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "5fe22d7e68eec5d1fe45d22c9828fe082cf4c261",
+      "sha256": "b5ee4d67b19a12a4f182bc13549635480516c386be59a3cb137913ec30dba594",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "1eb8f5342f996aae0491b2415b1c64effab5c685",
+      "sha256": "a33c51803428409ab8fac70e6f58f319bce1c8b75e541087165f4736a044deff",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "d8d498bbb754aea612212ef2158df2272df5f359",
+      "sha256": "a7aaf4de1e877f6b280005af6fd0e33499ebf369cfec425d4fb53284f1f3a967",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "9be957f48a7829f6b124071588aa94b3c0e9aca4",
+      "sha256": "f622b793914020e47ddf7f2fdd0cc6413c682613d8abc36910bb2b77726dd839",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "ec5e9c4aabf819dc386c6fb34c74d6f2402ac03b",
+      "sha256": "83244a0161a45b14c628d53ad41f92fd3c961f7e361b4ca3ceea70455c93e435",
+      "bytes": 8000000
+    },
+    {
+      "git_blob_sha1": "000841cb85e665d1abe6faef31fbe59e2b2fd699",
+      "sha256": "adc8a69e0950d420de0a320cc87b574a01043520e7c447bf9a9e4b57ccf78ad8",
+      "bytes": 7653404
+    }
+  ],
+  "receipt": {
+    "format": "minecraft-private-artifact-v1",
+    "created_at": "2026-12-15T15:18:17+00:00",
+    "encryption": "CMS-AES-256-GCM-RSA-OAEP-SHA256",
+    "certificate_sha256": "a93f2bce84cea992bda04f0f89e56f038b9d10eccf9c57bf69ddd1d9d4165652",
+    "ciphertext_sha256": "d8135e75944e8ce1dfc64da87b9fdba5de2a901b937a59128890c405c2de35d3",
+    "ciphertext_bytes": 127653404
+  },
+  "certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIFMTCCAxmgAwIBAgIUXENzjUu14EV8bodBKuq9kuUSkqUwDQYJKoZIhvcNAQEL\nBQAwKDEmMCQGA1UEAwwdTWluZWNyYWZ0LUh5YnJpZC1TdGFnZWQtSW5wdXQwHhcN\nMjYxMjE1MTUxODA1WhcNMjcwMTE0MTUxODA1WjAoMSYwJAYDVQQDDB1NaW5lY3Jh\nZnQtSHlicmlkLVN0YWdlZC1JbnB1dDCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCC\nAgoCggIBAKHVHwV8ibudBPjRILexyLXMpIfjFIjaMjF9E6TMGMDEvq0pRp9cIeCk\nkkWaYlO+ve7XTlCWNRYtj6CaVHGQ2J66Qyf1pLeejiyUHsnip75DyUdtlEjnIBoV\nS6swVv72gDMii/S2iZuqxRqcccZNXUFV7m1BdXJrJVZkDddQgXRchbCZXnqIIIEX\nzENvgpZRQPsw1rLcBQGChIM5HYRFmNVsrhUM2GBVo4IkXBp1O6rCVmFFyBMQGc/V\nOp6a9dDjMGLmcipPwjgsbtJfik+RHiX6CLhbEXQHE0/SBD9ByEcpk0+z8knEdxgS\nh8xH7KFIvM5YTTQdmUsWu/+wOPm6htlDo+BiHVltD3dPGMoOqOVscXqMl1JI/if5\nkm1CXm3eCtroFz1kNXSquN4x43NsoBROaRTPpyoWMvduaDTl5fkLwRno3kjmfqjM\n+9rH3zi+/8L4x2ahBGk1e0P0xEcJmxZON0oK1bqMZmOUlGw+joXMcfOR+qilSx0/\nde5QPPRgGc4ZDK25Qd0iGzAYnM5Hu/T7HAG9xjzVp9jnF32DIjEYiN12qWOmcq++\n3JP6fFbXLSGH/a7OET25K1D6ppGlDeUj1vfZBF2uCb0hVi/yaVbs9mVv2w/eiw9E\nSdOthT9RzjAjotwhtEW6ijQN3Y1BDbcOTLVg6tZ6InpYyPVL/oYdAgMBAAGjUzBR\nMB0GA1UdDgQWBBRB+EZK+9VcZBAhlESZ+UTVFcwzlTAfBgNVHSMEGDAWgBRB+EZK\n+9VcZBAhlESZ+UTVFcwzlTAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUA\nA4ICAQB3ryM+wGxeX9Fimx3axLFyPtiZsyH7m/o3yDJ+6/h3LPsTDfs6AaqQ4xAQ\nOL8e1I0nUjzlM1BqiO9a1EESNSRzTW86IPinDseE4OXPPtrRjruWgSTfzjR7VrOy\neiHgMGEHf8qcNIn/GQPFg06j9xyCYjt8a+jo5RRgdUuOwxV/W1brPgLF6ghONp2X\n+4sYHmp1vd7lnCQa3n+WUDEgAiI2RQeA7Ax2zISYLDR4DqX+skUbRxHRIWw1wkqo\neRxvPcD9SXJ+k4jkEtX+4OqY5V953dhL/W2/ZBZ+z/auPxMXiM6KuLSbQ6b9thvT\nwqm+dNL7HYRNVoqjpwRfKaRudGjV7UMeVvePZK4PAddKzSwU4zYsnW/jq4mufsiH\nHdDlcBeIvp88p9cpaM4Hv0F3KZk2b89j2IVA5S/4b3krp3f+NQoYL1qzuI+Ao6Tq\nRaq7LB1ANhq0UfDjiL6zIu/h137Rdhwy/fQgknsQ3j6svtxrQTTE2/JkhYow11UG\nJqr5ywrynyhFjXfmXby78NL8+4UPcRLJG3LJAeeGovCDOWewBQLnM++6TkFAsxgD\nJ07GihT1/OEdMcO3hIGpt6R4rZ0qrAARPvjoHFJOz5v5qIapUujbUj7hKrj7WE0F\nG+W4hl3mNmho4ca4Jx26tGTG+4vQRzU4X31En0eq8GrufyA/ow==\n-----END CERTIFICATE-----\n"
+}
