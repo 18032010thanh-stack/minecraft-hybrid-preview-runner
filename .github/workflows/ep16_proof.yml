@@ -51,11 +51,17 @@ jobs:
         run: |
           PYTHONPATH=. python tools/ep16_render.py --frames 30,175,480,720,1165,1240,1370,1650,2200,2500,2740,2980 --out out/proof --save-scene
           python -c 'from PIL import Image,ImageDraw; from pathlib import Path; p=sorted(Path("out/proof").glob("*.png")); assert len(p)==12 and all(Image.open(x).size==(560,720) for x in p); s=Image.new("RGB",(6*168,2*234),(19,21,25)); d=ImageDraw.Draw(s); [(s.paste(Image.open(x).resize((168,216)),(i%6*168,i//6*234+18)),d.text((i%6*168+5,i//6*234+2),x.stem,fill="white")) for i,x in enumerate(p)]; s.save("out/proof/CONTACT.jpg",quality=93)'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep16-stills-${{ github.run_id }}
+          path: out/proof/
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify consecutive setback movement
         run: |
           PYTHONPATH=. python tools/ep16_render.py --start 1170 --end 1290 --out out/motion
           ffmpeg -v error -framerate 60 -start_number 1170 -i out/motion/%06d.png -frames:v 120 -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -movflags +faststart out/proof/SETBACK_2S_560x720.mp4
-          ffmpeg -v error -i out/proof/SETBACK_3S_560x720.mp4 -f null -
+          ffmpeg -v error -i out/proof/SETBACK_2S_560x720.mp4 -f null -
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ep16-proof-${{ github.run_id }}
