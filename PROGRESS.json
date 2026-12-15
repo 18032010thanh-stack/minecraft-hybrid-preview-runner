@@ -5,8 +5,11 @@
   "github": {
     "repo": "lufyffq/T-m-t-i-nguy-n-x-n",
     "branch": "minecraft-hybrid-11-20261215",
-    "latest_commit": "a77a3b990c7c956325492b2c98868ad52a6c892a",
-    "latest_run": 49505447406
+    "latest_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+    "latest_run": 49557345954,
+    "latest_run_conclusion": "failure",
+    "latest_successful_run": 49555251191,
+    "latest_successful_commit": "742bb7cc48142b0ed91500c1c363a3dc4cfc9dfe"
   },
   "rules": {
     "comprehensive_qa_rounds_per_video": 1,
@@ -36,11 +39,24 @@
       "fps": 30,
       "picture_seconds": 6.833333,
       "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "production": "Canonical full input cache preserved; full sequence rendering and QA pending verified transport.",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false,
-      "kind": "replica"
+      "kind": "replica",
+      "canary_evidence": {
+        "run_id": 49555251191,
+        "requested_frames": [
+          0,
+          47,
+          86,
+          204
+        ],
+        "render_step_conclusion": "success",
+        "artifact_frame_count_verified_this_audit": false,
+        "full_video_qa": false
+      },
+      "native_geometry_frames_verified_in_previous_phase": 205
     },
     {
       "id": 3,
@@ -50,11 +66,24 @@
       "fps": 30,
       "picture_seconds": 8.8,
       "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "production": "Canonical full input cache preserved; full sequence rendering and QA pending verified transport.",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false,
-      "kind": "replica"
+      "kind": "replica",
+      "canary_evidence": {
+        "run_id": 49555251191,
+        "requested_frames": [
+          0,
+          90,
+          158,
+          263
+        ],
+        "render_step_conclusion": "success",
+        "artifact_frame_count_verified_this_audit": false,
+        "full_video_qa": false
+      },
+      "native_geometry_frames_verified_in_previous_phase": 264
     },
     {
       "id": 4,
@@ -64,11 +93,31 @@
       "fps": 30,
       "picture_seconds": 7.633333,
       "reference_analysis": "timestamped shot specification exists",
-      "production": "native reconstruction in progress",
+      "production": "Canonical full input cache preserved; full sequence rendering and QA pending verified transport.",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
       "final_accepted": false,
-      "kind": "replica"
+      "kind": "replica",
+      "canary_evidence": {
+        "run_id": 49555251191,
+        "requested_frames": [
+          0,
+          108,
+          120,
+          180,
+          228
+        ],
+        "render_step_conclusion": "success",
+        "artifact_frame_count_verified_this_audit": false,
+        "full_video_qa": false
+      },
+      "native_geometry_frames_verified_in_previous_phase": 229,
+      "last_full_sequence_attempt": {
+        "run_id": 49557345954,
+        "status": "INPUT_TIMEOUT_BEFORE_RENDER",
+        "requested_frames": 229,
+        "new_frames": 0
+      }
     },
     {
       "id": 5,
@@ -102,10 +151,23 @@
       "id": 7,
       "key": "video07",
       "kind": "original",
-      "production": "story, rig, expression and asset preparation",
+      "production": "Existing independent rig proof retained; drawing, acting, contact and continuous animation must improve before scaling.",
       "full_video_render_complete": false,
       "comprehensive_qa_rounds_completed": 0,
-      "final_accepted": false
+      "final_accepted": false,
+      "canary_evidence": {
+        "run_id": 49555251191,
+        "requested_frames": [
+          0,
+          27,
+          50,
+          61,
+          80
+        ],
+        "render_step_conclusion": "success",
+        "artifact_frame_count_verified_this_audit": false,
+        "full_video_qa": false
+      }
     },
     {
       "id": 8,
@@ -205,7 +267,9 @@
           412
         ]
       },
-      "result": "rendering"
+      "result": "Historical workflow completed successfully; sparse canaries are not final acceptance.",
+      "previous_result": "rendering",
+      "reconciliation_basis": "Prior Phase1 verified workflow history and current handoff, not a new media review."
     },
     {
       "run": 49503518032,
@@ -218,6 +282,61 @@
       "pixels_max_error_over25_fraction": 0.00082079,
       "render_seconds": 2.79127,
       "color_metric_limitation": "Compared to legacy OpenCV RGB; valid for geometry debugging only. Superseded by explicit BT.709 decode."
+    },
+    {
+      "run": 49555251191,
+      "result": "All four render job steps succeeded; private input succeeded for V02-V04. Media not re-reviewed by this audit; full QA and finals remain incomplete.",
+      "requested_canaries": {
+        "v02-canary": {
+          "video": "video02",
+          "frames": [
+            0,
+            47,
+            86,
+            204
+          ]
+        },
+        "v03-canary": {
+          "video": "video03",
+          "frames": [
+            0,
+            90,
+            158,
+            263
+          ]
+        },
+        "v04-canary": {
+          "video": "video04",
+          "frames": [
+            0,
+            108,
+            120,
+            180,
+            228
+          ]
+        },
+        "v07-rig-proof": {
+          "video": "video07",
+          "frames": [
+            0,
+            27,
+            50,
+            61,
+            80
+          ]
+        }
+      },
+      "evidence_class": "DIRECT_GITHUB_JOB_STEP_METADATA",
+      "source": "evidence/R6_R7_JOB_TIMINGS.json"
+    },
+    {
+      "run": 49557345954,
+      "video": "video04",
+      "requested_frame_count": 229,
+      "new_frames": 0,
+      "result": "All three input steps failed after 900 seconds each; all Blender render steps skipped.",
+      "evidence_class": "DIRECT_GITHUB_JOB_STEP_METADATA",
+      "source": "evidence/R6_R7_JOB_TIMINGS.json"
     }
   ],
   "scope_version": 2,
@@ -232,10 +351,10 @@
     "specs/video11"
   ],
   "stage2_authorized": true,
-  "latest_verified_commit": "a77a3b990c7c956325492b2c98868ad52a6c892a",
-  "latest_verified_run": 49505447406,
-  "updated_at_utc": "2026-12-15T13:47:41.608594+00:00",
-  "current_phase": "FULL_CACHE_RECOVERED_PRIVATE_TRANSPORT_CANARY_READY",
+  "latest_verified_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+  "latest_verified_run": 49557345954,
+  "updated_at_utc": "2026-12-15T15:02:24Z",
+  "current_phase": "STAGE2_ENVIRONMENT_OFFLINE_INPUT_REPAIR_PENDING_VERIFICATION",
   "recovered_verified_native_geometry": {
     "video02": 205,
     "video03": 264,
@@ -244,5 +363,34 @@
   "geometry_is_rendered_or_QA": false,
   "checkpoint_key_library_id": "libfile_523132dccdb08191ad23d60de403ad09",
   "cache_video02_library_id": "libfile_16ba2c4f274081919a69086938ceed9a",
-  "other_recovery_saves": "IN_PROGRESS"
+  "other_recovery_saves": "Durable Library checkpoints identified and verified in previous Phase1; current workspace restoration is a separate operation.",
+  "stage2_authorization_basis": "Current user sent a single dot after Phase1 stop, as expressly permitted by the attached handoff.",
+  "historical_issues_register": "HISTORICAL_ISSUES_REGISTER.json",
+  "cache_video03_library_id": "libfile_9e3de9263ba08191915addbd8e9e8998",
+  "cache_video04_library_id": "libfile_4eaaf79664f081918f91a2a7ebf58df3",
+  "source_recovery_library_id": "libfile_fcd02d2dc548819191201dc967c9276a",
+  "checkpoint_reconciliation": {
+    "base_source_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+    "job_evidence_observed_at_utc": "2026-12-15T14:54:51Z",
+    "latest_successful_run": 49555251191,
+    "latest_failed_run": 49557345954,
+    "R7_requested_frames": 229,
+    "R7_new_frames": 0,
+    "R7_failure_stage": "Receive authenticated encrypted task input",
+    "R7_render_step": "skipped",
+    "evidence": "evidence/R6_R7_JOB_TIMINGS.json",
+    "full_video_QA_or_final_added": false
+  },
+  "current_environment": {
+    "status": "OFFLINE",
+    "observed_via": "Current environment status and parent task report",
+    "source_recovery": "Root reported task-owned /dev/shm backing with workspace symlink after disk pressure.",
+    "source_worktree": "/workspace/scratch/eeb1e9afa292/minecraft_hybrid",
+    "disk_free_bytes": null,
+    "offline_cause": "UNKNOWN; not assumed to be caused by disk pressure",
+    "new_render_workflows_since_takeover": 0,
+    "new_rendered_frames_since_takeover": 0,
+    "basis": "Root report; no render launch by audit worker",
+    "next": "Recover stable execution environment, verify restored source/input bytes, complete transport proof before full batches."
+  }
 }

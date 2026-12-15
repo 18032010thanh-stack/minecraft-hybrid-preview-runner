@@ -11,11 +11,14 @@ import bpy
 from mathutils import Vector,Quaternion
 
 from .production import (ROOT, MISSING, area, block, camera, cube, ink, solid, texture)
+from .voxel_culling import internal_opaque_faces
 
 
 class Voxels:
-    def __init__(self,name):
+    def __init__(self,name,cull_solids=True):
         self.name=name;self.v=[];self.f=[];self.fm=[];self.material_names=[];self.leaves=[]
+        self.cull_solids=cull_solids
+        self.solid_owners=[];self.solid_blocks=0;self.solid_faces_culled=0
 
     def add(self,loc,size=1,faces='grass_block_top'):
         if isinstance(size,(float,int)):size=(size,)*3
@@ -29,6 +32,37 @@ class Voxels:
         for ids,mat in zip(order,faces):
             if mat not in self.material_names:self.material_names.append(mat)
             self.f.append(tuple(off+q for q in ids));self.fm.append(self.material_names.index(mat))
+            self.solid_owners.append(self.solid_blocks)
+        self.solid_blocks+=1
+
+    def _cull_solid_interiors(self):
+        self.solid_faces_before=len(self.f)
+        if not self.cull_solids or not self.f:return
+        opaque=set()
+        for index,name in enumerate(self.material_names):
+            material=texture(name)
+            if not material.use_nodes:continue
+            shader=material.node_tree.nodes.get('Principled BSDF')
+            output=next((node for node in material.node_tree.nodes
+                         if node.type=='OUTPUT_MATERIAL' and node.is_active_output),None)
+            if not shader or not output:continue
+            surface=output.inputs['Surface']
+            alpha=shader.inputs['Alpha'];transmission=shader.inputs.get('Transmission Weight')
+            if (surface.is_linked and surface.links[0].from_node==shader
+                    and not alpha.is_linked and alpha.default_value==1
+                    and transmission is not None and not transmission.is_linked
+                    and transmission.default_value==0):
+                opaque.add(index)
+        hidden=internal_opaque_faces(self.v,self.f,self.fm,opaque,self.solid_owners)
+        if not hidden:return
+        self.f=[face for index,face in enumerate(self.f) if index not in hidden]
+        self.fm=[material for index,material in enumerate(self.fm) if index not in hidden]
+        self.solid_owners=[owner for index,owner in enumerate(self.solid_owners) if index not in hidden]
+        used=sorted({vertex for face in self.f for vertex in face})
+        remap={old:new for new,old in enumerate(used)}
+        self.v=[self.v[index] for index in used]
+        self.f=[tuple(remap[vertex] for vertex in face) for face in self.f]
+        self.solid_faces_culled=len(hidden)
 
     def _leaf_geometry(self):
         # Convert leaf alpha into real opaque pixel quads. This preserves the
@@ -75,6 +109,7 @@ class Voxels:
         return opaque_materials
 
     def finish(self):
+        self._cull_solid_interiors()
         self.leaf_uv=[None]*len(self.f)
         opaque_materials=self._leaf_geometry()
         mesh=bpy.data.meshes.new(self.name);mesh.from_pydata(self.v,[],self.f);mesh.update()
@@ -85,6 +120,13 @@ class Voxels:
         for poly,coordinates in zip(mesh.polygons,self.leaf_uv):
             for li,co in zip(poly.loop_indices,coordinates or [(0,0),(1,0),(1,1),(0,1)]):uv.data[li].uv=co
         ob=bpy.data.objects.new(self.name,mesh);bpy.context.collection.objects.link(ob)
+        ob['solid_faces_before']=self.solid_faces_before
+        ob['solid_faces_culled']=self.solid_faces_culled
+        ob['solid_faces_kept']=self.solid_faces_before-self.solid_faces_culled
+        ob['solid_optimization']='EXACT_OPPOSING_OPAQUE_INTERIORS' if self.cull_solids else 'DISABLED_FOR_COMPARISON'
+        scene=bpy.context.scene
+        for field in ('solid_faces_before','solid_faces_culled','solid_faces_kept'):
+            scene[field]=sum(int(obj.get(field,0)) for obj in scene.objects)
         return ob
 
 

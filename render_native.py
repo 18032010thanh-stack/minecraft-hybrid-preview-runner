@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import resource
 
 import bpy
 ROOT = Path(__file__).resolve().parent
@@ -34,10 +35,12 @@ def main():
     fps=60 if video==7 and args.scope == 'reference_study' else 30
     args.out.mkdir(parents=True,exist_ok=True)
     receipts=[]
+    begun=time.time()
     for frame in map(int,args.frames.split(',')):
         start=time.monotonic()
         ctx={'frame':frame,'fps':fps,'width':1080,'height':1920}
         builder.build(video,frame/fps,ctx)
+        built=time.monotonic()
         scene=bpy.context.scene
         if args.samples is not None:
             assert 1 <= args.samples <= 1024
@@ -53,14 +56,24 @@ def main():
         output=args.out/f'{args.video}_{frame:06d}.png'
         scene.render.filepath=str(output)
         bpy.ops.render.render(write_still=True)
-        if args.save_blend:
-            bpy.ops.wm.save_as_mainfile(filepath=str(args.out/f'{args.video}_{frame:06d}.blend'))
-        receipts.append({'frame':frame,'seconds':time.monotonic()-start,'objects':len(scene.objects),
+        rendered=time.monotonic()
+        # One editable checkpoint per batch, as in render_vectors.py.
+        if args.save_blend and not receipts:
+            bpy.ops.wm.save_as_mainfile(filepath=str(args.out/f'{args.video}_{frame:06d}.blend'), compress=True)
+        saved=time.monotonic()
+        receipts.append({'frame':frame,'seconds':saved-start,'objects':len(scene.objects),
+                         'build_seconds':built-start,'render_seconds':rendered-built,
+                         'save_blend_seconds':saved-rendered,
+                         'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                         'size':[scene.render.resolution_x,scene.render.resolution_y],
                          'engine':scene.render.engine,'samples_override':args.samples,
                          'image_sha256':hashlib.sha256(output.read_bytes()).hexdigest()})
-        (args.out/'receipt.json').write_text(json.dumps({'status':'TECHNICAL_PREVIEW_NOT_FINAL','video':video,
+        temporary=args.out/'receipt.json.tmp'
+        temporary.write_text(json.dumps({'status':'TECHNICAL_PREVIEW_NOT_FINAL','video':video,
             'scope':args.scope,'fps':fps,
             'run_id':os.environ.get('GITHUB_RUN_ID'),'github_sha':os.environ.get('GITHUB_SHA'),
-            'blender':bpy.app.version_string,'frames':receipts},indent=2))
+            'blender':bpy.app.version_string,'started_at_unix':begun,'updated_at_unix':time.time(),
+            'frames':receipts},indent=2)+'\n')
+        os.replace(temporary,args.out/'receipt.json')
 
 if __name__=='__main__':main()

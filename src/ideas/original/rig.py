@@ -31,6 +31,10 @@ class Pose:
     blink:float=0
     knee_bend:dict=field(default_factory=lambda:{'L':0,'R':0})
     shirt:tuple=ORANGE
+    # Absolute drawing-space contacts, before the root's world/camera transform.
+    # Empty defaults preserve the authored local-coordinate poses.
+    hand_pins:dict=field(default_factory=dict)
+    foot_pins:dict=field(default_factory=dict)
 
 EXPRESSIONS={
  'neutral':{'eyes':(1,1),'mouth':'small'},
@@ -78,10 +82,10 @@ def solve_joint(a,b,l1,l2,bend=1):
 
 class HeroRig:
     def __init__(self,name='OriginalHero'):
-        self.name=name;self.objects={};self.hand_pixels={};self.foot_pixels={};self.pose_state=None
+        self.name=name;self.objects={};self.hand_pixels={};self.foot_pixels={};self.hand_depths={};self.pose_state=None
         self.root=bpy.data.objects.new(name+'_ROOT',None);bpy.context.scene.collection.objects.link(self.root)
         self.root['rig_kind']='AUTHORED_NATIVE_VECTOR_PUPPET';self.root['reads_reference_frames']=False
-        self.root['controls']='head angle, body lean, squash, hand/foot IK, expression, gaze, mouth, foreground hand'
+        self.root['controls']='head angle, body lean, squash, hand/foot IK and pixel pins, expression, gaze, mouth, foreground hand'
 
     def _object(self,key,data,color):
         obj=bpy.data.objects.new(self.name+'_'+key,data);bpy.context.scene.collection.objects.link(obj);obj.parent=self.root
@@ -123,6 +127,13 @@ class HeroRig:
         x,y=x*c-y*s,x*s+y*c
         return cx+x*r*p.squash[0],cy+y*r*p.squash[1]
 
+    def _contact_pixel(self,pins,side,fallback):
+        if side not in pins:return self._local(fallback)
+        pixel=tuple(pins[side])
+        if len(pixel)!=2 or not all(math.isfinite(value) for value in pixel):
+            raise ValueError(f'{side} contact pin requires two finite drawing-pixel coordinates')
+        return pixel
+
     def update(self,pose):
         self.pose_state=pose
         for obj in self.objects.values():obj.hide_render=True
@@ -131,13 +142,13 @@ class HeroRig:
         shoulders={'L':(-.43+lean*.15,1.02),'R':(.43+lean*.15,1.07)}
         hips={'L':(hc-.41,hy),'R':(hc+.42,hy+.07)}
         for side in ('L','R'):
-            hip=self._local(hips[side]);foot=self._local(pose.feet[side]);delta=Vector(foot)-Vector(hip);normal=Vector((-delta.y,delta.x)).normalized()
+            hip=self._local(hips[side]);foot=self._contact_pixel(pose.foot_pins,side,pose.feet[side]);delta=Vector(foot)-Vector(hip);normal=Vector((-delta.y,delta.x)).normalized()
             knee=tuple((Vector(hip)+Vector(foot))*.5+normal*pose.knee_bend.get(side,0)*r)
             self._stroke('leg_'+side,[hip,knee,foot],stroke,.07)
-            shoulder=self._local(shoulders[side]);hand=self._local(pose.hands[side]);elbow=solve_joint(shoulder,hand,.75*r,.75*r,pose.bend.get(side,1))
+            shoulder=self._local(shoulders[side]);hand=self._contact_pixel(pose.hand_pins,side,pose.hands[side]);elbow=solve_joint(shoulder,hand,.75*r,.75*r,pose.bend.get(side,1))
             z=.54 if pose.foreground_hand==side else .17
             self._stroke('arm_'+side,[shoulder,elbow,hand],stroke,z)
-            self.hand_pixels[side]=hand;self.foot_pixels[side]=foot
+            self.hand_pixels[side]=hand;self.foot_pixels[side]=foot;self.hand_depths[side]=z
         torso=[shoulders['L'],shoulders['R'],hips['R'],hips['L']]
         pts=[self._local(p) for p in torso];self._fill('shirt',pts,pose.shirt,.12);self._stroke('shirt_outline',pts,stroke,.13,True)
         # Head silhouette: stable slight irregularity, no noise/flicker per frame.
@@ -171,7 +182,11 @@ class HeroRig:
         return self
 
     def hand_world(self,side):
-        return self.root.matrix_world@Vector(N.point(*self.hand_pixels[side],.54))
+        # Use the same depth as the drawn arm, including a background hand.
+        return self.root.matrix_world@Vector(N.point(*self.hand_pixels[side],self.hand_depths[side]))
+
+    def foot_world(self,side):
+        return self.root.matrix_world@Vector(N.point(*self.foot_pixels[side],.07))
 
     def billboard_to_camera(self,camera,depth=8,width=1080,height=1920):
         # Drawing stays a flat layer. Held 3D props must use hand_world(), not parent

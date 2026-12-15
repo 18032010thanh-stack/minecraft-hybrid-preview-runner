@@ -1,0 +1,999 @@
+{
+  "schema": "minecraft-historical-issues/1",
+  "updated_at_utc": "2026-12-15T15:02:24Z",
+  "base_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+  "scope": "Six replicas and six independent original videos",
+  "snapshot_limit": "Historical baseline reconciliation before any new render in current takeover; update affected issues with actual later verification.",
+  "evidence_policy": [
+    "DIRECT identifies retrieved source or GitHub job metadata; historical reviews and Phase1 integrity checks remain labelled as prior evidence.",
+    "No issue is resolved solely by a successful workflow or by the existence of this register.",
+    "This audit worker reviewed no media and launched no renders.",
+    "R1-R5 aggregate timing remains prior-auditor reported; R6-R7 3,530 summed runner seconds were confirmed by programmatic timestamp arithmetic.",
+    "Uncommitted blobs do not complete a durable checkpoint."
+  ],
+  "issue_count": 28,
+  "issues": [
+    {
+      "id": "MC-H001",
+      "title": "Disconnected contour fills and holes",
+      "priority": "P0",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Disconnected contour fills and holes",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.1"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: compound filled curves lost disconnected regions/negative space.",
+      "source_paths": [
+        "tools/vectorize_drawings.py",
+        "src/common/native_contours.py",
+        "src/common/vector_codec.py"
+      ],
+      "remediation": "Preserve exact region boundaries, holes, earcut, area and per-color coverage guards.",
+      "acceptance_criteria": "Check mouth/eye holes, leg gaps, arm/torso gaps and thin/disconnected regions on existing canaries; do not retrace valid cache.",
+      "before": "R1 49499670302 topology rejected.",
+      "after": "Exact-region method retained; no new full-video QA.",
+      "recurrence_risk": "High if old curve fill or weak hole-only test returns."
+    },
+    {
+      "id": "MC-H002",
+      "title": "Rare colors lost by palette reduction",
+      "priority": "P1",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Rare colors lost by palette reduction",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.2"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: aggressive median-cut/approximate assignment lost orange, blue and thin regions.",
+      "source_paths": [
+        "tools/vectorize_drawings.py",
+        "tools/prepare_drawn_batch.py"
+      ],
+      "remediation": "Keep validated region assignments/protected colors; recolor only when geometry is correct.",
+      "acceptance_criteria": "Compare distinctive colors in canonical RGB; do not rebuild meshes for a palette-only issue.",
+      "before": "R2 49501016828 palette/thin-region canaries rejected.",
+      "after": "Validated method preserved; current full-video color QA pending.",
+      "recurrence_risk": "Medium if automatic quantization removes characteristic colors."
+    },
+    {
+      "id": "MC-H003",
+      "title": "Buffered contour seams and overlaps",
+      "priority": "P1",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Buffered contour seams and overlaps",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.3"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: pixel-center contours with expanded buffer created gaps/overlaps.",
+      "source_paths": [
+        "tools/vectorize_drawings.py",
+        "src/common/native_contours.py"
+      ],
+      "remediation": "Keep exact cell boundaries without expansion workarounds.",
+      "acceptance_criteria": "Inspect high-contrast thin outlines, adjacent regions and holes.",
+      "before": "R2-R4 edge artifacts recorded.",
+      "after": "Exact boundary method preserved, not retraced in takeover.",
+      "recurrence_risk": "Medium if older contour code is reused."
+    },
+    {
+      "id": "MC-H004",
+      "title": "BT.709 decoder/encoder mismatch and stale palettes",
+      "priority": "P0",
+      "status": "PARTIAL",
+      "description": "BT.709 decoder/encoder mismatch and stale palettes",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.4",
+            "9"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: inconsistent OpenCV matrix made wrong colors look accurate.",
+      "source_paths": [
+        "src/common/reference_decode.py",
+        "tools/prepare_drawn_batch.py",
+        "tools/qa_drawing_sequence.py",
+        "render_vectors.py"
+      ],
+      "remediation": "Explicit FFmpeg BT.709 limited-to-full decode; reuse geometry for recolor; encode final matrix/range metadata explicitly.",
+      "acceptance_criteria": "Verify source/cache hash and policy; compare final decoded output canonically; reject old OpenCV MAE as acceptance.",
+      "before": "Legacy favorable color metrics invalid; R5 palettes differ from canonical caches.",
+      "after": "698 canonical input frames recovered in Phase1; final encoded video checks pending.",
+      "recurrence_risk": "High if R5 colors or default decoder/encoder matrices enter a final."
+    },
+    {
+      "id": "MC-H005",
+      "title": "Antialiasing/render engine mismatched to technique",
+      "priority": "P1",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Antialiasing/render engine mismatched to technique",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.5",
+            "6.3"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: extra AA changes encoded contour colors; a flat drawing engine cannot replace lit 3D needs.",
+      "source_paths": [
+        "render_vectors.py",
+        "render_native.py",
+        "src/common/native_contours.py",
+        "src/standalone/production.py"
+      ],
+      "remediation": "Preserve Workbench FLAT/MATERIAL, Standard, AA OFF for exact-region drawings; select/benchmark 3D shading per shot.",
+      "acceptance_criteria": "Drawing edges remain intact; 3D comparisons retain texture, depth, shadows, silhouette and motion at matched resolution.",
+      "before": "Historical drawing canary about 2.79 s; not a universal engine benchmark.",
+      "after": "Working drawing settings retained; new 3D engine benchmark pending.",
+      "recurrence_risk": "Medium if one engine configuration is imposed on all shots."
+    },
+    {
+      "id": "MC-H006",
+      "title": "Original rig proportions, expression, posing and contacts",
+      "priority": "P1",
+      "status": "OPEN",
+      "description": "Original rig proportions, expression, posing and contacts",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.6",
+            "9",
+            "13"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICAL_REVIEW_REPORTED: V07 rigid/generic shape and weak acting/contact are not a quality baseline.",
+      "source_paths": [
+        "src/drawn/characters.py",
+        "src/ideas/original/rig.py",
+        "src/ideas/original/motion.py",
+        "src/ideas/original/scenes.py",
+        "specs/originals_07_12.json"
+      ],
+      "remediation": "Extend existing semantic controls with held-face, partial-redraw and new-silhouette levels; improve views, grip, grounding and weight.",
+      "acceptance_criteria": "Continuous independent animation including difficult contacts passes visual/acting comparison before six-story scaling.",
+      "before": "R6 V07 requested five proof frames; render step succeeded but visual quality not accepted.",
+      "after": "Source retained; improved continuous proof not accepted in this audit.",
+      "recurrence_risk": "High if a weak static proof is multiplied into all originals."
+    },
+    {
+      "id": "MC-H007",
+      "title": "Constant-speed motion and lost held-drawing cadence",
+      "priority": "P1",
+      "status": "OPEN",
+      "description": "Constant-speed motion and lost held-drawing cadence",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.7",
+            "8.2",
+            "8.3"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICAL_PROCESS_OBSERVATION: uniform interpolation erases anticipation, impact, pauses and reactions.",
+      "source_paths": [
+        "src/ideas/original/motion.py",
+        "src/ideas/original/stories.py",
+        "specs/video01",
+        "specs/video02",
+        "specs/video03",
+        "specs/video04"
+      ],
+      "remediation": "Preserve V02-V04 cached cadence; author new beats using holds, anticipation, acceleration, impact, smear, overshoot and recovery.",
+      "acceptance_criteria": "Normal-speed whole-video review plus targeted slow contact inspection; preserve intentional holds and V03 white flash.",
+      "before": "Timing observations exist, full motion QA absent.",
+      "after": "No full motion QA added by audit.",
+      "recurrence_risk": "High if smooth interpolation is applied without beat intent."
+    },
+    {
+      "id": "MC-H008",
+      "title": "Arbitrary camera focal length and perspective",
+      "priority": "P1",
+      "status": "PARTIAL",
+      "description": "Arbitrary camera focal length and perspective",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.8"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: fixed 28 mm/default framing missed changing V01 scale and perspective.",
+      "source_paths": [
+        "src/ideas/camera_calibration.py",
+        "src/drawn/cushions_environment.py",
+        "specs/video01"
+      ],
+      "remediation": "Reuse measured camera fits; adjust only important composition/occlusion faults.",
+      "acceptance_criteria": "Representative shot boundaries preserve scale, framing and depth; do not remeasure adequate fits pixel by pixel.",
+      "before": "Arbitrary fixed 28 mm reported unsuitable.",
+      "after": "Prior fits: house 11 anchors, RMSE2.02px; meadow23 anchors, RMSE3.34px. Not remeasured here.",
+      "recurrence_risk": "Medium if calibration is replaced for convenience."
+    },
+    {
+      "id": "MC-H009",
+      "title": "Minecraft depth, materials and lighting below shot requirements",
+      "priority": "P1",
+      "status": "OPEN",
+      "description": "Minecraft depth, materials and lighting below shot requirements",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.9",
+            "9"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICAL_REVIEW_REPORTED: scene-specific volume/material/light weaknesses; exact causes need representative-shot inspection.",
+      "source_paths": [
+        "src/drawn/cushions_environment.py",
+        "src/standalone/production.py",
+        "src/standalone/trees.py",
+        "src/standalone/chest_room.py"
+      ],
+      "remediation": "Improve visible existing terrain/bridge/room/tree components and keep genuine 3D where needed.",
+      "acceptance_criteria": "Preserve occlusion, contact shadows, textures and highlights; no flattened world or unseen interior work.",
+      "before": "V01/V05/V06 partial canaries, no full accepted videos.",
+      "after": "Existing source retained; quality/performance production checks pending.",
+      "recurrence_risk": "High if speed is obtained by removing required depth or contact."
+    },
+    {
+      "id": "MC-H010",
+      "title": "Asset selection without visual/scene-role match",
+      "priority": "P1",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Asset selection without visual/scene-role match",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.10",
+            "10.4"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_DOCUMENTED: red-dragon/purple-castle candidate did not match dark-dragon/ivory-tower reference.",
+      "source_paths": [
+        "docs/master_minecraft_notes.txt",
+        "docs/master_ideas_notes.txt",
+        "docs/asset_master/ORIGINALS_07_12_ASSET_DEMAND.json"
+      ],
+      "remediation": "Use targeted shot demand, actual candidate preview and existing licensed assets.",
+      "acceptance_criteria": "Every new asset has a concrete need, visual suitability and provenance; no blanket pack/entity collection.",
+      "before": "Wrong candidate research rejected historically.",
+      "after": "No new asset research by audit; demand-driven rule preserved.",
+      "recurrence_risk": "Medium if names substitute for visual evidence."
+    },
+    {
+      "id": "MC-H011",
+      "title": "ASR telemetry rejection and incomplete audio verification",
+      "priority": "P0",
+      "status": "PARTIAL",
+      "description": "ASR telemetry rejection and incomplete audio verification",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.11",
+            "16.2"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: ASR defaults attempted unauthorized Microsoft telemetry; transcripts do not prove listening.",
+      "source_paths": [
+        "tools/transcribe_references.py",
+        "PRODUCTION_KNOWLEDGE_MASTER.txt"
+      ],
+      "remediation": "Use documented telemetry disablement or permitted offline processing; review actual final audio/sync.",
+      "acceptance_criteria": "No bypass/retry of denied endpoint; check speech, pauses, SFX/music and picture sync at normal speed.",
+      "before": "Automatic approval review blocked telemetry.",
+      "after": "Offline mitigation documented; complete video/audio QA still pending.",
+      "recurrence_risk": "High if library changes restore telemetry or ASR is claimed as listening."
+    },
+    {
+      "id": "MC-H012",
+      "title": "Obsolete eleven-replica scope",
+      "priority": "P0",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Obsolete eleven-replica scope",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "2",
+            "5.12"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "DIRECT_SOURCE: old numbered study paths remain after scope version2.",
+      "source_paths": [
+        "project.json",
+        "PROGRESS.json",
+        "specs/originals_07_12.json",
+        ".github/workflows/minecraft-hybrid.yml"
+      ],
+      "remediation": "Retain history/branch; enforce replicas01-06 and independently authored originals07-12; preserve study prototypes separately.",
+      "acceptance_criteria": "Exactly12 final slots; study07-11 renders cannot count as original finals.",
+      "before": "Original scope was11 replicas.",
+      "after": "Current project.json inspected: correct6+6 scope and0 accepted finals.",
+      "recurrence_risk": "Medium if old directory names bypass scope checks."
+    },
+    {
+      "id": "MC-H013",
+      "title": "Stale progress and conflated build/render/QA/final state",
+      "priority": "P0",
+      "status": "RECONCILIATION_PREPARED",
+      "description": "Stale progress and conflated build/render/QA/final state",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.13",
+            "14"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "DIRECT_SOURCE: PROGRESS points toR5 and retains an R3 rendering state; updates did not follow outcomes.",
+      "source_paths": [
+        "PROGRESS.json",
+        "PRODUCTION_TIMELINE.jsonl",
+        "RENDER_METRICS.jsonl",
+        "tools/production_ledger.py"
+      ],
+      "remediation": "Reconcile R6 success/R7 failure and latest inspected commit; append evidence-bound events while preserving history.",
+      "acceptance_criteria": "Commit the ledger update; no geometry-as-rendered or successful-workflow-as-final counting.",
+      "before": "latest_verified_run49505447406;0/12 finals.",
+      "after": "Prepared latest_run49557345954/latest_success49555251191; source/meta only; final count unchanged.",
+      "recurrence_risk": "High if later edits leave stale checkpoints again."
+    },
+    {
+      "id": "MC-H014",
+      "title": "Cache falsely declared missing across workspaces/symlinks",
+      "priority": "P0",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Cache falsely declared missing across workspaces/symlinks",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "1.2",
+            "5.14"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: search missed valid symlinks and durable recovery archives.",
+      "source_paths": [
+        "tools/verify_drawing_cache.py",
+        "src/common/drawing_payload.py",
+        "PROGRESS.json"
+      ],
+      "remediation": "Restore existing archives and verify installed bytes/continuity; never regenerate the full cache without actual faults.",
+      "acceptance_criteria": "205+264+229=698 unique input frames; distinguish durable input, local restoration and rendered/QA output.",
+      "before": "Prior cache-loss suspicion was wrong.",
+      "after": "Phase1 verified all698 input frames; current environment restore is a separate root operation.",
+      "recurrence_risk": "High at new-chat handoff without manifest/path recovery index."
+    },
+    {
+      "id": "MC-H015",
+      "title": "Alpha foliage render bottleneck",
+      "priority": "P1",
+      "status": "PARTIAL",
+      "description": "Alpha foliage render bottleneck",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "6.1"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: alpha leaf faces/hidden geometry caused a major V06 cost.",
+      "source_paths": [
+        "src/standalone/trees.py",
+        "src/standalone/production.py"
+      ],
+      "remediation": "Keep cutout geometry and hidden-face culling; evaluate instances/shared mesh/canopy reuse and visible bounds.",
+      "acceptance_criteria": "Matched settings/resolution comparison preserves density, silhouette, depth and sky gaps.",
+      "before": "Prior benchmark310 s/frame at64samples.",
+      "after": "Prior cutout+culling91.4 s/frame at64samples, about3.39x; no new speedup measured here.",
+      "recurrence_risk": "High if alpha setup returns or quality is lowered blindly."
+    },
+    {
+      "id": "MC-H016",
+      "title": "Unprofiled 3D costs and rebuilding static scenes",
+      "priority": "P1",
+      "status": "OPEN",
+      "description": "Unprofiled 3D costs and rebuilding static scenes",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "6.2",
+            "6.4",
+            "6.6"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HYPOTHESES_TO_MEASURE: repeated scene build, objects, assets, transparency, lighting and startup can dominate different shots.",
+      "source_paths": [
+        "render_native.py",
+        "src/drawn/cushions_environment.py",
+        "src/standalone/production.py",
+        "src/standalone/trees.py"
+      ],
+      "remediation": "Measure build/asset/render separately; reuse static scene, materials/textures/shared geometry while preserving contacts/occlusion.",
+      "acceptance_criteria": "Matched representative1080x1920 before/after benchmark; retain visual requirements; identify the actual large component.",
+      "before": "Prior Minecraft frame costs roughly87-123s.",
+      "after": "Targeted producer profiling pending; no speedup claimed.",
+      "recurrence_risk": "High if transport repair distracts from slow V01/V05/V06 production."
+    },
+    {
+      "id": "MC-H017",
+      "title": "Blender setup/cache overhead and batch sizing",
+      "priority": "P1",
+      "status": "PARTIAL",
+      "description": "Blender setup/cache overhead and batch sizing",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "6.5"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "DIRECT_TIMINGS_WITH_HISTORY: installation repeats per job; cache/dependency boundaries differ.",
+      "source_paths": [
+        "runtime.json",
+        "render_control/runtime/setup_blender.sh",
+        ".github/workflows/minecraft-hybrid.yml"
+      ],
+      "remediation": "Keep verified Blender4.3.2/SHA; measure restore/install/startup and choose bounded batches by cost.",
+      "acceptance_criteria": "Verify cache hit with actual logs; avoid tiny overhead-dominated jobs and untested huge batches.",
+      "before": "PriorR1-R5 install709s,32.3% reported.",
+      "after": "FreshR6-R7 install-step247s; different workloads, not a controlled speedup comparison.",
+      "recurrence_risk": "Medium if Blender archive cache is mistaken for complete dependency readiness."
+    },
+    {
+      "id": "MC-H018",
+      "title": "Empty metrics and unsupported throughput/credit claims",
+      "priority": "P1",
+      "status": "RECONCILIATION_PREPARED",
+      "description": "Empty metrics and unsupported throughput/credit claims",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "4",
+            "12",
+            "14"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "DIRECT_SOURCE: render metrics were empty and task logs sparse; detailed phases not recorded.",
+      "source_paths": [
+        "RENDER_METRICS.jsonl",
+        "PERFORMANCE_CONTROL.jsonl",
+        "PRODUCTION_TIMELINE.jsonl",
+        "AGENT_ACTIVITY.jsonl",
+        "tools/production_ledger.py"
+      ],
+      "remediation": "Record actual stage/task operations; preserve historical versus fresh evidence and unknown splits; track accepted outputs.",
+      "acceptance_criteria": "Do not add parallel durations as wall time; credits/tokensNOT_AVAILABLE without usage; review method after150% estimate or2unproductive changes.",
+      "before": "EmptyRENDER_METRICS atR7; historical aggregate supplied by auditor.",
+      "after": "Seven verified R6/R7 job rows prepared; live auto-recording still a production responsibility.",
+      "recurrence_risk": "High if agents/files/revisions replace QA-seconds or finals as output."
+    },
+    {
+      "id": "MC-H019",
+      "title": "R7 private input deadline before any render",
+      "priority": "P0",
+      "status": "OPEN",
+      "description": "R7 private input deadline before any render",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "7.1",
+            "7.2",
+            "7.4"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "DIRECT_FAILURE: all3receive steps lasted900s and failed; controller-side non-delivery cause remains to be proven.",
+      "source_paths": [
+        "tools/runner_private_input.py",
+        "tools/private_artifact.py",
+        ".github/workflows/minecraft-hybrid.yml",
+        "render_request.json"
+      ],
+      "remediation": "Prepare data and prove one representative authorized encrypted transfer; retain run/task/nonce/certificate binding; measure remaining bytes/speed/deadline before parallel expansion.",
+      "acceptance_criteria": "Actual download/authenticate/decrypt/verify succeeds and measured throughput fits batch; no timeout-only or public-media/key workaround.",
+      "before": "R7 requested229frames;2700sinput/2829srunner;allrenderstepsskipped;0newframes.",
+      "after": "Transport repair being prepared; no new successful delivery verified in this audit.",
+      "recurrence_risk": "High if multiple runners open before input readiness."
+    },
+    {
+      "id": "MC-H020",
+      "title": "Locally known SHA referenced before remote blob exists",
+      "priority": "P0",
+      "status": "MITIGATED_REGRESSION_PENDING",
+      "description": "Locally known SHA referenced before remote blob exists",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "7.3"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "HISTORICALLY_VERIFIED: local upload manifest was mistaken for server storage.",
+      "source_paths": [
+        "ERROR_AND_RECOVERY.jsonl",
+        "tools/bundle_drawings.py"
+      ],
+      "remediation": "Use authorized connector, confirm each remote blob, upload only missing bytes, check parent/tree and expected branch head.",
+      "acceptance_criteria": "Every new blob has remote receipt; branch points to committed tree; no force push or anonymous-push loops.",
+      "before": "GitHub422invalidblobf4eeb170e323ff9a02a73aa080c293024ac97429.",
+      "after": "R6/R7 committed source exists; apply verification to new writes.",
+      "recurrence_risk": "High if ephemeral upload maps are reused without server checks."
+    },
+    {
+      "id": "MC-H021",
+      "title": "Asset pack availability, rights and importer capability conflated",
+      "priority": "P0",
+      "status": "OPEN",
+      "description": "Asset pack availability, rights and importer capability conflated",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "10",
+            "10.1",
+            "10.2",
+            "10.5"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Inventory/CRC verified previously; production rights unresolved. Possession of Lite, SFX or audio files does not grant a Java license or blanket asset rights.",
+      "source_paths": [
+        "src/asset_master/",
+        "docs/asset_master/",
+        "assets/textureless/",
+        "src/ideas/assets/sift_1_1_2/",
+        "assets/sky/ASSET_REGISTRY.json"
+      ],
+      "remediation": "Reuse importer on demand; validate required model/UV/rotation/NBT/material/instancing features; prefer individually clearedCC0/MIT/authored sources; keep unresolved packs private.",
+      "acceptance_criteria": "Document per-used-asset provenance, permitted use and a concrete shot need. Validate required importer features. Do not search for the obsolete full ZIP; 1,511 NBT templates are not 1,511 complete buildings.",
+      "before": "The old minecraft-assets-26.4.zip was unavailable; user has no Minecraft Java license.",
+      "after": "Replacement pack inventory and CRC verified in Phase1; production rights and feature compatibility are not blanket approved.",
+      "recurrence_risk": "High if pack possession or successful import is called license clearance."
+    },
+    {
+      "id": "MC-H022",
+      "title": "Disk pressure, partial writes and current environment offline",
+      "priority": "P0",
+      "status": "OPEN",
+      "description": "Disk pressure, partial writes and current environment offline",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "15.2"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Historical disk-full corruption is verified in Knowledge Master. Root reported current workspace disk pressure and RAM-backed source recovery. The environment subsequently became offline; a causal link between disk pressure and disconnection is UNKNOWN.",
+      "source_paths": [
+        "tools/storage_control.py",
+        "tools/prepare_drawn_batch.py",
+        "tools/vectorize_drawings.py"
+      ],
+      "remediation": "Preflight actual input, output and reserve bytes; use atomic writes. Root reported restoring source to a task-owned /dev/shm directory with a workspace symlink and no deletion of other projects. Recover a stable environment before media work.",
+      "acceptance_criteria": "When online, recheck restored source, disk state and manifests. Preserve valid files during failed writes; RAM-only copies are not durable checkpoints. Do not delete another project's files.",
+      "before": "Historic free space fell to about 368 MB and 129 MB, with a source edit and gzip truncated; current disk pressure was reported by root.",
+      "after": "Root reported source restored at d2a6dcc via a task-owned RAM location. Current environment is offline; the local audit writer failed, so only connector-based checkpoint preparation can proceed.",
+      "recurrence_risk": "High on shared disk and RAM-only temporary copies; no new local verification possible while offline."
+    },
+    {
+      "id": "MC-H023",
+      "title": "Static-canary success substituted for full-video FINAL QA",
+      "priority": "P0",
+      "status": "OPEN",
+      "description": "Static-canary success substituted for full-video FINAL QA",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "16",
+            "20"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Direct current PROGRESS records 0/12 finals; full motion/audio/content acceptance remains absent.",
+      "source_paths": [
+        "tools/qa_drawing_sequence.py",
+        "render_control/tools/final_gate.py",
+        "PROGRESS.json"
+      ],
+      "remediation": "Perform one comprehensive review for each completed video and then targeted fixes. Tie the QA evidence to final file hashes, source and GitHub runs.",
+      "acceptance_criteria": "Review picture and audio at normal speed, slow only faults; verify 1080x1920, intended FPS, duration and frame continuity. Repair affected ranges and inspect joins.",
+      "before": "Successful canaries and low static MAE, but no accepted complete video.",
+      "after": "No QA or final accepted by this audit. Root reports zero new render jobs and zero new frames during the current blocked takeover.",
+      "recurrence_risk": "High if workflowgreen, filenameFINAL or staticmetric is treated as final."
+    },
+    {
+      "id": "MC-H024",
+      "title": "V01 travel, smear, door beat and visible terrain",
+      "priority": "P1",
+      "status": "OPEN",
+      "description": "V01 travel, smear, door beat and visible terrain",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Historical observation: a generic slow door opening or static character scale would change the action; the visible environment remains partial.",
+      "source_paths": [
+        "src/drawn/cushions_environment.py",
+        "src/drawn/trace_cushions.py",
+        "src/drawn/recolor_cushions.py",
+        "specs/video01"
+      ],
+      "remediation": "Reuse existing actors, world and calibrated camera. Preserve rapid scale changes, near-camera smear, purposeful empty intervals and door change at frame 194. Improve visible cliffs, soil, grass, bridge, sky and light.",
+      "acceptance_criteria": "Representative travel, near-camera, recession and door beats match the story. The full 269-frame, 30 FPS video passes motion/audio QA.",
+      "before": "Door change observed at reference frame 194; only partial native canaries exist.",
+      "after": "Producer corrections and matched benchmarks remain pending. This audit replaced no scene.",
+      "recurrence_risk": "Medium if good actor work is discarded or small background details block completion."
+    },
+    {
+      "id": "MC-H025",
+      "title": "V05 chest action changes the gag",
+      "priority": "P0",
+      "status": "OPEN",
+      "description": "V05 chest action changes the gag",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Historical content observation: opening a lid differs from breaking the far half and spilling cobblestone.",
+      "source_paths": [
+        "src/standalone/chest_room.py",
+        "src/standalone/crafting_ui.py",
+        "src/standalone/production.py",
+        "specs/video05"
+      ],
+      "remediation": "Preserve the existing room, table and items. Correct the break, spill and reaction timing with necessary wood, floor, light and depth improvements.",
+      "acceptance_criteria": "Impact, far-half break and cobblestone spill visibly support the gag. Verify grip, contact, occlusion and expressions in motion.",
+      "before": "The historical handoff flags this content requirement; the full sequence has not passed QA.",
+      "after": "Current implementation outcome is unverified; inspect it before closing the issue.",
+      "recurrence_risk": "High if a generic chest animation replaces the core action."
+    },
+    {
+      "id": "MC-H026",
+      "title": "V06 one forest reused across different shots",
+      "priority": "P1",
+      "status": "OPEN",
+      "description": "V06 one forest reused across different shots",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "9"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Historical observation: species, tool, viewpoint, action and cut changes must remain distinct.",
+      "source_paths": [
+        "src/standalone/trees.py",
+        "specs/video06"
+      ],
+      "remediation": "Reuse optimized tree construction with shot-specific layouts, canopy, ground, camera and lighting.",
+      "acceptance_criteria": "Major cuts show the intended changes; foliage optimization preserves density, silhouette and sky gaps in each shot.",
+      "before": "Existing tree/source prototypes; full video not accepted.",
+      "after": "Shot review and production benchmarks pending.",
+      "recurrence_risk": "Medium if reuse means identical composition instead of a shared capability."
+    },
+    {
+      "id": "MC-H027",
+      "title": "Per-pixel overwork and unmeasured optimization without output",
+      "priority": "P1",
+      "status": "OPEN",
+      "description": "Per-pixel overwork and unmeasured optimization without output",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "8",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Historical process observation: frame imitation and P2 tweaks displaced scene intent and completion of near-ready videos.",
+      "source_paths": [
+        "specs/originals_07_12.json",
+        "PERFORMANCE_CONTROL.jsonl",
+        "PRODUCTION_TIMELINE.jsonl"
+      ],
+      "remediation": "Use beat-based intent for unfinished Minecraft scenes and originals; retain V02-V04 caches. Classify P0/P1/P2, lock adequate baselines and reassess after two unproductive edits.",
+      "acceptance_criteria": "Compare old/new methods on unfinished work using research, build, animation, render, rework and QA-passed seconds. Close V04 then V02/V03 while independent preparation proceeds.",
+      "before": "0/12 accepted finals despite extensive source and geometry work.",
+      "after": "Useful parallel workstreams are assigned; improved final throughput has not yet been demonstrated.",
+      "recurrence_risk": "High if documents, agents or source lines substitute for accepted output."
+    },
+    {
+      "id": "MC-H028",
+      "title": "Checkpoint durability, artifact retention and cleanup scope",
+      "priority": "P0",
+      "status": "PARTIAL",
+      "description": "Checkpoint durability, artifact retention and cleanup scope",
+      "historical_evidence": [
+        {
+          "file_name": "Pasted text(20261215-144348).txt",
+          "sha256": "4245e0b5c140254fdbd3cb0963ab314f26d69bb9b333fab30950d9d6b45bc61c",
+          "sections": [
+            "5.14",
+            "15"
+          ]
+        },
+        {
+          "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+          "blob_sha": "746772f25ff92696821cd5e23a851f55bfbdb6b8"
+        }
+      ],
+      "cause": "Cross-session scratch loss and artifact retention require explicit preservation. The shared repository/workspace also contains other projects.",
+      "source_paths": [
+        "tools/storage_control.py",
+        "STORAGE_MANAGEMENT.jsonl",
+        "PROGRESS.json",
+        "PRODUCTION_KNOWLEDGE_MASTER.txt"
+      ],
+      "remediation": "Persist useful source, cache, rig, media, QA and knowledge with hashes, manifests, commit/artifact IDs and restoration steps. Delete only proven superseded in-project data when needed.",
+      "acceptance_criteria": "Protect finals, baselines, latest source, all 698 cache frames, useful rigs and artifacts under QA. No other-project deletion, force push, paid settings or private keys in public. RAM copies or uncommitted blobs are not complete checkpoints.",
+      "before": "Earlier recovery required locating source and symlinked caches.",
+      "after": "Existing durable archives identified. New connector blobs will require root to create a reachable commit. No artifact deletion by this worker; billing quota is UNKNOWN.",
+      "recurrence_risk": "High if preservation waits until end of chat or inventory bytes are confused with available quota."
+    }
+  ],
+  "preserved_work_classification": [
+    {
+      "asset": "V02/V03/V04 canonical native geometry",
+      "classification": "VERIFIED_REUSABLE",
+      "basis": "Previous Phase1 manifest, CRC and continuity verification: 205+264+229=698 inputs.",
+      "limits": "These are input frames, not 698 rendered or QA-passed frames. Verify installed bytes; do not regenerate them indiscriminately."
+    },
+    {
+      "asset": "Exact regions, earcut, coverage guards and vector codec",
+      "classification": "VERIFIED_REUSABLE",
+      "basis": "Historical native geometry method was verified.",
+      "limits": "Check targeted regression. It is not a semantic original rig or a method for flattening a required 3D Minecraft world."
+    },
+    {
+      "asset": "R6 drawn canaries",
+      "classification": "PARTIAL_PASS",
+      "basis": "Successful render steps. V04 five-frame MAE about 0.575/255 is prior-audit reported.",
+      "limits": "No fresh media review by this worker; full motion and audio QA remain."
+    },
+    {
+      "asset": "V01 source and camera fits",
+      "classification": "PARTIAL_PASS",
+      "basis": "Existing camera calibration, world and actor source.",
+      "limits": "Visible environment, full action and cadence still need QA."
+    },
+    {
+      "asset": "V05 room, table and chest components",
+      "classification": "PARTIAL_PASS",
+      "basis": "Existing native source.",
+      "limits": "Chest break/spill and interactions need verification."
+    },
+    {
+      "asset": "V06 cutout foliage and culling",
+      "classification": "VERIFIED_REUSABLE",
+      "basis": "Historical benchmark: 310 to 91.4 seconds per frame at 64 samples.",
+      "limits": "New optimized scenes need matched quality checks; no current speedup claimed."
+    },
+    {
+      "asset": "Original semantic rig and V07 proof",
+      "classification": "NEEDS_FIX",
+      "basis": "Technical proof succeeded; historical visual quality was not approved.",
+      "limits": "A continuous new animation must pass before scaling to six stories."
+    },
+    {
+      "asset": "Existing Asset Master importer",
+      "classification": "PARTIAL_PASS",
+      "basis": "Source exists and should be reused on demand.",
+      "limits": "Validate the features and rights needed for each selected asset."
+    },
+    {
+      "asset": "Minecraft 26.4 Lite, SFX and Render Audio packs",
+      "classification": "UNVERIFIED",
+      "basis": "Inventory and CRC known; production rights and scene suitability unresolved.",
+      "limits": "Keep private; use only individually cleared resources."
+    },
+    {
+      "asset": "Private cryptographic transport",
+      "classification": "PARTIAL_PASS",
+      "basis": "R6 input succeeded; R7 larger input failed.",
+      "limits": "Preserve security and prove new throughput and readiness."
+    },
+    {
+      "asset": "Knowledge Master and source recovery",
+      "classification": "VERIFIED_REUSABLE",
+      "basis": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293/PRODUCTION_KNOWLEDGE_MASTER.txt",
+      "limits": "Append proven new methods; retain the historical knowledge."
+    }
+  ],
+  "next_priority_order": [
+    "MC-H022",
+    "MC-H019",
+    "MC-H023",
+    "MC-H016",
+    "MC-H017",
+    "MC-H006"
+  ]
+}

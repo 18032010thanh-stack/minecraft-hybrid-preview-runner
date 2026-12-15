@@ -1,0 +1,67 @@
+name: Minecraft Pipeline Verification
+
+on:
+  push:
+    branches: [minecraft-hybrid-11-20261215]
+    paths:
+      - '.github/workflows/minecraft-pipeline-check.yml'
+      - 'tools/runner_private_input.py'
+      - 'tools/stage_private_input.py'
+      - 'tools/validate_render_request.py'
+      - 'tools/private_artifact.py'
+      - 'src/standalone/voxel_culling.py'
+      - 'src/standalone/trees.py'
+      - 'src/ideas/original/rig.py'
+      - 'src/ideas/original/scenes.py'
+      - 'tools/check_voxel_culling.py'
+      - 'tools/check_original_contacts.py'
+      - 'tests/test_*private*.py'
+      - 'tests/test_*voxel*.py'
+      - 'tests/test_render_request.py'
+      - 'render_native.py'
+      - 'render_vectors.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: minecraft-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile tracked Python sources
+        run: |
+          python - <<'PY'
+          import pathlib, py_compile, subprocess
+          files = subprocess.check_output(['git','ls-files','*.py'], text=True).splitlines()
+          for name in files:
+              py_compile.compile(name, doraise=True)
+          print(f'Compiled {len(files)} tracked Python files; no rendering performed.')
+          PY
+      - name: Test real encrypted transport and regression guards
+        run: |
+          python -m unittest discover -s tests -p 'test_*private*.py' -v
+          python -m unittest discover -s tests -p 'test_render_request.py' -v
+          python -m unittest discover -s tests -p 'test_*voxel*.py' -v
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
+          restore-keys: minecraft-blender-4.3.2-linux-x64-4da1c956
+      - name: Install the pinned Blender runtime for build checks
+        timeout-minutes: 8
+        run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Verify native exterior geometry without rendering
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          blender --background --factory-startup --python-exit-code 1 --python tools/check_voxel_culling.py
+          blender --background --factory-startup --python-exit-code 1 --python tools/check_original_contacts.py

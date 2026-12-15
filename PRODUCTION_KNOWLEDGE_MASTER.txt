@@ -306,3 +306,30 @@ for continued production, while retaining concrete failures and working methods.
 
 STAGE2 RECOVERY 2026-12-15
 User confirmed Stage2 and GitHub storage/cleanup policy. Full698native cache recovered through symlink in oldworkspace; allframe sourceRGB BT709 hashes and gzip CRC verified. Never infer cache missing from rglob ignoring symlinks. Private cache/source archives are preserved in Library; publicrepo stores source/manifests only. Ephemeral RSA input transport and authenticated AES256GCM output protect unpublished media. Source checkout stays pinned; dynamic control manifests are bound to run/task/nonce/certificate. No final video newly accepted yet. See evidence and STORAGE_MANAGEMENT.jsonl for actual counts, not prior progress claims.
+
+
+PHASE2 HANDOFF RECONCILIATION — 2026-12-15
+The current handoff Phase1 stop was followed by explicit user dot approval.
+Preserve all 698 canonical native input frames; recovery does not imply rendering
+or full-video QA. R6 sparse canary render steps succeeded. R7 requested all 229
+V04 frames but all three private-input steps failed after 900 seconds each;
+Blender steps were skipped, producing zero new frames. Prove one representative
+authorized input transfer before opening parallel full batches; timeout-only
+extensions do not address input readiness.
+Historical issues and preserved-work classes: HISTORICAL_ISSUES_REGISTER.json.
+Fresh API timing evidence: evidence/R6_R7_JOB_TIMINGS.json. Programmatic whole-
+second timestamp arithmetic gives R6 render-job total 701 s, R7 2829 s, combined
+3530 s. Input steps total 2916 s, install steps 247 s, build/render steps 220 s,
+other job time 147 s. These match the prior R6-R7 aggregate. They are summed
+runner intervals, not elapsed wall time, controlled speedups or usage credits.
+R1-R5 aggregates remain labelled prior-audit evidence. Source/media counts and
+full QA must be verified separately; 0/12 finals remain accepted at this baseline.
+The current workspace encountered disk pressure according to root. Source was
+reported restored at the existing HEAD through a task-owned /dev/shm backing and
+workspace symlink; other projects were not deleted. The environment then became
+offline and a local audit file write failed. The cause of disconnection is unknown.
+Use the authorized connector to preserve reviewed code and ledgers in a reachable
+commit; temporary RAM and uncommitted blobs are not completed checkpoints.
+No new workflow or production frame was generated during this blocked takeover
+snapshot. Revalidate restored files and storage when execution is available, then
+continue the transport proof, V04, V02/V03, 3D optimization and independent stories.

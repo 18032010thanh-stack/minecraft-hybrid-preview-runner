@@ -1,11 +1,12 @@
 """Validate one bounded, authorized scope; this does not certify creative QA."""
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 
 
-def validate(request, project):
+def validate(request, project, root=None):
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
     assert request['authorized'] is True
     assert project['required_final_videos'] == 12
     assert 1 <= len(request['tasks']) <= 32
@@ -23,6 +24,26 @@ def validate(request, project):
         assert (task['scope']=='replica') == (number<=6)
         assert task['renderer'] in ('vectors', 'native')
         assert task['input_mode'] in ('private_ephemeral','public_sources')
+        if task['input_mode'] == 'private_ephemeral':
+            # Refuse the unstaged R7 request before allocating any render worker.
+            name = task.get('staged_manifest')
+            assert isinstance(name, str) and name, 'Private input must be staged before dispatch'
+            relative = PurePosixPath(name)
+            assert not relative.is_absolute() and '..' not in relative.parts
+            assert relative.as_posix() == name and relative.parts[:2] == ('control', 'staged_inputs')
+            assert relative.suffix == '.json'
+            path = (root / name).resolve()
+            assert path.is_relative_to((root / 'control' / 'staged_inputs').resolve())
+            assert path.is_file() and path.stat().st_size <= 131072, 'Pinned staged descriptor missing'
+            staged = json.loads(path.read_text())
+            assert staged.get('format') == 'minecraft-private-input-staged-v1'
+            assert staged.get('repository') == 'lufyffq/T-m-t-i-nguy-n-x-n'
+            assert staged.get('branch') == 'minecraft-hybrid-11-20261215'
+            assert task['task_id'] in staged.get('task_ids', []), 'Task absent from staged allowlist'
+            assert 0 < staged.get('ciphertext_bytes', 0) <= 600000000
+            assert staged.get('chunks'), 'No staged ciphertext chunks'
+        else:
+            assert not task.get('staged_manifest'), 'Public task cannot reference private staged input'
         assert isinstance(task['save_blend'], bool)
         assert 1 <= task.get('samples',64) <= 1024
         frames = [int(v) for v in task['frames'].split(',')]

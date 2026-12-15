@@ -66,6 +66,7 @@ jobs:
       RENDERER: ${{ matrix.renderer }}
       SAVE_BLEND: ${{ matrix.save_blend }}
       SAMPLES: ${{ matrix.samples }}
+      STAGED_MANIFEST: ${{ matrix.staged_manifest }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -81,6 +82,15 @@ jobs:
           path: ${{ runner.temp }}/input-challenge
           compression-level: 0
           retention-days: 7
+      - name: Receive verified staged input before Blender setup
+        if: matrix.input_mode == 'private_ephemeral'
+        timeout-minutes: 6
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p outputs
+          python tools/runner_private_input.py await --challenge-dir "$RUNNER_TEMP/input-challenge" --key-dir "$RUNNER_TEMP/input-key" --destination "$RUNNER_TEMP/private-input" --staged-manifest "$STAGED_MANIFEST" --timeout 300 --manifest-timeout 120 --max-bytes 600000000 --metrics outputs/input_transfer.json
+          echo "MINECRAFT_PRIVATE_INPUT=$RUNNER_TEMP/private-input" >> "$GITHUB_ENV"
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
@@ -89,13 +99,6 @@ jobs:
       - name: Install verified cached Blender
         timeout-minutes: 15
         run: bash render_control/runtime/setup_blender.sh runtime.json
-      - name: Receive authenticated encrypted task input
-        if: matrix.input_mode == 'private_ephemeral'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python tools/runner_private_input.py await --challenge-dir "$RUNNER_TEMP/input-challenge" --key-dir "$RUNNER_TEMP/input-key" --destination "$RUNNER_TEMP/private-input" --timeout 900 --max-bytes 600000000
-          echo "MINECRAFT_PRIVATE_INPUT=$RUNNER_TEMP/private-input" >> "$GITHUB_ENV"
       - name: Render exact authorized native frames
         run: |
           mkdir -p outputs

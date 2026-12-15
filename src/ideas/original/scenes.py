@@ -117,14 +117,14 @@ def _pose(t):
         target=blend(start,anticipation,ease(u/.18)) if u<.18 else blend(anticipation,tip,smooth((u-.18)/.82))
         pose.hands['R']=_normalise_anchor(pose,target)
     elif .90 <= t < 2.35:
-        pose.hands['R']=_normalise_anchor(pose,tip)
+        pose.hand_pins['R']=tip
     elif t>=2.35:
         target=blend(tip,(pose.center[0]+.73*pose.radius,pose.center[1]+2.22*pose.radius),smooth(progress(t,2.35,2.78)))
         pose.hands['R']=_normalise_anchor(pose,target)
     pose.foreground_hand='R'
     pose.bend={'L':1,'R':-1}
     for side,pixel in (('L',(660,1325)),('R',(798,1325))):
-        pose.feet[side]=_normalise_anchor(pose,pixel)
+        pose.foot_pins[side]=pixel
     pose.knee_bend={'L':.035*contact,'R':-.025*contact}
     return pose
 
