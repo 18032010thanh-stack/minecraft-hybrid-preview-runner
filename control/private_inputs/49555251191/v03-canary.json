@@ -1,0 +1,28 @@
+{
+  "format": "minecraft-private-input-delivery-v1",
+  "authorized": true,
+  "repository": "lufyffq/T-m-t-i-nguy-n-x-n",
+  "branch": "minecraft-hybrid-11-20261215",
+  "run_id": "49555251191",
+  "task_id": "v03-canary",
+  "source_commit": "742bb7cc48142b0ed91500c1c363a3dc4cfc9dfe",
+  "nonce": "49a45913f244ec76b482bcc84613e9e5de632c645b0d1268389b9ffde25aa1c2",
+  "certificate_sha256": "6f8af4ebce0ea28af92d7ff90cce9296a4181efb10933097196fb26a93325481",
+  "ciphertext_sha256": "b5638192da236d80a07c2fd7cf67114480389edfa4c8836a3604ca30495c2fcd",
+  "ciphertext_bytes": 2113846,
+  "receipt": {
+    "format": "minecraft-private-artifact-v1",
+    "created_at": "2026-12-15T13:50:32+00:00",
+    "encryption": "CMS-AES-256-GCM-RSA-OAEP-SHA256",
+    "certificate_sha256": "6f8af4ebce0ea28af92d7ff90cce9296a4181efb10933097196fb26a93325481",
+    "ciphertext_sha256": "b5638192da236d80a07c2fd7cf67114480389edfa4c8836a3604ca30495c2fcd",
+    "ciphertext_bytes": 2113846
+  },
+  "chunks": [
+    {
+      "git_blob_sha1": "a24d7afcdb216c08e02438f95415ff0c84db20c0",
+      "sha256": "b5638192da236d80a07c2fd7cf67114480389edfa4c8836a3604ca30495c2fcd",
+      "bytes": 2113846
+    }
+  ]
+}
