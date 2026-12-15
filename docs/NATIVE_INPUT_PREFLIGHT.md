@@ -67,9 +67,20 @@ These are three unique frames. A controlled opaque-face benchmark uses V06
 f180 twice: the current `Voxels(cull_solids=False)` baseline and the same current
 source with `cull_solids=True`. Hold Blender 4.3.2, 1080x1920, 64 samples, camera,
 asset/foreground hashes, previous leaf optimization and four Blender threads
-constant. Both variants run on GitHub. The constructor already exposes the
-comparison switch; an explicit benchmark harness/mode remains to be wired by
-the production owner before launching the pair.
+constant. Both variants run on GitHub. The native CLI now accepts
+`--solid-face-culling off` or `--solid-face-culling on` only for V06 replica
+rendering with an explicit `--samples 64`. The optional request field is
+`solid_face_culling`; the production owner forwards it through the existing
+matrix and validates the same restriction before allocating workers.
+
+When the option is absent, the existing constructor and production default are
+unchanged. An explicit mode changes only `Voxels.cull_solids` during scene
+construction, restoring the original constructor afterward, including on a
+build error. It does not change the leaf geometry, materials, camera or input
+files. Receipts record the selected mode, vertex counts, solid/leaf face counts,
+foreground hash and pinned dependency-manifest hash. Use the same source commit,
+frame 180 and staged native bundle for the two benchmark requests, with
+`samples: 64` and only `solid_face_culling` changed between `off` and `on`.
 
 Record face/vertex counts, build/render/total time, peak RSS, output hashes and
 pixel difference, then inspect the selected pair. Do not credit any speedup
@@ -88,5 +99,12 @@ and predates subsequent geometry changes; it is not the new baseline.
 - All 1,492 restored foreground JSON files were separately decoded and checked
   for frame/fps/dimensions; no metadata mismatch was found. This checks cache
   structure, not complete visual segmentation or full-motion quality.
-- Three owned Python files compile. No local render, GitHub render launch,
+- Three additional mode tests pass for default preservation, controlled flag
+  changes/restoration, and invalid video/scope/sample combinations. The native
+  input/mode test suite now contains 12 passing tests.
+- A Blender 4.3.2 build-only comparison at lighter V06 f27 removes 944 of 1,512
+  solid faces while retaining 21,708 leaf polygons. Camera, foreground and leaf
+  geometry/UV/material hashes match exactly across the two modes. This checks
+  the switch, not a render speedup or image-equivalence result.
+- Owned Python files compile. No local render, GitHub render launch,
   new production frame or final acceptance is implied by these checks.

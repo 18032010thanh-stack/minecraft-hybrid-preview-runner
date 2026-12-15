@@ -41,6 +41,21 @@ class RequestAdmission(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "must be staged"):
             validator.validate(self.request, self.project, self.root)
 
+    def test_culling_benchmark_requires_matching_native_video_and_samples(self):
+        request = copy.deepcopy(self.request)
+        task = request['tasks'][0]
+        task.update(video='video06', renderer='native', input_mode='public_sources', frames='180', samples=64, solid_face_culling='off')
+        task.pop('staged_manifest')
+        self.assertEqual(len(validator.validate(request, self.project, self.root)), 1)
+        for field, value in [('video', 'video05'), ('samples', 32), ('renderer', 'vectors'), ('solid_face_culling', 'auto')]:
+            bad = copy.deepcopy(request)
+            bad['tasks'][0][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(AssertionError):
+                validator.validate(bad, self.project, self.root)
+        task.pop('samples')
+        with self.assertRaisesRegex(AssertionError, 'explicit 64'):
+            validator.validate(request, self.project, self.root)
+
     def test_missing_descriptor_and_wrong_task_rejected(self):
         self.path.unlink()
         with self.assertRaises(AssertionError):

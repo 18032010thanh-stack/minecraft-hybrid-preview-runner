@@ -1,0 +1,4 @@
+# Versions used for the measured original V07 SFX candidate.
+# FFmpeg and ffprobe are also required on PATH.
+numpy==2.3.5
+scipy==1.17.0

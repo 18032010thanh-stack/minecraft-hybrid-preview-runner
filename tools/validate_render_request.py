@@ -46,6 +46,10 @@ def validate(request, project, root=None):
             assert not task.get('staged_manifest'), 'Public task cannot reference private staged input'
         assert isinstance(task['save_blend'], bool)
         assert 1 <= task.get('samples',64) <= 1024
+        if 'solid_face_culling' in task:
+            assert task['solid_face_culling'] in ('on', 'off')
+            assert task['video'] == 'video06' and task['scope'] == 'replica' and task['renderer'] == 'native'
+            assert task.get('samples') == 64, 'Matched culling benchmark requires explicit 64 samples'
         frames = [int(v) for v in task['frames'].split(',')]
         assert 1 <= len(frames) <= 180 and frames == sorted(set(frames)) and min(frames)>=0
         if number <= 6:

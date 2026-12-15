@@ -66,6 +66,7 @@ jobs:
       RENDERER: ${{ matrix.renderer }}
       SAVE_BLEND: ${{ matrix.save_blend }}
       SAMPLES: ${{ matrix.samples }}
+      SOLID_FACE_CULLING: ${{ matrix.solid_face_culling }}
       STAGED_MANIFEST: ${{ matrix.staged_manifest }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -110,6 +111,7 @@ jobs:
             script=render_native.py
             args+=(--scope "$SCOPE")
             if [[ -n "$SAMPLES" ]]; then args+=(--samples "$SAMPLES"); fi
+            if [[ -n "$SOLID_FACE_CULLING" ]]; then args+=(--solid-face-culling "$SOLID_FACE_CULLING"); fi
           fi
           xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python "$script" -- "${args[@]}"
       - name: Verify contiguous lossless transport when applicable

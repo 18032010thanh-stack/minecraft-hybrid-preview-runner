@@ -9,6 +9,7 @@ on:
       - 'tools/stage_private_input.py'
       - 'tools/validate_render_request.py'
       - 'tools/native_input_overlay.py'
+      - 'tools/native_culling_mode.py'
       - 'tools/private_artifact.py'
       - 'src/standalone/voxel_culling.py'
       - 'src/standalone/trees.py'
@@ -20,6 +21,7 @@ on:
       - 'tests/test_*voxel*.py'
       - 'tests/test_render_request.py'
       - 'tests/test_native_input_overlay.py'
+      - 'tests/test_native_culling_mode.py'
       - 'render_native.py'
       - 'render_vectors.py'
   workflow_dispatch:
@@ -52,7 +54,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*private*.py' -v
           python -m unittest discover -s tests -p 'test_render_request.py' -v
-          python -m unittest discover -s tests -p 'test_native_input_overlay.py' -v
+          python -m unittest discover -s tests -p 'test_native_*.py' -v
           python -m unittest discover -s tests -p 'test_*voxel*.py' -v
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

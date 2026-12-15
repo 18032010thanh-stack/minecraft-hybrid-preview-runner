@@ -1,119 +1,662 @@
 {
-  "schema": "authored-sound-cues/1",
+  "schema": "authored-frame-locked-sound-cues/2",
   "video": "video07",
-  "status": "CUES_ONLY_NO_AUDIO_GENERATED",
+  "duration_seconds": 22,
+  "fps": 30,
+  "video_frames": 660,
+  "sample_rate": 48000,
+  "status": "AUTHORED_DSP_CANDIDATE_AWAITING_AUDITION_AND_PICTURE_SYNC_REVIEW",
+  "animation_module": "src/ideas/original/piston_story.py",
   "source_recording_reuse": false,
-  "voice": "Optional English drafts retained in originals_07_12.json; no reference-performer imitation",
+  "music": null,
+  "dialogue": null,
+  "approach": "Layered filtered-noise friction, damped wood/metal resonances, light body/cloth foley and short authored cartoon clucks. Negative space is intentional; no constant tonal bed.",
   "events": [
     {
-      "time": 0.75,
-      "kind": "cloth_scratch",
-      "level": 0.25
+      "frame": 0,
+      "time_seconds": 0.0,
+      "kind": "paper_swish",
+      "duration_seconds": 0.18,
+      "level": 0.1,
+      "pan": 0,
+      "reason": "Idea card settles"
     },
     {
-      "time": 1.35,
+      "frame": 18,
+      "time_seconds": 0.6,
       "kind": "cloth_scratch",
-      "level": 0.25
+      "duration_seconds": 0.16,
+      "level": 0.18,
+      "pan": 0.12,
+      "reason": "Unreachable itch gesture"
     },
     {
-      "time": 4.5,
+      "frame": 32,
+      "time_seconds": 1.0666666666666667,
+      "kind": "cloth_scratch",
+      "duration_seconds": 0.16,
+      "level": 0.18,
+      "pan": 0.12,
+      "reason": "Unreachable itch gesture"
+    },
+    {
+      "frame": 45,
+      "time_seconds": 1.5,
+      "kind": "cloth_scratch",
+      "duration_seconds": 0.16,
+      "level": 0.18,
+      "pan": 0.12,
+      "reason": "Unreachable itch gesture"
+    },
+    {
+      "frame": 80,
+      "time_seconds": 2.6666666666666665,
+      "kind": "cloth_stretch",
+      "duration_seconds": 0.33,
+      "level": 0.14,
+      "pan": 0.12,
+      "reason": "Failed behind-shoulder reach"
+    },
+    {
+      "frame": 117,
+      "time_seconds": 3.9,
+      "kind": "arm_swish",
+      "duration_seconds": 0.24,
+      "level": 0.1,
+      "pan": 0.2,
+      "reason": "Reach toward lever"
+    },
+    {
+      "frame": 135,
+      "time_seconds": 4.5,
       "kind": "lever_click",
-      "level": 0.45
+      "duration_seconds": 0.13,
+      "level": 0.4,
+      "pan": 0.3,
+      "reason": "Lever detent crosses midpoint"
     },
     {
-      "time": 5.8,
+      "frame": 158,
+      "time_seconds": 5.266666666666667,
+      "kind": "piston_travel",
+      "duration_seconds": 0.55,
+      "level": 0.13,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 174,
+      "time_seconds": 5.8,
       "kind": "piston_soft",
-      "level": 0.35
+      "duration_seconds": 0.25,
+      "level": 0.33,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 8.25,
+      "frame": 178,
+      "time_seconds": 5.933333333333334,
+      "kind": "cloth_scratch",
+      "duration_seconds": 0.22,
+      "level": 0.1,
+      "pan": 0.08,
+      "reason": "Gentle contact rub"
+    },
+    {
+      "frame": 194,
+      "time_seconds": 6.466666666666667,
+      "kind": "piston_return",
+      "duration_seconds": 0.55,
+      "level": 0.11,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 244,
+      "time_seconds": 8.133333333333333,
+      "kind": "piston_travel",
+      "duration_seconds": 0.13,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 248,
+      "time_seconds": 8.266666666666667,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.49439999999999995,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 9.44,
+      "frame": 251,
+      "time_seconds": 8.366666666666667,
+      "kind": "piston_return",
+      "duration_seconds": 0.65,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 281,
+      "time_seconds": 9.366666666666667,
+      "kind": "piston_travel",
+      "duration_seconds": 0.1,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 284,
+      "time_seconds": 9.466666666666667,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.5184,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 10.41,
+      "frame": 286,
+      "time_seconds": 9.533333333333333,
+      "kind": "piston_return",
+      "duration_seconds": 0.48,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 311,
+      "time_seconds": 10.366666666666667,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 313,
+      "time_seconds": 10.433333333333334,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 11.31,
+      "frame": 315,
+      "time_seconds": 10.5,
+      "kind": "piston_return",
+      "duration_seconds": 0.3,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 338,
+      "time_seconds": 11.266666666666667,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 340,
+      "time_seconds": 11.333333333333334,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 12.11,
+      "frame": 342,
+      "time_seconds": 11.4,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 362,
+      "time_seconds": 12.066666666666666,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 362,
+      "time_seconds": 12.066666666666666,
+      "kind": "arm_swish",
+      "duration_seconds": 0.18,
+      "level": 0.2,
+      "pan": 0.24,
+      "reason": "Failed stop attempt recoils upward"
+    },
+    {
+      "frame": 364,
+      "time_seconds": 12.133333333333333,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 12.86,
+      "frame": 366,
+      "time_seconds": 12.2,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 384,
+      "time_seconds": 12.8,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 386,
+      "time_seconds": 12.866666666666667,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 13.56,
+      "frame": 388,
+      "time_seconds": 12.933333333333334,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 405,
+      "time_seconds": 13.5,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 406,
+      "time_seconds": 13.533333333333333,
+      "kind": "arm_swish",
+      "duration_seconds": 0.18,
+      "level": 0.2,
+      "pan": 0.24,
+      "reason": "Failed stop attempt recoils upward"
+    },
+    {
+      "frame": 407,
+      "time_seconds": 13.566666666666666,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 14.18,
+      "frame": 409,
+      "time_seconds": 13.633333333333333,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 424,
+      "time_seconds": 14.133333333333333,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 426,
+      "time_seconds": 14.2,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 14.78,
+      "frame": 428,
+      "time_seconds": 14.266666666666667,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 442,
+      "time_seconds": 14.733333333333333,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 444,
+      "time_seconds": 14.8,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 15.36,
+      "frame": 446,
+      "time_seconds": 14.866666666666667,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 456,
+      "time_seconds": 15.2,
+      "kind": "step_floor",
+      "duration_seconds": 0.085,
+      "level": 0.14,
+      "pan": 0.35,
+      "reason": "Chicken planted-foot transition"
+    },
+    {
+      "frame": 459,
+      "time_seconds": 15.3,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 461,
+      "time_seconds": 15.366666666666667,
+      "kind": "cartoon_cluck",
+      "duration_seconds": 0.19,
+      "level": 0.17,
+      "pan": 0.35,
+      "reason": "Chicken notices clock loop"
+    },
+    {
+      "frame": 461,
+      "time_seconds": 15.366666666666667,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 15.92,
+      "frame": 462,
+      "time_seconds": 15.4,
+      "kind": "step_floor",
+      "duration_seconds": 0.085,
+      "level": 0.14,
+      "pan": 0.32499999999999996,
+      "reason": "Chicken planted-foot transition"
+    },
+    {
+      "frame": 463,
+      "time_seconds": 15.433333333333334,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 468,
+      "time_seconds": 15.6,
+      "kind": "step_floor",
+      "duration_seconds": 0.085,
+      "level": 0.14,
+      "pan": 0.3,
+      "reason": "Chicken planted-foot transition"
+    },
+    {
+      "frame": 474,
+      "time_seconds": 15.8,
+      "kind": "step_floor",
+      "duration_seconds": 0.085,
+      "level": 0.14,
+      "pan": 0.27499999999999997,
+      "reason": "Chicken planted-foot transition"
+    },
+    {
+      "frame": 476,
+      "time_seconds": 15.866666666666667,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 478,
+      "time_seconds": 15.933333333333334,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 16.32,
+      "frame": 480,
+      "time_seconds": 16.0,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
+    },
+    {
+      "frame": 480,
+      "time_seconds": 16.0,
+      "kind": "step_floor",
+      "duration_seconds": 0.085,
+      "level": 0.14,
+      "pan": 0.24999999999999997,
+      "reason": "Chicken planted-foot transition"
+    },
+    {
+      "frame": 486,
+      "time_seconds": 16.2,
+      "kind": "step_floor",
+      "duration_seconds": 0.085,
+      "level": 0.14,
+      "pan": 0.22499999999999998,
+      "reason": "Chicken planted-foot transition"
+    },
+    {
+      "frame": 488,
+      "time_seconds": 16.266666666666666,
+      "kind": "piston_travel",
+      "duration_seconds": 0.06,
+      "level": 0.18,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 490,
+      "time_seconds": 16.333333333333332,
       "kind": "piston_clack",
-      "level": 0.55
+      "duration_seconds": 0.18,
+      "level": 0.54,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
     },
     {
-      "time": 16.6,
-      "kind": "peck_and_wire_snap",
-      "level": 0.45
+      "frame": 492,
+      "time_seconds": 16.4,
+      "kind": "piston_return",
+      "duration_seconds": 0.22,
+      "level": 0.14,
+      "pan": -0.22,
+      "reason": "Plate retracts"
     },
     {
-      "time": 16.73,
+      "frame": 493,
+      "time_seconds": 16.433333333333334,
+      "kind": "wing_flutter",
+      "duration_seconds": 0.13,
+      "level": 0.09,
+      "pan": 0.23,
+      "reason": "Peck anticipation"
+    },
+    {
+      "frame": 498,
+      "time_seconds": 16.6,
+      "kind": "peck_wire",
+      "duration_seconds": 0.13,
+      "level": 0.43,
+      "pan": 0.22,
+      "reason": "Frame498: beak touches intact clock loop"
+    },
+    {
+      "frame": 502,
+      "time_seconds": 16.733333333333334,
       "kind": "silence_hold",
-      "duration": 0.65
+      "duration_frames": 20,
+      "reason": "Clock disabled; held relief before exhale"
     },
     {
-      "time": 19.12,
-      "kind": "light_wood_landing",
-      "level": 0.35
+      "frame": 523,
+      "time_seconds": 17.433333333333334,
+      "kind": "relief_exhale",
+      "duration_seconds": 0.34,
+      "level": 0.16,
+      "pan": 0.12,
+      "reason": "Quiet release after deliberate silence"
     },
     {
-      "time": 19.6,
+      "frame": 543,
+      "time_seconds": 18.1,
+      "kind": "wing_flutter",
+      "duration_seconds": 0.3,
+      "level": 0.15,
+      "pan": 0.18,
+      "reason": "Chicken pushes off for wooden step"
+    },
+    {
+      "frame": 557,
+      "time_seconds": 18.566666666666666,
+      "kind": "step_floor",
+      "duration_seconds": 0.11,
+      "level": 0.22,
+      "pan": 0.27,
+      "reason": "Hero first sidestep lands"
+    },
+    {
+      "frame": 561,
+      "time_seconds": 18.7,
+      "kind": "wing_flutter",
+      "duration_seconds": 0.22,
+      "level": 0.12,
+      "pan": 0.1,
+      "reason": "Chicken hop follow-through"
+    },
+    {
+      "frame": 573,
+      "time_seconds": 19.1,
+      "kind": "step_floor",
+      "duration_seconds": 0.11,
+      "level": 0.2,
+      "pan": 0.32,
+      "reason": "Hero second sidestep lands"
+    },
+    {
+      "frame": 574,
+      "time_seconds": 19.133333333333333,
+      "kind": "step_wood",
+      "duration_seconds": 0.14,
+      "level": 0.25,
+      "pan": 0.06,
+      "reason": "Frame574: chicken lands on step"
+    },
+    {
+      "frame": 588,
+      "time_seconds": 19.6,
       "kind": "lever_click",
-      "level": 0.35
+      "duration_seconds": 0.13,
+      "level": 0.3,
+      "pan": 0.3,
+      "reason": "Hero turns manual lever off"
     },
     {
-      "time": 20.08,
+      "frame": 602,
+      "time_seconds": 20.066666666666666,
       "kind": "lever_click",
-      "level": 0.35
+      "duration_seconds": 0.13,
+      "level": 0.3,
+      "pan": 0.3,
+      "reason": "Hero switches manual lever on"
     },
     {
-      "time": 20.6,
+      "frame": 604,
+      "time_seconds": 20.133333333333333,
+      "kind": "piston_travel",
+      "duration_seconds": 0.48,
+      "level": 0.13,
+      "pan": -0.22,
+      "reason": "Plate approach"
+    },
+    {
+      "frame": 618,
+      "time_seconds": 20.6,
       "kind": "piston_soft",
-      "level": 0.35
+      "duration_seconds": 0.25,
+      "level": 0.33,
+      "pan": -0.2,
+      "reason": "First frame reaching full extension"
+    },
+    {
+      "frame": 622,
+      "time_seconds": 20.733333333333334,
+      "kind": "cloth_scratch",
+      "duration_seconds": 0.22,
+      "level": 0.1,
+      "pan": 0.08,
+      "reason": "Gentle contact rub"
+    },
+    {
+      "frame": 624,
+      "time_seconds": 20.8,
+      "kind": "cartoon_cluck",
+      "duration_seconds": 0.2,
+      "level": 0.12,
+      "pan": 0.08,
+      "reason": "Chicken closed-eye contentment"
+    },
+    {
+      "frame": 648,
+      "time_seconds": 21.6,
+      "kind": "piston_return",
+      "duration_seconds": 0.35,
+      "level": 0.11,
+      "pan": -0.22,
+      "reason": "Plate retracts"
     }
   ]
 }

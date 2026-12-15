@@ -214,6 +214,7 @@ def prepare_native_inputs(checkout, private_input, video, frames):
             "private_manifest_rechecked": source is not None,
             "private_files_verified": len(records), "files_installed": len(copies),
             "public_overrides_preserved": preserved, "required_assets_verified": len(required_assets),
+            "dependency_manifest_sha256": digest(PROJECT / 'docs/native_input_dependencies.json'),
             "foregrounds": foregrounds, "seconds": round(time.monotonic() - started, 6)}
 
 
