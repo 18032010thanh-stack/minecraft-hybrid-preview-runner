@@ -1,0 +1,124 @@
+{
+  "video_id": "VIDEO 02",
+  "title": "Crunchy leaves",
+  "source_file": "YTSave.to_Shorts_Media_4QeqthL1hT4_Crunchy-leaves_001_1080p.mp4",
+  "source_ref": "sediment://file_000000007cb8820b9445a488cdf22f77",
+  "source_metadata": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "decoded_frames": 205,
+    "picture_duration_seconds": 6.833333333333333,
+    "container_duration_seconds": 6.896326530612245,
+    "has_audio": true
+  },
+  "inspection": {
+    "primary": "VideoTool video_view",
+    "overview_sample_fps": 1.25,
+    "critical_sample_fps": [
+      3,
+      4,
+      5
+    ],
+    "technical_cuts": "Mean absolute differences of ffmpeg-decoded 90x160 RGB frames, visually verified in VideoTool around scene changes",
+    "audio_auditioned": false,
+    "transcript_status": "Unverified; no invented dialogue. Root privately extracts original audio for exact timing."
+  },
+  "shots": [
+    {
+      "shot_id": "V02_S01",
+      "key": "overhead_walk",
+      "frame_start_zero_based": 0,
+      "frame_end_inclusive_zero_based": 46,
+      "time_start": 0.0,
+      "time_end_exclusive": 1.5666666666666667,
+      "method": "DRAWN",
+      "action": "Orange-shirt round-headed figure walks happily in front. Blue-shirt round-headed figure follows while looking down at gray smartphone. Both have black single-stroke limbs and white circular heads.",
+      "camera": "Oblique top-down tracking along diagonal pavement from lower-left to upper-right.",
+      "environment_material_light": "Gray large pavement slabs with dark seams, pale green lawn with drawn tufts, dense scribbled dark-green hedge, upper-left brown tree, large lower-right foreground branch with tan autumn leaves, gray creator signature.",
+      "observed_samples": "0,.8,1.2,1.45s; walking alternate legs and phone gaze; foreground branch creates depth.",
+      "fidelity_risk": "Do not replace drawn hedge/tree with voxel scene. Face strokes and phone grip are priority.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V02_S02",
+      "key": "first_leaf_stomp",
+      "frame_start_zero_based": 47,
+      "frame_end_inclusive_zero_based": 84,
+      "time_start": 1.5666666666666667,
+      "time_end_exclusive": 2.8333333333333335,
+      "method": "DRAWN_PHOTO_PROP",
+      "action": "Cut low to a curled photographic dry tan leaf on drawn pavement. Thick black foot enters from upper-right, rolls toe/sole down, flattens leaf; small leaf fragments fly.",
+      "camera": "Low macro perspective near ground; slight push-in during impact.",
+      "environment_material_light": "Drawn blue sky/cloud, distant house silhouettes, low gray masonry wall, green hedge and brown tree left; sharp realistic curled leaf contrasts with cartoon world; soft contact shadow.",
+      "observed_samples": "1.6 leaf;1.7 toe enters;1.95 foot bent;2.2 flattened;2.7 compressed.",
+      "fidelity_risk": "The reference leaf is PHOTO/realistic, not Minecraft and not generic flat cartoon maple. Needs dedicated matching geometry/material or licensed photo analogue.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V02_S03",
+      "key": "orange_ecstasy",
+      "frame_start_zero_based": 85,
+      "frame_end_inclusive_zero_based": 130,
+      "time_start": 2.8333333333333335,
+      "time_end_exclusive": 4.366666666666666,
+      "method": "DRAWN",
+      "action": "Orange figure becomes large foreground horizontal floating figure, arms relaxed and eyes shut with blissful brows. Warm sunbeam and yellow star sparkles illuminate it. Blue remains on path by tree, changes to frightened/worried expression.",
+      "camera": "High oblique view similar to path; orange head large right foreground, body extends left. Camera eases back.",
+      "environment_material_light": "Pale yellow light cone diagonally from upper-right, translucent oval floor pool, sparkles, leafy hedge, tree trunk, gray creator signature.",
+      "observed_samples": "2.95 floating starts;3.2 huge orange head right;4.0 blue worried;4.2 hold.",
+      "fidelity_risk": "Full face redraw into bliss rather than generic smile. Yellow overlay affects every object under light.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V02_S04",
+      "key": "second_leaf_stomp",
+      "frame_start_zero_based": 131,
+      "frame_end_inclusive_zero_based": 160,
+      "time_start": 4.366666666666666,
+      "time_end_exclusive": 5.366666666666666,
+      "method": "DRAWN_PHOTO_PROP",
+      "action": "Cut to same dry curled leaf/low background. Blue character repeats crushing step; leaf fragments scatter. Warm tint remains from nearby beam.",
+      "camera": "Low macro source composition as shot2; foot enters angled from upper-right then rotates down.",
+      "environment_material_light": "Same photographic leaf, soft shadow, drawn tree/hedge/sky/wall.",
+      "observed_samples": "4.4 leaf alone;4.6 bent foot enters;4.8 contact;5.0 flat;5.2 held pressure.",
+      "fidelity_risk": "Preserve reused setting and exact contact timing; no substitute3D Minecraft foot.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V02_S05",
+      "key": "both_levitate",
+      "frame_start_zero_based": 161,
+      "frame_end_inclusive_zero_based": 204,
+      "time_start": 5.366666666666666,
+      "time_end_exclusive": 6.833333333333333,
+      "method": "DRAWN",
+      "action": "Blue figure now floats sideways low-left; orange figure floats upper-right. Both close eyes in bliss, with tiny blue wet highlights/tears. Two warm vertical sunbeams and sparkles. Camera pulls out to show both above sidewalk.",
+      "camera": "High oblique/top-down wide scene, receding scale in final seconds.",
+      "environment_material_light": "Same drawn path, tree, hedge, grass, foreground large brown branch with autumn leaves.",
+      "observed_samples": "5.4 blue horizontal first;5.6 both;6.4 wider.",
+      "fidelity_risk": "Preserve two independent beams and negative space; no new ending.",
+      "status": "specified_candidate_code",
+      "approved": false
+    }
+  ],
+  "production": {
+    "native_builder": "src.drawn.builders.build(video_id,t,ctx)",
+    "status": "authored_candidate_unrendered_unapproved",
+    "render_requirement": "GitHub only, public source repository; source audiovisual media remains private",
+    "final_qa": {
+      "rounds_permitted": 1,
+      "completed": false
+    },
+    "notes": [
+      "Drawing toolkit reads no raster reference imagery and creates native Blender mesh/Bezier geometry.",
+      "Source trace/vector extraction may supersede manual candidate where more faithful.",
+      "No final likeness claim until compared to source and corrected.",
+      "Manual leaf is unresolved: source contains a photographic dry leaf with fine surface wrinkles; manual native leaf is not likeness-approved."
+    ]
+  }
+}

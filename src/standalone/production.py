@@ -328,9 +328,9 @@ def room05(t):
         lid.location=(2.34,.25,1.12);lid.rotation_euler.x=math.radians(-75)
     # Shot-specific camera; calibrated frontal canary is the primary test.
     if t<1.8:camera((2.48,-3.55,1.82),(-.10,.20,1.65),lens=36,shift_y=-.105)
-    elif t<2.333:camera((.8,-3.6,1.9),(-.15,.1,1.6),lens=36,shift_y=-.15)
+    elif t<2.333 or 10.166667<=t<11.5:camera((0,-1.44,.63),(0,1.1,1.88),lens=27,shift_y=.03)
     elif t<7.233 or 16.5<=t<17.766:camera((0,-3.95,1.7),(0,1,1.7),lens=36)
-    elif 7.233<=t<13.6:camera((1.86,-2.70,1.8),(-.43,.16,1.58),lens=34,shift_y=-.07)
+    elif 7.233<=t<13.6 or 15.266667<=t<16.5 or 17.766667<=t<18.566667:camera((1.86,-2.70,1.8),(-.43,.16,1.58),lens=34,shift_y=-.07)
     elif t<20.1:camera((-2.01,-2.67,1.8),(.46,.18,1.61),lens=34,shift_y=-.09)
     else:camera((-.25,-3.45,1.8),(1.47,-.03,1.55),lens=34,shift_y=-.09)
     area('WarmRoomFill',(0,-2.3,2.60),340,4,(1,.88,.69),(0,.6,.8))
@@ -343,6 +343,9 @@ def build(video_id:int,t:float,ctx:dict):
     video_id=int(video_id);frame=int(ctx.get('frame',round(t*ctx.get('fps',30))))
     if video_id==5:
         room05(t)
+        if 2.333333<=t<3.9 or 9.166667<=t<10.166667:
+            from .crafting_ui import crafting_ui
+            crafting_ui(t)
     elif video_id==6:
         from .trees import environment06
         environment06(t,ctx)

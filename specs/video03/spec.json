@@ -1,0 +1,107 @@
+{
+  "video_id": "VIDEO 03",
+  "title": "Seatbelt Singe",
+  "source_file": "YTSave.to_Shorts_Media_ei-CogBYmVc_Seatbelt-Singe_001_1080p.mp4",
+  "source_ref": "sediment://file_0000000088948211ad719a9317d19a3b",
+  "source_metadata": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "decoded_frames": 264,
+    "picture_duration_seconds": 8.8,
+    "container_duration_seconds": 8.870022675736962,
+    "has_audio": true
+  },
+  "inspection": {
+    "primary": "VideoTool video_view",
+    "overview_sample_fps": 1.25,
+    "critical_sample_fps": [
+      3,
+      4,
+      5
+    ],
+    "technical_cuts": "Mean absolute differences of ffmpeg-decoded 90x160 RGB frames, visually verified in VideoTool around scene changes",
+    "audio_auditioned": false,
+    "transcript_status": "Unverified; no invented dialogue. Root privately extracts original audio for exact timing."
+  },
+  "shots": [
+    {
+      "shot_id": "V03_S01",
+      "key": "editor_setup",
+      "frame_start_zero_based": 0,
+      "frame_end_inclusive_zero_based": 86,
+      "time_start": 0.0,
+      "time_end_exclusive": 2.9,
+      "method": "DRAWN_EDITOR_UI",
+      "action": "Visible dark animation-editor interface framing a white stage. Orange smiling figure stands right with raised right hand. Gray seatbelt buckle/short webbing left. Mouse enters type tool and types 105 then degree sign above; buckle becomes selected with transform box and dragged up-right toward raised hand.",
+      "camera": "Static frontal screen-capture-like view, slight source crop/zoom.",
+      "environment_material_light": "Dark UI menu row Modify Text Commands Control Debug Window Help, white stage, scrubbar and gray timeline cells/controls below; sans-serif black105°; eight black transform handles; arrow cursor.",
+      "observed_samples": "0 cursor left of figure; .8 typed105;1.6 selected buckle left;2.4 buckle above raised hand.",
+      "fidelity_risk": "UI is part of the original video and must be recreated, not discarded as lead-in. Text is105°, not1050.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V03_S02",
+      "key": "flash_transition",
+      "frame_start_zero_based": 87,
+      "frame_end_inclusive_zero_based": 89,
+      "time_start": 2.9,
+      "time_end_exclusive": 3.0,
+      "method": "DRAWN",
+      "action": "Brief white flash/crossfade replaces editor with the parked blue sedan and driver.",
+      "camera": "Editor dissolves to front exterior windshield view.",
+      "environment_material_light": "Strong white veil hides most details during transition.",
+      "observed_samples": "VideoTool sampled at native30fps: f82–86 editor zoom without flash, f87–88 brightening, f89 nearly blank white, f90 car faint under white.",
+      "fidelity_risk": "Native layered alpha transition; no extra shot.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V03_S03",
+      "key": "hot_buckle_front",
+      "frame_start_zero_based": 90,
+      "frame_end_inclusive_zero_based": 157,
+      "time_start": 3.0,
+      "time_end_exclusive": 5.266666666666667,
+      "method": "DRAWN",
+      "action": "Orange driver holds hot silver buckle at right side of face, hand/arm reddish. Wide worried eyes with white pupils and curved distressed mouth; then closed wincing eyes and a blue tear down right cheek.",
+      "camera": "Front exterior view through windshield; driver large nearcenter-left; hood dominates bottom; subtle camera move.",
+      "environment_material_light": "Blue sedan, thick dark body outlines, blue sky/sun upper-right, hot white highlights on roof, gray seats, rearview mirror, gray tinted glass/reflections; parking area/grass beyond.",
+      "observed_samples": "4.0 worried;4.8 crying.",
+      "fidelity_risk": "Hot arm red gradient and glints explain joke; keep buckle anatomy and hand contact.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V03_S04",
+      "key": "fall_outside_car",
+      "frame_start_zero_based": 158,
+      "frame_end_inclusive_zero_based": 263,
+      "time_start": 5.266666666666667,
+      "time_end_exclusive": 8.8,
+      "method": "DRAWN",
+      "action": "Cut overhead to blue sedan parked diagonally between white lines. Driver door swings outward left. Orange figure tumbles out headfirst, lies on dark asphalt with burnt red hand. Figure winces, then angry face and raises/reaches with injured hand.",
+      "camera": "High three-quarter view; camera slowly drifts/zooms.",
+      "environment_material_light": "Four-door blue sedan; open driver door shows gray steering wheel/dashboard and seats; blue panel reflections; tires/hubs; asphalt and white bay lines.",
+      "observed_samples": "5.6 door opening;6.4 person tumbling;7.2 lying pain;8.0 angry.",
+      "fidelity_risk": "Do not omit door geometry/interior or replace with front view. Film ends with injured character outside.",
+      "status": "specified_candidate_code",
+      "approved": false
+    }
+  ],
+  "production": {
+    "native_builder": "src.drawn.builders.build(video_id,t,ctx)",
+    "status": "authored_candidate_unrendered_unapproved",
+    "render_requirement": "GitHub only, public source repository; source audiovisual media remains private",
+    "final_qa": {
+      "rounds_permitted": 1,
+      "completed": false
+    },
+    "notes": [
+      "Drawing toolkit reads no raster reference imagery and creates native Blender mesh/Bezier geometry.",
+      "Source trace/vector extraction may supersede manual candidate where more faithful.",
+      "No final likeness claim until compared to source and corrected."
+    ]
+  }
+}

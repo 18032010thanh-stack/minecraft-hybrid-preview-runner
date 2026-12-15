@@ -1,0 +1,357 @@
+{
+  "resolution": [
+    1080,
+    1920
+  ],
+  "method": "Native Blender Minecraft mesh environment plus editable manually supervised vector foreground; never source raster frame planes",
+  "audio": {
+    "available": true,
+    "transcript_status": "UNTRANSCRIBED: tool audio was unavailable to the reasoning model; no dialogue invented",
+    "delivery": "Privately mux source soundtrack at exact timing; do not commit soundtrack or MP4 reference"
+  },
+  "status": "PRODUCTION_DRAFT_NOT_RENDERED_NOT_FINAL",
+  "qa_rounds_required": 1,
+  "checks": [
+    "reference graphic style",
+    "scene and actor proportions",
+    "expression cadence",
+    "camera match",
+    "contact and occlusion",
+    "Minecraft texture match",
+    "exact timeline",
+    "audio sync",
+    "frame completeness"
+  ],
+  "title": "Minecraft trees be like",
+  "filename": "YTSave.to_Shorts_Media_Y85K_v2bCq4_Minecraft-trees-be-like_001_1080p.mp4",
+  "fps": 30,
+  "frames": 489,
+  "video_duration_seconds": 16.3,
+  "container_duration_seconds": 16.370068027210884,
+  "source_ref": "sediment://file_000000000178821284a55ddc91790c27",
+  "video_id": 6,
+  "shots": [
+    {
+      "shot": "06.01",
+      "start_frame": 0,
+      "end_frame_exclusive": 20,
+      "kind": "MINECRAFT_FIRST_PERSON",
+      "description": "Iron axe chopping log inside oak leaves",
+      "action": "First-person axe lower-right swings into overhead log; cubic wood fragments eject down and outward.",
+      "camera": "Vertical up-looking, leaf tunnel fills entire screen",
+      "assets": [
+        "oak leaves alpha blocks",
+        "oak log",
+        "iron axe",
+        "wood chips",
+        "small sky gaps"
+      ],
+      "reference_times": [
+        0
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 0.0,
+      "end_seconds": 0.6666666666666666
+    },
+    {
+      "shot": "06.02",
+      "start_frame": 20,
+      "end_frame_exclusive": 69,
+      "kind": "HYBRID",
+      "description": "Orange looks up through leaf tunnel",
+      "action": "White face top-down enlarged by perspective; annoyed mouth; axe held by left side, tiny orange torso and legs visible.",
+      "camera": "Top-down through rectangular canopy tunnel",
+      "assets": [
+        "grass floor",
+        "oak leaf ring",
+        "drawn actor",
+        "iron axe",
+        "actor ground shadow"
+      ],
+      "reference_times": [
+        0.9,
+        2
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 0.6666666666666666,
+      "end_seconds": 2.3
+    },
+    {
+      "shot": "06.03",
+      "start_frame": 69,
+      "end_frame_exclusive": 109,
+      "kind": "HYBRID",
+      "description": "Tall birch in flower meadow",
+      "action": "Very tall birch trunk left dominates; tiny orange person at right grimaces and slumps.",
+      "camera": "Wide low angle, sky and pixel clouds occupy upper half",
+      "assets": [
+        "birch log/leaves",
+        "oak trees background",
+        "terraced grass/dirt",
+        "yellow and white flowers",
+        "clouds"
+      ],
+      "reference_times": [
+        2.6
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 2.3,
+      "end_seconds": 3.6333333333333333
+    },
+    {
+      "shot": "06.04",
+      "start_frame": 109,
+      "end_frame_exclusive": 122,
+      "kind": "HYBRID",
+      "description": "Orange standing on dirt pillar in canopy",
+      "action": "Actor on one dirt block pillar, holds axe down-left; half-lidded weary expression.",
+      "camera": "Three-quarter medium inside foliage",
+      "assets": [
+        "dirt column",
+        "oak leaves",
+        "river and grass backdrop",
+        "axe"
+      ],
+      "reference_times": [
+        3.9,
+        4
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 3.6333333333333333,
+      "end_seconds": 4.066666666666666
+    },
+    {
+      "shot": "06.05",
+      "start_frame": 122,
+      "end_frame_exclusive": 168,
+      "kind": "HYBRID",
+      "description": "Branch hidden deep inside leaf tunnel",
+      "action": "Orange right foreground points toward isolated horizontal log at left/mid tunnel, angry asymmetric brows and open mouth.",
+      "camera": "Close inside leaf-lined cavity",
+      "assets": [
+        "oak leaves",
+        "horizontal oak log",
+        "drawn actor"
+      ],
+      "reference_times": [
+        4.8
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 4.066666666666666,
+      "end_seconds": 5.6
+    },
+    {
+      "shot": "06.06",
+      "start_frame": 168,
+      "end_frame_exclusive": 209,
+      "kind": "HYBRID",
+      "description": "Extremely tall spruce ladder",
+      "action": "Tiny orange at upper-third of long partially chopped spruce trunk; alternating log chunks form steps; huge taiga surrounds.",
+      "camera": "Very wide long-lens vertical landscape",
+      "assets": [
+        "spruce trunks/leaves",
+        "podzol",
+        "mossy cobblestone boulders",
+        "ferns",
+        "stepped dirt/stone mountain",
+        "river"
+      ],
+      "reference_times": [
+        6,
+        6.2
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 5.6,
+      "end_seconds": 6.966666666666667
+    },
+    {
+      "shot": "06.07",
+      "start_frame": 209,
+      "end_frame_exclusive": 249,
+      "kind": "HYBRID",
+      "description": "Acacia branch out of reach, fall",
+      "action": "Orange leans from stump to overhead floating canopy holding raised axe; then rotates/falls upside-down toward ground, axe flies.",
+      "camera": "Medium wide savanna ocean view",
+      "assets": [
+        "acacia logs/leaves",
+        "dry grass blocks",
+        "long grass",
+        "dirt stump",
+        "clouds",
+        "ocean",
+        "axe"
+      ],
+      "reference_times": [
+        7.4,
+        8
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 6.966666666666667,
+      "end_seconds": 8.3
+    },
+    {
+      "shot": "06.08",
+      "start_frame": 249,
+      "end_frame_exclusive": 304,
+      "kind": "HYBRID",
+      "description": "Autumn forest surprise",
+      "action": "Orange smiles then surprise O mouth, hands on hips; loose warm leaf particles descend.",
+      "camera": "Medium-wide frontal view",
+      "assets": [
+        "orange/yellow/burgundy leaf variants",
+        "dark trunks",
+        "orange grass/soil",
+        "red shrub",
+        "log/rock prop left",
+        "leaf particles"
+      ],
+      "reference_times": [
+        8.7,
+        10
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 8.3,
+      "end_seconds": 10.133333333333333
+    },
+    {
+      "shot": "06.09",
+      "start_frame": 304,
+      "end_frame_exclusive": 344,
+      "kind": "HYBRID",
+      "description": "Warped Nether forest",
+      "action": "Orange right-center grimaces amid turquoise fungal foliage; lava visible at right, cavern red walls.",
+      "camera": "Medium wide, low slope view",
+      "assets": [
+        "warped stem",
+        "warped wart block",
+        "warped nylium",
+        "netherrack",
+        "shroomlight",
+        "lava",
+        "warped roots",
+        "vines"
+      ],
+      "reference_times": [
+        10.6
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 10.133333333333333,
+      "end_seconds": 11.466666666666667
+    },
+    {
+      "shot": "06.10",
+      "start_frame": 344,
+      "end_frame_exclusive": 388,
+      "kind": "HYBRID",
+      "description": "Log high above deep spruce tunnel",
+      "action": "Tilted top-down orange tiny bottom-left looking up, one arm raised; disconnected log floats upper-right.",
+      "camera": "Top-down Dutch angle",
+      "assets": [
+        "spruce leaves",
+        "spruce log top and side",
+        "deep leaf shaft",
+        "drawn actor"
+      ],
+      "reference_times": [
+        11.9,
+        12
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 11.466666666666667,
+      "end_seconds": 12.933333333333334
+    },
+    {
+      "shot": "06.11",
+      "start_frame": 388,
+      "end_frame_exclusive": 417,
+      "kind": "HYBRID_WITH_MINECRAFT_MOBS",
+      "description": "Hanging above zombie horde",
+      "action": "Orange hangs from dark-oak branch, axe dangling below; angry face; grouped adult zombies and a baby zombie reach below.",
+      "camera": "Medium-wide frontal under dark canopy",
+      "assets": [
+        "dark-oak large trunk/branches/leaves",
+        "adult and baby zombies",
+        "birch background",
+        "grass/podzol",
+        "red mushroom",
+        "axe"
+      ],
+      "reference_times": [
+        13.3
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 12.933333333333334,
+      "end_seconds": 13.9
+    },
+    {
+      "shot": "06.12",
+      "start_frame": 417,
+      "end_frame_exclusive": 456,
+      "kind": "HYBRID",
+      "description": "Happy oak chopping by river",
+      "action": "Orange smiles, raises iron axe; log particles fly, floating canopy above; small dirt patch at feet.",
+      "camera": "Wide frontal, oak canopy top/river mountain background",
+      "assets": [
+        "oak leaves/log",
+        "axe",
+        "wood chips",
+        "grass",
+        "river",
+        "stone cave/mountain",
+        "orange trees distant"
+      ],
+      "reference_times": [
+        14,
+        14.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 13.9,
+      "end_seconds": 15.2
+    },
+    {
+      "shot": "06.13",
+      "start_frame": 456,
+      "end_frame_exclusive": 489,
+      "kind": "MINECRAFT_FIRST_PERSON",
+      "description": "Return to opening chop",
+      "action": "Same tight up-looking oak tunnel and first-person iron axe, loop construction.",
+      "camera": "Matches06.01",
+      "assets": [
+        "oak leaves",
+        "oak log",
+        "axe",
+        "wood chips"
+      ],
+      "reference_times": [
+        16
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 15.2,
+      "end_seconds": 16.3
+    }
+  ],
+  "notes": {
+    "style": "Author drawn character stays flat, native MC tools/world/mobs retain block geometry",
+    "open_issues": [
+      "Exact terrain layouts need measured reconstruction",
+      "Autumn biome mod/assets unidentified",
+      "Zombie texture/rig rights and match unresolved",
+      "Leaf transparency/biome tint require canary check",
+      "First-person axe swing timing needs dense sampling",
+      "No finished frames accepted"
+    ]
+  }
+}

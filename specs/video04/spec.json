@@ -1,0 +1,91 @@
+{
+  "video_id": "VIDEO 04",
+  "title": "Every car sunshade ever",
+  "source_file": "YTSave.to_Shorts_Media_rfs286VUk9w_Every-car-sunshade-ever_001_1080p.mp4",
+  "source_ref": "sediment://file_000000001f948211a72bf6539f949c18",
+  "source_metadata": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "decoded_frames": 229,
+    "picture_duration_seconds": 7.633333333333334,
+    "container_duration_seconds": 7.685804988662132,
+    "has_audio": true
+  },
+  "inspection": {
+    "primary": "VideoTool video_view",
+    "overview_sample_fps": 1.25,
+    "critical_sample_fps": [
+      3,
+      4,
+      5
+    ],
+    "technical_cuts": "Mean absolute differences of ffmpeg-decoded 90x160 RGB frames, visually verified in VideoTool around scene changes",
+    "audio_auditioned": false,
+    "transcript_status": "Unverified; no invented dialogue. Root privately extracts original audio for exact timing."
+  },
+  "shots": [
+    {
+      "shot_id": "V04_S01",
+      "key": "front_sunshade_struggle",
+      "frame_start_zero_based": 0,
+      "frame_end_inclusive_zero_based": 117,
+      "time_start": 0.0,
+      "time_end_exclusive": 3.933333333333333,
+      "method": "DRAWN",
+      "action": "Persistent top white title Every car sunshade ever:. Front of blue sedan: orange driver on right, white bunny/three-lobed-ear character in blue on left. Both initially relaxed; driver lifts gray coiled sunshade, wrestles its two lobes. Bunny turns, complains/angry then shocked. Shade suddenly spreads wide across windshield and pushes bunny aside.",
+      "camera": "Frontal medium-wide parked sedan; very limited camera movement; windshield characters framed upper-middle, large hood bottom.",
+      "environment_material_light": "Black windshield rim, gray seats/headrests, rearview mirror, translucent glass reflections, gray parking bays and grass strip; tan/yellow headlights and dark grille.",
+      "observed_samples": "0 smile/cute bunny; .8 bunny notices, shade appears;1.6 vertical lobes and angry faces;2.4 struggle;3.2 wide shade over bunny.",
+      "fidelity_risk": "Most distinctive elements: bunny ears, spring-loop folding shape, small facial redrawn controls and bright title strip.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V04_S02",
+      "key": "side_ejection_reaction",
+      "frame_start_zero_based": 118,
+      "frame_end_inclusive_zero_based": 171,
+      "time_start": 3.933333333333333,
+      "time_end_exclusive": 5.733333333333333,
+      "method": "DRAWN",
+      "action": "Cut low side of same blue sedan. Bunny ears initially seen through closed passenger window; door opens and bunny flies/lands toward camera with gray shade behind. Bunny fills foreground, shocked then angry crying with blue tears; orange driver remains calmly visible small inside.",
+      "camera": "Low exterior passenger-side view; foreground bunny approaches very rapidly, large head and ears; fixed car background.",
+      "environment_material_light": "Blue sky and bright sun upper-right, blue sedan side with dark window, open door at right edge, seat silhouettes, dark speckled asphalt. Title remains fixed at top.",
+      "observed_samples": "4.0 side door closed;4.8 huge bunny shocked;5.6 crying angry bunny.",
+      "fidelity_risk": "Perspective scale jump is intentional; preserve bunny silhouette and open door foreground occlusion.",
+      "status": "specified_candidate_code",
+      "approved": false
+    },
+    {
+      "shot_id": "V04_S03",
+      "key": "front_repeat",
+      "frame_start_zero_based": 172,
+      "frame_end_inclusive_zero_based": 228,
+      "time_start": 5.733333333333333,
+      "time_end_exclusive": 7.633333333333334,
+      "method": "DRAWN",
+      "action": "Cut back frontal car. Bunny points/complains; driver holds gray sunshade folded vertically with uneasy expression. Shade springs wide again, pushing bunny left/back.",
+      "camera": "Same first front view and persistent title.",
+      "environment_material_light": "Same windshield, seats, hood and title strip.",
+      "observed_samples": "6.4 bunny angry pointing, driver neutral;7.2 shade wide and bunny obscured.",
+      "fidelity_risk": "Repeated action is original ending, must not replace with invented resolution.",
+      "status": "specified_candidate_code",
+      "approved": false
+    }
+  ],
+  "production": {
+    "native_builder": "src.drawn.builders.build(video_id,t,ctx)",
+    "status": "authored_candidate_unrendered_unapproved",
+    "render_requirement": "GitHub only, public source repository; source audiovisual media remains private",
+    "final_qa": {
+      "rounds_permitted": 1,
+      "completed": false
+    },
+    "notes": [
+      "Drawing toolkit reads no raster reference imagery and creates native Blender mesh/Bezier geometry.",
+      "Source trace/vector extraction may supersede manual candidate where more faithful.",
+      "No final likeness claim until compared to source and corrected."
+    ]
+  }
+}

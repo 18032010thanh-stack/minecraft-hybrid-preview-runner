@@ -1,0 +1,368 @@
+{
+  "schema": "ideas-reference-spec/1",
+  "video_id": 9,
+  "title": "Animating your Minecraft Ideas pt 17",
+  "source_id": "pm-X3LmerF4",
+  "source_path": "/workspace/scratch/8314d0049dea/upload/YTSave.to_Shorts_Media_pm-X3LmerF4_Animating-your-Minecraft-Ideas-pt-17_001_1080p.mp4",
+  "native_size": [
+    1080,
+    1920
+  ],
+  "source_fps": 30,
+  "decoded_picture_frames": 1045,
+  "picture_duration_seconds": 34.833333333333336,
+  "container_duration_seconds": 34.89959183673469,
+  "has_audio": true,
+  "audio_verification": {
+    "audible_to_agent": false,
+    "dialogue_transcribed": false,
+    "plan": "private source-audio mux preserves timing if user permissions cover; never upload raw source audio to public repo"
+  },
+  "camera_style": "White stage normally orthographic flat drawing; perspective appears only in native Minecraft layer or deliberate 2D zoom/distortion. No unsupported focal-length values invented.",
+  "character": {
+    "style": "thick black slightly asymmetric strokes; white irregular round head; unequal dot eyes; changing bean/toothy mouth; orange trapezoid torso; rounded black stick limbs",
+    "typical_head_diameter_pixels": 260,
+    "typical_outline_pixels": 28,
+    "precision": "measured approximate; contour recreation uses decoded per-frame native geometry"
+  },
+  "shots": [
+    {
+      "shot": "V09S01",
+      "key": "intro",
+      "first_frame": 0,
+      "last_frame_exclusive": 78,
+      "time_seconds": [
+        0.0,
+        2.6
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "Spruce forest flat illustration and purple sky. Title ANIMATING your MINECRAFT IDEAS. Hero sticker holding three chickens as bunch.",
+      "reconstruction_method": "Native 2D vector title, background and character.",
+      "visually_inspected_times_seconds": [
+        0,
+        1.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S02",
+      "key": "milk_rift",
+      "first_frame": 78,
+      "last_frame_exclusive": 151,
+      "time_seconds": [
+        2.6,
+        5.033333333333333
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@thedufus-h2m: Wheres the milk armor. Tiny worried hero left and jagged dark rift right. Hero raises the entire comment card above head.",
+      "reconstruction_method": "Drawn card, hero, rift; arm stretches with held card.",
+      "visually_inspected_times_seconds": [
+        2.75,
+        3.333,
+        4
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S03",
+      "key": "spyglass_crossbow",
+      "first_frame": 151,
+      "last_frame_exclusive": 266,
+      "time_seconds": [
+        5.033333333333333,
+        8.866666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@RatLordPro: being able to attach a spyglass to a crossbow like a sniper. Hero holds pixel spyglass left and crossbow right, gestures left, combines/uses idea.",
+      "reconstruction_method": "2D hero and card; actual pixel inventory props must remain Minecraft-shaped native assets.",
+      "visually_inspected_times_seconds": [
+        5.25,
+        6.5,
+        7.75
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S04",
+      "key": "crossbow_target",
+      "first_frame": 266,
+      "last_frame_exclusive": 317,
+      "time_seconds": [
+        8.866666666666667,
+        10.566666666666666
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "Horizontal grey speed streaks on white; cut to dark red/brown illustrated target dummy struck, beige particles and pixel yellow 200 above.",
+      "reconstruction_method": "2D target; native inventory/projectile and pixel HUD.",
+      "visually_inspected_times_seconds": [
+        9,
+        10,
+        10.25
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S05",
+      "key": "copper_oxidation",
+      "first_frame": 317,
+      "last_frame_exclusive": 401,
+      "time_seconds": [
+        10.566666666666666,
+        13.366666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@IsabelleAndDoomguy: Copper armor slowly oxidizes the longer you wear it. Minecraft jungle meadow. Gold/copper drawn armor changes to cyan green as sky changes day to night.",
+      "reconstruction_method": "Native Minecraft jungle environment; drawn armor including helmet, chestplate, boots and hero. Time transition changes environment and keeps drawn style.",
+      "visually_inspected_times_seconds": [
+        11.5,
+        13,
+        13.333
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S06",
+      "key": "chicken_parachute",
+      "first_frame": 401,
+      "last_frame_exclusive": 496,
+      "time_seconds": [
+        13.366666666666667,
+        16.533333333333335
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@bunchhaybunchhay7405: When you lead a bunch of chicken together it should slow you down when you fall. Huge cluster of white/yellow outlined chickens tethered by ochre leashes. Hero hangs with both hands up, falling in Minecraft ravine.",
+      "reconstruction_method": "Native cave/ravine moving past, drawn chickens/leads/hero; maintain perspective and falling speed.",
+      "visually_inspected_times_seconds": [
+        15.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S07",
+      "key": "cushion_hat",
+      "first_frame": 496,
+      "last_frame_exclusive": 581,
+      "time_seconds": [
+        16.533333333333335,
+        19.366666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@Aperson-Auspicious: You can use cushions as a hat and other players can sit on top. Hero places flat red Minecraft cushion on head, then another drawn player sits above.",
+      "reconstruction_method": "Native red slab cushion; drawn body/head and perched person.",
+      "visually_inspected_times_seconds": [
+        16.667,
+        18
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S08",
+      "key": "dinosaurs",
+      "first_frame": 581,
+      "last_frame_exclusive": 627,
+      "time_seconds": [
+        19.366666666666667,
+        20.9
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@UltraGojiFilms: DINOSAURS!!! PLEASE!!!!! Green outlined dinosaur behind hero on Minecraft jungle. Hero becomes extreme closeup, joyful sparkling eyes/large grin and clenched hands.",
+      "reconstruction_method": "Native jungle, drawn dinosaur and hero. Camera/character squash are drawn, not Minecraft character.",
+      "visually_inspected_times_seconds": [
+        20,
+        20.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S09",
+      "key": "shield_parry",
+      "first_frame": 627,
+      "last_frame_exclusive": 697,
+      "time_seconds": [
+        20.9,
+        23.233333333333334
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@zanthippegames: Enchantment for shields where they can parry attacks. Cave floor and grasses; hero left with purple enchanted wood shield. Opponent appears right then falls, legs extended.",
+      "reconstruction_method": "Native shield and Minecraft ravine, drawn hero/opponent and shadows.",
+      "visually_inspected_times_seconds": [
+        23
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S10",
+      "key": "jump_into_hole",
+      "first_frame": 697,
+      "last_frame_exclusive": 731,
+      "time_seconds": [
+        23.233333333333334,
+        24.366666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@AwnRawashdeh-z7s: Jump into the hole. White stage with small hero and jagged rift.",
+      "reconstruction_method": "Drawn pose and rift.",
+      "visually_inspected_times_seconds": [
+        23.333
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S11",
+      "key": "rift_tunnel",
+      "first_frame": 731,
+      "last_frame_exclusive": 778,
+      "time_seconds": [
+        24.366666666666667,
+        25.933333333333334
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "White radial starburst opening surrounded by grey/black radial tunnel. Tiny hero centred, anxious, travels through.",
+      "reconstruction_method": "Native drawn radial geometry and per-frame scale.",
+      "visually_inspected_times_seconds": [
+        25.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [
+        750
+      ],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S12",
+      "key": "sift_arrival_ui",
+      "first_frame": 778,
+      "last_frame_exclusive": 879,
+      "time_seconds": [
+        25.933333333333334,
+        29.3
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "Sift landscape cyan meadow/red cliffs. Hero foreground. Large top mock video/UI panel says THE SIFT IS COMING TO MINECRAFT / BEDROCK & JAVA EDITION, lower UI Minecraft Live – SEPT 2026.",
+      "reconstruction_method": "Native Minecraft environment and manually reconstructed interface; label is observed source text, not a verified real-world announcement.",
+      "visually_inspected_times_seconds": [
+        26.667,
+        28
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V09S13",
+      "key": "sift_pond",
+      "first_frame": 879,
+      "last_frame_exclusive": 1045,
+      "time_seconds": [
+        29.3,
+        34.833333333333336
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "Wide turquoise meadow with red rock spires, glowing rainbow pond, flowers and small blue blub. Hero right gestures towards pond, then fades away.",
+      "reconstruction_method": "Exact source world/layout missing; native environment reconstruction required, drawn hero fades.",
+      "visually_inspected_times_seconds": [
+        30,
+        30.5,
+        33.333
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [
+        915
+      ],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    }
+  ],
+  "critical_open_items": [
+    "All uncertain phase boundaries need frame-based confirmation before final range expansion",
+    "Exact Minecraft environment layouts/seed remain absent. Targeted MIT Sift1.1.2 assets are verified and native Sift geometry is a canary, not a final match",
+    "Source avatar art and logo are reference-derived; do not falsely declare CC0",
+    "Native vector fill triangulation gate pending root",
+    "Audio audible review not available to this agent; no claim of transcript or sound QA"
+  ],
+  "status": "NOT_FINAL"
+}

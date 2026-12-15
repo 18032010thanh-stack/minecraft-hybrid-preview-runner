@@ -1,0 +1,17 @@
+{
+  "method": "ffmpeg frame scene difference threshold 0.22 at 160px, guide only not visual approval",
+  "timestamps": [
+    0.666667,
+    2.3,
+    3.633333,
+    4.066667,
+    5.6,
+    6.966667,
+    8.3,
+    10.133333,
+    11.466667,
+    12.933333,
+    13.9,
+    15.2
+  ]
+}

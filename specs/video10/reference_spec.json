@@ -1,0 +1,261 @@
+{
+  "schema": "ideas-reference-spec/1",
+  "video_id": 10,
+  "title": "Animating your Minecraft Ideas pt 18",
+  "source_id": "YNmNtWJgPx8",
+  "source_path": "/workspace/scratch/8314d0049dea/upload/YTSave.to_Shorts_Media_YNmNtWJgPx8_Animating-your-Minecraft-Ideas-pt-18_001_1080p.mp4",
+  "native_size": [
+    1080,
+    1920
+  ],
+  "source_fps": 30,
+  "decoded_picture_frames": 861,
+  "picture_duration_seconds": 28.7,
+  "container_duration_seconds": 28.76952380952381,
+  "has_audio": true,
+  "audio_verification": {
+    "audible_to_agent": false,
+    "dialogue_transcribed": false,
+    "plan": "private source-audio mux preserves timing if user permissions cover; never upload raw source audio to public repo"
+  },
+  "camera_style": "White stage normally orthographic flat drawing; perspective appears only in native Minecraft layer or deliberate 2D zoom/distortion. No unsupported focal-length values invented.",
+  "character": {
+    "style": "thick black slightly asymmetric strokes; white irregular round head; unequal dot eyes; changing bean/toothy mouth; orange trapezoid torso; rounded black stick limbs",
+    "typical_head_diameter_pixels": 260,
+    "typical_outline_pixels": 28,
+    "precision": "measured approximate; contour recreation uses decoded per-frame native geometry"
+  },
+  "shots": [
+    {
+      "shot": "V10S01",
+      "key": "intro",
+      "first_frame": 0,
+      "last_frame_exclusive": 79,
+      "time_seconds": [
+        0.0,
+        2.6333333333333333
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "Flat Sift illustration red mesas/cyan grass/pink cyan sky. Title and hero sticker holding blue cube bunny.",
+      "reconstruction_method": "Native drawing title and sticker.",
+      "visually_inspected_times_seconds": [
+        0
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S02",
+      "key": "sift_sifter",
+      "first_frame": 79,
+      "last_frame_exclusive": 209,
+      "time_seconds": [
+        2.6333333333333333,
+        6.966666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@Beananimatesanddraws: A sift sifter that sifts out sift items. White stage, grey voxel sifter box left with mesh top and inset idk front, hero right gestures then thinks with hand chin.",
+      "reconstruction_method": "Native sifter block; drawn hero/card.",
+      "visually_inspected_times_seconds": [
+        2.857,
+        5.714
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S03",
+      "key": "blub_tower",
+      "first_frame": 209,
+      "last_frame_exclusive": 304,
+      "time_seconds": [
+        6.966666666666667,
+        10.133333333333333
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@crazybird199: When left alone, the blubs will stack themselves into a tower. Cyan bunny cubes stack in Sift world.",
+      "reconstruction_method": "Native turquoise/red terrain; blubs are flat outlined cartoon creatures, not raw Minecraft mobs.",
+      "visually_inspected_times_seconds": [
+        8.571
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S04",
+      "key": "cloud_base",
+      "first_frame": 304,
+      "last_frame_exclusive": 392,
+      "time_seconds": [
+        10.133333333333333,
+        13.066666666666666
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@SunnytheDrippyDog: Clouds that you can build sky basses on. Hero on left white block cloud high in Sift sky; camera widens revealing right cloud.",
+      "reconstruction_method": "Native cloud platforms/environment; drawn hero.",
+      "visually_inspected_times_seconds": [
+        11.429
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S05",
+      "key": "cloud_bass",
+      "first_frame": 392,
+      "last_frame_exclusive": 453,
+      "time_seconds": [
+        13.066666666666666,
+        15.1
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "The right cloud holds a huge photographic bass fish side view, gag responding to basses spelling. Left cloud hero tiny.",
+      "reconstruction_method": "Native clouds; photographic fish cutout needs a matched authorized source, cannot be silently replaced with generic cartoon fish.",
+      "visually_inspected_times_seconds": [
+        14.286
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S06",
+      "key": "pond_breakdown",
+      "first_frame": 453,
+      "last_frame_exclusive": 657,
+      "time_seconds": [
+        15.1,
+        21.9
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@Lemon_gamingsoury: The water in the sift dimension can break down items into their primary materials. Hero at right red rim of rainbow pond holds anvil, drops into pond, pile of iron ingots appears. Later holds detailed pixel tree sprite.",
+      "reconstruction_method": "Native Sift pond/anvil/ingots; drawn hero; pixel tree exact source identity unresolved.",
+      "visually_inspected_times_seconds": [
+        17.143,
+        20,
+        21.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S07",
+      "key": "pick_up_bunny",
+      "first_frame": 657,
+      "last_frame_exclusive": 763,
+      "time_seconds": [
+        21.9,
+        25.433333333333334
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@KiiDCRuZ52: Pick up bunny. White stage, blue outlined cube bunny lower left. Hero lifts bunny to chest then drops/releases; bunny changes expression, hero recoils worried.",
+      "reconstruction_method": "Both hero and bunny are native 2D vector drawings; preserve redrawn gestures and expressions.",
+      "visually_inspected_times_seconds": [
+        22.5,
+        23.5,
+        24.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [
+        705
+      ],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S08",
+      "key": "leave_sift_close",
+      "first_frame": 763,
+      "last_frame_exclusive": 807,
+      "time_seconds": [
+        25.433333333333334,
+        26.9
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@mrhangertv1829: Leave the Sift. Hero worried before cyan/white luminous doorway in red rock.",
+      "reconstruction_method": "Native red cliff/portal/cyan terrain; drawn hero/card.",
+      "visually_inspected_times_seconds": [
+        25.714
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V10S09",
+      "key": "leave_sift_wide",
+      "first_frame": 807,
+      "last_frame_exclusive": 861,
+      "time_seconds": [
+        26.9,
+        28.7
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "Wide portal cut into red cliff with cyan ledges and meadow. Hero enters and disappears, camera holds world.",
+      "reconstruction_method": "Native environment and portal glow, precise entrance masking required.",
+      "visually_inspected_times_seconds": [
+        28.571
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    }
+  ],
+  "critical_open_items": [
+    "All uncertain phase boundaries need frame-based confirmation before final range expansion",
+    "Exact Minecraft environment layouts/seed remain absent. Targeted MIT Sift1.1.2 assets are verified and native Sift geometry is a canary, not a final match",
+    "Source avatar art and logo are reference-derived; do not falsely declare CC0",
+    "Native vector fill triangulation gate pending root",
+    "Audio audible review not available to this agent; no claim of transcript or sound QA"
+  ],
+  "status": "NOT_FINAL"
+}

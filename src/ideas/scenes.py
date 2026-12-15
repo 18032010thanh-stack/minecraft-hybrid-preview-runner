@@ -26,7 +26,7 @@ def add_contours(path,z=2):
     obj=N.mesh('IdeasNativeDrawing',vertices,faces,mats=materials,indices=indices)
     obj['method']='triangulated native vectors, reference-derived isolated drawn layer'
     bg=data.get('layer_policy',{}).get('outside_background_rgb',[253,253,253])
-    N.polygon('DrawingBackground',[(0,0),(1080,0),(1080,1920),(0,1920)],bg,z=-10)
+    if not data.get('layer_policy',{}).get('environment_excluded',False):N.polygon('DrawingBackground',[(0,0),(1080,0),(1080,1920),(0,1920)],bg,z=-10)
     return data
 
 
@@ -41,6 +41,14 @@ def build(video_id:int,t:float,ctx:dict):
     from ..common.native_contours import reset_scene
     scene=reset_scene(ctx.get('width',1080),ctx.get('height',1920),ctx.get('fps',30))
     scene.render.engine='BLENDER_EEVEE_NEXT'
+    if video_id==9 and frame==915:
+        from .sift_world import build_pond_world,project_drawing_to_camera
+        build_pond_world(t)
+        add_contours(HERE/'canary_data'/'video09'/'000915.json.gz',z=2)
+        project_drawing_to_camera(bpy.data.objects['IdeasNativeDrawing'])
+        scene['production_status']='NATIVE_SIFT_CANDIDATE_NOT_APPROVED'
+        scene['reference_video_id']=9;scene['reference_frame_zero_based']=915
+        return scene
     contours=ctx.get('contour_path')
     if contours:
         add_contours(contours,z=2)

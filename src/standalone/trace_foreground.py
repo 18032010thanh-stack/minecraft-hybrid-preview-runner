@@ -28,23 +28,27 @@ def rois(video, time):
     # Broad exclusion windows drawn from inspected source shots. They separate
     # the author drawing layer from native Minecraft objects/windows/UI.
     if video == 5:
-        if 2.333 <= time < 3.9 or 9.166 <= time < 11.5:
+        if 2.333 <= time < 3.9 or 9.166 <= time < 10.166:
             return []
         if time < 1.8:
             return [(80, 470, 690, 1390)]
-        if time < 2.333:
-            return [(0, 420, 1080, 1370)]
+        if time < 2.333 or 10.166<=time<11.5:
+            return [(0, 550, 1080, 1590)]
         if time < 7.233 or 16.5 <= time < 17.766:
             return [(135, 600, 400, 1245), (635, 610, 920, 1255)]
-        if 7.233 <= time < 9.166 or 11.5 <= time < 13.6:
-            return [(65, 470, 620, 1350), (695, 0, 1080, 1650)]
-        if 13.6 <= time < 16.5 or 17.766 <= time < 20.1:
+        if 7.233 <= time < 9.166 or 11.5 <= time < 13.6 or 15.266<=time<16.5 or 17.766<=time<18.566:
+            return [(0, 470, 620, 1350), (570, 530, 1080, 1920)]
+        if 13.6 <= time < 15.266 or 18.566 <= time < 20.1:
             return [(0, 0, 610, 1760), (570, 410, 1080, 1380)]
-        return [(0, 400, 330, 1710), (385, 380, 780, 1420)]
+        return [(0, 400, 450, 1710), (385, 380, 800, 1420)]
     if video == 6:
         if time < .666 or time >= 15.2:
             return []
-        return [(0, 0, 1080, 1920)]
+        for end,rect in [(2.3,(320,610,760,1170)),(3.633,(610,720,825,1100)),(4.066,(435,560,820,1375)),
+                         (5.6,(565,580,1080,1600)),(6.966,(525,570,620,720)),(8.3,(70,420,690,1380)),
+                         (10.133,(245,720,530,1275)),(11.466,(600,720,900,1310)),(12.933,(230,800,640,1210)),
+                         (13.9,(450,400,770,840)),(15.2,(420,720,680,1310))]:
+            if time<end:return [rect]
     return [(0, 0, 1080, 1920)]
 
 
@@ -53,14 +57,14 @@ def connected(mask, minimum=100):
     return [(idx, stats[idx], centroids[idx]) for idx in range(1, count) if stats[idx, 4] >= minimum], labels
 
 
-def trace(rgb, video, frame, fps):
+def trace(rgb, video, frame, fps, background=None):
     h, w = rgb.shape[:2]
     rr, gg, bb = [rgb[:, :, n].astype(np.int16) for n in range(3)]
     allowed = np.zeros((h, w), np.uint8)
     for x0, y0, x1, y1 in rois(video, frame / fps):
         allowed[y0:y1, x0:x1] = 1
     white = (rr > 220) & (gg > 220) & (bb > 220) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 25) & allowed.astype(bool)
-    black = (np.maximum.reduce((rr, gg, bb)) < 38) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 20) & allowed.astype(bool)
+    black = (np.maximum.reduce((rr, gg, bb)) < 29) & ((np.maximum.reduce((rr, gg, bb))-np.minimum.reduce((rr, gg, bb))) < 12) & allowed.astype(bool)
     orange = (rr > 225) & (gg > 90) & (gg < 190) & (bb > 30) & (bb < 140) & allowed.astype(bool)
     blue = (rr < 115) & (gg > 85) & (gg < 185) & (bb > 210) & allowed.astype(bool)
     # Large, approximately round white regions are the visible white faces.
@@ -98,6 +102,35 @@ def trace(rgb, video, frame, fps):
     # the remaining palette regions use their source median colors.
     shapes=[]
     masks=[('ink', solid, [0,0,0]), ('face', white & (solid > 0), [255,255,255]), ('orange', orange & (solid > 0), None), ('blue', blue & (solid > 0), None)]
+    t=frame/fps
+    if video==5 and (2.333<=t<3.9 or 9.166<=t<10.166):
+        pureblack=np.max(rgb,axis=2)<25
+        components,lab=connected(pureblack,5000)
+        arm=np.zeros((h,w),np.uint8)
+        for idx,stat,cent in components:
+            x,y,ww,hh,area=stat
+            if hh>60 and (x<8 or y<8):arm[lab==idx]=1
+        masks.append(('UI_drawn_hand',arm,[0,0,0]))
+    if video==5 and t>=22.8 and background is not None:
+        # Neutral cartoon cobblestone regions are isolated from the stationary
+        # colored room by difference against a pre-gag background. This does not
+        # vectorize native Minecraft background texture.
+        diff=np.max(np.abs(rgb.astype(np.int16)-background.astype(np.int16)),axis=2)
+        mean=np.mean(rgb,axis=2);chroma=np.max(rgb,axis=2)-np.min(rgb,axis=2)
+        gray=(chroma<14)&(mean>17)&(mean<205)&(diff>15)
+        gray[:,:340]=False;gray[1400:]=False;gray[1120:,790:]=False
+        comp,lab=connected(gray,80)
+        stone=np.zeros((h,w),np.uint8)
+        for idx,stat,cent in comp:
+            x,y,ww,hh,area=stat
+            if area>160 and ww>7 and hh>7:stone[lab==idx]=1
+        stone=cv2.morphologyEx(stone,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))
+        # Preserve the source's drawn multitone stones as 18 editable gray
+        # palette regions. None of these regions contains a raster texture.
+        levels=np.clip(np.round(mean/12)*12,0,255).astype(np.uint8)
+        for shade in range(12,217,12):
+            mask=(stone>0)&(levels==shade)
+            if np.any(mask):masks.append((f'drawn_cobble_{shade}',mask,[shade]*3))
     for name, mask, color in masks:
         if not np.any(mask):
             continue
@@ -147,6 +180,11 @@ def main():
     cap=cv2.VideoCapture(str(args.source))
     assert cap.isOpened()
     fps=cap.get(cv2.CAP_PROP_FPS)
+    background=None
+    if args.video==5:
+        cap.set(cv2.CAP_PROP_POS_FRAMES,660);ok,bg=cap.read()
+        if ok:background=cv2.cvtColor(bg,cv2.COLOR_BGR2RGB)
+        cap.set(cv2.CAP_PROP_POS_FRAMES,0)
     frames=list(map(int,args.frames.split(','))) if args.frames!='all' else range(int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
     report=[]
     last=-1
@@ -155,7 +193,7 @@ def main():
             cap.set(cv2.CAP_PROP_POS_FRAMES,frame)
         ok,bgr=cap.read()
         assert ok,frame
-        data=trace(cv2.cvtColor(bgr,cv2.COLOR_BGR2RGB),args.video,frame,fps)
+        data=trace(cv2.cvtColor(bgr,cv2.COLOR_BGR2RGB),args.video,frame,fps,background)
         out=args.out/f'{frame:06d}.json.gz'
         out.write_bytes(gzip.compress(json.dumps(data,separators=(',',':')).encode(),mtime=0))
         report.append({'frame':frame,'faces':len(data['faces']),'mask_pixels':data['mask_pixels'],'shapes':len(data['shapes']),'bytes':out.stat().st_size})

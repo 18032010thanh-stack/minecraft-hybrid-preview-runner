@@ -1,0 +1,276 @@
+{
+  "schema": "ideas-reference-spec/1",
+  "video_id": 8,
+  "title": "Animating your Minecraft Ideas pt 16",
+  "source_id": "mrNZOCI0kIc",
+  "source_path": "/workspace/scratch/8314d0049dea/upload/YTSave.to_Shorts_Media_mrNZOCI0kIc_Animating-your-Minecraft-Ideas-pt-16_001_1080p.mp4",
+  "native_size": [
+    1080,
+    1920
+  ],
+  "source_fps": 30,
+  "decoded_picture_frames": 1121,
+  "picture_duration_seconds": 37.36666666666667,
+  "container_duration_seconds": 37.430566893424036,
+  "has_audio": true,
+  "audio_verification": {
+    "audible_to_agent": false,
+    "dialogue_transcribed": false,
+    "plan": "private source-audio mux preserves timing if user permissions cover; never upload raw source audio to public repo"
+  },
+  "camera_style": "White stage normally orthographic flat drawing; perspective appears only in native Minecraft layer or deliberate 2D zoom/distortion. No unsupported focal-length values invented.",
+  "character": {
+    "style": "thick black slightly asymmetric strokes; white irregular round head; unequal dot eyes; changing bean/toothy mouth; orange trapezoid torso; rounded black stick limbs",
+    "typical_head_diameter_pixels": 260,
+    "typical_outline_pixels": 28,
+    "precision": "measured approximate; contour recreation uses decoded per-frame native geometry"
+  },
+  "shots": [
+    {
+      "shot": "V08S01",
+      "key": "intro",
+      "first_frame": 0,
+      "last_frame_exclusive": 80,
+      "time_seconds": [
+        0.0,
+        2.6666666666666665
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "Flat yellow desert title; blue sky with rectangular pale clouds; outlined ANIMATING your MINECRAFT IDEAS; hero and friendly turquoise creeper sticker. Title rushes towards camera.",
+      "reconstruction_method": "Drawn background, logo and sticker; no Minecraft world plate.",
+      "visually_inspected_times_seconds": [
+        0,
+        1.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S02",
+      "key": "pillow_fight",
+      "first_frame": 80,
+      "last_frame_exclusive": 146,
+      "time_seconds": [
+        2.6666666666666665,
+        4.866666666666666
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@SmallDudePerson: Baby villagers can have pillow fights with cushions. Hero behind two baby villagers, red cushions meet; beige hit particles. Hero hands on hips then arms open.",
+      "reconstruction_method": "Native villager cuboids and red cushion slab; vector hero/card; particles pixel geometry.",
+      "visually_inspected_times_seconds": [
+        2.75,
+        3.333,
+        4
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S03",
+      "key": "desert_hallucinations",
+      "first_frame": 146,
+      "last_frame_exclusive": 294,
+      "time_seconds": [
+        4.866666666666666,
+        9.8
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@fells_the_rabbit: If you stay for too long in a desert You start having hallucinations because of the heat. High oblique Minecraft sand terraces, dead bushes; small hero centre. Ghosted green smiling creeper appears left and strengthens. Hero shades head, then hands hips.",
+      "reconstruction_method": "Native sand terraces with source-matched camera; 2D hero and drawn smiling creeper; source sand pixels and shadows cannot be replaced by a flat plate.",
+      "visually_inspected_times_seconds": [
+        5.25,
+        6.5,
+        7.75,
+        9
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S04",
+      "key": "anti_creeper_fill",
+      "first_frame": 294,
+      "last_frame_exclusive": 391,
+      "time_seconds": [
+        9.8,
+        13.033333333333333
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@sandia_475: Anti-creepers wo can fill in the holes of the normal creepers. Frontal desert with crater, large hero right. Teal drawn creeper enters from left, moves into crater, fades white; crater fills to flat sand.",
+      "reconstruction_method": "Native terrain topology changes filling the crater; native clouds and sand; drawn character/creeper/card.",
+      "visually_inspected_times_seconds": [
+        10.25,
+        11.5,
+        12.75,
+        13
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S05",
+      "key": "milk_comment_pile",
+      "first_frame": 391,
+      "last_frame_exclusive": 669,
+      "time_seconds": [
+        13.033333333333333,
+        22.3
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@gdtyler896: You cannot escape the milk armor. White stage; hero shifts expression. Camera widens to tiny hero left and growing rotated pile of milk armor comments at right, then zooms closer and wider.",
+      "reconstruction_method": "Drawn poses and per-frame card transformations; exact linework and text, no 3D Minecraft objects visible.",
+      "visually_inspected_times_seconds": [
+        13.333,
+        15.5,
+        16.667,
+        18,
+        20,
+        20.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [
+        450
+      ],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S06",
+      "key": "pattern_bed_recipe",
+      "first_frame": 669,
+      "last_frame_exclusive": 800,
+      "time_seconds": [
+        22.3,
+        26.666666666666668
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@MrTennaDeltarun3: if you use different color combinations of wool, you make new bed patterns. Grey Minecraft crafting UI zoom, wood row and coloured wool row. Hero then holds tiny multicolour bed.",
+      "reconstruction_method": "Native GUI typography and cells; actual native block inventory models and bed; hero drawn.",
+      "visually_inspected_times_seconds": [
+        23,
+        23.333,
+        25.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S07",
+      "key": "pattern_bed_full",
+      "first_frame": 800,
+      "last_frame_exclusive": 872,
+      "time_seconds": [
+        26.666666666666668,
+        29.066666666666666
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "Bed is large in foreground diagonal lower left; white pillow then blue, lime, red blanket bands; wooden legs/frame. Hero right gestures; small crafting display briefly visible upper left.",
+      "reconstruction_method": "Native patterned bed and optional native GUI, drawn hero/card.",
+      "visually_inspected_times_seconds": [
+        26.667,
+        28
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S08",
+      "key": "bed_health",
+      "first_frame": 872,
+      "last_frame_exclusive": 938,
+      "time_seconds": [
+        29.066666666666666,
+        31.266666666666666
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@Kennymation_Studio: Adding cushions on your bed will make it comfier and restore some health. Hero reclines with head above pillow, large red cushion at foot; 10 pixel hearts above progressively restore.",
+      "reconstruction_method": "Native patterned bed/red cushion; drawn head and HUD hearts.",
+      "visually_inspected_times_seconds": [
+        30,
+        30.5
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V08S09",
+      "key": "milk_rift",
+      "first_frame": 938,
+      "last_frame_exclusive": 1121,
+      "time_seconds": [
+        31.266666666666666,
+        37.36666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@Stungspore: Does the Milk Armor have any ideas? Hero hands hips then widened shot tiny hero left, jagged black rift at right.",
+      "reconstruction_method": "Native vector drawings preserve the abrupt perspective/pose change.",
+      "visually_inspected_times_seconds": [
+        33,
+        33.333,
+        36.667
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    }
+  ],
+  "critical_open_items": [
+    "All uncertain phase boundaries need frame-based confirmation before final range expansion",
+    "Exact Minecraft environment layouts/seed remain absent. Targeted MIT Sift1.1.2 assets are verified and native Sift geometry is a canary, not a final match",
+    "Source avatar art and logo are reference-derived; do not falsely declare CC0",
+    "Native vector fill triangulation gate pending root",
+    "Audio audible review not available to this agent; no claim of transcript or sound QA"
+  ],
+  "status": "NOT_FINAL"
+}

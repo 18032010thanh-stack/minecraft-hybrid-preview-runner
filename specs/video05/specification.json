@@ -1,0 +1,450 @@
+{
+  "resolution": [
+    1080,
+    1920
+  ],
+  "method": "Native Blender Minecraft mesh environment plus editable manually supervised vector foreground; never source raster frame planes",
+  "audio": {
+    "available": true,
+    "transcript_status": "UNTRANSCRIBED: tool audio was unavailable to the reasoning model; no dialogue invented",
+    "delivery": "Privately mux source soundtrack at exact timing; do not commit soundtrack or MP4 reference"
+  },
+  "status": "PRODUCTION_DRAFT_NOT_RENDERED_NOT_FINAL",
+  "qa_rounds_required": 1,
+  "checks": [
+    "reference graphic style",
+    "scene and actor proportions",
+    "expression cadence",
+    "camera match",
+    "contact and occlusion",
+    "Minecraft texture match",
+    "exact timeline",
+    "audio sync",
+    "frame completeness"
+  ],
+  "title": "More like cobblestone pickaxe",
+  "filename": "YTSave.to_Shorts_Media_ViL06kxKAc4_More-like-cobblestone-pickaxe_001_1080p.mp4",
+  "fps": 30,
+  "frames": 734,
+  "video_duration_seconds": 24.466666666666665,
+  "container_duration_seconds": 24.52027210884354,
+  "source_ref": "sediment://file_000000005618820b81accc961e253fc9",
+  "video_id": 5,
+  "shots": [
+    {
+      "shot": "05.01",
+      "start_frame": 0,
+      "end_frame_exclusive": 54,
+      "kind": "HYBRID",
+      "description": "Blue person at crafting table in oak room",
+      "action": "Blue looks down at laptop with annoyed expression; body and face drawing replacement, no Minecraft body conversion.",
+      "camera": "Three-quarter medium shot",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        0,
+        1.0
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 0.0,
+      "end_seconds": 1.8
+    },
+    {
+      "shot": "05.02",
+      "start_frame": 54,
+      "end_frame_exclusive": 70,
+      "kind": "HYBRID",
+      "description": "Low-angle table foreground, two drawn faces",
+      "action": "Blue left; orange enters/right; orange mouth opens wide. Laptop back forms pale horizontal band.",
+      "camera": "Low front close-up, craft-table front fills lower half",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        1.9
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 1.8,
+      "end_seconds": 2.3333333333333335
+    },
+    {
+      "shot": "05.03",
+      "start_frame": 70,
+      "end_frame_exclusive": 117,
+      "kind": "MINECRAFT_UI_AND_DRAWN_ARM",
+      "description": "Crafting recipe uses stone",
+      "action": "Three regular stone cubes on top row of 3x3 grid; two sticks vertically in center; drawn black hand enters across left. No resulting pickaxe visible.",
+      "camera": "Tight cropped inventory overlay; room/window remain in upper strip",
+      "assets": [
+        "native pixel UI grid",
+        "stone cube icons",
+        "stick icon",
+        "recipe book icon",
+        "drawn arm"
+      ],
+      "reference_times": [
+        2.5,
+        3.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 2.3333333333333335,
+      "end_seconds": 3.9
+    },
+    {
+      "shot": "05.04",
+      "start_frame": 117,
+      "end_frame_exclusive": 217,
+      "kind": "HYBRID",
+      "description": "Frontal two-shot",
+      "action": "Blue at left irritated, orange at right concerned; expressions change while both flank table and laptop.",
+      "camera": "Frontal static wide, calibrated canary frame150",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 3.9,
+      "end_seconds": 7.233333333333333
+    },
+    {
+      "shot": "05.05",
+      "start_frame": 217,
+      "end_frame_exclusive": 275,
+      "kind": "HYBRID",
+      "description": "Blue explains across table",
+      "action": "Large orange blank back-of-head in right foreground, blue centered-left angry expression.",
+      "camera": "Over orange right shoulder",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        7.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 7.233333333333333,
+      "end_seconds": 9.166666666666666
+    },
+    {
+      "shot": "05.06",
+      "start_frame": 275,
+      "end_frame_exclusive": 305,
+      "kind": "MINECRAFT_UI_AND_DRAWN_ARM",
+      "description": "Mossy cobblestone recipe attempt",
+      "action": "Drawn hand places mossy cube; top row fills with three mossy cobblestone cubes; two sticks below.",
+      "camera": "Tight cropped crafting overlay",
+      "assets": [
+        "native pixel UI grid",
+        "mossy cobblestone cube icons",
+        "stick icon",
+        "drawn arm"
+      ],
+      "reference_times": [
+        9.4,
+        10
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 9.166666666666666,
+      "end_seconds": 10.166666666666666
+    },
+    {
+      "shot": "05.07",
+      "start_frame": 305,
+      "end_frame_exclusive": 345,
+      "kind": "HYBRID",
+      "description": "Both inspect unsuccessful recipe",
+      "action": "Blue blank/worried mouth, orange drooping worried eyes.",
+      "camera": "Same low front close-up as05.02",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        10.6
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 10.166666666666666,
+      "end_seconds": 11.5
+    },
+    {
+      "shot": "05.08",
+      "start_frame": 345,
+      "end_frame_exclusive": 408,
+      "kind": "HYBRID",
+      "description": "Blue speaks angrily",
+      "action": "Blue opens mouth and raises arms; orange blank rear head at right.",
+      "camera": "Over orange shoulder",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        12.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 11.5,
+      "end_seconds": 13.6
+    },
+    {
+      "shot": "05.09",
+      "start_frame": 408,
+      "end_frame_exclusive": 458,
+      "kind": "HYBRID",
+      "description": "Orange replies",
+      "action": "Orange straight-on beyond table, changing worried mouth; blue blank back-of-head left foreground.",
+      "camera": "Over blue left shoulder",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        13.9,
+        15
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 13.6,
+      "end_seconds": 15.266666666666667
+    },
+    {
+      "shot": "05.10",
+      "start_frame": 458,
+      "end_frame_exclusive": 495,
+      "kind": "HYBRID",
+      "description": "Blue angry retort",
+      "action": "Blue sharply V eyebrows and small pupils; back of orange head right.",
+      "camera": "Over orange shoulder",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        15.6
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 15.266666666666667,
+      "end_seconds": 16.5
+    },
+    {
+      "shot": "05.11",
+      "start_frame": 495,
+      "end_frame_exclusive": 533,
+      "kind": "HYBRID",
+      "description": "Orange gestures in wide shot",
+      "action": "Orange raises/bends left arm toward body; blue concerned.",
+      "camera": "Frontal wide identical room setup",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        17.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 16.5,
+      "end_seconds": 17.766666666666666
+    },
+    {
+      "shot": "05.12",
+      "start_frame": 533,
+      "end_frame_exclusive": 557,
+      "kind": "HYBRID",
+      "description": "Blue frustration pose",
+      "action": "Blue arm stretches outward left, other arm bends around head; eyes narrowed.",
+      "camera": "Over orange shoulder",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        18
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 17.766666666666666,
+      "end_seconds": 18.566666666666666
+    },
+    {
+      "shot": "05.13",
+      "start_frame": 557,
+      "end_frame_exclusive": 603,
+      "kind": "HYBRID",
+      "description": "Orange prepares to retrieve cobblestone",
+      "action": "Orange facing camera, one arm moves to hip; blue blank rear head foreground.",
+      "camera": "Over blue shoulder",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf"
+      ],
+      "reference_times": [
+        18.9,
+        20
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 18.566666666666666,
+      "end_seconds": 20.1
+    },
+    {
+      "shot": "05.14",
+      "start_frame": 603,
+      "end_frame_exclusive": 734,
+      "kind": "HYBRID_DRAWN_STONE_GAG",
+      "description": "Chest opens and cartoon cobblestone floods",
+      "action": "Orange in middle-right raises iron axe at20.5–21, reaches chest at21.5. Blue left worries; first outlined cobble appears near23; giant drawn isometric cobble mass spills over orange by24, blue recoils with arms overhead and scream. Stones are drawings, not native Minecraft block texture.",
+      "camera": "Right-wall/chest medium shot",
+      "assets": [
+        "oak planks and log beam ceiling",
+        "polished andesite floor",
+        "stone-brick wainscot",
+        "two-pane cyan glass window",
+        "crafting table",
+        "silver laptop",
+        "furnace",
+        "noteblock",
+        "Minecraft paintings",
+        "cactus pot and oak shelf",
+        "chest with animated lid",
+        "iron axe",
+        "drawn irregular cobblestone cubes",
+        "orange chip particles"
+      ],
+      "reference_times": [
+        20.5,
+        21,
+        21.5,
+        22.5,
+        23,
+        23.5,
+        24
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 20.1,
+      "end_seconds": 24.466666666666665
+    }
+  ],
+  "notes": {
+    "style": "Flat orange and blue torsos, pure-black thick limbs/ring outlines, white drawn faces; background remains textured native voxel world",
+    "signature": "Dark drawn GarrettTheCarrot lettering on overhead log beam; retain faithfully, do not invent author identification",
+    "canary": {
+      "frame": 150,
+      "build": "src.standalone.production.build(5,5.0,ctx)",
+      "state": "READY_FOR_GITHUB_RENDER",
+      "foreground_regions": 4,
+      "detected_heads": 2
+    },
+    "open_issues": [
+      "Exact room topology/camera still requires rendered comparison",
+      "Textureless CC0 candidate appearance differs from vanilla reference until checked",
+      "Exact painting artwork unresolved",
+      "Full foreground segmentation unverified beyond canary",
+      "UI and cobblestone flood need native-vector reconstruction",
+      "No full animation QA yet"
+    ]
+  }
+}

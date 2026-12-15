@@ -1,0 +1,489 @@
+{
+  "resolution": [
+    1080,
+    1920
+  ],
+  "method": "Native Blender Minecraft mesh environment plus editable manually supervised vector foreground; never source raster frame planes",
+  "audio": {
+    "available": true,
+    "transcript_status": "UNTRANSCRIBED: tool audio was unavailable to the reasoning model; no dialogue invented",
+    "delivery": "Privately mux source soundtrack at exact timing; do not commit soundtrack or MP4 reference"
+  },
+  "status": "BLOCKED_MATCHING_WORLD_AND_NATIVE_ARCHITECTURE",
+  "qa_rounds_required": 1,
+  "checks": [
+    "reference graphic style",
+    "scene and actor proportions",
+    "expression cadence",
+    "camera match",
+    "contact and occlusion",
+    "Minecraft texture match",
+    "exact timeline",
+    "audio sync",
+    "frame completeness"
+  ],
+  "title": "The coolest Minecraft server ever",
+  "filename": "YTSave.to_Shorts_Media_4PXVQ8pWIbw_The-coolest-Minecraft-server-ever_001_1080p.mp4",
+  "fps": 60,
+  "frames": 1973,
+  "video_duration_seconds": 32.88333333333333,
+  "container_duration_seconds": 32.949115646258505,
+  "source_ref": "sediment://file_00000000250c82309c8806fe9d5a9122",
+  "do_not_normalize_to_30fps": true,
+  "video_id": 7,
+  "shots": [
+    {
+      "shot": "07.01",
+      "start_frame": 0,
+      "end_frame_exclusive": 96,
+      "kind": "HYBRID",
+      "description": "Ground-level timber tower",
+      "action": "Orange enters then speaks with hands at hips; diagonal timber brace tower behind",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        0,
+        1.2
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 0.0,
+      "end_seconds": 1.6
+    },
+    {
+      "shot": "07.02",
+      "start_frame": 96,
+      "end_frame_exclusive": 170,
+      "kind": "HYBRID",
+      "description": "Close top-down orange",
+      "action": "Concerned round open mouth; face gets gray contour shading; gravel/dirt path behind",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        2.1
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 1.6,
+      "end_seconds": 2.8333333333333335
+    },
+    {
+      "shot": "07.03",
+      "start_frame": 170,
+      "end_frame_exclusive": 407,
+      "kind": "HYBRID",
+      "description": "Dragon wrapped around ornate pale tower",
+      "action": "Aerial orbit around ivory tower, dark purple/black enormous dragon curls, wings and purple crystals; orange sticker appears mid-right with white border",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        3.333,
+        4.6,
+        6.667
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 2.8333333333333335,
+      "end_seconds": 6.783333333333333
+    },
+    {
+      "shot": "07.04",
+      "start_frame": 407,
+      "end_frame_exclusive": 473,
+      "kind": "HYBRID",
+      "description": "Honey house",
+      "action": "Brown timber/brick shop, honey-yellow gabled roof, tower beacon, HONEY vertical sign, orange small seated at high roof left",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        7.2
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 6.783333333333333,
+      "end_seconds": 7.883333333333334
+    },
+    {
+      "shot": "07.05",
+      "start_frame": 473,
+      "end_frame_exclusive": 524,
+      "kind": "HYBRID",
+      "description": "Beach house and turtles",
+      "action": "Layered brown roof, white sand terrace, loungers/redwhite parasol, many turtles in boats/water, orange at lower right",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        8.3
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 7.883333333333334,
+      "end_seconds": 8.733333333333333
+    },
+    {
+      "shot": "07.06",
+      "start_frame": 524,
+      "end_frame_exclusive": 587,
+      "kind": "HYBRID",
+      "description": "Guardian statue harbor",
+      "action": "Blue prismarine guardian face structure in water between wood buildings; reflective water and sun; orange roof right",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        9.2
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 8.733333333333333,
+      "end_seconds": 9.783333333333333
+    },
+    {
+      "shot": "07.07",
+      "start_frame": 587,
+      "end_frame_exclusive": 625,
+      "kind": "HYBRID",
+      "description": "Flat carrot pixel statue",
+      "action": "Tall green tuft, orange head/body, white face and black legs, town roofs beneath",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        10
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 9.783333333333333,
+      "end_seconds": 10.416666666666666
+    },
+    {
+      "shot": "07.08",
+      "start_frame": 625,
+      "end_frame_exclusive": 701,
+      "kind": "HYBRID",
+      "description": "Cactus and amethyst-roof tower",
+      "action": "Camera flies closely by cobble tower with violet roof and window trapdoors; giant palegreen cactus structure behind",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        11
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 10.416666666666666,
+      "end_seconds": 11.683333333333334
+    },
+    {
+      "shot": "07.09",
+      "start_frame": 701,
+      "end_frame_exclusive": 817,
+      "kind": "HYBRID",
+      "description": "Farm beside house",
+      "action": "Wheat field rows, water channels, dark roof farmhouse, bamboo grove, river",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        12.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 11.683333333333334,
+      "end_seconds": 13.616666666666667
+    },
+    {
+      "shot": "07.10",
+      "start_frame": 817,
+      "end_frame_exclusive": 861,
+      "kind": "HYBRID",
+      "description": "Gathered players",
+      "action": "Numerous custom-skinned player avatars and name/rank labels around white stone platform, portal foreground",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        13.9
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 13.616666666666667,
+      "end_seconds": 14.35
+    },
+    {
+      "shot": "07.11",
+      "start_frame": 861,
+      "end_frame_exclusive": 933,
+      "kind": "MINECRAFT_MAP_OR_ENDCARD",
+      "description": "Top-down server town map",
+      "action": "Map UI with many accurately laid-out individual buildings; fast zoom-out; coordinate/biome display at top",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        14.6,
+        15
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 14.35,
+      "end_seconds": 15.55
+    },
+    {
+      "shot": "07.12",
+      "start_frame": 933,
+      "end_frame_exclusive": 1005,
+      "kind": "HYBRID",
+      "description": "Ships and red sea monster",
+      "action": "White sail wooden ships surrounding large red tentacles emerging from water; orange small on upper tentacle",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        15.8
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 15.55,
+      "end_seconds": 16.75
+    },
+    {
+      "shot": "07.13",
+      "start_frame": 1005,
+      "end_frame_exclusive": 1116,
+      "kind": "HYBRID",
+      "description": "Giant iron golem statue",
+      "action": "White/pale-gray iron golem with green vine trail on grass; orange sticker lower left flexes",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        17.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 16.75,
+      "end_seconds": 18.6
+    },
+    {
+      "shot": "07.14",
+      "start_frame": 1116,
+      "end_frame_exclusive": 1163,
+      "kind": "HYBRID",
+      "description": "Dark sign hall",
+      "action": "Deepslate cathedral-like tunnel lined with many signs, turquoise lights, central vertical orange beam; orange sticker foreground",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        19
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 18.6,
+      "end_seconds": 19.383333333333333
+    },
+    {
+      "shot": "07.15",
+      "start_frame": 1163,
+      "end_frame_exclusive": 1221,
+      "kind": "HYBRID",
+      "description": "Dark mansion exterior",
+      "action": "Ornate dark roof, turrets, pale columns by water; orange sticker gestures",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        20
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 19.383333333333333,
+      "end_seconds": 20.35
+    },
+    {
+      "shot": "07.16",
+      "start_frame": 1221,
+      "end_frame_exclusive": 1279,
+      "kind": "HYBRID",
+      "description": "Wood greenhouse",
+      "action": "Arched timber facade with vines/glass, lanterns and plank path; orange sticker points left",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        20.7
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 20.35,
+      "end_seconds": 21.316666666666666
+    },
+    {
+      "shot": "07.17",
+      "start_frame": 1279,
+      "end_frame_exclusive": 1328,
+      "kind": "HYBRID",
+      "description": "Redwhite lighthouse",
+      "action": "Tall striped lighthouse on island, glazed bright lantern chamber, red overhang roofs; sticker throws both arms up",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        21.7
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 21.316666666666666,
+      "end_seconds": 22.133333333333333
+    },
+    {
+      "shot": "07.18",
+      "start_frame": 1328,
+      "end_frame_exclusive": 1390,
+      "kind": "HYBRID",
+      "description": "Voxel carrot person statue",
+      "action": "Square orange smiling head, white shirt carrot emblem, brown shorts; tall surrounding town architecture",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        22.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 22.133333333333333,
+      "end_seconds": 23.166666666666668
+    },
+    {
+      "shot": "07.19",
+      "start_frame": 1390,
+      "end_frame_exclusive": 1545,
+      "kind": "MINECRAFT_MAP_OR_ENDCARD",
+      "description": "Earth server map zoom",
+      "action": "Pull back from town to landmass then world map with named player markers, thick navy topband; orange sticker center-left",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        23.5,
+        24.5,
+        25
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 23.166666666666668,
+      "end_seconds": 25.75
+    },
+    {
+      "shot": "07.20",
+      "start_frame": 1545,
+      "end_frame_exclusive": 1760,
+      "kind": "HYBRID",
+      "description": "Cherry town aerial travel",
+      "action": "Continuous moving view past cherry blossoms, unfinished pink frame, houses, bamboo, orange monument, large potted tree; orange sticker gestures then exits by29",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        26.4,
+        27.5,
+        28.3,
+        29
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 25.75,
+      "end_seconds": 29.333333333333332
+    },
+    {
+      "shot": "07.21",
+      "start_frame": 1760,
+      "end_frame_exclusive": 1973,
+      "kind": "MINECRAFT_MAP_OR_ENDCARD",
+      "description": "Server address endcard",
+      "action": "Letterbox with flying town beneath; central carrots.saltymc.org orange/blue/white outlined letters; Bedrock Port:19132 below",
+      "camera": "Source-specific animated aerial/cut camera",
+      "assets": [
+        "MATCHING_SALTYMC_WORLD_REQUIRED",
+        "drawn orange figure as specified"
+      ],
+      "reference_times": [
+        30,
+        32.5
+      ],
+      "boundary_precision": "Scene-difference candidate, manually inspected interior frame; adjacent boundary still to verify at final conform",
+      "production_status": "NOT_FINAL",
+      "start_seconds": 29.333333333333332,
+      "end_seconds": 32.88333333333333
+    }
+  ],
+  "notes": {
+    "visible_server": "carrots.saltymc.org",
+    "visible_bedrock_port": 19132,
+    "asset_search": {
+      "primary_site": "https://store.saltymc.org/",
+      "result": "Official store found; no downloadable replica of matching world or redistribution license found in searches; absence from search is not proof that no download exists"
+    },
+    "boundaries_unverified": [
+      "23.167 map transition estimated",
+      "29.333 endcard start estimated"
+    ],
+    "blocking_reason": "Reference is a sequence of unique authored server builds. A generic village/castle would change content and fail user requirement. Actual native matching architecture or licensed matching world must be obtained/reconstructed.",
+    "public_repo_rule": "Do not publish any borrowed server world without verified distribution permission",
+    "code_behavior": "production.build(7,...) intentionally fails clearly rather than creating generic scenery",
+    "open_issues": [
+      "Matching original world and exact architecture unavailable",
+      "Shader and moving camera reconstruction unresolved",
+      "World-map image and player labels must be native recreation or suitably licensed source",
+      "Custom player skins rights/match unresolved",
+      "Audio transcript not available",
+      "No final frames approved"
+    ]
+  }
+}

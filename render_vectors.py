@@ -26,7 +26,9 @@ def main():
     records = []
     for frame in [int(v) for v in args.frames.split(',')]:
         t0 = time.monotonic()
-        data = ROOT / 'data' / 'drawn_vectors' / args.video / f'{frame:06d}.json.gz'
+        data = ROOT / 'data' / 'drawn_vectors' / args.video / f'{frame:06d}.vmesh'
+        if not data.exists():
+            data = ROOT / 'data' / 'drawn_vectors' / args.video / f'{frame:06d}.json.gz'
         scene = build_contours(data)
         scene.frame_set(frame + 1)
         output = args.out / f'{args.video}_{frame:06d}.png'

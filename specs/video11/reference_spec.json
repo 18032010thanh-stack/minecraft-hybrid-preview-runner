@@ -1,0 +1,326 @@
+{
+  "schema": "ideas-reference-spec/1",
+  "video_id": 11,
+  "title": "Animating your Minecraft Ideas pt 19",
+  "source_id": "i5BoHOrms6Y",
+  "source_path": "/workspace/scratch/8314d0049dea/upload/YTSave.to_Shorts_Media_i5BoHOrms6Y_Animating-your-Minecraft-Ideas-pt-19_001_1080p.mp4",
+  "native_size": [
+    1080,
+    1920
+  ],
+  "source_fps": 30,
+  "decoded_picture_frames": 1006,
+  "picture_duration_seconds": 33.53333333333333,
+  "container_duration_seconds": 33.57605442176871,
+  "has_audio": true,
+  "audio_verification": {
+    "audible_to_agent": false,
+    "dialogue_transcribed": false,
+    "plan": "private source-audio mux preserves timing if user permissions cover; never upload raw source audio to public repo"
+  },
+  "camera_style": "White stage normally orthographic flat drawing; perspective appears only in native Minecraft layer or deliberate 2D zoom/distortion. No unsupported focal-length values invented.",
+  "character": {
+    "style": "thick black slightly asymmetric strokes; white irregular round head; unequal dot eyes; changing bean/toothy mouth; orange trapezoid torso; rounded black stick limbs",
+    "typical_head_diameter_pixels": 260,
+    "typical_outline_pixels": 28,
+    "precision": "measured approximate; contour recreation uses decoded per-frame native geometry"
+  },
+  "shots": [
+    {
+      "shot": "V11S01",
+      "key": "intro",
+      "first_frame": 0,
+      "last_frame_exclusive": 79,
+      "time_seconds": [
+        0.0,
+        2.6333333333333333
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "Flat snow hills, purple/cyan sky and cuboid snowmen. Title ANIMATING your MINECRAFT IDEAS; hero sticker holding chocolate cake.",
+      "reconstruction_method": "Native drawn logo, cake illustration, character, snow landscape.",
+      "visually_inspected_times_seconds": [
+        0,
+        1
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S02",
+      "key": "cake_variants_rift",
+      "first_frame": 79,
+      "last_frame_exclusive": 230,
+      "time_seconds": [
+        2.6333333333333333,
+        7.666666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@xldarkslasher8551: different types of cake. Hero holds chocolate cake left and carrot/white cake right. Camera widens/translates; tiny worried hero on left still holds cakes and rift occupies right.",
+      "reconstruction_method": "Native cake block models, drawn hero/card/rift. Cake motion must track held hands.",
+      "visually_inspected_times_seconds": [
+        2.818,
+        3.333,
+        4.636,
+        6.454,
+        6.667
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S03",
+      "key": "eggs_break_windows",
+      "first_frame": 230,
+      "last_frame_exclusive": 310,
+      "time_seconds": [
+        7.666666666666667,
+        10.333333333333334
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@BrookieTheCookie05: Eggs break windows. Glass cube above oak plank at left, hero right throws egg; glass shatters into pale cyan shards and egg fragments.",
+      "reconstruction_method": "Native oak/glass/egg/shards; source-like throw timing and polygon breakup required.",
+      "visually_inspected_times_seconds": [
+        8.272,
+        10,
+        10.09
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S04",
+      "key": "locator_horse",
+      "first_frame": 310,
+      "last_frame_exclusive": 384,
+      "time_seconds": [
+        10.333333333333334,
+        12.8
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_WITH_GAME_UI",
+      "observed_content": "@GarrettTheBeautifulCarrot_3D: Mobs with name tags should appear on the locator bar. Brown drawn horse in front of hero, name toby, Minecraft hearts/food/hotbar with horse icon locator.",
+      "reconstruction_method": "Horse is outlined drawing; GUI icons pixel geometry, not an environment.",
+      "visually_inspected_times_seconds": [
+        11.909
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S05",
+      "key": "heavy_core_flail",
+      "first_frame": 384,
+      "last_frame_exclusive": 476,
+      "time_seconds": [
+        12.8,
+        15.866666666666667
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "HYBRID",
+      "observed_content": "@c00ldummylulz: You should be able to craft a flail using the heavy core and chains. Crafting table left with three Minecraft chain strips, hero right holds brown handle/grey drawn link/blue grey spiked cube, swings it.",
+      "reconstruction_method": "Native table and pixel chain assets; drawn handle/held chain/core and hero. Canary f412 built with isolated vector layer and native table.",
+      "visually_inspected_times_seconds": [
+        13.333,
+        13.727,
+        13.733333333,
+        15.5,
+        15.545
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [
+        412
+      ],
+      "canary_rendered_frames": [
+        412
+      ],
+      "canary_qa": "FAIL_VECTOR_FILL_FIX_PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S06",
+      "key": "milk_card_throw",
+      "first_frame": 476,
+      "last_frame_exclusive": 517,
+      "time_seconds": [
+        15.866666666666667,
+        17.233333333333334
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@bendyinks7: could you do milk armor please. Hero holds tilted card raised, angry brows, throws towards rift.",
+      "reconstruction_method": "Drawn card and hero, exact angular movement.",
+      "visually_inspected_times_seconds": [
+        16.667
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S07",
+      "key": "milk_card_rift",
+      "first_frame": 517,
+      "last_frame_exclusive": 595,
+      "time_seconds": [
+        17.233333333333334,
+        19.833333333333332
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@Minesy-mine: Milk Armor bro card rotates and falls into central jagged rift. Hero absent; rift remains.",
+      "reconstruction_method": "Native vector card/rift, preserve occlusion order.",
+      "visually_inspected_times_seconds": [
+        17.318,
+        17.363,
+        19.136
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S08",
+      "key": "cushion_fort",
+      "first_frame": 595,
+      "last_frame_exclusive": 645,
+      "time_seconds": [
+        19.833333333333332,
+        21.5
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@MO_Animates • 1 month ago: MAKING FORTS WITH CUSHIONS!!! Hero seated surrounded by rounded flat red/orange/lime/purple/blue/green cushions.",
+      "reconstruction_method": "All cushions in this shot are drawn, not Minecraft textured beds. Round coloured outlines and tufts matter.",
+      "visually_inspected_times_seconds": [
+        20,
+        20.954
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S09",
+      "key": "wolf_fetch",
+      "first_frame": 645,
+      "last_frame_exclusive": 771,
+      "time_seconds": [
+        21.5,
+        25.7
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_WITH_GAME_ITEMS",
+      "observed_content": "@nintendoclaymation: Tamed wolves should be able to fetch stuff like arrows or tridents. Grey outlined dog blue collar/red tongue left, hero right uses pixel bow. Dog exits left carrying arrow.",
+      "reconstruction_method": "Dog/hero drawn; Minecraft bow/arrow as inventory-style native assets.",
+      "visually_inspected_times_seconds": [
+        22.772,
+        23.333,
+        24.59
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S10",
+      "key": "carrot_armor",
+      "first_frame": 771,
+      "last_frame_exclusive": 954,
+      "time_seconds": [
+        25.7,
+        31.8
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "@trelyndorsey5089: Carrot armor...need I say more. Hero centres, then holds orange T-shirt shaped armor left with green sprouts and darker dash marks; expression changes O then angry.",
+      "reconstruction_method": "All visible clothing/armor is illustrated; retain green corner sprouts and arm/eye swaps.",
+      "visually_inspected_times_seconds": [
+        26.409,
+        26.667,
+        28.227,
+        30.045
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    },
+    {
+      "shot": "V11S11",
+      "key": "shock_closeup",
+      "first_frame": 954,
+      "last_frame_exclusive": 1006,
+      "time_seconds": [
+        31.8,
+        33.53333333333333
+      ],
+      "boundary_status": "candidate cut/phase boundaries: major cut numerical evidence, minor transitions require frame confirmation",
+      "technique": "DRAWN_ONLY",
+      "observed_content": "Extreme grey shaded face fills screen, hollow eye rings and anxious wavy mouth; large orange torso below, grey surround.",
+      "reconstruction_method": "Drawn camera punch-in and shadow mask, no Minecraft character conversion.",
+      "visually_inspected_times_seconds": [
+        31.863636364,
+        33.333
+      ],
+      "constructed": false,
+      "canary_constructed_frames": [],
+      "canary_rendered_frames": [],
+      "canary_qa": "PENDING",
+      "rendered": false,
+      "qa_complete": false,
+      "final": false
+    }
+  ],
+  "critical_open_items": [
+    "All uncertain phase boundaries need frame-based confirmation before final range expansion",
+    "Exact Minecraft environment layouts/seed remain absent. Targeted MIT Sift1.1.2 assets are verified and native Sift geometry is a canary, not a final match",
+    "Source avatar art and logo are reference-derived; do not falsely declare CC0",
+    "Native vector fill triangulation gate pending root",
+    "Audio audible review not available to this agent; no claim of transcript or sound QA"
+  ],
+  "status": "NOT_FINAL"
+}

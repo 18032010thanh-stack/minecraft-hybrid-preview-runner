@@ -1,0 +1,35 @@
+{
+  "frame": 412,
+  "schema": "native-drawing-contours/2",
+  "bytes": 1442487,
+  "settings": {
+    "palette_colors": 256,
+    "epsilon_pixels": 0.35,
+    "dither": false,
+    "raster_planes": false,
+    "triangulation": "component-earcut-with-holes",
+    "edge_expansion_pixels": 0.55
+  },
+  "diagnostics": {
+    "palette_mae_255": 0.02915,
+    "vertices": 156165,
+    "colors": 285,
+    "loops": 28829,
+    "retained_pixel_fraction": 0.156723
+  },
+  "retained_palette_colors": 284,
+  "orange_pixels": 357,
+  "orange_source_median": [
+    240.0,
+    154.0,
+    83.0
+  ],
+  "orange_mapped_median": [
+    240.0,
+    154.0,
+    84.0
+  ],
+  "orange_palette_mae_255": 2.9607843137254903,
+  "native_triangle_count": 100876,
+  "qa_state": "NOT_RERENDERED: numerical source/palette check only"
+}

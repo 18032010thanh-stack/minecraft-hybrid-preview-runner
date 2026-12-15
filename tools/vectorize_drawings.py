@@ -10,21 +10,31 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from src.common.vector_codec import write as write_vector_mesh
 
 import cv2
 import numpy as np
 from PIL import Image
 import mapbox_earcut
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon, LineString, Point
+from scipy.spatial import cKDTree
 
 
-def trace_frame(rgb, colors=96, epsilon=0.45):
+def trace_frame(rgb, colors=256, epsilon=0.35):
     height, width = rgb.shape[:2]
     # Median-cut without dithering preserves clean author color regions.
     pal = Image.fromarray(rgb).quantize(colors=colors, method=Image.Quantize.MEDIANCUT,
                                        dither=Image.Dither.NONE)
-    labels = np.asarray(pal)
-    palette = np.asarray(pal.getpalette(), dtype=np.uint8).reshape((-1, 3))
+    palette = np.asarray(pal.getpalette(), dtype=np.uint8).reshape((-1, 3))[:colors]
+    # Nearest lookup is exact; Pillow's reduced RGB lookup can map distinctive
+    # blue/orange character colors to the wrong near-gray palette entries.
+    special = Image.fromarray(rgb).quantize(colors=32, method=Image.Quantize.FASTOCTREE,
+                                           dither=Image.Dither.NONE)
+    protected = np.asarray(special.getpalette(), dtype=np.uint8).reshape((-1,3))[:32]
+    palette = np.unique(np.concatenate([palette, protected]), axis=0)
+    labels = cKDTree(palette).query(rgb.reshape(-1,3), workers=2)[1].reshape(height,width)
     shapes, vertices = [], 0
     counts = np.bincount(labels.ravel(), minlength=len(palette))
     # Larger regions first. Individual paths include directed hole contours.
@@ -40,11 +50,8 @@ def trace_frame(rgb, colors=96, epsilon=0.45):
         for ci, contour in enumerate(contours):
             if hierarchy[ci][3] != -1:
                 continue
-            if len(contour) < 3 or abs(cv2.contourArea(contour)) < 0.8:
-                continue
+            flat = contour.reshape(-1,2)
             outer = cv2.approxPolyDP(contour, epsilon, True).reshape(-1, 2)
-            if len(outer) < 3:
-                continue
             holes, child = [], hierarchy[ci][2]
             while child != -1:
                 h = cv2.approxPolyDP(contours[child], epsilon, True).reshape(-1, 2)
@@ -53,7 +60,12 @@ def trace_frame(rgb, colors=96, epsilon=0.45):
                 child = hierarchy[child][0]
             # Source contours run through boundary pixel centers. A half pixel
             # geometric expansion restores pixel cells and avoids white seams.
-            geom = Polygon(outer, holes).buffer(.55, join_style=2, mitre_limit=2)
+            if len(flat) == 1:
+                geom = Point(flat[0]).buffer(.55, cap_style=3)
+            elif len(outer) < 3 or abs(cv2.contourArea(contour)) < .8:
+                geom = LineString(flat).buffer(.55, cap_style=3, join_style=2)
+            else:
+                geom = Polygon(outer, holes).buffer(.55, join_style=2, mitre_limit=2)
             polygons = [geom] if geom.geom_type == 'Polygon' else list(geom.geoms)
             for poly in polygons:
                 if poly.is_empty or poly.area < .1:
@@ -63,6 +75,9 @@ def trace_frame(rgb, colors=96, epsilon=0.45):
                 xy = np.concatenate(rings)
                 ends = np.cumsum([len(r) for r in rings], dtype=np.uint32)
                 tri = mapbox_earcut.triangulate_float64(xy, ends).reshape(-1, 3)
+                a,b,c = xy[tri[:,0]],xy[tri[:,1]],xy[tri[:,2]]
+                triangle_area = np.abs((b[:,0]-a[:,0])*(c[:,1]-a[:,1])-(b[:,1]-a[:,1])*(c[:,0]-a[:,0])).sum()/2
+                assert abs(triangle_area-poly.area) < max(1,poly.area*1e-6), 'Invalid triangulation area'
                 offset = len(coordinates)
                 coordinates.extend(np.round(xy, 3).tolist())
                 triangles.extend((tri + offset).tolist())
@@ -91,8 +106,8 @@ def main():
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--frames", help="Comma-separated zero-based frames; omitted=all")
-    p.add_argument("--colors", type=int, default=96)
-    p.add_argument("--epsilon", type=float, default=.45)
+    p.add_argument("--colors", type=int, default=256)
+    p.add_argument("--epsilon", type=float, default=.35)
     args = p.parse_args()
     wanted = set(map(int, args.frames.split(','))) if args.frames else None
     args.out.mkdir(parents=True, exist_ok=True)
@@ -122,6 +137,7 @@ def main():
         payload = json.dumps(data, separators=(',', ':')).encode()
         with open(args.out / name, 'wb') as handle:
             handle.write(gzip.compress(payload, compresslevel=6, mtime=0))
+        write_vector_mesh(args.out / f'{index:06d}.vmesh', data)
         seen[src_hash] = name
         mapping.append({"frame": index, "drawing": name})
         report.append({"frame": index, **data["diagnostics"],

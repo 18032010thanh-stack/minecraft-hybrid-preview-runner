@@ -71,8 +71,12 @@ def reset_scene(width=1080, height=1920, fps=30):
 
 
 def build_contours(data_path, reset=True):
-    with gzip.open(data_path, 'rt') as handle:
-        data = json.load(handle)
+    if str(data_path).endswith('.vmesh'):
+        from src.common.vector_codec import read
+        data = read(data_path)
+    else:
+        with gzip.open(data_path, 'rt') as handle:
+            data = json.load(handle)
     width, height = data['size']
     scene = reset_scene(width, height, int(data['source_fps'])) if reset else bpy.context.scene
     if data['schema'] == 'native-drawing-contours/2':

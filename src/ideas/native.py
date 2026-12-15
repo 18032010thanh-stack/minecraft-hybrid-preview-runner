@@ -119,16 +119,20 @@ def tiled_face(name, a,b,c,d,kind='wood',shade=1,z=0,seed=1):
             inds.append(lookup[color])
     return mesh(name,verts,faces,colors=palette,indices=inds)
 
-def cuboid(name, origin, u, v, h, top='wood_top', side='wood', z=0, seed=1):
-    """Screen-calibrated orthographic cuboid with three noncoplanar faces.
+BLOCK_KINDS={
+    'wood':('block/oak_planks.png',None),'wood_top':('block/oak_planks.png',None),
+    'sand':('block/sand.png',None),'stone':('block/stone.png',None),
+    'red_wool':('block/wool.png',(176,42,33)),'green_wool':('block/wool.png',(115,177,26)),
+    'blue_wool':('block/wool.png',(35,68,151)),'white_wool':('block/wool.png',(235,239,237)),
+    'metal':('block/anvil.png',None),'grass':('block/grass_block_top.png',(110,150,65))}
 
-    origin is far top corner; u/v are visible top edges in pixels; h is drop.
-    All eight vertices have depth, making contact and foreground occlusion real.
-    """
+def cuboid(name, origin, u, v, h, top='wood_top', side='wood', z=0, seed=1):
+    """Real noncoplanar block faces with the shared licensed texture candidate."""
     o=Vector(point(origin[0],origin[1],z));U=Vector((u[0]/100,-u[1]/100,-.12));V=Vector((v[0]/100,-v[1]/100,-.13));H=Vector((h[0]/100,-h[1]/100,-.35))
     a,b,c,d=o,o+U,o+U+V,o+V
-    objs=[tiled_face(name+'_top',a,b,c,d,top,1,seed=seed),tiled_face(name+'_right',b,b+H,c+H,c,side,.70,seed=seed+2),tiled_face(name+'_left',d,c,c+H,d+H,side,.83,seed=seed+3)]
-    for obj in objs:obj['geometry_type']='native cuboid';obj['texture_provenance']='original procedural; needs matched licensed texture before final'
+    tf,tc=BLOCK_KINDS[top];sf,sc=BLOCK_KINDS[side]
+    objs=[textured_face(name+'_top',a,b,c,d,tf,1,tc),textured_face(name+'_right',c,b,b+H,c+H,sf,.70,sc),textured_face(name+'_left',d,c,c+H,d+H,sf,.83,sc)]
+    for obj in objs:obj['geometry_type']='native cuboid';obj['texture_provenance']='Textureless CC0 candidate, style tint explicitly authored; not fidelity approved'
     return objs
 
 def glass_block(origin=(294,933),scale=1,z=0):
@@ -164,21 +168,26 @@ def anvil(origin=(337,1030),scale=1,z=.05):
 # Shared licensed resource pack, supplied by root's ASSET_REGISTRY.
 TEXTURE_ROOT=Path(__file__).resolve().parents[2]/'assets'/'textureless'/'assets'/'minecraft'/'textures'
 
-def licensed_texture_material(filename,shade=1):
+def licensed_texture_material(filename,shade=1,tint=None):
     path=TEXTURE_ROOT/filename
     if not path.is_file():raise FileNotFoundError(f'Licensed candidate asset unavailable: {path}')
-    name='licensed_'+str(filename).replace('/','_')+f'_{shade}'
+    name='licensed_'+str(filename).replace('/','_')+f'_{shade}_{tint}'
     cached=bpy.data.materials.get(name)
     if cached:return cached
     mat=bpy.data.materials.new(name);mat.use_nodes=True;nodes=mat.node_tree.nodes;nodes.clear()
     tex=nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(path),check_existing=True);tex.interpolation='Closest';tex.extension='REPEAT'
     em=nodes.new('ShaderNodeEmission');em.inputs[1].default_value=shade
-    out=nodes.new('ShaderNodeOutputMaterial');mat.node_tree.links.new(tex.outputs['Color'],em.inputs[0]);mat.node_tree.links.new(em.outputs[0],out.inputs[0])
+    out=nodes.new('ShaderNodeOutputMaterial')
+    if tint is not None:
+        mix=nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1;mix.inputs[2].default_value=tuple(c/255 for c in tint)+(1,)
+        mat.node_tree.links.new(tex.outputs['Color'],mix.inputs[1]);mat.node_tree.links.new(mix.outputs[0],em.inputs[0])
+    else:mat.node_tree.links.new(tex.outputs['Color'],em.inputs[0])
+    mat.node_tree.links.new(em.outputs[0],out.inputs[0])
     mat['asset_author']='Null-MC';mat['asset_source']='https://github.com/Null-MC/Textureless';mat['license']='CC0 per root registry; visual candidate pending QA'
     return mat
 
-def textured_face(name,a,b,c,d,filename,shade=1):
-    ob=mesh(name,[a,b,c,d],[(0,1,2,3)],mats=[licensed_texture_material(filename,shade)])
+def textured_face(name,a,b,c,d,filename,shade=1,tint=None):
+    ob=mesh(name,[a,b,c,d],[(0,1,2,3)],mats=[licensed_texture_material(filename,shade,tint)])
     uv=ob.data.uv_layers.new(name='UVMap')
     for loop,coord in zip(uv.data,((0,1),(1,1),(1,0),(0,0))):loop.uv=coord
     ob['geometry_type']='native textured block face';return ob
@@ -187,7 +196,7 @@ def textured_face(name,a,b,c,d,filename,shade=1):
 def crafting_table(origin=(334,1050),scale=1,z=0):
     o=Vector(point(*origin,z));U=Vector((166*scale/100,-80*scale/100,-.12));V=Vector((-166*scale/100,-81*scale/100,-.13));H=Vector((0,-210*scale/100,-.35))
     a,b,c,d=o,o+U,o+U+V,o+V
-    parts=[textured_face('CraftingTableTop',a,b,c,d,'block/crafting_table_top.png',1),textured_face('CraftingTableRight',b,b+H,c+H,c,'block/crafting_table_side.png',.70),textured_face('CraftingTableLeft',d,c,c+H,d+H,'block/crafting_table_front.png',.86)]
+    parts=[textured_face('CraftingTableTop',a,b,c,d,'block/crafting_table_top.png',1),textured_face('CraftingTableRight',c,b,b+H,c+H,'block/crafting_table_side.png',.70),textured_face('CraftingTableLeft',d,c,c+H,d+H,'block/crafting_table_front.png',.86)]
     for pts in ([a,b,c,d,a],[b,b+H,c+H,d+H,d],[c,c+H]):
         pixel=[(p[0]*100+WIDTH/2,HEIGHT/2-p[1]*100) for p in pts]
         line('TableHardEdge',pixel,(42,33,14),7*scale,z+.1)
@@ -212,13 +221,16 @@ def licensed_block(name,origin,u,v,h,top_texture,side_texture,front_texture=None
     """Geometry with only caller-selected licensed files; no fallback on absence."""
     o=Vector(point(*origin,z));U=Vector((u[0]/100,-u[1]/100,-.12));V=Vector((v[0]/100,-v[1]/100,-.13));H=Vector((h[0]/100,-h[1]/100,-.35))
     a,b,c,d=o,o+U,o+U+V,o+V
-    return [textured_face(name+'Top',a,b,c,d,top_texture,1),textured_face(name+'Right',b,b+H,c+H,c,side_texture,.70),textured_face(name+'Left',d,c,c+H,d+H,front_texture or side_texture,.86)]
+    return [textured_face(name+'Top',a,b,c,d,top_texture,1),textured_face(name+'Right',c,b,b+H,c+H,side_texture,.70),textured_face(name+'Left',d,c,c+H,d+H,front_texture or side_texture,.86)]
 
 
 def sifter(origin=(267,1044),scale=1,z=.2):
     """Source-specific prototype: dark cubic sifter, grate lid and idk label."""
     u=(190*scale,62*scale);v=(-130*scale,80*scale);h=(0,198*scale)
-    blocks=licensed_block('Sifter',origin,u,v,h,'block/iron_block.png','block/gray_concrete.png',z=z)
+    blocks=licensed_block('Sifter',origin,u,v,h,'block/iron_block.png','block/concrete.png',z=z)
+    blocks[0].data.materials[0]=licensed_texture_material('block/iron_block.png',1,(110,117,120))
+    blocks[1].data.materials[0]=licensed_texture_material('block/concrete.png',.70,(73,77,80))
+    blocks[2].data.materials[0]=licensed_texture_material('block/concrete.png',.86,(73,77,80))
     ox,oy=origin
     def p(a,b,drop=0):return(ox+u[0]*a+v[0]*b,oy+u[1]*a+v[1]*b+drop)
     # Recessed lid frame and visible orthogonal wire lattice.

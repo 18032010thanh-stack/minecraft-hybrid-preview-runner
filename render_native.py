@@ -21,7 +21,7 @@ def main():
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
     assert os.environ.get('GITHUB_ACTIONS') == 'true', 'Production render is GitHub-only'
     video=int(args.video.removeprefix('video'))
-    module='src.drawn.builders' if video <=4 else 'src.standalone.production' if video<=7 else 'src.ideas.scenes'
+    module='src.drawn.cushions_environment' if video == 1 else 'src.drawn.builders' if video <=4 else 'src.standalone.production' if video<=7 else 'src.ideas.scenes'
     builder=importlib.import_module(module)
     fps=60 if video==7 else 30
     args.out.mkdir(parents=True,exist_ok=True)
