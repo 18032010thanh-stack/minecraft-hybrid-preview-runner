@@ -1,0 +1,159 @@
+name: WILLFORGE EP16 R08 full weather 560x720 review only
+on:
+  push:
+    branches: [willforge-ep16-the-weight-preview-560]
+    paths: ['.github/workflows/ep16_preview.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep16-r08-preview-full
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Enforce exact visually checked R08 weather source and low-resolution gate
+        run: |
+          sha256sum -c ep16_preview.sha256
+          git diff --exit-code 55d1e4b1ef50f6b5ede0620110428b6d44ab08bd HEAD -- src tools/ep16_blender.py tools/ep16_render.py ep16_preview.sha256
+          PYTHONPATH=. python tools/ep16_weather_qa.py
+  preview:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {start: 0, end: 180}
+          - {start: 300, end: 540}
+          - {start: 660, end: 870}
+          - {start: 870, end: 1080}
+          - {start: 1200, end: 1440}
+          - {start: 1560, end: 1650}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install verified Blender and compositor
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - name: Native 405x720 Cycles raster inside 560x720 preview canvas
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          PYTHONPATH=. python tools/ep16_render.py --start "$START" --end "$END" --out out/frames
+          mkdir -p out/deliver
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from PIL import Image
+          p=Path("out/frames");a=int(os.environ["START"]);b=int(os.environ["END"]);m=json.loads((p/"manifest.json").read_text());r=json.loads((p/"receipt.json").read_text())
+          assert r["engine"]=="CYCLES" and r["samples"]==4 and [r["width"],r["height"]]==[405,720]
+          assert [m["width"],m["height"],m["fps"]]==[560,720,60]
+          assert [x["frame"] for x in m["frames"]]==list(range(a,b))
+          assert sorted(int(x.stem) for x in p.glob("*.png"))==list(range(a,b))
+          for x in m["frames"]:
+              q=p/f'{x["frame"]:06d}.png'
+              assert hashlib.sha256(q.read_bytes()).hexdigest()==x["sha256"]
+              with Image.open(q) as im: assert im.size==(560,720)
+          print("Verified",b-a,"native frames")
+          PY
+          ffmpeg -v error -xerror -framerate 60 -start_number "$START" -i out/frames/%06d.png -frames:v "$((END-START))" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -g 60 -keyint_min 60 -sc_threshold 0 -video_track_timescale 60000 -movflags +faststart "out/deliver/EP16_s${START}.mp4"
+          ffmpeg -v error -xerror -i "out/deliver/EP16_s${START}.mp4" -f null -
+          cp out/frames/manifest.json out/frames/receipt.json out/deliver/
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          start=int(os.environ["START"]);end=int(os.environ["END"]);p=Path("out/frames")
+          frames=[start+(end-start-1)*i//4 for i in range(5)]
+          s=Image.new("RGB",(5*168,240),(18,22,29));d=ImageDraw.Draw(s)
+          for i,n in enumerate(frames):
+              with Image.open(p/f"{n:06d}.png") as im:s.paste(im.resize((168,216)),(i*168,24))
+              d.text((i*168+4,3),f"F{n}",fill="white")
+          s.save("out/deliver/PROOF.jpg",quality=92)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep16-r08-preview-${{ github.run_id }}-s${{ matrix.start }}
+          path: out/deliver/
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep16-r08-preview-${{ github.run_id }}-s*
+          path: inputs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep16-r08-canary-49554832772-s*
+          run-id: 49554832772
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Verify coverage and assemble new 1920-frame cut with reused canaries
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          mkdir -p out/review
+          python - <<'PY'
+          from pathlib import Path
+          import json,os,subprocess
+          from fractions import Fraction
+          root=Path("inputs");run=os.environ["RUN_ID"];files=[];frames=[];shards=[]
+          ranges=[(0,180),(180,300),(300,540),(540,660),(660,870),(870,1080),(1080,1200),(1200,1440),(1440,1560),(1560,1650),(1650,1920)]
+          reused={180,540,1080,1440,1650}
+          for a,b in ranges:
+              p=root/(f"ep16-r08-canary-49554832772-s{a}" if a in reused else f"ep16-r08-preview-{run}-s{a}")
+              m=json.loads((p/"manifest.json").read_text());r=json.loads((p/"receipt.json").read_text())
+              assert [m["width"],m["height"],m["fps"]]==[560,720,60]
+              assert [x["frame"] for x in m["frames"]]==list(range(a,b))
+              assert r["engine"]=="CYCLES" and r["samples"]==4 and [r["width"],r["height"]]==[405,720]
+              v=p/f"EP16_s{a}.mp4";assert v.is_file()
+              s=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-of","json",str(v)]))["streams"][0]
+              assert int(s["nb_frames"])==b-a and Fraction(s["r_frame_rate"])==60 and [s["width"],s["height"]]==[560,720]
+              files.append(v);frames+=m["frames"];shards.append({"start":a,"end":b,"reused":a in reused,"source_run":49554832772 if a in reused else int(run)})
+          assert [x["frame"] for x in frames]==list(range(1920))
+          assert sum(x["end"]-x["start"] for x in shards if x["reused"])==750
+          Path("list.txt").write_text("".join("file '"+str(p.resolve())+"'\n" for p in files))
+          Path("out/review/SOURCE_MANIFEST.json").write_text(json.dumps({"frames":frames,"shards":shards,"width":560,"height":720,"fps":60},indent=2))
+          PY
+          ffmpeg -v error -xerror -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/review/WILLFORGE_EP16_R08_VISUAL_560x720.mp4
+          ffmpeg -v error -xerror -i out/review/WILLFORGE_EP16_R08_VISUAL_560x720.mp4 -f null -
+          python - <<'PY'
+          import json,subprocess
+          from fractions import Fraction
+          from pathlib import Path
+          p=Path("out/review/WILLFORGE_EP16_R08_VISUAL_560x720.mp4")
+          q=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-show_frames","-show_entries","stream=width,height,time_base,r_frame_rate,avg_frame_rate,nb_frames,duration:frame=best_effort_timestamp","-of","json",str(p)]))
+          v=q["streams"][0];pts=[int(f["best_effort_timestamp"]) for f in q["frames"]];tb=Fraction(v["time_base"])
+          assert [v["width"],v["height"]]==[560,720] and Fraction(v["r_frame_rate"])==Fraction(v["avg_frame_rate"])==60
+          assert len(pts)==1920 and pts[0]==0 and all((b-a)*tb==Fraction(1,60) for a,b in zip(pts,pts[1:]))
+          assert abs(float(v["duration"])-32)<.001
+          Path("out/review/EP16_VIDEO_QA.json").write_text(json.dumps({"frames":1920,"fps":60,"size":[560,720],"seconds":32,"exact_cfr":True,"decoded_all":True,"shards":11,"seams":10,"reused_canary_frames":750,"new_frames":1170,"engine":"Blender Cycles","preview_only":True,"ep01_effect":"original Skia brush helpers, adapted coordinates"},indent=2))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: WILLFORGE-EP16-R08-560x720-review
+          path: out/review/
+          if-no-files-found: error
+          retention-days: 14
