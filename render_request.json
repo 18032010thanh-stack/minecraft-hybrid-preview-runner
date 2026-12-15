@@ -1,18 +1,24 @@
 {
-  "mode":"proof",
-  "revision":"R01",
-  "width":1080,
-  "height":1920,
-  "fps":30,
-  "samples":4,
-  "max_parallel":8,
-  "jobs":[
-    {"episode":"01","start":0,"end":1,"frames":"30,190,370,520,660,800,1000,1170","label":"ep01-stills"},
-    {"episode":"02","start":0,"end":1,"frames":"30,190,370,520,660,800,1000,1170","label":"ep02-stills"},
-    {"episode":"03","start":0,"end":1,"frames":"30,190,370,520,660,800,1000,1170","label":"ep03-stills"},
-    {"episode":"04","start":0,"end":1,"frames":"30,190,370,520,660,800,1000,1170","label":"ep04-stills"},
-    {"episode":"05","start":0,"end":1,"frames":"30,190,370,552,660,800,1000,1170","label":"ep05-stills"},
-    {"episode":"01","start":540,"end":630,"label":"ep01-rescue-motion"},
-    {"episode":"05","start":420,"end":510,"label":"ep05-drumming-motion"}
+  "mode": "proof",
+  "revision": "R00_NATIVE_FOUNDATION",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "samples": 4,
+  "max_parallel": 8,
+  "jobs": [
+    {
+      "episode": "05",
+      "start": 0,
+      "end": 1,
+      "frames": "30,190,370,552,660,800,1000,1170",
+      "label": "ep05-stills"
+    },
+    {
+      "episode": "05",
+      "start": 420,
+      "end": 510,
+      "label": "ep05-drumming-motion"
+    }
   ]
 }

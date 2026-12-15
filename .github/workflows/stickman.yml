@@ -1,0 +1,227 @@
+name: Five original stickman films - native Blender
+
+on:
+  push:
+    branches: [stickman-originals-5-20261215]
+    paths:
+      - 'stickman/**'
+      - 'tools/**'
+      - 'plans/**'
+      - 'render_request.json'
+      - '.github/workflows/stickman.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: stickman-originals-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: '1'
+  OMP_NUM_THREADS: '2'
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+      motion_count: ${{ steps.plan.outputs.motion_count }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify source, episode contracts and native request
+        run: |
+          mkdir -p out/check
+          python3 tools/preflight.py --request render_request.json > out/check/PREFLIGHT.txt
+          python3 -m compileall -q stickman tools
+          git archive --format=zip --output=out/check/source.zip HEAD
+          cp render_request.json THIRD_PARTY_NOTICES.md out/check/
+          sha256sum render_request.json out/check/source.zip > out/check/SOURCE_SHA256.txt
+          python3 - <<'PY'
+          import json,os,platform,time
+          from pathlib import Path
+          record={'github_sha':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'python':platform.python_version(),'platform':platform.platform(),'cpus':os.cpu_count(),'mode':json.loads(Path('render_request.json').read_text())['mode']}
+          Path('out/check/ENVIRONMENT.json').write_text(json.dumps(record,indent=2)+'\n')
+          PY
+      - name: Build bounded render matrix
+        id: plan
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          req=json.loads(Path('render_request.json').read_text())
+          mode=req['mode']
+          assert mode in ('proof','full'),mode
+          source=req['jobs']
+          assert 1<=len(source)<=100,len(source)
+          jobs=[];labels=set();motion=0
+          for raw in source:
+              j=dict(raw)
+              ep=str(int(j['episode'])).zfill(2)
+              assert ep in ('01','02','03','04','05')
+              label=str(j['label'])
+              assert re.fullmatch(r'[A-Za-z0-9_-]{1,80}',label) and label not in labels,label
+              labels.add(label)
+              frames=j.get('frames','')
+              if isinstance(frames,list):frames=','.join(str(int(f)) for f in frames)
+              assert isinstance(frames,str)
+              if frames:
+                  assert re.fullmatch(r'[0-9]+(?:,[0-9]+)*',frames),frames
+                  assert mode=='proof','Sparse requests are proof only'
+                  start=end=0
+              else:
+                  start=int(j['start']);end=int(j['end'])
+                  assert 0<=start<end and end-start<=600,(start,end)
+                  motion+=1
+              samples=int(j.get('samples',req.get('samples',4)))
+              assert 1<=samples<=64,samples
+              jobs.append({'episode':ep,'label':label,'start':start,'end':end,'frames':frames,'samples':samples})
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('mode='+mode+'\n')
+              f.write('motion_count='+str(motion)+'\n')
+              f.write('matrix='+json.dumps({'include':jobs},separators=(',',':'))+'\n')
+          Path('out/check/MATRIX.json').write_text(json.dumps({'mode':mode,'include':jobs},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: stickman-source-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/check/
+          if-no-files-found: error
+          retention-days: 30
+
+  render:
+    needs: check
+    name: Native EP${{ matrix.episode }} - ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install native renderer and frame tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg python3-pil fonts-dejavu-core
+      - name: Render requested native geometry
+        env:
+          EPISODE: ${{ matrix.episode }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+          FRAMES: ${{ matrix.frames }}
+          LABEL: ${{ matrix.label }}
+          SAMPLES: ${{ matrix.samples }}
+        run: |
+          args=(--episode "$EPISODE" --out "out/$LABEL" --samples "$SAMPLES" --save-scene)
+          if [ -n "$FRAMES" ]; then
+            args+=(--frames "$FRAMES")
+          else
+            args+=(--start "$START" --end "$END")
+          fi
+          python3 tools/render.py "${args[@]}"
+      - name: Validate and encode a contiguous shard
+        if: ${{ matrix.frames == '' }}
+        env:
+          EPISODE: ${{ matrix.episode }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+          LABEL: ${{ matrix.label }}
+        run: |
+          python3 tools/assemble.py chunk --frames "out/$LABEL" --out "out/$LABEL/chunk.mp4" --episode "$EPISODE" --start "$START" --end "$END"
+      - name: Preserve native pixels and editable scene for targeted recovery
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: stickman-native-${{ github.run_id }}-${{ matrix.label }}
+          overwrite: true
+          path: |
+            out/${{ matrix.label }}/*.png
+            out/${{ matrix.label }}/manifest.json
+            out/${{ matrix.label }}/receipt.json
+            out/${{ matrix.label }}/**/*.blend
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publish small encoded shard for assembly
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ success() && matrix.frames == '' }}
+        with:
+          name: stickman-encoded-${{ github.run_id }}-${{ matrix.label }}
+          overwrite: true
+          path: |
+            out/${{ matrix.label }}/chunk.mp4
+            out/${{ matrix.label }}/chunk.json
+            out/${{ matrix.label }}/manifest.json
+            out/${{ matrix.label }}/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  proof:
+    needs: [check, render]
+    if: ${{ needs.check.outputs.mode == 'proof' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install inspection and original audio tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-numpy python3-pil fonts-dejavu-core
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: stickman-native-${{ github.run_id }}-*
+          path: inputs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: ${{ needs.check.outputs.motion_count != '0' }}
+        with:
+          pattern: stickman-encoded-${{ github.run_id }}-*
+          path: inputs
+      - name: Collect native inspection sheets and synchronized short motion
+        run: |
+          python3 tools/assemble.py proof --artifacts inputs --request render_request.json --out out/proof
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-native-proof-${{ github.run_id }}
+          overwrite: true
+          path: out/proof/
+          if-no-files-found: error
+          retention-days: 30
+
+  final:
+    needs: [check, render]
+    if: ${{ needs.check.outputs.mode == 'full' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install original audio and assembly tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-numpy
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: stickman-encoded-${{ github.run_id }}-*
+          path: inputs
+      - name: Assemble exact spans and original stereo scores
+        run: |
+          python3 tools/assemble.py final --artifacts inputs --request render_request.json --out out/final
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-full-native-candidates-${{ github.run_id }}
+          overwrite: true
+          path: out/final/
+          if-no-files-found: error
+          retention-days: 30
