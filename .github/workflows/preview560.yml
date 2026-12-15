@@ -1,8 +1,8 @@
-name: WILLFORGE 560x720 review only
+name: WILLFORGE EP05 R02 full 560x720 review only
 on:
   push:
     branches: [willforge-preview-560]
-    paths: ['src/ep04*', 'src/ep05*', 'tools/preview560.py', '.github/workflows/preview560.yml', 'preview560.sha256']
+    paths: ['src/ep05*', 'tools/preview560.py', '.github/workflows/preview560.yml', 'preview560.sha256']
 permissions:
   contents: read
   actions: read
@@ -32,12 +32,12 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - {ep: '04', start: 0, end: 750}
-          - {ep: '04', start: 750, end: 1500}
-          - {ep: '04', start: 1500, end: 2250}
-          - {ep: '04', start: 2250, end: 3000}
-          - {ep: '05', start: 78, end: 258}
-          - {ep: '05', start: 2570, end: 2750}
+          - {ep: '05', start: 0, end: 500}
+          - {ep: '05', start: 500, end: 1000}
+          - {ep: '05', start: 1000, end: 1500}
+          - {ep: '05', start: 1500, end: 2000}
+          - {ep: '05', start: 2000, end: 2500}
+          - {ep: '05', start: 2500, end: 3000}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -77,20 +77,19 @@ jobs:
         with:
           pattern: preview-ep*
           path: inputs
-      - name: Assemble full EP04 and EP05 proof clips
+      - name: Assemble full EP05 R02 review
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg
           mkdir -p out/review
-          for n in 0 750 1500 2250; do printf "file '%s'\n" "$PWD/inputs/preview-ep04-s$n/EP04_s$n.mp4"; done > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/review/WILLFORGE_EP04_R04_PREVIEW_560x720.mp4
-          cp inputs/preview-ep05-s78/EP05_s78.mp4 out/review/EP05_DAY1_PROOF_560x720.mp4
-          cp inputs/preview-ep05-s2570/EP05_s2570.mp4 out/review/EP05_DAY365_PROOF_560x720.mp4
-          for f in out/review/*.mp4; do ffmpeg -v error -i "$f" -f null -; ffprobe -v error -show_streams -of json "$f" > "$f.json"; done
-          python -c 'import json; from pathlib import Path; a=list(Path("out/review").glob("*.mp4.json")); assert len(a)==3; vs=[(p,json.loads(p.read_text())["streams"][0]) for p in a]; assert all(v["width"]==560 and v["height"]==720 and v["r_frame_rate"]=="60/1" and int(v["nb_frames"])==(3000 if "EP04" in p.name else 180) for p,v in vs)'
+          for n in 0 500 1000 1500 2000 2500; do printf "file '%s'\n" "$PWD/inputs/preview-ep05-s$n/EP05_s$n.mp4"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/review/WILLFORGE_EP05_R02_VISUAL_560x720.mp4
+          ffmpeg -v error -i out/review/WILLFORGE_EP05_R02_VISUAL_560x720.mp4 -f null -
+          ffprobe -v error -show_streams -of json out/review/WILLFORGE_EP05_R02_VISUAL_560x720.mp4 > out/review/EP05_QA.json
+          python -c 'import json; v=json.load(open("out/review/EP05_QA.json"))["streams"][0]; assert v["width"]==560 and v["height"]==720 and v["r_frame_rate"]=="60/1" and int(v["nb_frames"])==3000 and abs(float(v["duration"])-50)<.001'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: WILLFORGE-560x720-review
+          name: WILLFORGE-EP05-R02-560x720-review
           path: out/review/
           if-no-files-found: error
           retention-days: 14

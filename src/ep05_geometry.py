@@ -38,14 +38,19 @@ def shapes(frame):
         for chain in [a['chains'][2],a['chains'][4]]:path([p[k] for k in chain],lw,BACK,.15)
         for chain in [a['chains'][0],a['chains'][1],a['chains'][3],a['chains'][5]]:path([p[k] for k in chain],lw,WHITE,.25)
         disc(*p['head'],r,WHITE,.33,72)
-        # Stylized original glove caps and directional stance; no external asset.
-        x,y=p['head'];poly([(x+r-4,y-5),(x+r+5,y+1),(x+r-4,y+7)],WHITE,.34)
+        # Profile follows the head during the inherited leftward exit.
+        face=a['head_facing'];x,y=p['head'];side=1 if face>=0 else -1
+        if abs(face)>.03:poly([(x+side*(r-4),y-5),(x+side*(r+5*abs(face)),y+1),(x+side*(r-4),y+7)],WHITE,.34)
         for k in ('l','r'):
-            x,y=p['ankle_'+k];path([(x-5,y+1),(x+19,y+1)],13,BACK if k=='l' else WHITE,.24 if k=='l' else .31)
-            x,y=p['wrist_'+k];color=BACK if k=='l' else WHITE
-            disc(x,y,15.,color,.35 if k=='l' else .38,32)
-            if a['name']=='obsession' and frame['day']>=100:
-                disc(x,y,9.,RED,.39,24)
+            x,y=p['ankle_'+k];dx=17*a['facing'];path([(x-4*a['facing'],y+1),(x+dx,y+1)],13,BACK if k=='l' else WHITE,.24 if k=='l' else .31)
+            if not a['phone']['visible']:
+                x,y=p['wrist_'+k];color=BACK if k=='l' else WHITE
+                disc(x,y,17.,color,.35 if k=='l' else .38,32)
+                if a['name']=='obsession' and frame['day']>=100:
+                    disc(x,y,12.,RED,.39,24)
+                    # Subtle cuff marks help distinguish the fists at preview scale.
+                    ex,ey=p['elbow_'+k];d=max(.001,hypot(ex-x,ey-y));cx=x+13*(ex-x)/d;cy=y+13*(ey-y)/d
+                    disc(cx,cy,8.,RED,.39,24)
         # Phone is composited from the previously licensed prepared asset,
         # with anchor supplied by same articulated wrist state.
     return result

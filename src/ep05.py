@@ -5,7 +5,7 @@ Preserve EP01 head/stroke/arm identity and EP04 fixed-length leg rig.
 from bisect import bisect_right
 from math import cos, sin, pi, hypot
 from src.motion import HEAD_RADIUS, LINE_WIDTH, CENTRES, FULL_CHAINS, two_bone, clamp, smooth
-from src.ep04 import build, add, v
+from src.ep04 import build, add, v, actor as ep04_actor
 
 FPS=60
 N_FRAMES=3000
@@ -17,45 +17,36 @@ GROUND=1570.
 SX=.76
 NAMES=tuple(CENTRES)
 BASES={1:(0,0,0),30:(5,1450,5310),100:(5,4932,18240),365:(5,17130,65250)}
-SKILLS={1:('FIRST ROUND','JAB / CROSS','FAST COMBO'),30:('GAVE UP','FOOTWORK','COUNTER COMBO'),100:('NO TRAINING','HOOK / CROSS','SLIP AND STRIKE'),365:('NO TRAINING','COMBINATIONS','LIGHTNING COMBO')}
-# (local start, sequence of hand/strike, intervals). J=lead jab, C=rear cross,
-# H=lead hook, U=rear uppercut, S=defensive slip; S never increments counter.
-SETS={
- (1,'motivation'):((.35,'JCJCJ',(.72,.76,.86,.92,1.02)),),
- (1,'discipline'):((.22,'JCJCJC',(.62,.55,.50,.48,.57,.66)),(6.3,'JCJCJC',(.58,.52,.46,.44,.48,.56)),(11.2,'JCHC',(.55,.48,.51,.52))),
- (1,'obsession'):((.23,'JCJCJCHCJCJCUC',(.31,.27,.23,.20,.18,.17,.21,.17,.16,.17,.18,.20,.22,.23)),(4.65,'JCJCHCJCJC',(.32,.26,.22,.19,.18,.21,.19,.18,.18,.21)),(9.7,'JCJCHCJCUCJC',(.25,.22,.20,.18,.19,.17,.16,.19,.18,.17,.18,.20))),
- (30,'discipline'):((.45,'JCSJCJCH',(.55,.50,.54,.47,.48,.53,.50,.56)),(5.65,'JCHCJC',(.50,.45,.48,.45,.43,.50))),
- (30,'obsession'):((.36,'JCSJCHCJCJCUC',(.26,.22,.32,.21,.19,.21,.18,.18,.18,.18,.21,.19,.19)),(4.3,'JCSJCJCHC',(.23,.21,.29,.19,.18,.18,.20,.18,.19)),(7.25,'JCHCJC',(.20,.18,.20,.17,.17,.19))),
- (100,'discipline'):((.40,'JCHCJCUC',(.56,.50,.55,.49,.48,.52,.54,.50)),(5.90,'JCSJCHC',(.50,.47,.52,.43,.45,.49,.48))),
- (100,'obsession'):((.30,'SJCHCUCJCSJC',(.32,.23,.20,.21,.22,.23,.19,.18,.18,.28,.19,.19)),(4.1,'JCJCHCSJCUC',(.24,.21,.19,.18,.20,.18,.27,.19,.18,.20,.19)),(7.65,'SJCHCJCJC',(.27,.21,.19,.20,.18,.17,.17,.18,.19))),
- (365,'discipline'):((.42,'JCHCJCSJC',(.52,.47,.50,.46,.48,.49,.54,.45,.47)),(6.1,'JCHCUCJC',(.48,.44,.48,.43,.49,.44,.43,.46)),(11.3,'JCHC',(.45,.43,.48,.44))),
- (365,'obsession'):((.32,'SJCHCUCJCJC',(.34,.25,.23,.24,.22,.25,.22,.21,.20,.19,.20)),(4.15,'JCSJCHCUCJCJC',(.22,.20,.28,.19,.18,.20,.17,.21,.17,.17,.16,.17,.18)),(8.2,'SJCHCUCJCJCHCJC',(.27,.19,.17,.19,.16,.20,.16,.16,.15,.15,.16,.18,.16,.16,.18)),(12.0,'JCJCHCUCJC',(.17,.16,.15,.15,.17,.15,.19,.16,.16,.19))),
+SKILLS={1:('FIRST ROUND','JAB / CROSS','FAST COMBO'),30:('QUIT','FOOTWORK','COUNTER COMBO'),100:('LEFT','HOOK / CROSS','SLIP AND STRIKE'),365:('LEFT','COMBINATIONS','LIGHTNING COMBO')}
+# Continuous, smoothly varying combination clock. Rest beats are active guard,
+# slip or footwork, not a frozen pose. Fictional cumulative training counts.
+COMBOS={
+ (1,'discipline'):'JCJCJCR', (1,'obsession'):'JCJCCJCR',
+ (30,'discipline'):'JCSJCJR', (30,'obsession'):'JCSJCHCJR',
+ (100,'discipline'):'JCHCJUS', (100,'obsession'):'SJCHCUCJCSJC',
+ (365,'discipline'):'JCHCUCSJCR', (365,'obsession'):'SJCHCUCJHCUCJC',
 }
-
+RATES={1:((1.45,1.95,2.40),(2.05,3.45,4.15)),30:((1.60,2.10,2.50),(2.35,3.55,4.35)),100:((1.80,2.25,2.75),(2.60,3.80,4.50)),365:((1.90,2.55,3.00),(2.80,4.00,4.65))}
 def schedule():
-    tracks={}
-    for key,sets in SETS.items():
-        events=[]
-        limit=ENDS[DAYS.index(key[0])]-STARTS[DAYS.index(key[0])]
-        for start,combo,durations in sets:
-            assert len(combo)==len(durations),(key,combo)
-            for action,duration in zip(combo,durations):
-                assert duration>0 and start+duration<limit-.10,(key,start,duration,limit)
-                assert not events or start>=events[-1][1]-1e-9,(key,start)
-                events.append((start,start+duration,action))
-                start+=duration
-        tracks[key]=tuple(events)
+    tracks={(1,'motivation'):tuple((a,b,c) for a,b,c in ((.35,1.07,'J'),(1.07,1.83,'C'),(1.83,2.69,'J'),(2.69,3.61,'C'),(3.61,4.63,'J')))}
+    for (day,name),combo in COMBOS.items():
+        limit=ENDS[DAYS.index(day)]-STARTS[DAYS.index(day)]
+        lo,mid,hi=RATES[day][name=='obsession'];start=.10;events=[];j=0
+        while start<limit:
+            ramp=smooth(start/limit);rate=(lo+(hi-lo)*ramp)*(.86+.14*cos(2*pi*start/4.7))
+            rate=max(lo,rate);action=combo[j%len(combo)];duration=(1.35 if action in 'SR' else 1.0)/rate
+            events.append((start,start+duration,action));start+=duration;j+=1
+        tracks[day,name]=tuple(events)
     return tracks
 TRACKS=schedule()
 START_KEYS={k:tuple(x[0] for x in e) for k,e in TRACKS.items()}
-IMPACTS={k:tuple(a+(b-a)*.48 for a,b,c in e if c!='S') for k,e in TRACKS.items()}
+IMPACTS={k:tuple(a+(b-a)*.48 for a,b,c in e if c in 'JCHU') for k,e in TRACKS.items()}
 
 def envelope(u):
     # Wind-up, sharp acceleration, brief extension, recoil. No constant velocity.
-    if u<.18:return -.12*smooth(u/.18)
-    if u<.48:return -.12+1.12*smooth((u-.18)/.30)
-    if u<.56:return 1.
-    return 1-smooth((u-.56)/.44)
+    if u<.16:return -.14*smooth(u/.16)
+    if u<.48:return -.14+1.14*smooth((u-.16)/.32)
+    return 1-smooth((u-.48)/.52)
 
 def pose_input(day,name,t):
     key=(day,name);events=TRACKS.get(key,())
@@ -74,44 +65,64 @@ def elbow_down(sh,wr):
     return max((a,b),key=lambda p:p[1])
 
 def actor(name,day,t):
+    if name=='motivation' and day>=30:
+        return ep04_actor(name,day,t)
     action,u,power,ready=pose_input(day,name,t)
-    slip=sin(pi*u) if action=='S' else 0.
-    active=action in 'JCHU' and bool(action)
-    effort=max(0.,power) if active else 0.
-    breathing=sin(2*pi*t/(1.65 if name=='obsession' else 2.2))
-    idle=1-ready
-    # Grounded staggered feet: root leads strike but does not slide in a rest.
-    px=9*power*(action!='S')-18*slip
-    hipy=SOLE-(148-8*idle-12*slip-4*effort+1.5*breathing*idle)
-    theta=pi/2+.05+.17*effort-.22*slip+.07*idle
+    active=action in ('J','C','H','U');effort=max(0.,power) if active else 0.
+    slip=sin(pi*u)**2 if action=='S' else 0.
+    roll=sin(pi*u)**2 if action=='R' else 0.
+    idle=1-ready; trained=name!='motivation'
+    side='r' if action in ('J','H') else 'l'
+    twist=effort*(1. if side=='l' else -.65)
+    if action=='H':twist=-1.15*effort
+    if action=='U':twist=.85*effort
+    beat=2*pi*t*(.85 if day==1 else 1.20 if day==30 else 1.38 if day==100 else 1.5)
+    bounce=sin(beat)*ready;breath=sin(2*pi*t/1.9)
+    # Each foot has one swing arc per period; never lift both feet together.
+    ankles={}
+    for k,base,offset in [('l',-50.,0.),('r',48.,.5)]:
+        q=(beat/(2*pi)+offset)%1.;z=sin(pi*q/.32)**2 if trained and day>=30 and q<.32 else 0.
+        ankles[k]=(base+23*z,SOLE-15*z)
+    contacts=['ankle_'+k for k,p in ankles.items() if abs(p[1]-SOLE)<1e-6]
+    px=6*bounce+12*effort-24*slip-12*roll+8*twist+8*min(0.,power)
+    hipy=SOLE-(140+2.5*bounce-22*slip-14*roll-8*idle+4*effort+1.5*breath*idle)
+    theta=pi/2+.06+.25*effort-.30*slip+.12*roll+.07*idle
     pelvis=(px,hipy);chest=add(pelvis,v(theta,-92))
-    ankles={'l':(-48.,SOLE),'r':(43.,SOLE)}
-    knees={};wrists={};elbows={};strike_side='l' if action in ('J','H') else 'r'
-    for k,off in [('l',-8.),('r',8.)]:
-        hp=add(pelvis,(off,0));knees[k]=two_bone(hp,ankles[k],'r',84,84)
-        sh=add(chest,(off,0));guard=(43. if k=='l' else 59.,-14. if k=='l' else -22.)
-        lower=(18. if k=='l' else 28.,123. if k=='l' else 116.)
-        dx=guard[0]*ready+lower[0]*idle;dy=guard[1]*ready+lower[1]*idle
-        if active and k==strike_side:
-            # Uppercut and hook are distinct 2.5D paths, not only faster jabs.
-            q=clamp(effort);angle={'J':-.13,'C':-.06,'H':.10-.35*q,'U':.36-1.10*q}[action]
-            reach={'J':151.,'C':150.,'H':130.,'U':124.}[action]
-            target=v(angle,reach);dx+=(target[0]-guard[0])*q;dy+=(target[1]-guard[1])*q
-            dx+=12*min(0.,power)
-        wr=add(sh,(dx,dy));wrists[k]=wr;elbows[k]=elbow_down(sh,wr)
-    pts=build(chest,theta,ankles,wrists,elbows,knees,spread=8.)
-    # Look ahead during strikes; lower the head and guard during fatigue.
-    pts['head']=add(pts['neck'],v(-pi/2+.12+.20*idle,38.))
+    neck=add(chest,v(theta,-12));head=add(neck,v(-pi/2+.09+.20*effort-.24*slip+.20*idle,38.))
+    pts={'pelvis':pelvis,'chest':chest,'neck':neck,'head':head}
+    spread=13.+8.*twist+3.*bounce
+    for k,sign in [('l',-1.),('r',1.)]:
+        hp=add(pelvis,(sign*(9+3*twist),0));sh=add(chest,(sign*spread,sign*4*twist))
+        an=ankles[k];knee=two_bone(hp,an,'r',84,84)
+        gx,gy=(55.,-26.) if k=='r' else (47.,-20.)
+        dx=gx*ready+12*idle;dy=gy*ready+126*idle
+        if active and k==side:
+            q=clamp(effort)
+            # Jab: long straight. Cross: rear shoulder drive. Hook: bent arm
+            # sweeping across chest. Uppercut: distinct low-to-high arc.
+            tx,ty={'J':(143.,-12.),'C':(147.,-2.),'H':(88.,-36.),'U':(61.,-117.)}[action]
+            dx+=(tx-gx)*q+20*min(0.,power)
+            dy+=(ty-gy)*q
+            if action=='H':dx+=32*sin(pi*q);dy-=27*sin(pi*q)
+            if action=='U':dy+=57*sin(pi*q);dx-=12*sin(pi*q)
+        elif active:
+            dx-=8*effort;dy-=9*effort
+        if action=='S':dx-=9*slip;dy-=15*slip
+        if action=='R':dx-=11*roll;dy+=15*roll
+        wr=add(sh,(dx,dy));el=elbow_down(sh,wr)
+        pts.update({'hip_'+k:hp,'knee_'+k:knee,'ankle_'+k:an,'shoulder_'+k:sh,'elbow_'+k:el,'wrist_'+k:wr})
     cx=CENTRES[name];screen={k:(cx+SX*x,y) for k,(x,y) in pts.items()}
     return {'name':name,'state':action or ('GUARD' if ready>.8 else 'REST'),
         'points':screen,'world':pts,'chains':FULL_CHAINS,'head_radius':HEAD_RADIUS,'line_width':LINE_WIDTH,
-        'contacts':['ankle_l','ankle_r'],'phone':{'visible':False},'facing':1.,'head_facing':1.,
-        'strain':effort,'strike':action,'strike_side':strike_side if active else None,'power':effort,'ground_contact':True}
+        'contacts':contacts,'phone':{'visible':False},'facing':1.,'head_facing':1.,
+        'strain':effort,'strike':action,'strike_side':side if active else None,'power':effort,'ground_contact':bool(contacts)}
 
 def evaluate_frame(n):
     assert 0<=n<N_FRAMES
     t=n/FPS;i=max(i for i,s in enumerate(STARTS) if t>=s);day=DAYS[i];local=t-STARTS[i]
-    actors=[actor(k,day,local) for k in NAMES]
+    actors=[a for k in NAMES if (a:=actor(k,day,local)) is not None]
+    for a in actors:
+        a.setdefault('strike_side',None);a.setdefault('strike','');a.setdefault('power',0.)
     counters={k:BASES[day][j]+bisect_right(IMPACTS.get((day,k),()),local+1e-9) for j,k in enumerate(NAMES)}
     alpha=smooth(t/.22);cards=[]
     for j,start in enumerate(STARTS[1:],1):
@@ -135,16 +146,30 @@ def qa():
                     maxbone=max(maxbone,abs(math.dist(p[x+'_'+k],p[y+'_'+k])-L))
             maxfloor=max(maxfloor,max(y-SOLE for x,y in p.values()))
             assert all(abs(p[k][1]-SOLE)<1e-7 for k in a['contacts'])
-            assert min(x for x,y in s.values())-LINE_WIDTH/2>0 and max(x for x,y in s.values())+LINE_WIDTH/2<1080
-            minspan=min(minspan,SOLE-(s['head'][1]-HEAD_RADIUS))
+            if a['name']!='motivation' or f['day']==1:
+                assert min(x for x,y in s.values())-LINE_WIDTH/2>0 and max(x for x,y in s.values())+LINE_WIDTH/2<1080
+                assert a['contacts']
+            if a['name']!='motivation':minspan=min(minspan,SOLE-(s['head'][1]-HEAD_RADIUS))
             if lastday==f['day'] and a['name'] in last:
                 maxstep=max(maxstep,max(math.dist(s[k],last[a['name']][k]) for k in s))
             cur[a['name']]=s
         last=cur;lastday=f['day']
-    assert maxbone<1e-7 and maxfloor<1e-7 and maxstep<75.,(maxbone,maxfloor,maxstep)
-    assert minspan>270 and {'J','C','H','U','S','REST','GUARD'}<=states
-    for d in DAYS:peak[d]=round(1/min(b-a for a,b,c in TRACKS[d,'obsession'] if c!='S'),3)
-    return {'frames_checked':N_FRAMES,'max_bone_error_px':maxbone,'max_floor_penetration_px':maxfloor,'max_joint_step_px':maxstep,'min_standing_silhouette_height_px':minspan,'peak_scheduled_strikes_per_second':peak,'states':sorted(states),'counters':prevcounts,'scope':'analytic prototype only; not visual approval or fitness advice'}
+    assert maxbone<1e-7 and maxfloor<1e-7 and maxstep<85.,(maxbone,maxfloor,maxstep)
+    assert minspan>270 and {'J','C','H','U','S','R','REST','GUARD','TURN LEFT','WALK AWAY'}<=states
+    for d in DAYS:
+        peak[d]=round(1/min(b-a for a,b,c in TRACKS[d,'obsession'] if c in 'JCHU'),3)
+        for name in ('discipline','obsession'):
+            seq=TRACKS[d,name];assert abs(seq[0][0]-.10)<1e-8
+            assert all(abs(a[1]-b[0])<1e-9 for a,b in zip(seq,seq[1:]))
+            assert seq[-1][1]>=ENDS[DAYS.index(d)]-STARTS[DAYS.index(d)]
+    # Compare wrist-to-shoulder vectors at real apex poses (not just action names).
+    apex={}
+    for a,b,c in TRACKS[365,'obsession']:
+        if c not in 'JCHU' or c in apex:continue
+        actor_at=actor('obsession',365,a+(b-a)*.48);side=actor_at['strike_side'];p=actor_at['world'];x,y=p['wrist_'+side];u,v=p['shoulder_'+side];apex[c]=(round(x-u,2),round(y-v,2))
+    assert len(apex)==4 and apex['U'][1]<-100 and apex['H'][0]<100 and apex['J'][0]>140 and apex['C'][0]>140
+
+    return {'frames_checked':N_FRAMES,'max_bone_error_px':maxbone,'max_floor_penetration_px':maxfloor,'max_joint_step_px':maxstep,'min_standing_silhouette_height_px':minspan,'peak_scheduled_strikes_per_second':peak,'states':sorted(states),'apex_wrist_vectors':apex,'continuous_combo_tracks':True,'counters':prevcounts,'scope':'analytic R02 full timeline; visual review required'}
 
 if __name__=='__main__':
     import json

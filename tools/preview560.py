@@ -17,7 +17,7 @@ def source(episode):
         for a,z in [('from src import ep04','from src import ep05 as ep04'),('from src.ep04_geometry import TOP,H','from src.ep05_geometry import TOP,H'),('SHIFT=-120','SHIFT=-220')]:r=replace(r,a,z)
         b=replace(b,'from src import ep04','from src import ep05 as ep04');b=replace(b,'from src.ep04_geometry import shapes,TOP,H,W','from src.ep05_geometry import shapes,TOP,H,W')
         i=r.index('        t=f[\'time\'];events=');j=r.index('\n        for start,end,x,label',i)
-        r=r[:i]+"        t=f['time'];events=[(.65,2.8,540,'SAME START.'),(5.1,7.4,180,'NOT TODAY.'),(16.2,18.8,540,'SHOW UP AGAIN.'),(26.1,28.6,900,'NO EXCUSES.'),(36.8,39.7,900,'FIND YOUR LIMIT.'),(46.,50.,540,'WHICH ONE ARE YOU?')]"+r[j:]
+        r=r[:i]+"        t=f['time'];events=[(.65,2.8,540,'SAME START.'),(5.1,7.4,180,'NOT TODAY.'),(16.2,18.8,180,'MOTIVATION LEFT.'),(20.2,22.8,540,'SHOW UP AGAIN.'),(26.1,28.6,900,'NO EXCUSES.'),(36.8,39.7,900,'FIND YOUR LIMIT.'),(46.,50.,540,'WHICH ONE ARE YOU?')]"+r[j:]
         i=r.index('        # Speed/impact accent');j=r.index('        arr=np.asarray(im);alpha=',i)
         r=r[:i]+'''        if n>0:
             prev=ep04.evaluate_frame(n-1)
@@ -26,9 +26,9 @@ def source(episode):
                 if a['name'] not in old or not a['strike_side']:continue
                 p=a['points'];q=old[a['name']]['points'];key='wrist_'+a['strike_side'];x,y=p[key];xx,yy=q[key]
                 speed=math.hypot(x-xx,y-yy)
-                if speed>7 and x>xx:
-                    amount=min(.44,(speed-7)/65)
-                    c.drawLine(x,y,xx+(xx-x)*.85,yy+(yy-y)*.85,paint((238,235,240),amount,16,blur=4))
+                if speed>7 and a['power']>old[a['name']]['power'] and a['name']!='motivation':
+                    amount=min(.48,(speed-7)/65)
+                    c.drawLine(x,y,xx+(xx-x)*.85,yy+(yy-y)*.85,paint((238,235,240),amount,20,blur=3))
 '''+r[j:]
     for a,z in [
       ('s=skia.Surface(1080,1920);c=s.getCanvas();c.clear(rgba((6,6,7)))','s=skia.Surface(405,720);c=s.getCanvas();c.clear(rgba((6,6,7)));c.scale(.375,.375)'),
