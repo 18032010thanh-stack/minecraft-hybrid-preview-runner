@@ -1,9 +1,15 @@
 """Geometry invariants for voxel interior removal; no Blender or asset download."""
 from collections import Counter
 import itertools
+import importlib.util
+from pathlib import Path
 import unittest
 
-from src.standalone.voxel_culling import internal_opaque_faces
+# Load the pure helper without src.standalone.__init__, which requires bpy.
+spec = importlib.util.spec_from_file_location("voxel_culling", Path(__file__).parents[1] / "src" / "standalone" / "voxel_culling.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+internal_opaque_faces = module.internal_opaque_faces
 
 
 FACE_ORDER = ((0,3,2,1),(4,5,6,7),(0,1,5,4),

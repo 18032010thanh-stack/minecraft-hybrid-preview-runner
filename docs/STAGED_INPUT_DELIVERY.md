@@ -49,11 +49,23 @@ The pinned descriptor is read only from control/staged_inputs in the checked-out
 source. All restored data and transient private keys stay under RUNNER_TEMP.
 The existing private_artifact.py key-exclusion guard is unchanged.
 
-The prepared stage directory contains a **new bundle private key**. Keep that
-directory private and checkpoint it through authorized private storage if it
-must survive workspace loss. Never publish or substitute the standing output
-recovery key. Public data is limited to ciphertext, certificates and receipts.
-Uncommitted Git blobs alone are not a durable recovery checkpoint.
+Before starting any runner, save a **durable private checkpoint of the exact
+stage** through authorized private storage. Preserve input.cms,
+bundle_private.key, bundle_certificate.pem, input.receipt.json, the byte-exact
+staged_input.json, preparation metrics and actual remote upload receipts.
+Record per-file SHA-256/size and the accepted private-storage file ID/version
+in the handoff; verify the saved checkpoint before treating the stage as ready.
+A computed hash, an uncommitted Git blob, or a temporary workspace file is not
+a durable checkpoint. Restore the bundle key with permissions 0600.
+
+The stage key is newly generated for this input bundle. Never publish or
+substitute the standing output recovery key. Keep the key and its checkpoint
+private. Keep the public branch tree limited to source, the pinned descriptor,
+certificates and receipt/hash metadata. Ciphertext can use verified Git blob
+transport without entering commit history, alongside its durable private
+checkpoint.
+Retain the existing source/cache recovery files without duplicating them inside
+this stage checkpoint.
 
 ## Verification
 
