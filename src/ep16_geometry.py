@@ -2,7 +2,7 @@
 Reuses EP01 full chain lengths and white/gray stroke identity; no external art.
 """
 from math import sin,cos,pi,hypot,floor
-from src.ep16 import S,R,ground,grade
+from src.ep16 import S,R,SCREEN_X,ground,grade,ease
 from src.motion import FULL_CHAINS,HEAD_RADIUS,LINE_WIDTH,clamp
 TOP=0;H=1920;W=1080
 # Fixed irregular Voronoi surface cells, clipped to the rolling collider.
@@ -58,70 +58,136 @@ def shapes(f):
         for a in p:disc(*a,w/2,c,z+.0001,20)
     def mix(a,b,t):return tuple(x+(y-x)*t for x,y in zip(a,b))
     t=f['time'];d=f['dawn'];camx,camy=f['camera'];pr=f['project']
-    # Layered twilight sky; restrained gradients and muted warm dawn.
-    for j in range(60):
-        q=j/59;h=q*q
-        night=mix((8,12,22),(47,54,66),h);day=mix((17,27,43),(141,108,77),h)
-        rect(0,j*32,W,32,mix(night,day,d),-4)
-    sunx=850-camx*.046;suny=1100-220*d
-    for j in range(9,0,-1):
-        rr=55+j*18;col=mix((34,39,52),(95+3*(9-j),77+3*(9-j),63+2*(9-j)),d)
-        disc(sunx,suny,rr,col,-3.8+(9-j)*.001,72)
-    disc(sunx,suny,65,mix((91,97,113),(243,191,119),d),-3.7,90)
-    # Stable world-keyed ridges at three different parallax depths.
-    for layer,(base,amp,period,par,night,day) in enumerate([
-        (980,150,520,.13,(30,40,56),(66,75,90)),
-        (1100,175,370,.31,(24,31,44),(52,56,68)),
-        (1195,145,245,.55,(18,24,35),(38,41,51))]):
-        offset=camx*par;start=floor((offset-80)/70)*70;pts=[]
-        for i in range(20):
-            wx=start+i*70;x=wx-offset
-            y=base-amp*(.5+.32*sin(wx/period*2*pi+layer)+.18*sin(wx/97+layer*1.7))
-            pts.append((x,y))
-        poly(pts+[(pts[-1][0],1920),(pts[0][0],1920)],mix(night,day,d),-3+layer*.25)
-        for i in range(len(pts)-1):
-            a,b=pts[i:i+2]
-            if i%3==0:poly([a,b,(b[0]-18,b[1]+125),(a[0]-8,a[1]+150)],mix(night,mix(day,(18,23,33),.6),d),-2.99+layer*.25)
-    # Road grade from the exact same world ground function as the feet.
-    worldleft=camx-665/S;worldright=camx+(1080-665)/S
-    road=[pr((worldleft+(worldright-worldleft)*i/32,ground(worldleft+(worldright-worldleft)*i/32))) for i in range(33)]
-    poly(road+[(1080,1920),(0,1920)],mix((26,29,36),(52,48,43),d),-.9)
-    for j,(h,col1,col2) in enumerate([(24,(42,44,51),(81,70,56)),(62,(33,36,44),(65,57,49)),(145,(22,25,33),(44,40,38)),(255,(16,20,28),(31,31,32))]):
-        edge=[(x,y+h) for x,y in road]
-        poly(edge+[(1080,1920),(0,1920)],mix(col1,col2,d),-.88+j*.02)
-    path(road,5,mix((91,96,104),(154,124,87),d),-.65)
-    # Anchored strata and gravel, not screen-space swimming noise.
-    start=floor(worldleft/82)-1
-    for i in range(start,start+15):
-        wx=i*82;gx,gy=pr((wx,ground(wx)));r=13+7*sin(i*2.71)
-        poly([(gx-r,gy+6),(gx+r*.4,gy+3),(gx+r,gy+12),(gx-r*.7,gy+17)],mix((55,60,68),(103,84,62),d),-.6)
-        line((gx-33,gy+83+12*sin(i)),(gx+45,gy+121+16*sin(i+1)),4,mix((61,62,69),(110,90,68),d),-.59)
-        line((gx-10,gy+190),(gx+51,gy+228),3,mix((40,43,52),(78,66,55),d),-.58)
+    # Art direction R04: teal-blue twilight -> bruised crimson setback ->
+    # radiant amber summit. Every layer is Blender geometry, world keyed.
+    storm=ease(17.9,20.0,t)*(1-ease(23.8,28.0,t))
+    def mood(night,day,red=None):
+        c=mix(night,day,d)
+        return mix(c,red,storm) if red is not None else c
+    def sample(stops,q):
+        q=clamp(q)
+        for (a,c),(b,z) in zip(stops,stops[1:]):
+            if q<=b:return mix(c,z,(q-a)/(b-a))
+        return stops[-1][1]
+    night_sky=((0,(7,18,38)),(.27,(19,49,78)),(.48,(40,88,111)),(.65,(109,139,148)),(.82,(238,150,98)),(1,(107,79,79)))
+    day_sky=((0,(20,26,54)),(.25,(68,66,108)),(.47,(156,98,119)),(.62,(246,152,101)),(.82,(255,208,133)),(1,(176,105,70)))
+    red_sky=((0,(16,13,30)),(.27,(42,26,54)),(.5,(105,44,65)),(.7,(183,75,67)),(1,(102,41,51)))
+    def sky(q):return mood(sample(night_sky,q),sample(day_sky,q),sample(red_sky,q))
+    for j in range(96):
+        rect(0,j*20,W,20,sky((j+.5)/96),-4)
+    # Soft sun halo with subtle radial falloff; the core is ABOVE the ridgeline.
+    sunx=790-0.047*camx;suny=690-125*d+18*storm
+    base=sky(suny/H)
+    glow=mood((255,181,117),(255,219,148),(228,98,77))
+    for j in range(34,0,-1):
+        q=j/34;rr=155+180*q
+        strength=.045+.63*(1-q)**2
+        disc(sunx,suny,rr,mix(base,glow,strength),-3.9+(34-j)*.0006,96)
+    disc(sunx,suny,151,mood((255,206,156),(255,242,194),(225,117,87)),-3.86,128)
+    # Long broken clouds are softly tinted toward the sun. They do not cover
+    # the central character; offsets follow the world rather than the screen.
+    for i,(wx,y,w,h) in enumerate(((190,425,250,24),(850,465,335,39),(470,585,190,23),(1170,525,220,29),(-90,710,360,44),(1360,350,275,21))):
+        xx=((wx-camx*.085+180)%1560)-180
+        top=[(xx+w*q,y-h*(.22+.65*sin(pi*q))*(.86+.14*sin(i*4+q*17))) for q in [k/16 for k in range(17)]]
+        bot=[(xx+w*q,y+h*(.22+.26*sin(pi*q))) for q in [k/16 for k in range(16,-1,-1)]]
+        c=mood((49,79,108),(115,79,111),(66,32,54))
+        poly(top+bot,mix(sky(y/H),c,.58),-3.81+i*.0004)
+        poly([(x,z+7) for x,z in bot]+[(x,z+1) for x,z in reversed(bot)],mood((149,152,154),(253,181,123),(162,67,67)),-3.80+i*.0004)
+    # Four depth bands with irregular crags and facets. The distant layer
+    # is light and desaturated; the near layer remains dark behind the hero.
+    bands=[
+        (1025,230,285,.10,(108,143,157),(187,139,133),(102,57,73)),
+        (1125,278,230,.24,(66,110,132),(141,102,106),(79,44,62)),
+        (1210,251,185,.43,(34,72,96),(89,71,86),(56,31,48)),
+        (1315,238,155,.68,(18,40,61),(47,43,57),(34,23,39))]
+    def noise(i,k):return .5+.5*sin(i*2.173+k*5.137+sin(i*.791+k)*2.04)
+    for layer,(basey,amp,spacing,par,night,day,red) in enumerate(bands):
+        offset=camx*par;first=floor((offset-2*spacing)/spacing)
+        pts=[]
+        for j in range(first,first+int(W/spacing)+7):
+            wx=j*spacing;val=basey-amp*(.19+.80*noise(j,layer))
+            pts.append((wx-offset,val))
+            pts.append((wx+spacing*.43-offset,val+amp*(.26+.20*noise(j,layer+8))))
+        z=-3.55+layer*.53
+        col=mood(night,day,red)
+        poly(pts+[(pts[-1][0],H),(pts[0][0],H)],col,z)
+        for j in range(0,len(pts)-2,2):
+            peak,valley,nxt=pts[j:j+3]
+            dx=valley[0]-peak[0];dy=valley[1]-peak[1]
+            low=(peak[0]-spacing*.16,peak[1]+amp*1.42)
+            fold=(valley[0]+spacing*.14,basey+amp*.60)
+            shadow=mix(col,mood((9,22,40),(34,27,47),(24,15,30)),.36+.08*layer)
+            lit=mix(col,mood((165,181,181),(240,175,125),(172,76,75)),.26 if layer<2 else .19)
+            poly([peak,valley,fold,low],shadow,z+.007)
+            poly([peak,(peak[0]-spacing*.40,peak[1]+amp*.85),low],lit,z+.012)
+            # Broken edge highlights; no uniform repeating neon outlines.
+            if layer<2:
+                u=(peak[0]+dx*.32,peak[1]+dy*.32)
+                line(peak,u,2.5,lit,z+.016)
+                if layer==0 and noise(j+first,9)>.33:
+                    ridge=(peak[0]-spacing*.28,peak[1]+amp*.48)
+                    poly([peak,u,(peak[0]-spacing*.06,peak[1]+amp*.31),ridge],mood((179,191,192),(242,200,166),(167,103,113)),z+.021)
+    # Valley mist cuts the deep bands horizontally and stays behind the road.
+    for j in range(5):
+        y=1040+j*42;xx=-180+((camx*.14+j*77)%180)
+        c=mood((65,104,125),(149,103,105),(87,44,59))
+        poly([(xx,y),(1080,y-21),(1080,y-9),(xx,y+15)],mix(c,mood((36,71,94),(109,81,94),(62,33,50)),.38),-1.90+j*.002)
+    # The path is the top edge of a fractured cliff, not a highway. Its
+    # contact line uses exactly the same ground and projection as the actor.
+    worldleft=camx-SCREEN_X/S;worldright=camx+(W-SCREEN_X)/S
+    road=[pr((worldleft+(worldright-worldleft)*i/48,ground(worldleft+(worldright-worldleft)*i/48))) for i in range(49)]
+    earth=mood((24,36,49),(69,45,38),(37,24,36))
+    poly(road+[(W,H),(0,H)],earth,-.93)
+    # Offset lower cliff bands are irregular world-space strata.
+    for j,(h,night,day,red) in enumerate([(26,(58,71,80),(122,82,53),(81,39,49)),(70,(44,54,66),(91,60,46),(62,31,45)),(165,(28,39,53),(63,43,40),(40,27,40)),(330,(15,25,39),(36,29,34),(25,20,32))]):
+        edge=[(x,y+h+(10+j*7)*sin((worldleft+(worldright-worldleft)*i/48)/78+j*1.83)) for i,(x,y) in enumerate(road)]
+        poly(edge+[(W,H),(0,H)],mood(night,day,red),-.90+j*.03)
+    path(road,5.0,mood((122,173,185),(245,180,104),(225,115,98)),-.68)
+    # Large fractured planes, tapering seams, and stable gravel at the lip.
+    for i in range(floor(worldleft/100)-2,floor(worldright/100)+3):
+        wx=i*100;gx,gy=pr((wx,ground(wx)));v=11+9*noise(i,14)
+        c=mood((37,52,67),(95,63,46),(54,30,43))
+        poly([(gx-48,gy+39),(gx+26,gy+30+v),(gx+57,gy+134+v),(gx-26,gy+192)],mix(earth,c,.72),-.58)
+        poly([(gx-26,gy+192),(gx+57,gy+134+v),(gx+83,gy+291),(gx-38,gy+338)],mix(earth,c,.31),-.57)
+        path([(gx-49,gy+43),(gx+24,gy+31+v),(gx+45,gy+99)],2.5,mood((75,95,108),(152,102,65),(107,53,56)),-.54)
+        r=9+8*noise(i,18)
+        poly([(gx-r,gy+8),(gx-r*.30,gy+2),(gx+r*.85,gy+6),(gx+r,gy+13),(gx-r*.4,gy+18)],mood((86,117,130),(181,125,76),(139,64,61)),-.53)
+    # Deliberate dark foreground at the base focuses the eye on the action.
+    for j in range(18):
+        y=1550+j*21
+        c=mix(earth,mood((7,15,29),(21,18,27),(18,12,24)),.22+.70*j/17)
+        rect(0,y,W,21,c,-.41+j*.0003)
     # Boulder contact shadow follows slope. Rotating, faceted original stone.
     x,y=f['stone'];r=R*S;anchor=f['anchor'];gx,gy=pr((anchor,ground(anchor)))
     poly([(gx+122*cos(i*pi/24),gy+10*sin(i*pi/24)+3) for i in range(48)],(15,18,22),-.3)
-    disc(x,y,r+3,mix((34,39,48),(57,49,41),d),.02,96)
-    disc(x,y,r,mix((92,96,105),(128,109,84),d),.03,96)
+    disc(x,y,r+4,mood((19,30,49),(64,44,34),(48,24,37)),.02,112)
+    disc(x,y,r,mood((80,109,130),(158,116,79),(112,63,72)),.03,112)
     rot=f['rotation'];co,si=cos(rot),sin(rot)
     def rotate(p,scale=1.):
         a,b=p;return (x+r*scale*(a*co-b*si),y+r*scale*(a*si+b*co))
     for j,cell in enumerate(ROCK_CELLS):
         sx,sy=rotate(SITES[j]);light=clamp(.48+.30*(y-sy)/r+.14*(x-sx)/r)
         tone=clamp(ROCK_TONES[j]*.62+light*.38)
-        col=mix(mix((56,60,69),(128,132,140),tone),mix((76,65,56),(177,150,112),tone),d)
+        col=mood(mix((31,49,70),(148,179,190),tone),mix((67,49,43),(231,179,113),tone),mix((46,25,45),(161,87,87),tone))
         poly([rotate(p,.992) for p in cell],col,.04)
     # A few short mineral veins, rotated together with the facet texture.
     for j,vein in enumerate([((-0.63,-0.36),(-0.39,-0.27),(-0.17,-0.39),(.10,-.28)),((-.42,.53),(-.18,.39),(.14,.51),(.28,.32)),((.45,-.47),(.55,-.14),(.43,.08))]):
         path([rotate(p) for p in vein],1.8,mix((52,56,65),(81,66,51),d),.052)
     # Grazing highlight reads as solid rock, not separate illuminated sectors.
-    for j in range(4):
-        ang=-2.52+j*.15;aa=(x+(r-3)*cos(ang),y+(r-3)*sin(ang));bb=(x+(r-3)*cos(ang+.14),y+(r-3)*sin(ang+.14))
-        line(aa,bb,2.8,mix((149,154,163),(194,167,122),d),.06)
+    for j in range(10):
+        ang=-2.55+j*.15;aa=(x+(r-3)*cos(ang),y+(r-3)*sin(ang));bb=(x+(r-3)*cos(ang+.14),y+(r-3)*sin(ang+.14))
+        line(aa,bb,4.2,mood((180,219,225),(255,218,155),(240,137,110)),.06)
     # Same EP01 white silhouette; far arm/leg muted. Joint geometry is native Blender.
-    p=f['points'];lw=LINE_WIDTH*S;white=(241,241,241);back=(181,188,197)
+    p=f['points'];lw=LINE_WIDTH*S;white=mood((249,249,244),(255,245,217),(255,235,229));back=mood((157,190,203),(192,161,135),(184,137,143))
+    # Thin deep silhouette outline prevents bright sky from swallowing limbs.
+    for i,chain in enumerate(FULL_CHAINS):path([p[k] for k in chain],lw+7,(10,19,32),.105+i*.0002)
+    disc(*p['head'],HEAD_RADIUS*S+4,(10,19,32),.29,72)
     for chain in (FULL_CHAINS[2],FULL_CHAINS[4]):path([p[k] for k in chain],lw,back,.15)
     for chain in (FULL_CHAINS[0],FULL_CHAINS[1],FULL_CHAINS[3],FULL_CHAINS[5]):path([p[k] for k in chain],lw,white,.25)
     disc(*p['head'],HEAD_RADIUS*S,white,.33,72)
+    # Warm rim only on the source-facing edge of the head.
+    rr=HEAD_RADIUS*S-1;hx,hy=p['head'];angles=[-1.55+i*.11 for i in range(14)]
+    path([(hx+rr*cos(a),hy+rr*sin(a)) for a in angles],2.3,mood((186,224,226),(255,209,139),(255,155,131)),.345)
     for k in ('l','r'):
         an=p['ankle_'+k];wx=f['world']['ankle_'+k][0];toe=pr((wx+13,f['world']['ankle_'+k][1]+13*grade(wx)))
         path([an,toe],13*S,back if k=='l' else white,.19 if k=='l' else .32)
@@ -130,9 +196,10 @@ def shapes(f):
         for k in ('l','r'):
             e,w=p['elbow_'+k],p['wrist_'+k];path([w,((e[0]+w[0])/2,(e[1]+w[1])/2)],3.7*S,(163,52,63),.35)
     # Sparse dust glints keyed to ground and motion.
-    for i in range(10):
+    for i in range(18):
         q=(t*1.35+i*.271)%1
         if f['grip']>.5 and f['state'] in ('PUSH','ASCEND','SETBACK'):
             wx=anchor-60-i*13-50*q;xx,yy=pr((wx,ground(wx)-5-30*q))
-            disc(xx,yy,1.6+1.8*(1-q),mix((84,79,72),(144,119,85),d),.1,10)
+            disc(xx,yy,1.3+2.5*(1-q),mood((154,185,190),(242,177,96),(220,112,91)),.1,12)
+            if i%3==0:line((xx-12*(1-q),yy+4),(xx,yy),1.7,mood((88,145,160),(189,115,69),(169,67,67)),.095)
     return out

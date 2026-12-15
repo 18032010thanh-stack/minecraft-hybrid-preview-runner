@@ -5,7 +5,9 @@ from math import sin,cos,pi,sqrt,hypot,floor,atan2,dist
 from src.motion import HEAD_RADIUS,LINE_WIDTH,FULL_CHAINS,two_bone,clamp,smooth
 FPS=60
 N_FRAMES=3000
-S=1.22
+S=1.42
+SCREEN_X=715.
+SCREEN_GROUND=1350.
 R=137.
 STRIDE=122.
 KNOTS=((0,0),(2.8,0),(4,25),(8,190),(13,450),(17,590),(19.5,635),(23.0,410),(24.0,410),(26.3,410),(30,510),(36,880),(42,1450),(46,2010),(50,2010))
@@ -87,7 +89,7 @@ def evaluate_frame(n):
     # Smooth follow camera; pan with world-space movement, preserve head/foot clearance.
     camx=cx+12*sin(t*.23)+18*retreat
     camy=ground(anchor)
-    def project(p):return (665+(p[0]-camx)*S,1340+(p[1]-camy)*S)
+    def project(p):return (SCREEN_X+(p[0]-camx)*S,SCREEN_GROUND+(p[1]-camy)*S)
     screen={k:project(p) for k,p in points.items()}
     angle=anchor*sqrt(1+.18*.18)/R
     if anchor>1500:angle=(1500*sqrt(1+.18*.18)+(anchor-1500)*1.006)/R

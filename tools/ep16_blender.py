@@ -2,6 +2,7 @@
 Each atlas contains independent exact-time camera crops, no AI-generated imagery.
 """
 import bpy,sys,os,json,math,time
+from array import array
 from pathlib import Path
 from argparse import ArgumentParser
 ROOT=Path.cwd();sys.path.insert(0,str(ROOT))
@@ -20,11 +21,15 @@ s.world=bpy.data.worlds.new("Transparent background")
 bpy.ops.object.camera_add(location=(0,0,30));cam=bpy.context.object;cam.name="Native 2D orthographic";cam.data.type="ORTHO";s.camera=cam
 def linear(v):
     v=v/255;return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
-materials={}
-def material(c):
-    if c not in materials:
-        m=bpy.data.materials.new("Flat "+str(c));m.use_nodes=True;nodes=m.node_tree.nodes;nodes.clear();em=nodes.new("ShaderNodeEmission");em.inputs[0].default_value=(*map(linear,c),1);out=nodes.new("ShaderNodeOutputMaterial");m.node_tree.links.new(em.outputs[0],out.inputs[0]);materials[c]=m
-    return materials[c]
+# A single material and per-corner linear colors avoid thousands of animated
+# emission materials as the palette changes across the film.
+material=bpy.data.materials.new("EP16 flat surface color")
+material.use_nodes=True
+nodes=material.node_tree.nodes;nodes.clear()
+color=nodes.new("ShaderNodeVertexColor");color.layer_name="PlateColor"
+em=nodes.new("ShaderNodeEmission");out=nodes.new("ShaderNodeOutputMaterial")
+material.node_tree.links.new(color.outputs["Color"],em.inputs["Color"])
+material.node_tree.links.new(em.outputs[0],out.inputs["Surface"])
 records=[];start=time.monotonic();obj=None
 for k in range(0,len(frames),a.atlas):
     batch=frames[k:k+a.atlas];cols=min(2,len(batch));rows=math.ceil(len(batch)/cols);tw,th=cols*W,rows*H
@@ -41,10 +46,13 @@ for k in range(0,len(frames),a.atlas):
         data=obj.data;bpy.data.objects.remove(obj,do_unlink=True);bpy.data.meshes.remove(data)
     mesh=bpy.data.meshes.new("Frame atlas "+str(k));mesh.from_pydata(verts,[],faces);mesh.update()
     obj=bpy.data.objects.new("EP16 planar animated actors and contact geometry",mesh);s.collection.objects.link(obj)
-    order=list(dict.fromkeys(colors))
-    for c in order:mesh.materials.append(material(c))
-    indices={c:i for i,c in enumerate(order)}
-    for f,c in zip(mesh.polygons,colors):f.material_index=indices[c]
+    mesh.materials.append(material)
+    attr=mesh.color_attributes.new(name="PlateColor",type="FLOAT_COLOR",domain="CORNER")
+    buf=array('f')
+    for f,c in zip(mesh.polygons,colors):
+        buf.extend((*map(linear,c),1.)*f.loop_total)
+    attr.data.foreach_set("color",buf)
+    mesh.update()
     fname=f"atlas_{k:04d}.png";s.render.filepath=str((a.out/fname).resolve())
     s["source"]="EP16 analytic motion / EP01 joint/stroke identity, fixed projected side view"
     s["atlas_frames"]=batch
