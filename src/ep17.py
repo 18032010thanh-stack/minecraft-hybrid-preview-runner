@@ -62,7 +62,7 @@ def evaluate_frame(n):
         root=-48+run_distance(max(0.,s-4.2))*.72
         moving=ease(4.0,4.7,s)
         hip,targets,contacts,lean,jump=walk_pose(root,s,0,1-moving)
-        camx=0.;camy=0.;screenx=500.;screeny=1330.;scale=1.66
+        camx=max(0.,root-110.);camy=0.;screenx=500.;screeny=1330.;scale=1.66
         stage='PICKUP'
     elif sc in (1,4):
         root=run_distance(s,sc==4);hip,targets,contacts,lean,jump=gait(root,sc)

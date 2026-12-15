@@ -24,11 +24,12 @@ jobs:
           test "$(git hash-object render.py)" = f432a9ccc8a4149dd6a6164994e8e83928fb4fbf
           python -c 'import json;g=json.load(open("docs/EP17_READ_GATE.json"));assert g["knowledge"]["read"] and g["knowledge"]["blob"]=="d8d10743fe7182666d18b45f4bf6854e811afe13" and g["frames"]==4200 and g["scope"]=="full_560_preview_only"'
           python -m py_compile src/ep17.py src/ep17_geometry.py tools/ep17_render.py tools/ep17_blender.py
-          PYTHONPATH=. python tools/ep17_qa.py > out/check/EP17_QA.json
           sha256sum src/ep17.py src/ep17_geometry.py tools/ep17_render.py tools/ep17_blender.py tools/ep17_qa.py docs/EP17_READ_GATE.json > out/check/SOURCE_SHA256.txt
           git archive --format=zip --output=out/check/source.zip HEAD
+          PYTHONPATH=. python tools/ep17_qa.py > out/check/EP17_QA.json
           cat out/check/EP17_QA.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
         with:
           name: ep17-check-${{ github.run_id }}
           path: out/check/
