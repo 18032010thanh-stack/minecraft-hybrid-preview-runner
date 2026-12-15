@@ -2,7 +2,7 @@
 Reuses EP01 full chain lengths and white/gray stroke identity; no external art.
 """
 from math import sin,cos,pi,hypot,floor,exp
-from src.ep16 import S,R,SCREEN_X,ground,grade,ease,PRIZE_AT
+from src.ep16 import S,R,SCREEN_X,ground,grade,ease,PRIZE_AT,SUMMIT
 from src.motion import FULL_CHAINS,HEAD_RADIUS,LINE_WIDTH,clamp
 from src import ep16_weather as weatherfx
 TOP=0;H=1920;W=1080
@@ -179,10 +179,7 @@ def shapes(f):
     for k in ('l','r'):
         an=p['ankle_'+k];wx=f['world']['ankle_'+k][0];toe=pr((wx+13,f['world']['ankle_'+k][1]+13*grade(wx)))
         path([an,toe],13*S,back if k=='l' else white,.19 if k=='l' else .32)
-    # Controlled warm strain accent only in last ascent, not a neon wash.
-    if f['state']=='ASCEND':
-        for k in ('l','r'):
-            e,w=p['elbow_'+k],p['wrist_'+k];path([w,((e[0]+w[0])/2,(e[1]+w[1])/2)],3.7*S,(163,52,63),.35)
+    # EP01 source-derived soft strain and blood pass is applied by ep16_ep01_fx.
     # Sparse dust glints keyed to ground and motion.
     for i in range(18):
         q=(t*1.35+i*.271)%1
@@ -226,7 +223,7 @@ def shapes(f):
             rect(lx-10*u,ly-4*u,20*u,14*u,(243,181,78),-.06)
             path([(lx-6*u,ly-4*u),(lx-6*u,ly-11*u),(lx+6*u,ly-11*u),(lx+6*u,ly-4*u)],3*u,(243,181,78),-.05)
     if t>=40.:
-        px,py=pr((2010.,ground(2010.)))
+        px,py=pr((SUMMIT,ground(SUMMIT)))
         unlock=f['reward_unlocked'];rim=mix((104,78,47),(255,207,96),unlock)
         # Level finish plate is painted into the road, with inlaid contact line.
         poly([(px-205,py+3),(px+205,py+3),(px+219,py+19),(px-219,py+19)],(70,53,37),-.36)

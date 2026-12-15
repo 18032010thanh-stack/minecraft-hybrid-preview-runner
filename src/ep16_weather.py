@@ -4,7 +4,7 @@ atlas. No generated imagery, textures, external footage or simulation cache.
 All weather is driven by global time, including across independent render jobs.
 """
 from math import sin, cos, pi, exp, hypot, floor, atan2
-from src.ep16 import ease, ground
+from src.ep16 import ease, ground, story_time, play_time, N_FRAMES, evaluate_frame
 from src.motion import clamp
 
 W,H=1080,1920
@@ -20,7 +20,7 @@ def state(t):
     rain=(.23+.77*ease(4.2,9.2,t))*(1-.66*ease(27.,31.,t))*dark
     fog=(.95-.63*ease(5.5,12.5,t)+.24*ease(18.,20.,t)*(1-ease(25.,29.,t)))*dark
     funnel=ease(16.7,19.,t)*(1-ease(25.6,29.,t))*dark
-    lava=ease(27.,31.2,t)*(1-ease(46.,47.9,t))
+    lava=ease(27.,31.2,t)*(1-ease(40.,43.,t))
     wind=(.22+.74*ease(5.,11.,t)-.25*ease(26.,31.,t))*dark
     flash=max(pulse(t,s) for s in THUNDER)*dark
     return dict(warm=warm,dark=dark,rain=rain,fog=fog,twister=funnel,lava=lava,wind=wind,flash=flash)
@@ -45,7 +45,7 @@ def sky_field(x,y,t,camx,w,sunx,suny):
     storm=mix(storm,(4,10,24),clamp((cloud-.30)*1.28)*(1-.25*horizon))
     storm=mix(storm,(126,145,155),w['fog']*horizon*.66)
     # Distant volcanic red glow belongs to the eruption, not the sun.
-    hot=exp(-((x-825)/450)**2-((y-890)/430)**2)*w['lava']
+    hot=exp(-((x-volcano_x(camx))/450)**2-((y-890)/430)**2)*w['lava']
     storm=mix(storm,(159,69,43),hot*.76)
     storm=mix(storm,(175,193,210),w['flash']*.25)
     warm=mix((44,83,130),(255,210,143),clamp(q*1.6))
@@ -75,6 +75,7 @@ def bolt(t,w,camx,poly,line):
         line(a,b,5.5*w['flash']+1.4,mix((93,123,149),(223,238,250),w['flash']),-3.75+j*.0001)
     for a,b in zip([pts[2],(x+118,560),(x+103,619)],[(x+118,560),(x+103,619),(x+142,689)]):
         line(a,b,2.1*w['flash']+.6,mix((84,115,141),(177,212,238),w['flash']),-3.742)
+def volcano_x(camx):return 1715-.62*(camx+100)
 def hazards(f,w,out,poly,line,path,disc):
     t=f['time'];camx,camy=f['camera']
     def quad(p,c,z):
@@ -82,8 +83,8 @@ def hazards(f,w,out,poly,line,path,disc):
             out.append((p,tuple(rgb(cc) for cc in c),z))
         else:poly(p,rgb(tuple(sum(cc[k] for cc in c)/len(c) for k in range(3))),z)
     # Cratered mountain in the distance, integrated into the moving ridges.
-    # The volcano remains as a dormant peak after the storm clears.
-    vx=1160-.23*(camx+100);vy=735;v=w['lava'];warm=w['warm']
+    # The fixed distant volcano moves out of shot naturally as the camera advances.
+    vx=volcano_x(camx);vy=735;v=w['lava'];warm=w['warm']
     cone=mix(mix((29,38,53),(53,37,43),v), (127,113,112),warm)
     p=[(vx-450,1320),(vx-337,1160),(vx-245,1035),(vx-182,939),(vx-99,837),
        (vx-59,vy-7),(vx-21,vy+12),(vx+20,vy+12),(vx+59,vy-3),(vx+117,852),
@@ -203,13 +204,15 @@ def rain_and_wind(f,w,poly,line,disc):
             l=30+80*rnd(i,116);c=mix((54,77,100),(142,168,183),wind*.48)
             line((x-l,y-8),(x,y),1.1+1.2*rnd(i,117),c,-.045)
 def qa():
-    ss=[state(i/60) for i in range(3000)]
-    assert all(s['warm']==0. for s in ss[:2760])
-    assert ss[0]['fog']>.9 and ss[720]['rain']>.95
-    assert ss[1260]['twister']>.95 and ss[2100]['lava']>.95
+    ss=[state(story_time(i/60)) for i in range(N_FRAMES)]
+    assert all(s['warm']==0. for s in ss[:1650])
+    assert ss[0]['fog']>.9 and max(s['rain'] for s in ss)>.95
+    assert max(s['twister'] for s in ss)>.95 and max(s['lava'] for s in ss)>.95
     assert ss[-1]['warm']==1 and max(ss[-1][k] for k in ('fog','rain','wind','twister','lava','flash'))<1e-8
     assert all(all(0<=v<=1 for v in s.values()) for s in ss)
-    return {'weather_frames':len(ss),'sunrise_frame':2760,'clear_frame':2901,
+    # No cone, plume or lava can intersect the frame in the final approach.
+    assert all(volcano_x(evaluate_frame(n)['camera'][0])+440<0 for n in range(1440,N_FRAMES))
+    return {'weather_frames':len(ss),'sunrise_frame':1650,'volcano_offscreen_from_frame':1440,
             'opening_fog':ss[0]['fog'],'peak_rain':max(s['rain'] for s in ss),
             'peak_twister':max(s['twister'] for s in ss),'peak_eruption':max(s['lava'] for s in ss)}
 if __name__=='__main__':

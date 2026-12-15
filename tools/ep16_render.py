@@ -4,7 +4,8 @@
 import argparse,subprocess,json,hashlib
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-from src.ep16 import evaluate_frame,N_FRAMES
+from src.ep16 import evaluate_frame,N_FRAMES,SUMMIT
+from src.ep16_ep01_fx import apply as ep01_fx
 def main():
     p=argparse.ArgumentParser();p.add_argument('--frames');p.add_argument('--start',type=int,default=0);p.add_argument('--end',type=int,default=N_FRAMES);p.add_argument('--out',type=Path,required=True);p.add_argument('--save-scene',action='store_true');a=p.parse_args()
     ns=[int(x) for x in a.frames.split(',')] if a.frames else list(range(a.start,a.end));assert ns and all(0<=n<N_FRAMES for n in ns)
@@ -20,7 +21,6 @@ def main():
         d.text((202,y),msg,fill=color,font=fonts[size],anchor='mt',stroke_width=stroke,stroke_fill=(12,20,31))
     def title(d,t):
         d.text((18,18),'WILLFORGE',font=fonts[12],fill=(223,231,235),stroke_width=1,stroke_fill=(12,20,31))
-        d.text((387,18),'EP 16',font=fonts[12],fill=(221,212,184),anchor='ra',stroke_width=1,stroke_fill=(12,20,31))
         if t<3.8:
             text(d,'THE WEIGHT',65,46,(255,247,224),2)
             text(d,'ROLL THE STONE. WIN THE CUP.',126,18,(255,222,160),1)
@@ -45,10 +45,10 @@ def main():
             if atlas:atlas.close()
             name=r['atlas'];atlas=Image.open(plates/name).convert('RGB')
         n=r['frame'];im=atlas.crop(tuple(r['box']));assert im.size==(405,720)
-        f=evaluate_frame(n);d=ImageDraw.Draw(im);title(d,f['time'])
+        f=evaluate_frame(n);im=ep01_fx(im,f);d=ImageDraw.Draw(im);title(d,f['time'])
         # Discreet progress cue is distance to summit, not a workout counter.
         x0,x1,y=66,339,674;d.rounded_rectangle((x0,y,x1,y+4),radius=2,fill=(67,69,75))
-        end=round(x0+(x1-x0)*f['anchor']/2010)
+        end=round(x0+(x1-x0)*f['anchor']/SUMMIT)
         if end>x0:d.rounded_rectangle((x0,y,end,y+4),radius=2,fill=(255,184,105))
         text(d,'CHALLENGE COMPLETE' if f['reward_held'] else 'THE SUMMIT',686,11,(255,221,137) if f['reward_held'] else (196,206,215))
         canvas=Image.new('RGB',(560,720));canvas.paste(im,(77,0))

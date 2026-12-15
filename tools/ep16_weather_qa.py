@@ -13,4 +13,12 @@ for n in range(0,N_FRAMES,10):
         if isinstance(c[0],(tuple,list)):assert len(cc)==len(p)
         assert all(len(k)==3 and all(0<=v<=255 for v in k) for k in cc)
     count+=len(g)
-print(json.dumps({'motion':motion,'weather':weather,'geometry_samples':300,'polygons_checked':count,'min_polygons':minimum,'max_polygons':maximum},indent=2))
+print(json.dumps({'motion':motion,'weather':weather,'geometry_samples':len(range(0,N_FRAMES,10)),'polygons_checked':count,'min_polygons':minimum,'max_polygons':maximum},indent=2))
+
+from src.ep16 import progress,STRIDE
+path=[progress(i/60) for i in range(1651)]
+vel=[60*(b-a) for a,b in zip(path,path[1:])]
+assert sum(abs(v) for v in vel)/len(vel)>190
+assert max(vel)>320 and sum(abs(v)<1 for v in vel)/60<1.6
+assert motion['foot_contact_events']>=80
+print(json.dumps({'travel_path':sum(abs(v) for v in vel)/60,'mean_abs_speed':sum(abs(v) for v in vel)/len(vel),'peak_forward_speed':max(vel),'stationary_seconds':sum(abs(v)<1 for v in vel)/60,'preview_frames':N_FRAMES,'preview_seconds':N_FRAMES/60}))
