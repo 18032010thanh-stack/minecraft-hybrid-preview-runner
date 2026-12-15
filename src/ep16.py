@@ -87,7 +87,7 @@ def evaluate_frame(n):
     # Smooth follow camera; pan with world-space movement, preserve head/foot clearance.
     camx=cx+12*sin(t*.23)+18*retreat
     camy=ground(anchor)
-    def project(p):return (665+(p[0]-camx)*S,1450+(p[1]-camy)*S)
+    def project(p):return (665+(p[0]-camx)*S,1340+(p[1]-camy)*S)
     screen={k:project(p) for k,p in points.items()}
     angle=anchor*sqrt(1+.18*.18)/R
     if anchor>1500:angle=(1500*sqrt(1+.18*.18)+(anchor-1500)*1.006)/R

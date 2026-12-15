@@ -1,4 +1,4 @@
-name: WILLFORGE EP16 proof 560x720 only
+name: WILLFORGE EP16 R03 composition proof 560x720 only
 on:
   push:
     branches: [willforge-ep16-the-weight-preview-560]
@@ -19,6 +19,7 @@ jobs:
       - name: Validate all motion frames and source geometry
         run: |
           mkdir -p out/check
+          sha256sum -c ep16_preview.sha256
           python -m src.ep16 > out/check/motion.json
           python -c 'from src.ep16 import evaluate_frame; from src.ep16_geometry import shapes; a=[len(shapes(evaluate_frame(n))) for n in range(0,3000,10)]; assert min(a)>100; print("Geometry samples",len(a),min(a),max(a))'
           python -m py_compile src/ep16.py src/ep16_geometry.py tools/ep16_render.py tools/ep16_blender.py
@@ -43,13 +44,18 @@ jobs:
       - name: Install Blender and font
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
           python -m pip install --only-binary=:all: Pillow==13.0.0
           python tools/fetch_fonts.py
       - name: Native Blender proof
         run: |
           PYTHONPATH=. python tools/ep16_render.py --frames 30,140,175,300,720,975,1165,1240,1370,1470,1650,1900,2200,2500,2740,2800,2900,2980 --out out/proof --save-scene
           python -c 'from PIL import Image,ImageDraw; from pathlib import Path; p=sorted(Path("out/proof").glob("*.png")); assert len(p)==18 and all(Image.open(x).size==(560,720) for x in p); s=Image.new("RGB",(6*168,3*234),(19,21,25)); d=ImageDraw.Draw(s); [(s.paste(Image.open(x).resize((168,216)),(i%6*168,i//6*234+18)),d.text((i%6*168+5,i//6*234+2),x.stem,fill="white")) for i,x in enumerate(p)]; s.save("out/proof/CONTACT.jpg",quality=93)'
+      - name: Verify consecutive setback movement
+        run: |
+          PYTHONPATH=. python tools/ep16_render.py --start 1140 --end 1320 --out out/motion
+          ffmpeg -v error -framerate 60 -start_number 1140 -i out/motion/%06d.png -frames:v 180 -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -movflags +faststart out/proof/SETBACK_3S_560x720.mp4
+          ffmpeg -v error -i out/proof/SETBACK_3S_560x720.mp4 -f null -
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ep16-proof-${{ github.run_id }}

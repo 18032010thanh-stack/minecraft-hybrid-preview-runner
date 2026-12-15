@@ -5,6 +5,30 @@ from math import sin,cos,pi,hypot,floor
 from src.ep16 import S,R,ground,grade
 from src.motion import FULL_CHAINS,HEAD_RADIUS,LINE_WIDTH,clamp
 TOP=0;H=1920;W=1080
+# Fixed irregular Voronoi surface cells, clipped to the rolling collider.
+# Distinct stone patches rotate with the rock, not a radial wheel pattern.
+SITES=((-0.72,-0.38),(-0.26,-0.68),(0.31,-0.77),(0.70,-0.36),(-0.77,0.20),(-0.33,0.07),(0.17,-0.27),(0.52,0.22),(-0.39,0.59),(0.04,0.72),(0.34,0.39),(0.82,0.60),(0.02,0.13))
+ROCK_TONES=(.34,.62,.75,.49,.27,.52,.68,.42,.22,.32,.46,.29,.58)
+def rock_cells():
+    rim=[(cos(i*2*pi/96),sin(i*2*pi/96)) for i in range(96)]
+    cells=[]
+    for j,(a,b) in enumerate(SITES):
+        poly=rim[:]
+        for k,(c,d) in enumerate(SITES):
+            if k==j:continue
+            nx,ny=c-a,d-b;lim=(c*c+d*d-a*a-b*b)/2
+            q=[];prev=poly[-1];pv=lim-nx*prev[0]-ny*prev[1]
+            for pt in poly:
+                cv=lim-nx*pt[0]-ny*pt[1]
+                if (pv>=0)!=(cv>=0):
+                    u=pv/(pv-cv);q.append((prev[0]+u*(pt[0]-prev[0]),prev[1]+u*(pt[1]-prev[1])))
+                if cv>=0:q.append(pt)
+                prev=pt;pv=cv
+            poly=q
+            if not poly:break
+        cells.append(poly)
+    return cells
+ROCK_CELLS=rock_cells()
 def shapes(f):
     out=[]
     def clip(p):
@@ -46,9 +70,9 @@ def shapes(f):
     disc(sunx,suny,65,mix((91,97,113),(243,191,119),d),-3.7,90)
     # Stable world-keyed ridges at three different parallax depths.
     for layer,(base,amp,period,par,night,day) in enumerate([
-        (1060,125,520,.13,(30,40,56),(66,75,90)),
-        (1160,160,370,.31,(24,31,44),(52,56,68)),
-        (1260,132,245,.55,(18,24,35),(38,41,51))]):
+        (980,150,520,.13,(30,40,56),(66,75,90)),
+        (1100,175,370,.31,(24,31,44),(52,56,68)),
+        (1195,145,245,.55,(18,24,35),(38,41,51))]):
         offset=camx*par;start=floor((offset-80)/70)*70;pts=[]
         for i in range(20):
             wx=start+i*70;x=wx-offset
@@ -78,16 +102,21 @@ def shapes(f):
     poly([(gx+122*cos(i*pi/24),gy+10*sin(i*pi/24)+3) for i in range(48)],(15,18,22),-.3)
     disc(x,y,r+3,mix((34,39,48),(57,49,41),d),.02,96)
     disc(x,y,r,mix((92,96,105),(128,109,84),d),.03,96)
-    rot=f['rotation'];center=(x+22*cos(rot+.7),y+22*sin(rot+.7))
-    for j in range(11):
-        a=rot+j*2*pi/11;b=rot+(j+1)*2*pi/11
-        p=(x+(r-3)*cos(a),y+(r-3)*sin(a));q=(x+(r-3)*cos(b),y+(r-3)*sin(b))
-        k=.35+.30*cos((a+b)/2+2.1)+.16*sin(j*2.3)
-        col=mix(mix((62,66,75),(130,135,142),k),mix((86,71,57),(177,150,110),k),d)
-        poly([center,p,q],col,.04)
-    for j in range(5):
-        a=rot+j*2*pi/5+.17
-        path([(x+.25*r*cos(a-.3),y+.25*r*sin(a-.3)),(x+.55*r*cos(a),y+.55*r*sin(a)),(x+.85*r*cos(a+.12),y+.85*r*sin(a+.12))],2.5,mix((48,52,61),(73,60,47),d),.05)
+    rot=f['rotation'];co,si=cos(rot),sin(rot)
+    def rotate(p,scale=1.):
+        a,b=p;return (x+r*scale*(a*co-b*si),y+r*scale*(a*si+b*co))
+    for j,cell in enumerate(ROCK_CELLS):
+        sx,sy=rotate(SITES[j]);light=clamp(.48+.30*(y-sy)/r+.14*(x-sx)/r)
+        tone=clamp(ROCK_TONES[j]*.62+light*.38)
+        col=mix(mix((56,60,69),(128,132,140),tone),mix((76,65,56),(177,150,112),tone),d)
+        poly([rotate(p,.992) for p in cell],col,.04)
+    # A few short mineral veins, rotated together with the facet texture.
+    for j,vein in enumerate([((-0.63,-0.36),(-0.39,-0.27),(-0.17,-0.39),(.10,-.28)),((-.42,.53),(-.18,.39),(.14,.51),(.28,.32)),((.45,-.47),(.55,-.14),(.43,.08))]):
+        path([rotate(p) for p in vein],1.8,mix((52,56,65),(81,66,51),d),.052)
+    # Grazing highlight reads as solid rock, not separate illuminated sectors.
+    for j in range(4):
+        ang=-2.52+j*.15;aa=(x+(r-3)*cos(ang),y+(r-3)*sin(ang));bb=(x+(r-3)*cos(ang+.14),y+(r-3)*sin(ang+.14))
+        line(aa,bb,2.8,mix((149,154,163),(194,167,122),d),.06)
     # Same EP01 white silhouette; far arm/leg muted. Joint geometry is native Blender.
     p=f['points'];lw=LINE_WIDTH*S;white=(241,241,241);back=(181,188,197)
     for chain in (FULL_CHAINS[2],FULL_CHAINS[4]):path([p[k] for k in chain],lw,back,.15)
