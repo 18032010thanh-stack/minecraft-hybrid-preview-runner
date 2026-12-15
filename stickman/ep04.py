@@ -102,8 +102,8 @@ def _courier_x(t):
     if t < 29.7:
         return _scooter_x(t) - 65
     if t < 30.5:
-        return mix(935, 1070, ease(29.7, 30.5, t))
-    return 1070
+        return mix(935, 1030, ease(29.7, 30.5, t))
+    return 1030
 
 
 def _scooter_x(t):
@@ -437,6 +437,7 @@ def _courier(t):
         feet = [(sx - 85, 40), push]
         hands = [(grip[0] - 12, grip[1]), (grip[0] + 12, grip[1])]
         p = pose(hip=(sx - 65, 145 + 2.5 * sin(pi * f)), lean=.25, feet=feet, hands=hands, head_tilt=.04, face=1)
+        p["_meta"]["floor"] = 0  # Shadow belongs to the pavement even when both feet are above it.
         con = [("wrist_l", hands[0], "scooter_grip"), ("wrist_r", hands[1], "scooter_grip"),
                ("ankle_l", feet[0], "scooter_deck")]
         if f <= .55:
@@ -448,21 +449,21 @@ def _courier(t):
     elif t < 32.6:
         base = _delivery_plant(t)
         hands = [(base[0] - 16, base[1] + 18), (base[0], base[1] + 6)]
-        p = pose(hip=(1070, 160), lean=.10, feet=[(1045, 10), (1094, 10)],
+        p = pose(hip=(1030, 160), lean=.10, feet=[(1005, 10), (1054, 10)],
                  hands=hands, head_tilt=.08, face=1)
         con = [("wrist_l", hands[0], "plant_pot"), ("wrist_r", hands[1], "plant_pot")]
         action = "lift_and_offer_plant"
     elif t < 35.4:
         k = ease(32.6, 33.4, t)
-        p = pose(hip=(1070, 160), lean=.10, feet=[(1045, 10), (1094, 10)],
-                 hands=[mix((1121, 229), (1040, 169), k), mix((1137, 217), (1100, 170), k)], head_tilt=.08, face=1)
+        p = pose(hip=(1030, 160), lean=.10, feet=[(1005, 10), (1054, 10)],
+                 hands=[mix((1121, 229), (1000, 169), k), mix((1137, 217), (1060, 170), k)], head_tilt=.08, face=1)
         action = "see_the_delivery_take_root"
     else:
         reach = ease(35.4, 36.3, t) * (1 - ease(37.6, 38.5, t))
         point = (1000, 205 + 2.4 * sin((t - 36.3) * 4) * (1 if 36.3 <= t < 37.6 else 0))
-        hand = mix((1040, 169), point, reach)
-        p = pose(hip=(1070, 158), lean=-.12 + .19 * ease(38, 39.3, t), feet=[(1045, 10), (1094, 10)],
-                 hands=[hand, (1100, 167)], head_tilt=-.10 + .18 * ease(38, 39.3, t), face=-1 if t < 38 else 1)
+        hand = mix((1000, 169), point, reach)
+        p = pose(hip=(1030, 158), lean=-.12 + .19 * ease(38, 39.3, t), feet=[(1005, 10), (1054, 10)],
+                 hands=[hand, (1060, 167)], head_tilt=-.10 + .18 * ease(38, 39.3, t), face=-1 if t < 38 else 1)
         if 36.3 <= t < 37.6:
             con = [("wrist_l", point, "traveler_hand")]
         action = "thank_the_traveler" if t < 38 else "share_the_warm_window"
@@ -551,7 +552,7 @@ def _elder(t):
 
 def _delivery_plant(t):
     if t < 31.8:
-        return mix((1045, 171), (1137, 211), ease(30.5, 31.8, t))
+        return mix((1005, 171), (1137, 211), ease(30.5, 31.8, t))
     if t < 32.6:
         return (1137, 211)
     return mix((1137, 211), (1220, 196), ease(32.6, 34, t))

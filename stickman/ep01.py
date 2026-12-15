@@ -1,7 +1,7 @@
 """EP01: an original canal-bridge rescue, authored as deterministic native geometry."""
-from math import sin, cos, pi, hypot
+from math import sin, cos, pi, hypot, atan2
 from .art import Canvas, Camera
-from .rig import pose, walk, draw_actor
+from .rig import pose, walk, draw_actor, ik
 from .world import sky, water, rain, dust
 
 ID = "ep01"
@@ -56,12 +56,12 @@ def _u(t,a,b): return _e((t-a)/(b-a))
 def _carry(t):
     travel=_u(t,27.3,30.6);lift=_u(t,26.4,27.3);down=_u(t,30.6,32.5)
     height=_l(_l(45,130,lift),-17,down)
-    hip=_l(_l(65,145,lift),55,down)
-    lean=_l(_l(.6,.12,lift),.65,down)
+    hip=_l(_l(65,145,lift),65,down)
+    lean=_l(_l(.6,.12,lift),.8,down)
     return travel,down,height,hip,lean
 def _latch(t):
     a=.9*(1-_u(t,33.1,33.8))
-    return (13+35*cos(a),5+35*sin(a))
+    return (125+35*cos(a),5+35*sin(a))
 def _shot(t):
     return next((i for i,s in enumerate(SHOTS) if s["start"]<=t<s["end"]),len(SHOTS)-1)
 def _ellipse(c,cam,p,rx,ry,col,z=0):
@@ -91,7 +91,7 @@ def _bridge(c,cam,t,warm):
         col=_color((20+i*2,34+i*2,48+i*2),(62,66,65),warm*.45)
         c.wr(cam,x,-170,w,h,col,-5)
         c.wr(cam,x-8,h-170,w+16,12,(43,56,66),-4.9)
-        c.wr(cam,x+30,h-150,25,45,(29,39,48),-5)
+        c.wr(cam,x+30,h-168,25,63,(29,39,48),-5)
         for xx in [x+34,x+w-68]:
             for yy in [h-240,h-340,h-440]:
                 if yy<0:continue
@@ -152,6 +152,7 @@ def _bridge(c,cam,t,warm):
             _plank(c,cam,x,-314+2*sin(t*1.8+x),l,.02*sin(t+x),-.7)
     # Anchor post and unmistakable tied rope coil.
     c.wr(cam,-199,0,18,107,(54,71,81),.7)
+    c.wpoly(cam,[(-201,0),(-158,0),(-181,35)],(86,108,121),.71)
     c.wd(cam,-190,111,15,(105,128,139),.72)
     for k in range(3):
         c.wp(cam,[(-203,75+k*7),(-194,70+k*7),(-181,76+k*7)],3.1,(197,164,111),.8)
@@ -176,10 +177,10 @@ def _bridge(c,cam,t,warm):
     # The repaired area has a simple metal latch whose state changes visibly.
     if t>=32.0:
         latch=_u(t,33.1,33.8)
-        _polyrot(c,cam,[(-5,-3),(40,-3),(40,5),(-5,5)],(13,5),_l(.9,0,latch),(145,165,174),1.1)
-        c.wd(cam,13,5,4,(213,223,225),1.2,n=16)
+        _polyrot(c,cam,[(-5,-3),(40,-3),(40,5),(-5,5)],(125,5),_l(.9,0,latch),(145,165,174),1.1)
+        c.wd(cam,125,5,4,(213,223,225),1.2,n=16)
 
-def _traveler(t):
+def _traveler_base(t):
     if t<8.4:
         x=_l(-420,80,_u(t,0,8.4));return walk(x,t,energy=1.15,stride=138),"hurrying"
     if t<10.3:
@@ -217,10 +218,31 @@ def _traveler(t):
             w=walk(x,t,energy=.4,stride=110);feet=[w["ankle_l"],w["ankle_r"]]
         return pose(h,lean,feet,[(bx+116,by+9),(bx+140,by+9)],head_tilt=-.1),"lifts, carries and lowers shared plank"
     if t<34.3:
-        return pose((0,55),.55,[(-25,10),(25,10)],[_latch(t),(63,83)],head_tilt=.16),"secures replacement-board latch"
+        return pose((55,80),.8,[(30,10),(80,10)],[_latch(t),(118,83)],head_tilt=.16),"secures replacement-board latch"
     if t<35.4:
-        u=_u(t,34.3,35.4);return pose((0,_l(55,160,u)),_l(.55,.02,u),[(-25,10),(25,10)],[_v((48,5),(-25,180),u),_v((63,83),(30,180),u)]),"stands after testing repair"
-    x=_l(0,410,_u(t,35.4,40));return walk(x,t,energy=.62,stride=140),"crosses beside repairer"
+        u=_u(t,34.3,35.4);return pose((55,_l(80,160,u)),_l(.8,.02,u),[(30,10),(80,10)],[_v((160,5),(30,180),u),_v((118,83),(85,180),u)]),"stands after testing repair"
+    x=_l(55,410,_u(t,35.4,40));return walk(x,t,energy=.62,stride=140),"crosses beside repairer"
+
+def _traveler(t):
+    p,action=_traveler_base(t)
+    if not 12<=t<23.3:return p,action
+    head=p["head"]
+    if t<15.7:
+        u=_u(t,14.6,15.7);a=_l(-.95,3*pi/4,u);radius=_l(80,85,u)
+    elif t<22.7:
+        a=3*pi/4;radius=85
+    else:
+        u=_u(t,22.7,23.3)
+        end_head=pose((-10,160),.03)["head"]
+        dx,dy=32-end_head[0],180-end_head[1]
+        a=_l(3*pi/4,atan2(dy,dx)+2*pi,u);radius=_l(85,hypot(dx,dy),u)
+    grip=(head[0]+radius*cos(a),head[1]+radius*sin(a))
+    lean=atan2(p["chest"][0]-p["hip"][0],p["chest"][1]-p["hip"][1])
+    tilt=atan2(head[0]-p["neck"][0],head[1]-p["neck"][1])
+    p=pose(p["hip"],lean,[p["ankle_l"],p["ankle_r"]],[p["wrist_l"],grip],head_tilt=tilt)
+    # Pole changes occur on motivated cuts. The loaded arm stays outside the head.
+    if 16.5<=t<23.0:p["elbow_r"]=ik(p["shoulder_r"],p["wrist_r"],75,75,1)
+    return p,action
 
 def _repairer(t):
     if t<8.4:
@@ -251,19 +273,19 @@ def _repairer(t):
             w=walk(x,t,energy=.4,stride=110);feet=[w["ankle_l"],w["ankle_r"]]
         return pose((x,hy+5*down),lean,feet,[(bx+4,by+9),(bx+25,by+9)],head_tilt=.1),"shares the weight and lowers far end"
     if t<35.4:
-        u=_u(t,32.5,34.6);return pose((-95,_l(60,160,u)),_l(.65,.02,u),[(-125,10),(-70,10)],[_v((-36,-8),(-110,175),u),_v((-15,-8),(-55,188),u)],head_tilt=.06),"checks the traveler's repair"
+        u=_u(t,32.5,34.6);return pose((-95,_l(70,160,u)),_l(.8,.02,u),[(-125,10),(-70,10)],[_v((-36,-8),(-110,175),u),_v((-15,-8),(-55,188),u)],head_tilt=.06),"checks the traveler's repair"
     x=_l(-95,325,_u(t,35.4,40));return walk(x,t,energy=.62,stride=140),"crosses together"
 
 def _camera(t,shot):
     if shot==0:return Camera(cx=-150+40*_u(t,0,4.4),scale=1.28,sy=1320)
-    if shot==1:return Camera(cx=-218,scale=2.35,sy=1460)
+    if shot==1:return Camera(cx=-218,scale=2.35,sy=1280)
     if shot==2:return Camera(cx=55+20*_u(t,8.4,12.4),scale=1.85,sy=1180)
     if shot==3:return Camera(cx=-15,scale=1.65,sy=1180)
     if shot==4:return Camera(cx=-12,scale=1.76,sy=1205)
     if shot==5:return Camera(cx=-75-105*_u(t,24.8,26.4),scale=2.22,sy=1450)
-    if shot==6:return Camera(cx=-70+150*_u(t,27.3,30.6),scale=1.52,sy=1370)
-    if shot==7:return Camera(cx=13+58*_u(t,35.4,36.4),scale=2.05,sy=1450)
-    return Camera(cx=95+245*_u(t,36.4,40),scale=1.62,sy=1400)
+    if shot==6:return Camera(cx=-110+170*_u(t,27.3,30.6),scale=1.90,sy=1320)
+    if shot==7:return Camera(cx=13+58*_u(t,35.4,36.4),scale=2.05,sy=1270)
+    return Camera(cx=95+245*_u(t,36.4,40),scale=1.62,sy=1280)
 
 def _costume(c,cam,p,traveler=False):
     h=p["hip"];ch=p["chest"]
@@ -305,14 +327,18 @@ def frame(t):
     if 13.8<=t<23.5:
         anchor=(-190,87);grip=r["wrist_r"];_rope(c,cam,[anchor,(-164,105),r["wrist_l"],grip],2.6)
         q=_u(t,14.7,15.7);dest=v["wrist_r"]
+        attached=15.7<=t<22.7
         end=_v(grip,dest,q)
         sag=55*(1-q) if t<15.7 else 5
+        if t>=22.7:
+            release=_u(t,22.7,23.5);last=_traveler(22.7)[0]["wrist_r"]
+            end=_v(last,(-45,12),release);sag=5+55*release
         line=[]
         for i in range(22):
             u=i/21;p=_v(grip,end,u)
             line.append((p[0],p[1]+sin(pi*u)*(90*(1-q))-sag*sin(pi*u)))
         _rope(c,cam,line,2.65)
-        c.meta["rope"]={"anchor":anchor,"repairer_grip":grip,"traveler_grip":dest,"attached":t>=15.7,"end_error":hypot(end[0]-dest[0],end[1]-dest[1]) if t>=15.7 else None}
+        c.meta["rope"]={"anchor":anchor,"repairer_grip":grip,"traveler_grip":dest,"attached":attached,"end_error":hypot(end[0]-dest[0],end[1]-dest[1]) if attached else None}
     draw_actor(c,cam,r,WHITE,TEAL,z=2,shadow=t<11 or t>23)
     _costume(c,cam,r)
     draw_actor(c,cam,v,GRAY,GOLD,z=2.3,shadow=t<11.2 or t>23.3)

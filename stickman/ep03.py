@@ -99,11 +99,11 @@ def _small_pot(c, cam, x, y, w, h, col, z=-3.0):
 def _workshop(c, cam, t):
     warmth = .18 + .38 * ease(18, 27, t) + .15 * ease(33, 38, t)
     c.gradient(0, 0, 1080, 1920, (8, 16, 30), mix((32, 39, 49), (74, 49, 41), warmth), -8)
-    c.wr(cam, -1000, 0, 2000, 900, mix((31, 39, 48), (68, 47, 43), warmth), -6.4)
+    c.wr(cam, -1000, 0, 2000, 1400, mix((31, 39, 48), (68, 47, 43), warmth), -6.4)
     for i in range(-5, 6):
         xx = i * 180
-        c.wr(cam, xx, 0, 6, 900, (23, 31, 40), -6.35)
-        c.wl(cam, (xx + 8, 70), (xx + 8, 900), 1.3, (59, 57, 57), -6.34)
+        c.wr(cam, xx, 0, 6, 1400, (23, 31, 40), -6.35)
+        c.wl(cam, (xx + 8, 70), (xx + 8, 1400), 1.3, (59, 57, 57), -6.34)
     for yy in (305, 620):
         c.wr(cam, -1000, yy, 2000, 18, (43, 34, 33), -6.3)
         c.wl(cam, (-1000, yy + 18), (1000, yy + 18), 2, (104, 74, 53), -6.29)
@@ -162,7 +162,7 @@ def _workshop(c, cam, t):
     c.wl(cam, (-399, 31), (-263, 31), 7, (114, 79, 55), -4.45)
 
     # A hanging shade supplies motivated warm light over the craft area.
-    c.wl(cam, (-15, 785), (-15, 567), 3, (18, 24, 31), -4.3)
+    c.wl(cam, (-15, 1400), (-15, 567), 3, (18, 24, 31), -4.3)
     c.wpoly(cam, [(-48, 535), (-33, 568), (3, 568), (18, 535)], (41, 41, 44), -4.25)
     c.wl(cam, (-48, 534), (18, 534), 5, (238, 184, 101), -4.2)
     ground(c, cam, t, left=-1000, right=1000, theme="wood", depth=430)
@@ -175,24 +175,25 @@ def _workshop(c, cam, t):
 
 
 def _wheel(c, cam, t):
-    c.wr(cam, -9, 17, 68, 81, (27, 39, 48), -.3)
+    lift = CY - 123.0
+    c.wr(cam, -9, 17, 68, 81 + lift, (27, 39, 48), -.3)
     c.wpoly(cam, [(-14, 18), (62, 18), (52, 9), (-25, 9)], (14, 27, 39), -.28)
-    c.wr(cam, -2, 41, 12, 53, (80, 96, 103), -.27)
+    c.wr(cam, -2, 41, 12, 53 + lift, (80, 96, 103), -.27)
     c.wl(cam, (-27, 31), (-65, 10), 7, (48, 55, 59), -.26)
     c.wl(cam, (-74, 12), (-44, 12), 7, (121, 129, 128), -.25)
-    _ell(c, cam, CX, 115, 92, 16, INK, -.21)
-    _ell(c, cam, CX, 119, 88, 13, (111, 128, 132), -.20)
-    _ell(c, cam, CX, 123, 79, 9, (138, 147, 141), -.19)
+    _ell(c, cam, CX, 115 + lift, 92, 16, INK, -.21)
+    _ell(c, cam, CX, 119 + lift, 88, 13, (111, 128, 132), -.20)
+    _ell(c, cam, CX, CY, 79, 9, (138, 147, 141), -.19)
     rate = 10 + 8 * ease(4, 8, t)
     if t >= 8.2:
         rate = 3.7 if t < 18 else mix(4.4, 0.0, ease(24, 27, t))
     angle = t * rate if t < 24 else 24 * 4.4 + 5.1 * (1 - (1 - ease(24, 27, t)) ** 2)
     for i in range(6):
         a = angle + i * pi / 3
-        c.wl(cam, (CX + 25 * cos(a), 123 + 3 * sin(a)), (CX + 75 * cos(a), 123 + 9 * sin(a)), 1.15,
+        c.wl(cam, (CX + 25 * cos(a), CY + 3 * sin(a)), (CX + 75 * cos(a), CY + 9 * sin(a)), 1.15,
              (88, 102, 105), -.18)
     # Tools remain below the clay; none intersect the active hands.
-    c.wl(cam, (-39, 121), (-15, 125), 3, (92, 65, 46), -.17)
+    c.wl(cam, (-39, 121 + lift), (-15, 125 + lift), 3, (92, 65, 46), -.17)
 
 
 def _clay_state(t):
@@ -235,6 +236,7 @@ def _clay(c, cam, t, state, held_fragment=None):
             u = i / 24
             shift = 27 * sin(pi * collapse) * u * u
             pts.append((CX + side * _radius(u, state) + shift, CY + h * u))
+    _ell(c, cam, CX, CY - .8, _radius(0, state) * 1.025, 2.1, (36, 30, 28), .41)
     c.wpoly(cam, pts, INK, .42)
     c.wpoly(cam, [(CX + (x - CX) * .966, CY + (y - CY) * .987 + 1.7) for x, y in pts], CLAY, .44)
     # Broad, shaded side and subtle throwing rings stay within the silhouette.
@@ -258,18 +260,19 @@ def _clay(c, cam, t, state, held_fragment=None):
             if i == 0 and held_fragment is not None:
                 xx, yy = held_fragment
             else:
-                targets = [(83, 143), (-23, 138), (61, 134), (-12, 149)]
+                targets = [(83, CY + 5), (-23, CY + 5), (61, CY + 5), (-12, CY + 5)]
                 xx, yy = targets[i]
                 flight = clamp((t - 8.25) / (.65 + i * .09))
                 if t < 9.4:
                     xx = mix(CX + i * 3, xx, flight)
                     yy = mix(CY + 100 + i * 11, yy, flight) + 20 * sin(pi * flight)
                 if t >= 14 and i > 0:
-                    yy -= 8 * ease(14, 17.7, t)
+                    xx = mix(xx, CX - 12 + 9 * i, ease(14, 17.7, t))
             rr = 10 if i == 0 else 7 + i
+            dep = .39 if t >= 14 and i > 0 else .72
             c.wpoly(cam, [(xx - rr, yy - 3), (xx - rr * .25, yy + rr), (xx + rr, yy + 4), (xx + rr * .7, yy - 5)],
-                    (113, 64, 48), .72 + i * .001)
-            c.wl(cam, (xx - rr, yy - 2), (xx - rr * .25, yy + rr), 1.5, (217, 153, 105), .73 + i * .001)
+                    (113, 64, 48), dep + i * .001)
+            c.wl(cam, (xx - rr, yy - 2), (xx - rr * .25, yy + rr), 1.5, (217, 153, 105), dep + .01 + i * .001)
 
     if state["repair"] > 0:
         repair = state["repair"]
@@ -328,15 +331,15 @@ def _potter(t, state):
         k = ease(11.8, 13.8, t)
         p = pose(hip=mix((-112, 109), (-108, 113), k), lean=mix(.30, .60, k),
                  feet=[(-156, 10), (-46, 10)],
-                 hands=[mix((-93, 224), (-14, 151), k), mix((-48, 153), (83, 143), k)],
+                 hands=[mix((-93, 224), (-14, 151), k), mix((-48, 153), (83, CY + 5), k)],
                  head_tilt=mix(.25, .10, k), face=1)
         action = "frustration_hold" if t < 11.8 else "notice_fragment"
         if t >= 13.8:
-            contacts = [("wrist_r", (83, 143), "clay_fragment")]
+            contacts = [("wrist_r", (83, CY + 5), "clay_fragment")]
     elif t < 18:
         u = ease(14, 17.5, t)
         destination = _contact_on_clay(state, 1, .84)
-        hand = mix((83, 143), destination, u)
+        hand = mix((83, CY + 5), destination, u)
         hand = (hand[0], hand[1] + 23 * sin(pi * u))
         left = _contact_on_clay(state, -1, .56)
         p = pose(hip=(-108 + 3 * u, 113), lean=.64, feet=[(-156, 10), (-46, 10)],
@@ -377,10 +380,15 @@ def _child_scaled(p, x=0, scale=.72):
     return out
 
 
-def _flower(c, cam, base, t, z=3.4):
+def _flower(c, cam, base, t, z=3.4, occlude_below=None):
     x, y = base
     bend = 2 * sin(t * 1.1)
     stem = [(x, y), (x + 3, y + 27), (x - 1 + bend, y + 56), (x + bend, y + 85)]
+    if occlude_below is not None:
+        while len(stem) > 1 and stem[1][1] <= occlude_below:
+            stem.pop(0)
+        if len(stem) > 1 and stem[0][1] < occlude_below:
+            stem[0] = mix(stem[0], stem[1], (occlude_below - stem[0][1]) / (stem[1][1] - stem[0][1]))
     c.wp(cam, stem, 2.8, (103, 153, 107), z)
     c.wpoly(cam, [(x + 1, y + 32), (x + 20, y + 46), (x + 17, y + 32)], (91, 145, 94), z + .01)
     c.wpoly(cam, [(x + 1, y + 52), (x - 17, y + 64), (x - 14, y + 51)], (119, 171, 112), z + .01)
@@ -408,7 +416,14 @@ def _visitor(t):
         return p, (held[0], held[1] - 38), [("wrist_l", held, "flower_stem")]
     x = mix(137, 130, ease(31, 31.8, t)) if t < 34 else mix(130, 160, ease(34, 35.6, t))
     u = ease(31, 32.8, t)
-    held = mix((112, 160), (45, 226), u)
+    # Lift the cut end to the rim plane before carrying it across the bowl.
+    # Carry at that clearance, then lower through the opening instead of its wall.
+    if t < 31.5:
+        held = mix((112, 160), (112, 249), ease(31, 31.5, t))
+    elif t < 32.35:
+        held = mix((112, 249), (45, 249), ease(31.5, 32.35, t))
+    else:
+        held = mix((45, 249), (45, 226), ease(32.35, 32.8, t))
     if t >= 33.15:
         held = mix((45, 226), (x - 23, 137), ease(33.15, 34.6, t))
     local = pose(hip=(0, 158 - 3 * sin(pi * ease(31.1, 33.2, t))), lean=-.08 - .08 * sin(pi * u),
@@ -461,9 +476,11 @@ def frame(t):
         _record(c, cam, "visitor", visitor, visitor_contacts)
         c.meta["actors"]["visitor"]["entering"] = t < 29.3
     if flower_base is not None:
-        _flower(c, cam, flower_base, t, z=3.2)
+        _flower(c, cam, flower_base, t, z=3.2, occlude_below=CY + state["h"] if t >= 32.35 else None)
         c.meta["flower"] = {"base": flower_base, "placed": t >= 32.8}
-    if t >= 32.8:
+    c.meta["wheel_support_y"] = CY
+    c.meta["clay_base_y"] = CY
+    if t >= 32.35:
         # Foreground rim occludes the inserted stem at the bowl's surface.
         _ell(c, cam, CX, CY + state["h"] - 2.7, _radius(1, state) * .97, 2.8, (209, 142, 92), 3.3)
     if t < 3.3:

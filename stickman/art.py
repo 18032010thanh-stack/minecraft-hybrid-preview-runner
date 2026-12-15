@@ -87,7 +87,7 @@ class Canvas:
                 if j==0:self.poly([p0,p1,p2],cols[:3],z)
                 else:self.poly([p0,p1,p2,p3],cols,z)
     def text(self,text,x,y,size=32,color=(240,245,250),align='CENTER',z=10):
-        if text and -100<y<H+100:
+        if text and 0<=x<=W and 0<=y<=H:
             self.labels.append({'text':str(text),'x':float(x),'y':float(y),'size':float(size),'color':rgb(color),'align':align,'z':float(z)})
     def wp(self,cam,points,width,color,z=0,closed=False):self.path([cam.p(p) for p in points],width*cam.scale,color,z,closed)
     def wl(self,cam,a,b,width,color,z=0):self.line(cam.p(a),cam.p(b),width*cam.scale,color,z)

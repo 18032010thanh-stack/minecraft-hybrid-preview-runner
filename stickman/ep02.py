@@ -153,7 +153,7 @@ def _banks(c,cam,t,b,warm):
         h=310+(i%3)*65
         c.wr(cam,x,90,185,h,_col((25,44,60),(74,91,92),warm*.65),-5)
         c.wpoly(cam,[(x-9,90+h),(x+90,150+h),(x+194,90+h)],_col((18,33,48),(65,75,77),warm*.6),-4.9)
-        c.wr(cam,x+130,h+135,23,50,(30,45,56),-5)
+        c.wr(cam,x+130,h+112,23,73,(30,45,56),-5)
         for xx in [x+28,x+111]:
             for yy in [130,235,330]:
                 if yy+42>h+90:continue
@@ -199,7 +199,8 @@ def _banks(c,cam,t,b,warm):
             c.wl(cam,(x,yy),(x+3,yy+9),2,(140,158,162),.1)
     lamp=(239,103,75) if lift<335 else (131,218,157)
     c.wd(cam,810,535,12,(13,31,45),.2);c.wd(cam,810,535,8,lamp,.3)
-    xx,yy=cam.p((692,577));c.text("LOCK 03",xx,yy,29,(189,206,209),z=.4)
+    xx,yy=cam.p((692,577))
+    if 100<=xx<=980 and 40<=yy<=1880:c.text("LOCK 03",xx,yy,29,(189,206,209),z=.4)
     # Turbulent exit is strongest during the passage, then disperses into wake.
     q=_u(t,23,27)*(1-_u(t,30.2,33))
     if q>0:
@@ -270,14 +271,16 @@ def _spray(c,cam,b,d,t,which):
 
 def _camera(t,sh,b):
     if sh==0:return Camera(cx=b["x"]+190,scale=.98,sy=1370)
-    if sh==1:return Camera(cx=b["x"],scale=1.74,sy=1430)
-    if sh==2:return Camera(cx=b["x"],cy=-10,scale=1.74,sy=1420)
-    if sh==3:return Camera(cx=b["x"]+27,scale=1.98,sy=1450)
-    if sh==4:return Camera(cx=b["x"]+2,scale=1.77,sy=1450)
-    if sh==5:return Camera(cx=b["x"]+15,scale=1.66,sy=1410)
-    if sh==6:return Camera(cx=b["x"]+70,scale=1.31,sy=1390)
-    if sh==7:return Camera(cx=b["x"]+2,scale=1.74,sy=1410)
-    return Camera(cx=b["x"]+100,scale=1.21,sy=1370)
+    if sh==1:return Camera(cx=b["x"]+20,scale=1.42,sy=1280)
+    if sh==2:return Camera(cx=b["x"]+20,cy=-10,scale=1.42,sy=1280)
+    if sh==3:return Camera(cx=b["x"]+27,scale=1.98,sy=1270)
+    if sh==4:
+        q=_u(t,18.8,19.25)
+        return Camera(cx=b["x"]+_l(2,20,q),scale=_l(1.77,1.42,q),sy=1270)
+    if sh==5:return Camera(cx=b["x"]+20,scale=1.42,sy=1280)
+    if sh==6:return Camera(cx=b["x"]+58,scale=1.31,sy=1260)
+    if sh==7:return Camera(cx=b["x"]+20,scale=1.42,sy=1280)
+    return Camera(cx=b["x"]+100,scale=1.21,sy=1250)
 
 def _metrics(c,cam,name,p,d,b):
     intended=p["_meta"]["intended"]

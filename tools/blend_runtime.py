@@ -55,6 +55,7 @@ def fill_scene(canvases,width=1080,height=1920):
                 if isinstance(data,bpy.types.Mesh):bpy.data.meshes.remove(data)
                 elif isinstance(data,bpy.types.Curve):bpy.data.curves.remove(data)
     vertices=[];faces=[];colors=[]
+    text_objects=[]
     for i,c in enumerate(canvases):
         col,row=i%cols,i//cols
         for points,color,z in c.shapes:
@@ -82,11 +83,25 @@ def fill_scene(canvases,width=1080,height=1920):
             curve.resolution_u=6;curve.materials.append(mat)
             fontpath='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
             try:
-                font=bpy.data.fonts.get('DejaVu Sans Book') or bpy.data.fonts.load(fontpath,check_existing=True);curve.font=font
+                # Reuse the packed font when a saved scene is opened on another OS.
+                font=next((f for f in bpy.data.fonts if f.name in ('DejaVu Sans Book','DejaVuSans.ttf') or f.filepath.replace('\\','/').endswith('/DejaVuSans.ttf')),None)
+                curve.font=font or bpy.data.fonts.load(fontpath,check_existing=True)
             except RuntimeError:pass
             ob=bpy.data.objects.new('Title '+lab['text'][:20],curve);s.collection.objects.link(ob);ob['native_generated']=True
             ob.location=((i%cols*width+lab['x']-tw/2)*.01,(th/2-(i//cols*height+lab['y']))*.01,lab['z'])
-    return {'polygons':len(faces),'vertices':len(vertices),'width':tw,'height':th,'cols':cols,'rows':rows}
+            text_objects.append((i,ob))
+    # Font curves are native objects, outside the Canvas polygon crop. Keep a
+    # label only when its actual evaluated bounds fit its own image tile. This
+    # prevents off-camera signs appearing inside a neighbouring atlas frame.
+    bpy.context.view_layer.update()
+    culled_labels=0
+    for i,ob in text_objects:
+        xmin=(i%cols*width-tw/2)*.01;xmax=xmin+width*.01
+        ymax=(th/2-i//cols*height)*.01;ymin=ymax-height*.01
+        xs=[ob.location.x+p[0] for p in ob.bound_box];ys=[ob.location.y+p[1] for p in ob.bound_box]
+        ob.hide_render=min(xs)<xmin-1e-5 or max(xs)>xmax+1e-5 or min(ys)<ymin-1e-5 or max(ys)>ymax+1e-5
+        culled_labels+=int(ob.hide_render)
+    return {'polygons':len(faces),'vertices':len(vertices),'width':tw,'height':th,'cols':cols,'rows':rows,'culled_offscreen_labels':culled_labels}
 
 def install_embedded(episode):
     """Called by trusted embedded text; imports source held inside this .blend."""

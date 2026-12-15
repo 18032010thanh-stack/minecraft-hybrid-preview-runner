@@ -5,12 +5,24 @@
   "references_available": 5,
   "missing_reference": null,
   "final_count": 0,
-  "native_rendered_frames": 98,
+  "native_rendered_frames": 446,
   "qa_passed_seconds": 0,
   "credit_usage": null,
   "token_usage": null,
-  "episodes": {"01":"native_proof_pending", "02":"native_proof_pending", "03":"native_proof_pending", "04":"native_proof_pending", "05":"R00_reviewed_corrections_in_R01"},
-  "evidence_runs": [49577025296],
+  "episodes": {
+    "01": "R01_images_reviewed_motion_review_pending_R02_fixes",
+    "02": "R01_images_reviewed_motion_review_pending_R02_fixes",
+    "03": "R01_images_reviewed_motion_review_pending_R02_fixes",
+    "04": "R01_images_reviewed_motion_review_pending_R02_fixes",
+    "05": "R01_motion_reviewed_stills_recovered_by_R02"
+  },
+  "evidence_runs": [
+    49577025296,
+    49579251145
+  ],
   "audio_subjectively_auditioned": false,
-  "status": "all_five_native_qa"
+  "status": "R02_targeted_native_corrections",
+  "native_rendered_frames_across_revisions": 544,
+  "native_frame_metric_scope": "R01 completed native samples; 32 stills plus 414 motion frames. R00 has 98 separate revision frames.",
+  "workflow_issue": "R01 EP05 stills installation stalled; render never started. Completed artifacts preserved before controlled supersession."
 }

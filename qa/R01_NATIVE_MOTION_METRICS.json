@@ -1,0 +1,57 @@
+[
+  {
+    "episode": "01",
+    "count": 75,
+    "blender": "4.0.2",
+    "samples": 16,
+    "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+    "run_id": "49579251145",
+    "render_s": 404.827,
+    "build_s": 4.214,
+    "wrapper_wall_s": 423.509
+  },
+  {
+    "episode": "02",
+    "count": 81,
+    "blender": "4.0.2",
+    "samples": 16,
+    "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+    "run_id": "49579251145",
+    "render_s": 279.144,
+    "build_s": 1.803,
+    "wrapper_wall_s": 293.424
+  },
+  {
+    "episode": "03",
+    "count": 84,
+    "blender": "4.0.2",
+    "samples": 16,
+    "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+    "run_id": "49579251145",
+    "render_s": 423.463,
+    "build_s": 1.672,
+    "wrapper_wall_s": 441.612
+  },
+  {
+    "episode": "04",
+    "count": 84,
+    "blender": "4.0.2",
+    "samples": 16,
+    "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+    "run_id": "49579251145",
+    "render_s": 366.417,
+    "build_s": 2.666,
+    "wrapper_wall_s": 382.42
+  },
+  {
+    "episode": "05",
+    "count": 90,
+    "blender": "4.0.2",
+    "samples": 16,
+    "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+    "run_id": "49579251145",
+    "render_s": 323.107,
+    "build_s": 4.475,
+    "wrapper_wall_s": 340.997
+  }
+]
