@@ -5,11 +5,17 @@
   "github": {
     "repo": "lufyffq/T-m-t-i-nguy-n-x-n",
     "branch": "minecraft-hybrid-11-20261215",
-    "latest_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+    "latest_commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
     "latest_run": 49557345954,
     "latest_run_conclusion": "failure",
     "latest_successful_run": 49555251191,
-    "latest_successful_commit": "742bb7cc48142b0ed91500c1c363a3dc4cfc9dfe"
+    "latest_successful_commit": "742bb7cc48142b0ed91500c1c363a3dc4cfc9dfe",
+    "latest_inspected_branch_head": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+    "latest_run_kind": "PRODUCTION_RENDER",
+    "latest_code_verification_run": 49572200488,
+    "latest_code_verification_commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+    "latest_production_render_run": 49557345954,
+    "latest_production_render_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293"
   },
   "rules": {
     "comprehensive_qa_rounds_per_video": 1,
@@ -337,6 +343,61 @@
       "result": "All three input steps failed after 900 seconds each; all Blender render steps skipped.",
       "evidence_class": "DIRECT_GITHUB_JOB_STEP_METADATA",
       "source": "evidence/R6_R7_JOB_TIMINGS.json"
+    },
+    {
+      "kind": "code_verification",
+      "commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+      "run_id": 49572200488,
+      "workflow": ".github/workflows/minecraft-pipeline-check.yml",
+      "conclusion": "success",
+      "run_started_at_utc": "2026-12-15T15:09:58Z",
+      "run_completed_at_utc": "2026-12-15T15:10:34Z",
+      "run_window_seconds": 36,
+      "job_id": 152640479764,
+      "job_started_at_utc": "2026-12-15T15:10:01Z",
+      "job_completed_at_utc": "2026-12-15T15:10:33Z",
+      "job_elapsed_seconds": 32,
+      "status_evidence": "DIRECT_GITHUB_RUN_AND_JOB_METADATA",
+      "status_observed_at_utc": "2026-12-15T15:13:30Z",
+      "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+      "workflow_source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49/.github/workflows/minecraft-pipeline-check.yml",
+      "verification_kind": "CODE_AND_BLENDER_BUILD_ONLY",
+      "reported_compiled_python_files": 89,
+      "reported_unit_tests": {
+        "encrypted_transport": 17,
+        "render_admission": 5,
+        "voxel_culling": 11,
+        "total": 33
+      },
+      "reported_blender_version": "4.3.2",
+      "reported_build_checks": {
+        "tools/check_voxel_culling.py": "BUILD_ONLY_PASS",
+        "tools/check_original_contacts.py": "BUILD_ONLY_PASS"
+      },
+      "detailed_count_evidence": "ROOT_VERIFIED_LOG_REPORT; audit independently checked run/job success and workflow commands, not full logs.",
+      "production_render_frames": 0,
+      "quality_acceptance": "NO_VISUAL_MOTION_AUDIO_OR_FULL_VIDEO_QA_INFERRED",
+      "real_private_cache_transfer_timing": "PENDING",
+      "limitations": [
+        "Unit tests exercise transport behavior; they do not prove the full private media delivery path or throughput.",
+        "Blender build checks prove the stated structural assertions, not final visual/acting quality.",
+        "No production frame or final video was produced by this verification workflow."
+      ]
+    },
+    {
+      "kind": "test_loader_recovery",
+      "run_id": 49571754882,
+      "commit": "b16cc08f8630882632afd53a89cb53ef5a003916",
+      "conclusion": "failure",
+      "started_at_utc": "2026-12-15T15:07:56Z",
+      "completed_at_utc": "2026-12-15T15:08:11Z",
+      "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49571754882",
+      "status_evidence": "DIRECT_GITHUB_RUN_METADATA",
+      "reported_failure": "Plain Python voxel test imported a Blender-dependent package and failed on bpy after 22 other tests passed.",
+      "failure_detail_evidence": "ROOT_VERIFIED_LOG_REPORT",
+      "fix_commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+      "resolution_run_id": 49572200488,
+      "resolution": "Pure geometry test loader isolated from Blender imports; follow-up CI passed."
     }
   ],
   "scope_version": 2,
@@ -353,8 +414,8 @@
   "stage2_authorized": true,
   "latest_verified_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
   "latest_verified_run": 49557345954,
-  "updated_at_utc": "2026-12-15T15:02:24Z",
-  "current_phase": "STAGE2_ENVIRONMENT_OFFLINE_INPUT_REPAIR_PENDING_VERIFICATION",
+  "updated_at_utc": "2026-12-15T15:13:30Z",
+  "current_phase": "STAGE2_MINIMAL_V04_RECOVERY_AND_PRIVATE_TRANSPORT_PROOF_PREPARATION",
   "recovered_verified_native_geometry": {
     "video02": 205,
     "video03": 264,
@@ -382,15 +443,93 @@
     "full_video_QA_or_final_added": false
   },
   "current_environment": {
-    "status": "OFFLINE",
+    "status": "RECONNECTED",
     "observed_via": "Current environment status and parent task report",
-    "source_recovery": "Root reported task-owned /dev/shm backing with workspace symlink after disk pressure.",
+    "source_recovery": "Previous temporary RAM contents are empty after reconnection; root is restoring minimum V04 inputs and source at18a80 from durable checkpoints.",
     "source_worktree": "/workspace/scratch/eeb1e9afa292/minecraft_hybrid",
     "disk_free_bytes": null,
     "offline_cause": "UNKNOWN; not assumed to be caused by disk pressure",
     "new_render_workflows_since_takeover": 0,
     "new_rendered_frames_since_takeover": 0,
     "basis": "Root report; no render launch by audit worker",
-    "next": "Recover stable execution environment, verify restored source/input bytes, complete transport proof before full batches."
+    "next": "Complete minimum V04 restoration and measured secure input proof; resume existing cached production without reopening the prior full-cache analysis.",
+    "recorded_at_utc": "2026-12-15T15:13:30Z",
+    "reconnected_at_utc_approx": "2026-12-15T15:12:00Z",
+    "evidence": "ROOT_RUNTIME_REPORT",
+    "temporary_ram_store": "EMPTY_AFTER_RECONNECTION",
+    "memory_available_approx_gb": 9,
+    "workspace_free_approx_mb": 217,
+    "exact_current_bytes": null,
+    "restore_policy": "Restore only minimum V04 input and source at current GitHub head; private-cache timings remain pending.",
+    "source_commit_to_restore": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+    "source_materialization": "RESTORING_NOT_YET_ASSERTED_COMPLETE",
+    "new_production_render_jobs": 0,
+    "new_production_render_frames": 0,
+    "causal_link_to_previous_disk_pressure": "UNKNOWN",
+    "new_code_verification_workflows_since_takeover": 2,
+    "private_cache_transfer_timings": "PENDING"
+  },
+  "latest_verified_run_scope": "PRODUCTION_RENDER",
+  "latest_verified_commit_scope": "PRODUCTION_RENDER_SOURCE",
+  "latest_code_verification": {
+    "commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+    "run_id": 49572200488,
+    "workflow": ".github/workflows/minecraft-pipeline-check.yml",
+    "conclusion": "success",
+    "run_started_at_utc": "2026-12-15T15:09:58Z",
+    "run_completed_at_utc": "2026-12-15T15:10:34Z",
+    "run_window_seconds": 36,
+    "job_id": 152640479764,
+    "job_started_at_utc": "2026-12-15T15:10:01Z",
+    "job_completed_at_utc": "2026-12-15T15:10:33Z",
+    "job_elapsed_seconds": 32,
+    "status_evidence": "DIRECT_GITHUB_RUN_AND_JOB_METADATA",
+    "status_observed_at_utc": "2026-12-15T15:13:30Z",
+    "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+    "workflow_source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/blob/18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49/.github/workflows/minecraft-pipeline-check.yml",
+    "verification_kind": "CODE_AND_BLENDER_BUILD_ONLY",
+    "reported_compiled_python_files": 89,
+    "reported_unit_tests": {
+      "encrypted_transport": 17,
+      "render_admission": 5,
+      "voxel_culling": 11,
+      "total": 33
+    },
+    "reported_blender_version": "4.3.2",
+    "reported_build_checks": {
+      "tools/check_voxel_culling.py": "BUILD_ONLY_PASS",
+      "tools/check_original_contacts.py": "BUILD_ONLY_PASS"
+    },
+    "detailed_count_evidence": "ROOT_VERIFIED_LOG_REPORT; audit independently checked run/job success and workflow commands, not full logs.",
+    "production_render_frames": 0,
+    "quality_acceptance": "NO_VISUAL_MOTION_AUDIO_OR_FULL_VIDEO_QA_INFERRED",
+    "real_private_cache_transfer_timing": "PENDING",
+    "limitations": [
+      "Unit tests exercise transport behavior; they do not prove the full private media delivery path or throughput.",
+      "Blender build checks prove the stated structural assertions, not final visual/acting quality.",
+      "No production frame or final video was produced by this verification workflow."
+    ]
+  },
+  "latest_code_verification_previous_failure": {
+    "run_id": 49571754882,
+    "commit": "b16cc08f8630882632afd53a89cb53ef5a003916",
+    "conclusion": "failure",
+    "started_at_utc": "2026-12-15T15:07:56Z",
+    "completed_at_utc": "2026-12-15T15:08:11Z",
+    "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49571754882",
+    "status_evidence": "DIRECT_GITHUB_RUN_METADATA",
+    "reported_failure": "Plain Python voxel test imported a Blender-dependent package and failed on bpy after 22 other tests passed.",
+    "failure_detail_evidence": "ROOT_VERIFIED_LOG_REPORT",
+    "fix_commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+    "resolution_run_id": 49572200488,
+    "resolution": "Pure geometry test loader isolated from Blender imports; follow-up CI passed."
+  },
+  "latest_production_render": {
+    "run_id": 49557345954,
+    "commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+    "conclusion": "failure",
+    "failure_stage": "Receive authenticated encrypted task input",
+    "new_frames": 0,
+    "render_step": "skipped"
   }
 }

@@ -333,3 +333,25 @@ commit; temporary RAM and uncommitted blobs are not completed checkpoints.
 No new workflow or production frame was generated during this blocked takeover
 snapshot. Revalidate restored files and storage when execution is available, then
 continue the transport proof, V04, V02/V03, 3D optimization and independent stories.
+
+
+CODE VERIFICATION AND RUNTIME RESUME — 2026-12-15 15:13 UTC
+Current verified code head: 18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49.
+Minecraft Pipeline Verification run49572200488 passed. The audit independently
+checked GitHub run/job success and the build-only workflow commands. Root's log
+review reports89 tracked Python files compiled;17 encrypted transport,5 render
+admission and11 voxel tests passed; Blender4.3.2 tools/check_voxel_culling.py and
+tools/check_original_contacts.py returned BUILD_ONLY_PASS. The previous CI run
+49571754882 failed on a bpy import in the pure geometry test loader after22 tests;
+18a80 isolates that loader from Blender dependencies and the follow-up passed.
+Do not turn this technical evidence into a production-render or visual-quality
+claim. Real private cache delivery, throughput, decrypt and render proof remain
+pending. Latest production render is still R7(49557345954), zero new frames; no
+full video QA or final was added by these checks. Keep latest_code_verification
+separate from latest_production_render in PROGRESS.
+Runtime reconnected around15:12UTC with empty tmpfs. Root reports approximately
+9GB MemAvailable and217MB workspace free. Restore only minimum V04 inputs and
+current source, validate bytes, and record actual I/O timing; do not assume prior
+RAM-backed source or caches survived. Existing private archives remain the
+recovery source. Ledger/source commits are durable; RAM is temporary.
+CI evidence: https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488

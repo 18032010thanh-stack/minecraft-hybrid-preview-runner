@@ -1,7 +1,7 @@
 {
   "schema": "minecraft-historical-issues/1",
-  "updated_at_utc": "2026-12-15T15:02:24Z",
-  "base_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+  "updated_at_utc": "2026-12-15T15:13:30Z",
+  "base_commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
   "scope": "Six replicas and six independent original videos",
   "snapshot_limit": "Historical baseline reconciliation before any new render in current takeover; update affected issues with actual later verification.",
   "evidence_policy": [
@@ -9,9 +9,10 @@
     "No issue is resolved solely by a successful workflow or by the existence of this register.",
     "This audit worker reviewed no media and launched no renders.",
     "R1-R5 aggregate timing remains prior-auditor reported; R6-R7 3,530 summed runner seconds were confirmed by programmatic timestamp arithmetic.",
-    "Uncommitted blobs do not complete a durable checkpoint."
+    "Uncommitted blobs do not complete a durable checkpoint.",
+    "Pipeline CI success and Blender build-only checks are separate from production rendering, live private input throughput and visual/audio acceptance."
   ],
-  "issue_count": 28,
+  "issue_count": 29,
   "issues": [
     {
       "id": "MC-H001",
@@ -197,13 +198,23 @@
         "src/ideas/original/rig.py",
         "src/ideas/original/motion.py",
         "src/ideas/original/scenes.py",
-        "specs/originals_07_12.json"
+        "specs/originals_07_12.json",
+        "tools/check_original_contacts.py"
       ],
       "remediation": "Extend existing semantic controls with held-face, partial-redraw and new-silhouette levels; improve views, grip, grounding and weight.",
       "acceptance_criteria": "Continuous independent animation including difficult contacts passes visual/acting comparison before six-story scaling.",
       "before": "R6 V07 requested five proof frames; render step succeeded but visual quality not accepted.",
-      "after": "Source retained; improved continuous proof not accepted in this audit.",
-      "recurrence_risk": "High if a weak static proof is multiplied into all originals."
+      "after": "Original contact build check passed under Blender 4.3.2 in CI according to root's verified log report; continuous visual, acting and contact quality remains unaccepted.",
+      "recurrence_risk": "High if a weak static proof is multiplied into all originals.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "OPEN",
+          "previous_after": "Source retained; improved continuous proof not accepted in this audit.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "Successful build assertions are not artistic approval."
+        }
+      ]
     },
     {
       "id": "MC-H007",
@@ -405,7 +416,7 @@
       "id": "MC-H013",
       "title": "Stale progress and conflated build/render/QA/final state",
       "priority": "P0",
-      "status": "RECONCILIATION_PREPARED",
+      "status": "PARTIAL",
       "description": "Stale progress and conflated build/render/QA/final state",
       "historical_evidence": [
         {
@@ -431,8 +442,17 @@
       "remediation": "Reconcile R6 success/R7 failure and latest inspected commit; append evidence-bound events while preserving history.",
       "acceptance_criteria": "Commit the ledger update; no geometry-as-rendered or successful-workflow-as-final counting.",
       "before": "latest_verified_run49505447406;0/12 finals.",
-      "after": "Prepared latest_run49557345954/latest_success49555251191; source/meta only; final count unchanged.",
-      "recurrence_risk": "High if later edits leave stale checkpoints again."
+      "after": "Prior R5-stale progress has been durably reconciled on the current branch. The next ledger revision distinguishes CI run49572200488 at18a80 from production renderR7; live production progress still must be recorded as it happens.",
+      "recurrence_risk": "High if later edits leave stale checkpoints again.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "RECONCILIATION_PREPARED",
+          "previous_after": "Prepared latest_run49557345954/latest_success49555251191; source/meta only; final count unchanged.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "Current public files were fetched at18a80 and match the previously created audit blobs."
+        }
+      ]
     },
     {
       "id": "MC-H014",
@@ -493,8 +513,17 @@
       "remediation": "Keep cutout geometry and hidden-face culling; evaluate instances/shared mesh/canopy reuse and visible bounds.",
       "acceptance_criteria": "Matched settings/resolution comparison preserves density, silhouette, depth and sky gaps.",
       "before": "Prior benchmark310 s/frame at64samples.",
-      "after": "Prior cutout+culling91.4 s/frame at64samples, about3.39x; no new speedup measured here.",
-      "recurrence_risk": "High if alpha setup returns or quality is lowered blindly."
+      "after": "Existing cutout/culling method retained. Root reports11 voxel tests and Blender voxel build check passed; no new actual render-time or visual benchmark has run.",
+      "recurrence_risk": "High if alpha setup returns or quality is lowered blindly.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "PARTIAL",
+          "previous_after": "Prior cutout+culling91.4 s/frame at64samples, about3.39x; no new speedup measured here.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "No new speedup is inferred from structural checks."
+        }
+      ]
     },
     {
       "id": "MC-H016",
@@ -522,13 +551,24 @@
         "render_native.py",
         "src/drawn/cushions_environment.py",
         "src/standalone/production.py",
-        "src/standalone/trees.py"
+        "src/standalone/trees.py",
+        "src/standalone/voxel_culling.py",
+        "tools/check_voxel_culling.py"
       ],
       "remediation": "Measure build/asset/render separately; reuse static scene, materials/textures/shared geometry while preserving contacts/occlusion.",
       "acceptance_criteria": "Matched representative1080x1920 before/after benchmark; retain visual requirements; identify the actual large component.",
       "before": "Prior Minecraft frame costs roughly87-123s.",
-      "after": "Targeted producer profiling pending; no speedup claimed.",
-      "recurrence_risk": "High if transport repair distracts from slow V01/V05/V06 production."
+      "after": "New exterior geometry has technical CI/build-only evidence. Matched V01/V05/V06 scene-build/render cost and quality benchmarks remain pending.",
+      "recurrence_risk": "High if transport repair distracts from slow V01/V05/V06 production.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "OPEN",
+          "previous_after": "Targeted producer profiling pending; no speedup claimed.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "Code verification supports implementation integrity; it does not measure frame throughput."
+        }
+      ]
     },
     {
       "id": "MC-H017",
@@ -558,14 +598,23 @@
       "remediation": "Keep verified Blender4.3.2/SHA; measure restore/install/startup and choose bounded batches by cost.",
       "acceptance_criteria": "Verify cache hit with actual logs; avoid tiny overhead-dominated jobs and untested huge batches.",
       "before": "PriorR1-R5 install709s,32.3% reported.",
-      "after": "FreshR6-R7 install-step247s; different workloads, not a controlled speedup comparison.",
-      "recurrence_risk": "Medium if Blender archive cache is mistaken for complete dependency readiness."
+      "after": "Pinned Blender4.3.2 runtime installed and build checks succeeded in the verification workflow. Production setup/caching cost for restored inputs remains unmeasured.",
+      "recurrence_risk": "Medium if Blender archive cache is mistaken for complete dependency readiness.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "PARTIAL",
+          "previous_after": "FreshR6-R7 install-step247s; different workloads, not a controlled speedup comparison.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "Do not convert a verification-job duration into render throughput."
+        }
+      ]
     },
     {
       "id": "MC-H018",
       "title": "Empty metrics and unsupported throughput/credit claims",
       "priority": "P1",
-      "status": "RECONCILIATION_PREPARED",
+      "status": "PARTIAL",
       "description": "Empty metrics and unsupported throughput/credit claims",
       "historical_evidence": [
         {
@@ -593,8 +642,17 @@
       "remediation": "Record actual stage/task operations; preserve historical versus fresh evidence and unknown splits; track accepted outputs.",
       "acceptance_criteria": "Do not add parallel durations as wall time; credits/tokensNOT_AVAILABLE without usage; review method after150% estimate or2unproductive changes.",
       "before": "EmptyRENDER_METRICS atR7; historical aggregate supplied by auditor.",
-      "after": "Seven verified R6/R7 job rows prepared; live auto-recording still a production responsibility.",
-      "recurrence_risk": "High if agents/files/revisions replace QA-seconds or finals as output."
+      "after": "Seven R6/R7 metric rows are durably present. Two code-verification outcomes and runtime reconnection are being appended as separate events; production frame metrics remain unchanged.",
+      "recurrence_risk": "High if agents/files/revisions replace QA-seconds or finals as output.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "RECONCILIATION_PREPARED",
+          "previous_after": "Seven verified R6/R7 job rows prepared; live auto-recording still a production responsibility.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "R6/R7 verified total remains3,530s; new CI is not a render job."
+        }
+      ]
     },
     {
       "id": "MC-H019",
@@ -622,13 +680,24 @@
         "tools/runner_private_input.py",
         "tools/private_artifact.py",
         ".github/workflows/minecraft-hybrid.yml",
-        "render_request.json"
+        "render_request.json",
+        "tools/stage_private_input.py",
+        "tools/validate_render_request.py"
       ],
       "remediation": "Prepare data and prove one representative authorized encrypted transfer; retain run/task/nonce/certificate binding; measure remaining bytes/speed/deadline before parallel expansion.",
       "acceptance_criteria": "Actual download/authenticate/decrypt/verify succeeds and measured throughput fits batch; no timeout-only or public-media/key workaround.",
       "before": "R7 requested229frames;2700sinput/2829srunner;allrenderstepsskipped;0newframes.",
-      "after": "Transport repair being prepared; no new successful delivery verified in this audit.",
-      "recurrence_risk": "High if multiple runners open before input readiness."
+      "after": "Root reports17 encrypted-transport and5 admission tests passed at18a80. The real private V04 package restoration, transfer timing, decrypt and render proof are still pending.",
+      "recurrence_risk": "High if multiple runners open before input readiness.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "OPEN",
+          "previous_after": "Transport repair being prepared; no new successful delivery verified in this audit.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "Unit tests and staged-input admission are prerequisites, not full delivery success."
+        }
+      ]
     },
     {
       "id": "MC-H020",
@@ -700,7 +769,7 @@
       "id": "MC-H022",
       "title": "Disk pressure, partial writes and current environment offline",
       "priority": "P0",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "description": "Disk pressure, partial writes and current environment offline",
       "historical_evidence": [
         {
@@ -724,8 +793,17 @@
       "remediation": "Preflight actual input, output and reserve bytes; use atomic writes. Root reported restoring source to a task-owned /dev/shm directory with a workspace symlink and no deletion of other projects. Recover a stable environment before media work.",
       "acceptance_criteria": "When online, recheck restored source, disk state and manifests. Preserve valid files during failed writes; RAM-only copies are not durable checkpoints. Do not delete another project's files.",
       "before": "Historic free space fell to about 368 MB and 129 MB, with a source edit and gzip truncated; current disk pressure was reported by root.",
-      "after": "Root reported source restored at d2a6dcc via a task-owned RAM location. Current environment is offline; the local audit writer failed, so only connector-based checkpoint preparation can proceed.",
-      "recurrence_risk": "High on shared disk and RAM-only temporary copies; no new local verification possible while offline."
+      "after": "Runtime reconnected around15:12UTC with empty tmpfs, about9GB MemAvailable and217MB workspace free (root report). Root is restoring only minimum V04 data and current source. Recheck installed bytes; prior RAM source/cache cannot be assumed to survive.",
+      "recurrence_risk": "High on shared disk and RAM-only temporary copies; no new local verification possible while offline.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "OPEN",
+          "previous_after": "Root reported source restored at d2a6dcc via a task-owned RAM location. Current environment is offline; the local audit writer failed, so only connector-based checkpoint preparation can proceed.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "Cause of prior disconnection remains unknown. No other-project deletion is reported."
+        }
+      ]
     },
     {
       "id": "MC-H023",
@@ -916,8 +994,51 @@
       "remediation": "Persist useful source, cache, rig, media, QA and knowledge with hashes, manifests, commit/artifact IDs and restoration steps. Delete only proven superseded in-project data when needed.",
       "acceptance_criteria": "Protect finals, baselines, latest source, all 698 cache frames, useful rigs and artifacts under QA. No other-project deletion, force push, paid settings or private keys in public. RAM copies or uncommitted blobs are not complete checkpoints.",
       "before": "Earlier recovery required locating source and symlinked caches.",
-      "after": "Existing durable archives identified. New connector blobs will require root to create a reachable commit. No artifact deletion by this worker; billing quota is UNKNOWN.",
-      "recurrence_risk": "High if preservation waits until end of chat or inventory bytes are confused with available quota."
+      "after": "Reviewed source repairs and initial audit ledgers are reachable at18a80. Private caches remain durable in Library. The reconnect erased temporary RAM contents, so local restore and hash validation are required; new ledger blobs still need a reachable commit.",
+      "recurrence_risk": "High if preservation waits until end of chat or inventory bytes are confused with available quota.",
+      "updates": [
+        {
+          "recorded_at_utc": "2026-12-15T15:13:30Z",
+          "previous_status": "PARTIAL",
+          "previous_after": "Existing durable archives identified. New connector blobs will require root to create a reachable commit. No artifact deletion by this worker; billing quota is UNKNOWN.",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "detail": "A reachable Git commit preserves code/ledgers; it does not preserve RAM-only private media."
+        }
+      ]
+    },
+    {
+      "id": "MC-H029",
+      "title": "Plain Python voxel test imported Blender dependency",
+      "priority": "P1",
+      "status": "RESOLVED_BUILD_TEST",
+      "description": "The first pipeline-verification run failed when the voxel test loader imported bpy in plain Python after the transport/admission tests passed.",
+      "historical_evidence": [
+        {
+          "run_id": 49571754882,
+          "commit": "b16cc08f8630882632afd53a89cb53ef5a003916",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49571754882",
+          "status_evidence": "DIRECT_GITHUB_RUN_METADATA",
+          "detail_evidence": "ROOT_VERIFIED_LOG_REPORT"
+        },
+        {
+          "run_id": 49572200488,
+          "commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+          "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+          "status_evidence": "DIRECT_GITHUB_RUN_AND_JOB_METADATA",
+          "detail_evidence": "ROOT_VERIFIED_LOG_REPORT; audit independently checked run/job success and workflow commands, not full logs."
+        }
+      ],
+      "cause": "Root verified an unwanted Blender-dependent package import in the pure geometry test loader; exact failure details are inherited from that log review.",
+      "source_paths": [
+        ".github/workflows/minecraft-pipeline-check.yml",
+        "src/standalone/voxel_culling.py"
+      ],
+      "test_selector": "tests/test_*voxel*.py",
+      "remediation": "Isolate pure geometry test loading from Blender imports and retain separate Blender build-only checks.",
+      "acceptance_criteria": "Plain Python transport, admission and voxel suites pass; tracked Python compiles; both Blender build-only scripts pass. Production render and visual QA remain separate.",
+      "before": "CI49571754882 atb16cc08 failed on bpy after22 tests passed (root verified report).",
+      "after": "CI49572200488 at18a80 passed:89 tracked Python compiled,17+5+11 unit tests and both Blender build-only scripts (counts from root's verified report; success/steps independently verified).",
+      "recurrence_risk": "Medium if pure tests re-import a package initializer that requires bpy."
     }
   ],
   "preserved_work_classification": [
@@ -955,13 +1076,15 @@
       "asset": "V06 cutout foliage and culling",
       "classification": "VERIFIED_REUSABLE",
       "basis": "Historical benchmark: 310 to 91.4 seconds per frame at 64 samples.",
-      "limits": "New optimized scenes need matched quality checks; no current speedup claimed."
+      "limits": "New optimized scenes need matched quality checks; no current speedup claimed.",
+      "current_code_verification": "11 voxel tests and Blender structural build check reported passed; no new visual or speed benchmark."
     },
     {
       "asset": "Original semantic rig and V07 proof",
       "classification": "NEEDS_FIX",
       "basis": "Technical proof succeeded; historical visual quality was not approved.",
-      "limits": "A continuous new animation must pass before scaling to six stories."
+      "limits": "A continuous new animation must pass before scaling to six stories.",
+      "current_code_verification": "Blender original-contact build check reported passed; classification remains NEEDS_FIX until continuous visual/acting evidence."
     },
     {
       "asset": "Existing Asset Master importer",
@@ -979,7 +1102,8 @@
       "asset": "Private cryptographic transport",
       "classification": "PARTIAL_PASS",
       "basis": "R6 input succeeded; R7 larger input failed.",
-      "limits": "Preserve security and prove new throughput and readiness."
+      "limits": "Preserve security and prove new throughput and readiness.",
+      "current_code_verification": "17 transport and5 admission tests reported passed; real private-input delivery remains pending."
     },
     {
       "asset": "Knowledge Master and source recovery",
@@ -995,5 +1119,12 @@
     "MC-H016",
     "MC-H017",
     "MC-H006"
-  ]
+  ],
+  "previous_baseline_commit": "d2a6dcc7fd1c69b8445e6923248f3aaa5ca39293",
+  "latest_code_verification": {
+    "commit": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+    "run_id": 49572200488,
+    "source": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49572200488",
+    "kind": "CODE_AND_BLENDER_BUILD_ONLY"
+  }
 }
