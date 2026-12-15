@@ -104,7 +104,7 @@ def encode_chunk(a) -> dict:
     count=a.end-a.start
     command(["ffmpeg","-hide_banner","-loglevel","error","-xerror","-y","-framerate",str(FPS),"-start_number",str(a.start),"-i",str(directory/"%06d.png"),"-frames:v",str(count),"-vf","scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1","-c:v","libx264","-preset","medium","-crf","18","-threads","2","-r",str(FPS),"-g","60","-keyint_min","60","-sc_threshold","0","-color_range","tv","-colorspace","bt709","-color_trc","bt709","-color_primaries","bt709","-video_track_timescale","30000","-movflags","+faststart",str(out)])
     checked=probe_video(out,count)
-    result={"episode":episode,"start":a.start,"end":a.end,"range_semantics":"start inclusive, end exclusive","video_path":out.name,"video_sha256":sha(out),"native_manifest_sha256":sha(directory/"manifest.json"),"native_receipt_sha256":sha(directory/"receipt.json"),"source_sha256":manifest["source_sha256"],"github_sha":os.environ.get("GITHUB_SHA"),"github_run_id":os.environ.get("GITHUB_RUN_ID"),"validation":checked}
+    result={"episode":episode,"start":a.start,"end":a.end,"range_semantics":"start inclusive, end exclusive","video_path":out.name,"video_sha256":sha(out),"native_manifest_sha256":sha(directory/"manifest.json"),"native_receipt_sha256":sha(directory/"receipt.json"),"source_sha256":manifest["source_sha256"],"github_sha":manifest.get("source_commit") or os.environ.get("GITHUB_SHA"),"github_run_id":manifest.get("run_id") or os.environ.get("GITHUB_RUN_ID"),"encoding_commit":os.environ.get("GITHUB_SHA"),"encoding_run_id":os.environ.get("GITHUB_RUN_ID"),"validation":checked}
     write_json(out.with_suffix(".json"),result)
     return result
 
@@ -145,6 +145,7 @@ def collect_proof(a) -> dict:
     chunks=discover_chunks(a.artifacts)
     entries=[]
     frame_paths={}
+    priority_frames={}
     # Native and compact artifacts both contain manifests. Only the former has
     # pixels; select actual native frames and deduplicate their matching hashes.
     for p in sorted(a.artifacts.rglob("manifest.json")):
@@ -154,6 +155,9 @@ def collect_proof(a) -> dict:
         if not first.exists():continue
         native_manifest(p.parent,check_bytes=True)
         episode=episode_id(m["episode"])
+        ids=[int(q["frame"]) for q in m["frames"]]
+        if len(ids)<=12 or ids!=list(range(ids[0],ids[-1]+1)):
+            priority_frames.setdefault(episode,set()).update(ids)
         for q in m["frames"]:
             key=(episode,int(q["frame"]))
             if key in frame_paths and frame_paths[key][1]!=q["sha256"]:raise ValueError("Conflicting proof frames")
@@ -173,11 +177,18 @@ def collect_proof(a) -> dict:
             entries.append({"episode":episode,"start":item["start"],"end":item["end"],"path":name,"sha256":sha(out/name),"validation":checked})
     for episode in sorted({key[0] for key in frame_paths}):
         ids=sorted(key[1] for key in frame_paths if key[0]==episode)
-        # Sparse storyboard requests keep all selected frames. Continuous proof
-        # windows use a bounded evenly spaced set in the contact sheet.
-        if len(ids)>12:
-            selected=sorted({ids[round(i*(len(ids)-1)/11)] for i in range(12)})
-        else:selected=ids
+        # Preserve the deliberately chosen story stills. Sampling the combined
+        # list by index would let one 90-frame motion window crowd out later
+        # action beats. Add only a few representative motion poses to the board.
+        selected=set(priority_frames.get(episode,set()))
+        for _,item in chunks:
+            if item["episode"]!=episode:continue
+            for frame in (item["start"],(item["start"]+item["end"]-1)//2,item["end"]-1):
+                if (episode,frame) in frame_paths:selected.add(frame)
+        if not selected:
+            selected={ids[round(i*(len(ids)-1)/min(11,len(ids)-1))] for i in range(min(12,len(ids)))} if len(ids)>1 else set(ids)
+        selected=sorted(selected)
+        if len(selected)>20:selected=[selected[round(i*(len(selected)-1)/19)] for i in range(20)]
         cols=min(4,len(selected));rows=math.ceil(len(selected)/cols)
         sheet=Image.new("RGB",(cols*284,rows*520),(11,18,29));draw=ImageDraw.Draw(sheet)
         for i,frame in enumerate(selected):

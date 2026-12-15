@@ -256,6 +256,14 @@ def compose(episode: str, duration: float, data: dict) -> tuple[np.ndarray,dict]
         effects[:,channel]+=bed*(.009+.007*slow)
     clock=np.arange(n,dtype=np.float32)/SR
     dynamics=.65+.35*np.minimum(1,np.maximum(0,(clock-duration*.48)/(duration*.32)))
+    for raw in data.get("build",[]):
+        if isinstance(raw,dict):a,b=float(raw["start"]),float(raw["end"])
+        else:a,b=map(float,raw)
+        if b<=a:raise ValueError("Invalid AUDIO build interval")
+        u=np.minimum(1,np.maximum(0,(clock-a)/(b-a)))
+        u=u*u*(3-2*u)
+        window=np.minimum(1,np.maximum(0,(clock-a+.25)/.25))*np.minimum(1,np.maximum(0,(b+.5-clock)/.5))
+        dynamics*=1+window*(-.18+.46*u)
     for a,b in quiet_windows(data,profile):
         enter=np.minimum(1,np.maximum(0,(clock-a)/.18))
         leave=np.minimum(1,np.maximum(0,(b-clock)/.18))

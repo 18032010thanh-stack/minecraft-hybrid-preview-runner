@@ -30,10 +30,10 @@ AUDIO = {
             (3.0,"wood",.35,0),(4.8,"metal",.38,-.2),(5.5,"metal",.42,-.2),(6.4,"metal",.43,-.2),
             (7.1,"step",.52,.2),(7.55,"step",.58,.4),(9.8,"wood",.55,.4),
             (10.75,"crack",.76,.4),(11.2,"snap",.95,.3),(11.8,"splash",.62,.3),
-            (13.7,"metal",.48,-.4),(15.0,"whoosh",.45,-.2),(15.7,"rope",.65,.2),
+            (14.25,"metal",.48,-.4),(15.0,"whoosh",.45,-.2),(15.7,"rope",.65,.2),
             (17.1,"rope",.58,-.2),(18.4,"rope",.65,-.2),(19.9,"rope",.65,-.2),(21.2,"rope",.7,-.1),
             (22.7,"wood",.6,0),(23.1,"cloth",.25,0),(25.0,"step",.25,-.2),
-            (27.0,"wood",.38,-.3),(29.5,"wood",.4,.1),(32.0,"wood",.66,.3),
+            (27.0,"wood",.38,-.3),(29.5,"wood",.4,.1),(32.5,"wood",.66,.3),
             (33.6,"metal",.45,.1),(34.1,"metal",.3,.1),(35.55,"step",.36,0),
             (36.15,"step",.38,.1),(36.75,"step",.4,.2),(37.0,"chime",.32,.2),
             (37.35,"step",.38,.3),(37.95,"step",.34,.3),(38.55,"step",.28,.4)
@@ -53,6 +53,15 @@ def _l(a,b,u): return a+(b-a)*u
 def _v(a,b,u): return (_l(a[0],b[0],u),_l(a[1],b[1],u))
 def _color(a,b,u): return tuple(round(_l(x,y,u)) for x,y in zip(a,b))
 def _u(t,a,b): return _e((t-a)/(b-a))
+def _carry(t):
+    travel=_u(t,27.3,30.6);lift=_u(t,26.4,27.3);down=_u(t,30.6,32.5)
+    height=_l(_l(45,130,lift),-17,down)
+    hip=_l(_l(65,145,lift),55,down)
+    lean=_l(_l(.6,.12,lift),.65,down)
+    return travel,down,height,hip,lean
+def _latch(t):
+    a=.9*(1-_u(t,33.1,33.8))
+    return (13+35*cos(a),5+35*sin(a))
 def _shot(t):
     return next((i for i,s in enumerate(SHOTS) if s["start"]<=t<s["end"]),len(SHOTS)-1)
 def _ellipse(c,cam,p,rx,ry,col,z=0):
@@ -118,15 +127,15 @@ def _bridge(c,cam,t,warm):
         c.wl(cam,(left,-90),(right,-90),8,(27,48,64),-.6)
         for x in range(int(left),int(right),70):
             rr=min(x+70,right)
-            _plank(c,cam,x,-3,rr-x,0,.3)
+            _plank(c,cam,x,-17,rr-x,0,.3)
             c.wl(cam,(x,-29),(rr,-90),4,(38,63,78),-.5)
             c.wl(cam,(x,-90),(rr,-29),4,(38,63,78),-.5)
             c.wd(cam,x+8,-16,3.2,(146,155,156),.4,n=12)
     if t<11.2:
         flex=7*_u(t,9.6,11.2)
-        _plank(c,cam,35,-flex,200,0,.35)
+        _plank(c,cam,35,-17-flex,200,0,.35)
         if t>9.7:
-            c.wp(cam,[(122,15-flex),(129,4-flex),(139,12-flex),(146,1-flex)],2.2,(32,33,34),.5)
+            c.wp(cam,[(122,-2-flex),(129,-13-flex),(139,-5-flex),(146,-16-flex)],2.2,(32,33,34),.5)
     elif t<12.5:
         age=t-11.2
         _plank(c,cam,36+age*55,-10-520*age*age,104,-age*1.8,.4)
@@ -159,13 +168,16 @@ def _bridge(c,cam,t,warm):
         for j in range(7):
             c.wp(cam,[(x+j*9,-300),(x+j*9-4,-235-j*5),(x+j*9+8,-212-j*4)],2.4,(43,81,76),1)
     # Stored replacement plank disappears only once both people lift it.
-    if t<26.4:_plank(c,cam,-220,21,310,.025,.55)
-    if t>=32.5:_plank(c,cam,-40,0,310,0,.6)
+    if t<26.4:
+        for xx in [-210,-65]:
+            c.wp(cam,[(xx,2),(xx,44),(xx+28,44)],4,(55,83,97),-.36)
+        _plank(c,cam,-220,45,310,0,-.35)
+    if t>=32.5:_plank(c,cam,-40,-17,310,0,.6)
     # The repaired area has a simple metal latch whose state changes visibly.
     if t>=32.0:
         latch=_u(t,33.1,33.8)
-        _polyrot(c,cam,[(-5,-3),(40,-3),(40,5),(-5,5)],(13,22),_l(.9,0,latch),(145,165,174),1.1)
-        c.wd(cam,13,22,4,(213,223,225),1.2,n=16)
+        _polyrot(c,cam,[(-5,-3),(40,-3),(40,5),(-5,5)],(13,5),_l(.9,0,latch),(145,165,174),1.1)
+        c.wd(cam,13,5,4,(213,223,225),1.2,n=16)
 
 def _traveler(t):
     if t<8.4:
@@ -181,15 +193,17 @@ def _traveler(t):
         q=_u(t,14.6,15.7);w=(130+2*sin(t*5),-65)
         return pose(w,-.1,[(144,-219),(183,-209)],[(45,80),_v((166,8),(125,100),q)],head_tilt=-.18),"hangs, reaches for rope"
     if t<21.6:
-        u=_u(t,16.1,21.6);h=(_l(130,30,u),_l(-65,70,u));lean=_l(-.1,.6,u)
+        u=_u(t,16.1,21.6);u=_cl(u+.025*sin(pi*u)*sin((t-16.1)*2*pi/1.35));h=(_l(130,30,u),_l(-65,70,u));lean=_l(-.1,.6,u)
         left=_v((45,80),(20,20),_u(t,19.5,21.6))
         right=_v((125,100),(35,180),u)
-        feet=[(h[0]+_l(14,0,u),h[1]-_l(154,135,u)),(h[0]+_l(53,45,u),h[1]-_l(144,95,u))]
+        feet=[(h[0]+_l(14,30,u),h[1]-_l(154,135,u)),(h[0]+_l(53,45,u),h[1]-_l(144,95,u))]
         return pose(h,lean,feet,[left,right],head_tilt=-.08),"rope-assisted ascent"
     if t<23.3:
         u=_u(t,21.6,23.3)
+        left=(_l(60,-35,_u(t,22.4,23.3)),_l(_l(-65,45,_u(t,21.6,22.6)),10,_u(t,22.6,23.3)))
+        right=(_l(75,15,_u(t,21.9,22.8)),_l(_l(-25,40,_u(t,21.6,22.2)),10,_u(t,22.5,23.3)))
         return pose(_v((30,70),(-10,160),u),_l(.6,.03,u),
-                    [_v((30,-65),(-35,10),u),_v((75,-25),(15,10),u)],
+                    [left,right],
                     [_v((20,20),(-35,180),u),_v((35,180),(32,180),u)]),"pulls knees onto deck and rises"
     if t<24.8:
         q=sin(pi*_cl((t-23.3)/1.5))
@@ -197,15 +211,15 @@ def _traveler(t):
     if t<26.4:
         return walk(_l(-10,-120,_u(t,24.8,26.4)),t,face=-1,energy=.45,stride=118),"returns for spare board"
     if t<32.5:
-        u=_u(t,26.4,30.6);down=_u(t,30.6,32.5);x=_l(-120,0,u);bx=_l(-220,-40,u);by=_l(130,8,down)
-        h=(x,_l(145,65,down));feet=[(x-25,10),(x+20,10)]
-        if t<30.6:
+        u,down,by,hy,lean=_carry(t);x=_l(-120,0,u);bx=_l(-220,-40,u)
+        h=(x,hy);feet=[(x-25,10),(x+20,10)]
+        if 27.3<=t<30.6:
             w=walk(x,t,energy=.4,stride=110);feet=[w["ankle_l"],w["ankle_r"]]
-        return pose(h,_l(.12,.6,down),feet,[(bx+116,by+9),(bx+140,by+9)],head_tilt=-.1),"carries then lowers shared plank"
+        return pose(h,lean,feet,[(bx+116,by+9),(bx+140,by+9)],head_tilt=-.1),"lifts, carries and lowers shared plank"
     if t<34.3:
-        u=_u(t,33.1,33.8);return pose((0,65),.55,[(-25,10),(25,10)],[(13+25*u,22+8*(1-u)),(63,83)],head_tilt=.16),"secures replacement-board latch"
+        return pose((0,55),.55,[(-25,10),(25,10)],[_latch(t),(63,83)],head_tilt=.16),"secures replacement-board latch"
     if t<35.4:
-        u=_u(t,34.3,35.4);return pose((0,_l(65,160,u)),_l(.55,.02,u),[(-25,10),(25,10)],[_v((38,22),(-25,180),u),_v((63,83),(30,180),u)]),"stands after testing repair"
+        u=_u(t,34.3,35.4);return pose((0,_l(55,160,u)),_l(.55,.02,u),[(-25,10),(25,10)],[_v((48,5),(-25,180),u),_v((63,83),(30,180),u)]),"stands after testing repair"
     x=_l(0,410,_u(t,35.4,40));return walk(x,t,energy=.62,stride=140),"crosses beside repairer"
 
 def _repairer(t):
@@ -231,24 +245,24 @@ def _repairer(t):
     if t<26.4:
         return walk(_l(-140,-245,_u(t,24.8,26.4)),t,face=-1,energy=.45,stride=118),"returns for spare board"
     if t<32.5:
-        u=_u(t,26.4,30.6);down=_u(t,30.6,32.5);x=_l(-245,-95,u);bx=_l(-220,-40,u);by=_l(130,8,down)
+        u,down,by,hy,lean=_carry(t);x=_l(-245,-95,u);bx=_l(-220,-40,u)
         feet=[(x-30,10),(x+25,10)]
-        if t<30.6:
+        if 27.3<=t<30.6:
             w=walk(x,t,energy=.4,stride=110);feet=[w["ankle_l"],w["ankle_r"]]
-        return pose((x,_l(145,70,down)),_l(.12,.6,down),feet,[(bx+4,by+9),(bx+25,by+9)],head_tilt=.1),"shares the weight and lowers far end"
+        return pose((x,hy+5*down),lean,feet,[(bx+4,by+9),(bx+25,by+9)],head_tilt=.1),"shares the weight and lowers far end"
     if t<35.4:
-        u=_u(t,32.5,34.6);return pose((-95,_l(70,160,u)),_l(.6,.02,u),[(-125,10),(-70,10)],[_v((-36,17),(-110,175),u),_v((-15,17),(-55,188),u)],head_tilt=.06),"checks the traveler's repair"
+        u=_u(t,32.5,34.6);return pose((-95,_l(60,160,u)),_l(.65,.02,u),[(-125,10),(-70,10)],[_v((-36,-8),(-110,175),u),_v((-15,-8),(-55,188),u)],head_tilt=.06),"checks the traveler's repair"
     x=_l(-95,325,_u(t,35.4,40));return walk(x,t,energy=.62,stride=140),"crosses together"
 
 def _camera(t,shot):
-    if shot==0:return Camera(cx=-140+40*_u(t,0,4.4),scale=1.28,sy=1320)
+    if shot==0:return Camera(cx=-150+40*_u(t,0,4.4),scale=1.28,sy=1320)
     if shot==1:return Camera(cx=-218,scale=2.35,sy=1460)
-    if shot==2:return Camera(cx=55+20*_u(t,8.4,12.4),scale=1.85,sy=1190)
+    if shot==2:return Camera(cx=55+20*_u(t,8.4,12.4),scale=1.85,sy=1180)
     if shot==3:return Camera(cx=-15,scale=1.65,sy=1180)
-    if shot==4:return Camera(cx=-12,scale=1.76,sy=1215)
+    if shot==4:return Camera(cx=-12,scale=1.76,sy=1205)
     if shot==5:return Camera(cx=-75-105*_u(t,24.8,26.4),scale=2.22,sy=1450)
-    if shot==6:return Camera(cx=-70+150*_u(t,26.4,30.6),scale=1.52,sy=1370)
-    if shot==7:return Camera(cx=15+58*_u(t,35.4,36.4),scale=2.05,sy=1450)
+    if shot==6:return Camera(cx=-70+150*_u(t,27.3,30.6),scale=1.52,sy=1370)
+    if shot==7:return Camera(cx=13+58*_u(t,35.4,36.4),scale=2.05,sy=1450)
     return Camera(cx=95+245*_u(t,36.4,40),scale=1.62,sy=1400)
 
 def _costume(c,cam,p,traveler=False):
@@ -269,7 +283,7 @@ def _metrics(c,cam,name,p,active=True):
         c.meta["contacts"].append(dict(actor=name,joint=k,target=target,actual=p[k],error=hypot(p[k][0]-target[0],p[k][1]-target[1])))
     coords=[cam.p(v) for k,v in p.items() if k!="_meta"]
     xs=[q[0] for q in coords];ys=[q[1] for q in coords]
-    c.meta["actors"][name]={"head":p["head"],"hip":p["hip"],"feet":[p["ankle_l"],p["ankle_r"]],"hands":[p["wrist_l"],p["wrist_r"]],"screen_bounds":[min(xs)-28*cam.scale,min(ys)-28*cam.scale,max(xs)+28*cam.scale,max(ys)+12*cam.scale],"principal":active}
+    c.meta["actors"][name]={"head":p["head"],"hip":p["hip"],"feet":[p["ankle_l"],p["ankle_r"]],"hands":[p["wrist_l"],p["wrist_r"]],"stance_contacts":p["_meta"].get("contacts",[]),"screen_bounds":[min(xs)-28*cam.scale,min(ys)-28*cam.scale,max(xs)+28*cam.scale,max(ys)+12*cam.scale],"principal":active}
     c.meta["max_reach_error"]=max(c.meta.get("max_reach_error",0),max(p["_meta"]["reach_errors"].values()))
 
 def frame(t):
@@ -281,9 +295,12 @@ def frame(t):
     r,ra=_repairer(t);v,va=_traveler(t)
     # Shared board is under both hands during transport, then sits on the existing structure.
     if 26.4<=t<32.5:
-        u=_u(t,26.4,30.6);d=_u(t,30.6,32.5)
-        _plank(c,cam,_l(-220,-40,u),_l(130,8,d),310,0,2.6)
-        c.meta["carried_plank"]={"left":_l(-220,-40,u),"bottom":_l(130,8,d),"right":_l(-220,-40,u)+310}
+        u,d,by,hy,lean=_carry(t)
+        _plank(c,cam,_l(-220,-40,u),by,310,0,2.6)
+        c.meta["carried_plank"]={"left":_l(-220,-40,u),"bottom":by,"right":_l(-220,-40,u)+310,"grip_height_error":max(abs(p[k][1]-(by+9)) for p in [r,v] for k in ["wrist_l","wrist_r"])}
+    if 32.5<=t<34.3:
+        q=_latch(t);p=v["wrist_l"]
+        c.meta["latch"]={"target":q,"hand":p,"contact_error":hypot(p[0]-q[0],p[1]-q[1])}
     # Rope endpoint uses the actual rig wrist, never a separately animated approximation.
     if 13.8<=t<23.5:
         anchor=(-190,87);grip=r["wrist_r"];_rope(c,cam,[anchor,(-164,105),r["wrist_l"],grip],2.6)
@@ -308,9 +325,13 @@ def frame(t):
     elif t<13.7:
         hand=r["wrist_r"];c.wl(cam,hand,(hand[0]+12,hand[1]-42),6,(168,189,196),3.5)
     else:
-        # The dropped tool stays behind, making the rescue a visible choice.
-        c.wl(cam,(-176,10),(-133,10),6,(130,158,171),1.4)
-        c.wd(cam,-176,10,7,(102,132,146),1.45,n=16)
+        # Ballistic tool fall, followed by a persistent prop on the bridge.
+        start=_repairer(13.699)[0]["wrist_r"];u=_cl((t-13.7)/.55)
+        center=(_l(start[0]+6,-155,u),(start[1]-21)*(1-u*u)+10*u*u)
+        angle=(.7+6*(t-13.7)) if u<1 else 0
+        a=(center[0]-21*cos(angle),center[1]-21*sin(angle));b=(center[0]+22*cos(angle),center[1]+22*sin(angle))
+        c.wl(cam,a,b,6,(130,158,171),1.4)
+        c.wd(cam,*a,7,(102,132,146),1.45,n=16)
     if 11.15<t<11.85:
         dust(c,cam,(135,0),t-11.15,amount=.35,z=3.7)
     if t<34.5:rain(c,t,intensity=.22*(1-_u(t,29,34.5)),wind=.4,z=6)

@@ -2,13 +2,15 @@
   "project": "stickman_originals_5",
   "client_date": "2026-12-15",
   "reference_count": 5,
-  "references_available": 4,
-  "missing_reference": "I Need To Win",
+  "references_available": 5,
+  "missing_reference": null,
   "final_count": 0,
-  "native_rendered_frames": 0,
+  "native_rendered_frames": 98,
   "qa_passed_seconds": 0,
   "credit_usage": null,
   "token_usage": null,
-  "episodes": {"01":"specification", "02":"specification", "03":"specification", "04":"specification", "05":"specification"},
-  "status": "source_development"
+  "episodes": {"01":"native_proof_pending", "02":"native_proof_pending", "03":"native_proof_pending", "04":"native_proof_pending", "05":"R00_reviewed_corrections_in_R01"},
+  "evidence_runs": [49577025296],
+  "audio_subjectively_auditioned": false,
+  "status": "all_five_native_qa"
 }

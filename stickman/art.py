@@ -17,7 +17,9 @@ def ease(a,b,t):
     if b==a: return float(t>=b)
     u=clamp((t-a)/(b-a)); return u*u*(3-2*u)
 def rnd(i,k=0): return .5+.5*sin(i*12.9898+k*4.141+sin(i*1.883+k)*3.43)
-def rgb(c): return tuple(clamp(float(v),0,255) for v in c[:3])
+def rgb(c):
+    color=tuple(clamp(float(v),0,255) for v in c[:3])
+    return color+(clamp(float(c[3])),) if len(c)>3 else color
 
 class Camera:
     def __init__(self,cx=0,cy=0,scale=2.0,sx=540,sy=1450):
@@ -71,10 +73,19 @@ class Canvas:
     def gradient(self,x,y,w,h,top,bottom,z=-8):
         self.poly([(x,y),(x+w,y),(x+w,y+h),(x,y+h)],[top,top,bottom,bottom],z)
     def glow(self,x,y,r,color,background=(8,18,32),strength=.4,z=-5,rings=12):
-        # Opaque analytic layers belong behind scenery; no texture or AI imagery.
-        for j in range(rings,0,-1):
-            f=j/rings;weight=strength*(1-f)**2
-            self.disc(x,y,r*f,mix(background,color,weight),z+(rings-j)*.00002,n=48)
+        # Native per-vertex opacity creates a smooth light pool over any backdrop.
+        # Disjoint annuli avoid stacking multiple translucent surfaces per pixel.
+        n=48
+        for j in range(rings):
+            r0=r*j/rings;r1=r*(j+1)/rings
+            a0=strength*(1-j/rings)**2;a1=strength*(1-(j+1)/rings)**2
+            for k in range(n):
+                q0=k*2*pi/n;q1=(k+1)*2*pi/n
+                p0=(x+r0*cos(q0),y+r0*sin(q0));p1=(x+r1*cos(q0),y+r1*sin(q0))
+                p2=(x+r1*cos(q1),y+r1*sin(q1));p3=(x+r0*cos(q1),y+r0*sin(q1))
+                cols=[(*color[:3],a0),(*color[:3],a1),(*color[:3],a1),(*color[:3],a0)]
+                if j==0:self.poly([p0,p1,p2],cols[:3],z)
+                else:self.poly([p0,p1,p2,p3],cols,z)
     def text(self,text,x,y,size=32,color=(240,245,250),align='CENTER',z=10):
         if text and -100<y<H+100:
             self.labels.append({'text':str(text),'x':float(x),'y':float(y),'size':float(size),'color':rgb(color),'align':align,'z':float(z)})

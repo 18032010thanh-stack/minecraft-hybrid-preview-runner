@@ -72,7 +72,14 @@ def _drums(c,cam,t):
     c.wr(cam,-49,91,68,11,(131,95,61),.32);c.wr(cam,-47,101,64,4,(198,147,87),.33)
 
 def _plaza(c,cam,t,warm):
-    sky(c,t,palette='night',sun=warm*.8,camera_x=cam.cx);city(c,cam,t,palette='warm' if warm>.7 else 'night',base=1110)
+    sky(c,t,palette='night',sun=warm*.8,camera_x=cam.cx);city(c,cam,t,palette='warm' if warm>.7 else 'night',base=1000)
+    # A sagging festoon links both sides of the actual performance plaza.
+    wire=[(-650+i*65,590-96*(1-((-650+i*65)/650)**2)) for i in range(21)]
+    c.wp(cam,wire,1.8,(11,25,39),-3.8)
+    for i in range(1,20,2):
+        x,y=wire[i];c.wl(cam,(x,y),(x,y-9),2.2,(32,43,52),-3.79)
+        sx,sy=cam.p((x,y-13));c.glow(sx,sy,22*cam.scale,(255,207,134),strength=.12,z=-3.78,rings=4)
+        c.wd(cam,x,y-13,4,(244,207,144),-3.77,n=16)
     # Artisan storefronts, arched windows, brickwork and street furniture.
     for x,hue in [(-435,(47,63,78)),(300,(50,64,73))]:
         c.wr(cam,x,0,270,390,hue,-3.4)
@@ -102,16 +109,16 @@ def _plaza(c,cam,t,warm):
     for x in [-1120,-730,-340,50,440,830,1220]:
         c.wl(cam,(x,-13),(x+42,-13),3.5,mix((125,163,184),(230,198,129),warm),-.65)
 
-def _spectator(c,cam,t,x,scale,level=0,clapping=False,z=0):
-    hip=(x,160);h1=(x-20,163);h2=(x+25,168)
+def _spectator(c,cam,t,x,scale,level=0,clapping=False,z=0,walking=False,face=1,phase_shift=0):
+    hip=(x,170);h1=(x-25,132);h2=(x+25,136)
     if clapping:
-        phase=(t-26.95)% .6;gap=25*(1-ease(0,.16,phase))+25*ease(.20,.47,phase)
-        h1=(x+33-gap,230);h2=(x+37+gap,230)
-    p=pose(hip,.02,[(x-21,10),(x+20,10)],[h1,h2],face=1)
+        phase=(t-26.95+phase_shift)% .6;gap=20*(1-ease(0,.16,phase))+20*ease(.20,.47,phase)
+        h1=(x+11-gap,225);h2=(x+15+gap,225)
+    p=walk(x,face=face,energy=.32) if walking else pose(hip,.02,[(x-15,10),(x+15,10)],[h1,h2],face=face)
     if scale!=1:
         p={k:((v[0]-x)*scale+x,v[1]*scale+level) if k!='_meta' else v for k,v in p.items()}
         p['_meta']=dict(p['_meta']);p['_meta']['floor']=level
-    draw_actor(c,cam,p,color=(181,196,204) if z<1 else (240,241,233),accent=(240,178,91),z=z,head_radius=25*scale,shadow=False)
+    draw_actor(c,cam,p,color=(181,196,204) if z<1 else (240,241,233),accent=(240,178,91),z=z,head_radius=25*scale,shadow=False,body_scale=scale)
 
 def frame(t):
     t=clamp(t,0,DURATION-1/FPS);sc=_shot(t);c=Canvas()
@@ -126,19 +133,23 @@ def frame(t):
     else:cam=Camera(cx=12,scale=mix(1.7,1.4,ease(37.2,39.8,t)),sy=1450)
     warm=ease(26,38,t);_plaza(c,cam,t,warm)
     # The gathering audience is staged behind the instrument and hero.
-    count=int(16*ease(27,33,t))
-    for j in range(count):
-        x=-310+j*43;_spectator(c,cam,t,x,.54+.13*rnd(j,16),level=38,z=-.15+j*.003,clapping=True)
-    if 10<t<15:
-        x=330-360*ease(10,14.4,t);p=walk(x,energy=.55,face=-1)
+    for j in range(16):
+        entry=26.8+j*.31
+        if t<entry:continue
+        target=-310+j*43;direction=1 if j<8 else -1
+        progress=ease(entry,entry+1.6,t);x=mix(-730 if direction==1 else 730,target,progress)
+        _spectator(c,cam,t,x,.54+.13*rnd(j,16),level=38,z=-.15+j*.003,clapping=progress>=1,walking=progress<1,face=direction if progress<1 else 1,phase_shift=.012*(j%4))
+    if 10<t<16.5:
+        x=560-1240*ease(10,16.5,t);p=walk(x,energy=.55,face=-1)
         draw_actor(c,cam,p,color=(119,141,156),accent=(137,152,156),z=-.2)
-    if t>=13:
-        x=-225+20*ease(13,16,t)
-        _spectator(c,cam,t,x,.73,0,clapping=t>=26.7,z=1)
+    if t>=12.2:
+        entry=ease(12.2,15.2,t);x=mix(-580,-205,entry)
+        _spectator(c,cam,t,x,.73,0,clapping=t>=26.7,z=1,walking=entry<1)
     _drums(c,cam,t)
     palms=t>=21.8;left,ltip,ldelta=_hand(t,0,palms);right,rtip,rdelta=_hand(t,1,palms)
     if 18.55<=t<21.8:
         left=mix((19,197),(-29,153),ease(18.55,19.4,t));right=mix((81,179),(57,153),ease(18.55,19.4,t))
+        left=mix(left,(19,197),ease(20.85,21.8,t));right=mix(right,(65,203),ease(21.15,21.8,t))
         ltip=(left[0]+18,left[1]-34);rtip=(right[0]+9,right[1]-17)
     hip=(-17,123+1.8*sin(t*5)*float(t<18.4 or 22<t<37))
     lean=.14+.025*sin(t*3);head_tilt=.035
@@ -150,9 +161,15 @@ def frame(t):
         left=mix(left,(-12+60*bow,161-10*bow),stand);right=mix(right,(33+70*bow,168-16*bow),stand)
     p=pose(hip,lean,feet,[left,right],head_tilt,face=1)
     draw_actor(c,cam,p,color=(246,249,249),accent=(94,209,220),z=2)
-    if t<21.8:
-        for hand,tip in [(p['wrist_l'],ltip),(p['wrist_r'],rtip)]:
+    if t<21.0:
+        for i,(hand,tip) in enumerate([(p['wrist_l'],ltip),(p['wrist_r'],rtip)]):
+            if t>=(20.7 if i==0 else 21.0):continue
             c.wl(cam,hand,tip,5.3,(17,26,34),2.8);c.wl(cam,hand,tip,3.4,(216,177,112),2.81)
+    for at,origin,landing,length in [(20.7,(-29,153),(-10,11),38),(21.0,(57,153),(132,12),19)]:
+        if t<at:continue
+        u=clamp((t-at)/.72);x=mix(origin[0],landing[0],u);y=mix(origin[1],landing[1],u*u)
+        a=mix(-1.1,.08,u)
+        c.wl(cam,(x,y),(x+length*cos(a),y+length*sin(a)),3.4,(205,164,107),2.8)
     if 18.4<=t<19.8:
         age=t-18.4;ox=99+70*age;oy=145+90*age-170*age*age
         angle=age*13;c.wl(cam,(ox,oy),(ox+22*cos(angle),oy+22*sin(angle)),3.6,(228,185,112),4)

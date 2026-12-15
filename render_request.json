@@ -1,24 +1,76 @@
 {
   "mode": "proof",
-  "revision": "R00_NATIVE_FOUNDATION",
+  "revision": "R01_ALL_FIVE_NATIVE_QA",
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "samples": 4,
+  "samples": 16,
   "max_parallel": 8,
   "jobs": [
+    {
+      "episode": "01",
+      "start": 0,
+      "end": 1,
+      "frames": "30,190,370,520,760,800,1000,1170",
+      "label": "ep01-stills"
+    },
+    {
+      "episode": "02",
+      "start": 0,
+      "end": 1,
+      "frames": "30,190,370,520,760,800,1000,1170",
+      "label": "ep02-stills"
+    },
+    {
+      "episode": "03",
+      "start": 0,
+      "end": 1,
+      "frames": "30,190,370,520,660,800,1000,1170",
+      "label": "ep03-stills"
+    },
+    {
+      "episode": "04",
+      "start": 0,
+      "end": 1,
+      "frames": "30,190,370,520,660,800,1000,1170",
+      "label": "ep04-stills"
+    },
     {
       "episode": "05",
       "start": 0,
       "end": 1,
-      "frames": "30,190,370,552,660,800,1000,1170",
+      "frames": "30,190,370,552,760,800,1000,1170",
       "label": "ep05-stills"
     },
     {
+      "episode": "01",
+      "start": 624,
+      "end": 699,
+      "label": "ep01-rescue-motion"
+    },
+    {
+      "episode": "02",
+      "start": 600,
+      "end": 681,
+      "label": "ep02-sync-motion"
+    },
+    {
+      "episode": "03",
+      "start": 216,
+      "end": 300,
+      "label": "ep03-collapse-motion"
+    },
+    {
+      "episode": "04",
+      "start": 675,
+      "end": 759,
+      "label": "ep04-scooter-motion"
+    },
+    {
       "episode": "05",
-      "start": 420,
-      "end": 510,
-      "label": "ep05-drumming-motion"
+      "start": 600,
+      "end": 690,
+      "label": "ep05-recovery-motion"
     }
   ]
 }

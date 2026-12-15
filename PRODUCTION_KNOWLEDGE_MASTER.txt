@@ -5,11 +5,12 @@ Authoritative master SHA256: d2c7e10141f9fe52136237ed736af36343e216a05f92016212d
 The Dream House attachment and Car References document contribute transferable methods only. Their replica scope, approval stops, scene counts, render exceptions and project-specific rig prohibitions do not apply.
 
 REFERENCE EVIDENCE
-Four available references have been inspected by Video Tool in sparse overviews and denser risky action windows. I Need To Win failed attachment delivery and has NOT been viewed. User has been asked to reupload. Reference audio tracks exist, but audio listening has not yet been completed.
+All five references have been inspected by Video Tool in sparse overviews and denser risky action windows. The initially attached duplicate of I Need To Win failed delivery; the separately saved original was recovered successfully and inspected. No reupload remains necessary. The active model cannot receive audio content; subjective listening has not been performed. Audio QA is limited to authored event timing, waveform/level checks, encoding and continuity.
 Growth Hurts: 39.682902s, 1080x1920,30fps. 3.0s break impact;3.6–4.0s braced push;10–11.25s support-point climbing;28.57s sunrise;35.71–39.29s return to Comfort and flood.
 The One Who Stayed:48.576145s,1080x1920,30fps. Empty seats/one supporter -> seasons -> crowded race ->25.8s stumble ->26.05–26.8s hands/knee hold ->supporter reaction ->recovery ->47.83s reunion.
 Hard Work Beats Money:37.0126s,1080x1920,30fps. Parallel lanes keep relative progress readable;17–18.75s anticipation/impact/debris hammer chain;32s Money falls;35.5–36.5s Hard Work tops wall.
 Ego vs Discipline:39.2417s,1080x1920,30fps. Possession/contact/ball trajectory camera changes;ends on airborne contest at6–6, not a resolved win. Do not misinterpret kneeling mid-action as final defeat.
+I Need To Win:41.749478s,1080x1920,30fps. A cycling race cuts to childhood repair/family sacrifice:8.33s parent reassuring child by broken bicycle;12.5s motorcycle sale;16.67s food offered at table;20.83s child watches parents embrace.24–33s returns to two cyclists with distinct personal stakes,35.8–37.8s rider on ground then regaining seat/support,38.8s standing,39.8–40.8s approaching family. The sampled ending does not establish a winner by itself. Transfer the readable personal motive, distinct locations and relationship aftermath, not the same race/flashback plot or captions.
 Observed visual language: white/grey filled stick silhouettes with black outline and blank circular heads, layered blue environments, visible contact surfaces, selective glow/weather, camera scale used to explain action/emotion. A silhouette skeleton or repeated generic run would not meet this reference.
 Inferred production principles, not claims about author's tools: stable contacts and variable timing; action-specific key poses; atmosphere and aftermath; silent understandable choices; lens/framing changes justified by story.
 
@@ -25,3 +26,8 @@ New branch from clean main isolates other production. Do not publish reference m
 One real-motion canary per changed foundation before scale-up; preserve passed chunks, recover only failed range, no unlimited dispatch loop.
 Three substantive QA passes per video: image;motion;full content/audio. No quality claim from success status alone. FINAL=0/5 at initialization.
 Track actual unique rendered frames/QA-passed seconds, source+run identity, measured wall-clock vs runner time. Credit/token usage unknown unless telemetry supplied.
+
+R00 EVIDENCE AND CORRECTION
+GitHub commit022294237c3784542135eabf4b169ea04c75b30d, run49577025296 succeeded through native proof collection.98unique EP05 frames at1080x1920,30fps rendered.8stills native render wall19.47s; batch rendering16.63s.90-frame moving shard completed its job in193s including installation/encoding/upload. Source and native manifests retain exact identities.
+Image review found hard opaque glow rings, inadequate4-sample edge quality, unscaled crowd stroke width, abrupt crowd entry and an abrupt palm-transition hand reset. These are concrete defects, not accepted FINAL output. R01 replaces glow with native per-vertex alpha, uses16samples, scales crowd strokes with the rig, stages crowd entrances, and interpolates the visible stick-release/recovery action. The first EP05 moving clip is a14–17s rhythmic hand-contact test, not a full story proof.
+All five40-second scene modules now exist. Source analytic sweeps verify bounded reachable poses and authored contacts; these tests do not replace native image or motion review.

@@ -62,7 +62,7 @@ def transform_pose(points,dx=0,dy=0,angle=0,origin=(0,0)):
     m=dict(points.get('_meta',{}));m['intended']={k:tr(v) for k,v in m.get('intended',{}).items()};out['_meta']=m
     return out
 
-def draw_actor(canvas,cam,points,color=(245,249,252),accent=(92,205,225),z=2,head_radius=25,shadow=True):
+def draw_actor(canvas,cam,points,color=(245,249,252),accent=(92,205,225),z=2,head_radius=25,shadow=True,body_scale=1):
     p=points;face=p.get('_meta',{}).get('face',1)
     border=(7,14,24);back=mix(color,(99,125,143),.22)
     if shadow:
@@ -71,22 +71,22 @@ def draw_actor(canvas,cam,points,color=(245,249,252),accent=(92,205,225),z=2,hea
     chains=[(['hip_l','knee_l','ankle_l'],back,z),(['shoulder_l','elbow_l','wrist_l'],back,z+.06),(['hip','chest','neck'],color,z+.12),(['hip_r','knee_r','ankle_r'],color,z+.18),(['shoulder_r','elbow_r','wrist_r'],color,z+.24)]
     for keys,c,dep in chains:
         pts=[p[k] for k in keys]
-        canvas.wp(cam,pts,19.5,border,dep)
-        canvas.wp(cam,pts,13.5,c,dep+.012)
+        canvas.wp(cam,pts,19.5*body_scale,border,dep)
+        canvas.wp(cam,pts,13.5*body_scale,c,dep+.012)
     # Continuous hip/shoulder skin closes the internal silhouette seams.
-    canvas.wd(cam,*p['hip'],7,color,z+.205,n=20)
-    canvas.wd(cam,*p['chest'],7,color,z+.265,n=20)
+    canvas.wd(cam,*p['hip'],7*body_scale,color,z+.205,n=20)
+    canvas.wd(cam,*p['chest'],7*body_scale,color,z+.265,n=20)
     for k,c,d in [('l',back,z+.027),('r',color,z+.207)]:
-        a=p['ankle_'+k];toe=(a[0]+face*12,a[1]-2)
-        canvas.wp(cam,[a,toe],20,border,d)
-        canvas.wp(cam,[a,toe],13,c,d+.012)
+        a=p['ankle_'+k];toe=(a[0]+face*12*body_scale,a[1]-2*body_scale)
+        canvas.wp(cam,[a,toe],20*body_scale,border,d)
+        canvas.wp(cam,[a,toe],13*body_scale,c,d+.012)
     # No face/logo copied. Head is a deliberately blank round silhouette.
     hx,hy=p['head'];canvas.wd(cam,hx,hy,head_radius+2.5,border,z+.30,n=48)
     canvas.wd(cam,hx,hy,head_radius,color,z+.315,n=48)
     # Small consistent identity: wristband, not copied reference labels.
     a=p['wrist_r'];b=p['elbow_r'];d=hypot(a[0]-b[0],a[1]-b[1])
     if d>0:
-        q=(a[0]+(b[0]-a[0])*9/d,a[1]+(b[1]-a[1])*9/d)
-        canvas.wl(cam,a,q,14.3,accent,z+.28)
-    for k,c,d in [('l',back,z+.09),('r',color,z+.29)]:canvas.wd(cam,*p['wrist_'+k],8,c,d,n=20)
+        q=(a[0]+(b[0]-a[0])*9*body_scale/d,a[1]+(b[1]-a[1])*9*body_scale/d)
+        canvas.wl(cam,a,q,14.3*body_scale,accent,z+.28)
+    for k,c,d in [('l',back,z+.09),('r',color,z+.29)]:canvas.wd(cam,*p['wrist_'+k],8*body_scale,c,d,n=20)
 

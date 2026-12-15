@@ -12,7 +12,7 @@ def sky(c,t=0,palette='night',sun=0,camera_x=0):
         a=.25+.3*rnd(i,33);col=mix(top,(180,202,220),a*(1-warm))
         c.disc(x,y,.6+1.5*rnd(i,34),col,-7.8,n=10)
     mx=825-camera_x*.028;my=470-110*warm
-    c.glow(mx,my,330,mix((121,172,207),(255,224,146),warm),background=mix(top,bottom,.23),strength=.34,z=-7.5,rings=20)
+    c.glow(mx,my,230,mix((121,172,207),(255,224,146),warm),strength=.19,z=-7.5,rings=10)
     c.disc(mx,my,36+29*warm,mix((153,183,201),(255,225,162),warm),-7.4,n=64)
     # Broad drifting cloud layers use muted shades instead of distracting noise.
     for j in range(8):

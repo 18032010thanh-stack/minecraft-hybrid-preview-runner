@@ -18,8 +18,12 @@ def material():
     nodes=mat.node_tree.nodes;nodes.clear()
     color=nodes.new('ShaderNodeVertexColor');color.layer_name='PlateColor'
     emission=nodes.new('ShaderNodeEmission');out=nodes.new('ShaderNodeOutputMaterial')
+    clear=nodes.new('ShaderNodeBsdfTransparent');mix=nodes.new('ShaderNodeMixShader')
     mat.node_tree.links.new(color.outputs['Color'],emission.inputs['Color'])
-    mat.node_tree.links.new(emission.outputs[0],out.inputs['Surface'])
+    mat.node_tree.links.new(color.outputs['Alpha'],mix.inputs[0])
+    mat.node_tree.links.new(clear.outputs[0],mix.inputs[1])
+    mat.node_tree.links.new(emission.outputs[0],mix.inputs[2])
+    mat.node_tree.links.new(mix.outputs[0],out.inputs['Surface'])
     return mat
 
 def setup(samples=4):
@@ -27,6 +31,7 @@ def setup(samples=4):
     s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=samples
     s.cycles.use_denoising=False;s.cycles.use_adaptive_sampling=False
     s.cycles.max_bounces=0;s.cycles.diffuse_bounces=0;s.cycles.glossy_bounces=0
+    s.cycles.transparent_max_bounces=8;s.cycles.seed=0
     s.render.use_persistent_data=True
     s.render.film_transparent=False
     s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB'
@@ -62,8 +67,8 @@ def fill_scene(canvases,width=1080,height=1920):
     buffer=array('f')
     for poly,c in zip(mesh.polygons,colors):
         if isinstance(c[0],(list,tuple)):
-            for cc in c:buffer.extend((linear(cc[0]),linear(cc[1]),linear(cc[2]),1))
-        else:buffer.extend((linear(c[0]),linear(c[1]),linear(c[2]),1)*poly.loop_total)
+            for cc in c:buffer.extend((linear(cc[0]),linear(cc[1]),linear(cc[2]),cc[3] if len(cc)>3 else 1))
+        else:buffer.extend((linear(c[0]),linear(c[1]),linear(c[2]),c[3] if len(c)>3 else 1)*poly.loop_total)
     attribute.data.foreach_set('color',buffer);mesh.update()
     for i,c in enumerate(canvases):
         for lab in c.labels:

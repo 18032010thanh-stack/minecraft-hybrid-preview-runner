@@ -71,18 +71,18 @@ def _camera(t):
     if t < 4:
         return Camera(cx=12, cy=32, scale=mix(1.48, 1.72, ease(0, 4, t)), sy=1480)
     if t < 8.2:
-        return Camera(cx=-4, cy=72, scale=mix(2.08, 2.23, ease(4, 8.2, t)), sy=1515)
+        return Camera(cx=-4, cy=72, scale=mix(2.08, 2.23, ease(4, 8.2, t)), sy=1360)
     if t < 10:
         j = max(0, 1 - (t - 8.2) / .45)
-        return Camera(cx=-3, cy=70, scale=2.23, sx=540 + 3.5 * j * sin(76 * t), sy=1515 + 2 * j * cos(91 * t))
+        return Camera(cx=-3, cy=70, scale=2.23, sx=540 + 3.5 * j * sin(76 * t), sy=1360 + 2 * j * cos(91 * t))
     if t < 14:
-        return Camera(cx=-20, cy=55, scale=2.02, sy=1495)
+        return Camera(cx=-20, cy=55, scale=2.02, sy=1395)
     if t < 18:
-        return Camera(cx=-5, cy=70, scale=2.24, sy=1510)
+        return Camera(cx=-5, cy=70, scale=2.24, sy=1360)
     if t < 24:
-        return Camera(cx=-2 + 9 * ease(18, 24, t), cy=73, scale=2.22, sy=1510)
+        return Camera(cx=-2 + 9 * ease(18, 24, t), cy=73, scale=2.22, sy=1358)
     if t < 28:
-        return Camera(cx=3, cy=62, scale=mix(2.1, 1.82, ease(24, 28, t)), sy=1495)
+        return Camera(cx=3, cy=62, scale=mix(2.1, 1.82, ease(24, 28, t)), sy=1370)
     if t < 34:
         return Camera(cx=mix(42, 15, ease(28, 32, t)), cy=18, scale=1.66 + .08 * ease(31, 34, t), sy=1478)
     return Camera(cx=15, cy=18, scale=mix(1.76, 1.52, ease(35.3, 39.8, t)), sy=1480)
@@ -293,18 +293,18 @@ def _clay(c, cam, t, state, held_fragment=None):
 
 def _working(t, state, broad=False):
     if broad:
-        hip = (-45, 112 + 1.2 * sin(t * 1.5))
-        lean = .34
+        hip = (-108, 112 + 1.2 * sin(t * 1.5))
+        lean = .65
         u1 = .66 + .075 * sin((t - 18) * 1.7)
         u2 = .78 + .07 * sin((t - 18) * 1.7 + .6)
-        feet = [(-115, 10), (-10, 10)]
+        feet = [(-156, 10), (-46, 10)]
     else:
-        hip = (-84 + 3 * sin(t * .8), 115 + 2 * sin(t * 1.4))
-        lean = .31 + .035 * sin(t * 1.1)
+        hip = (-108 + 3 * sin(t * .8), 115 + 2 * sin(t * 1.4))
+        lean = .50 + .035 * sin(t * 1.1)
         speed = 1.4 + .8 * ease(4, 8.2, t)
         u1 = .61 + .1 * sin(t * speed)
         u2 = .70 + .11 * sin(t * speed + .5)
-        feet = [(-138, 10), (-28, 10)]
+        feet = [(-156, 10), (-46, 10)]
     hands = [_contact_on_clay(state, -1, u1), _contact_on_clay(state, 1, u2)]
     return pose(hip=hip, lean=lean, feet=feet, hands=hands, head_tilt=.12, face=1)
 
@@ -321,13 +321,13 @@ def _potter(t, state):
         old = _working(8.19, _clay_state(8.19))
         k = ease(8.2, 8.85, t)
         hands = [mix(old["wrist_l"], (-138, 226), k), mix(old["wrist_r"], (-66, 216), k)]
-        p = pose(hip=mix(old["hip"], (-115, 112), k), lean=mix(.33, -.23, k),
-                 feet=[(-138, 10), (-28, 10)], hands=hands, head_tilt=-.13, face=1)
+        p = pose(hip=mix(old["hip"], (-115, 112), k), lean=mix(.515, -.23, k),
+                 feet=[(-156, 10), (-46, 10)], hands=hands, head_tilt=-.13, face=1)
         action = "release_and_recoil"
     elif t < 14:
         k = ease(11.8, 13.8, t)
-        p = pose(hip=mix((-87, 109), (-60, 113), k), lean=mix(.24, .36, k),
-                 feet=[(-135, 10), (-22, 10)],
+        p = pose(hip=mix((-112, 109), (-108, 113), k), lean=mix(.30, .60, k),
+                 feet=[(-156, 10), (-46, 10)],
                  hands=[mix((-93, 224), (-14, 151), k), mix((-48, 153), (83, 143), k)],
                  head_tilt=mix(.25, .10, k), face=1)
         action = "frustration_hold" if t < 11.8 else "notice_fragment"
@@ -339,7 +339,7 @@ def _potter(t, state):
         hand = mix((83, 143), destination, u)
         hand = (hand[0], hand[1] + 23 * sin(pi * u))
         left = _contact_on_clay(state, -1, .56)
-        p = pose(hip=(-58 + 13 * u, 113), lean=.36, feet=[(-115, 10), (-10, 10)],
+        p = pose(hip=(-108 + 3 * u, 113), lean=.64, feet=[(-156, 10), (-46, 10)],
                  hands=[left, hand], head_tilt=.11, face=1)
         fragment = hand if t < 17.5 else None
         contacts = [("wrist_l", left, "bowl_base"), ("wrist_r", hand, "held_fragment" if t < 17.5 else "joined_fragment")]
@@ -352,15 +352,15 @@ def _potter(t, state):
     elif t < 28:
         start = _working(24.35, _clay_state(24.35), broad=True)
         u = ease(24.35, 25.55, t)
-        p = pose(hip=mix(start["hip"], (-60, 112), u), lean=mix(.34, .17, u),
-                 feet=[(-122, 10), (-18, 10)], hands=[mix(start["wrist_l"], (-79, 144), u),
+        p = pose(hip=mix(start["hip"], (-105, 112), u), lean=mix(.65, .17, u),
+                 feet=[(-156, 10), (-46, 10)], hands=[mix(start["wrist_l"], (-79, 144), u),
                  mix(start["wrist_r"], (-10, 150), u)], head_tilt=.06, face=1)
         action = "let_the_wheel_settle"
     else:
         quiet = ease(33.0, 35.8, t)
         welcome = sin(pi * ease(28.8, 33, t))
-        p = pose(hip=(-60 - 5 * quiet, 112 - 3 * quiet), lean=mix(.18, .08, quiet),
-                 feet=[(-122, 10), (-18, 10)],
+        p = pose(hip=(-105 - 5 * quiet, 112 - 3 * quiet), lean=mix(.18, .08, quiet),
+                 feet=[(-156, 10), (-46, 10)],
                  hands=[(-81, 145 - 3 * quiet), (-13 + 10 * welcome, 151 + 33 * welcome)],
                  head_tilt=.06 + .04 * sin(t * .9), face=1)
         action = "welcome_visitor" if t < 34 else "shoulders_relax"
