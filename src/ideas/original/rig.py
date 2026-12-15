@@ -35,6 +35,10 @@ class Pose:
     # Empty defaults preserve the authored local-coordinate poses.
     hand_pins:dict=field(default_factory=dict)
     foot_pins:dict=field(default_factory=dict)
+    face_view:str='front'
+    facing:int=1
+    rear_hand:str=''
+    head_offset:tuple=(0,0)
 
 EXPRESSIONS={
  'neutral':{'eyes':(1,1),'mouth':'small'},
@@ -85,7 +89,7 @@ class HeroRig:
         self.name=name;self.objects={};self.hand_pixels={};self.foot_pixels={};self.hand_depths={};self.pose_state=None
         self.root=bpy.data.objects.new(name+'_ROOT',None);bpy.context.scene.collection.objects.link(self.root)
         self.root['rig_kind']='AUTHORED_NATIVE_VECTOR_PUPPET';self.root['reads_reference_frames']=False
-        self.root['controls']='head angle, body lean, squash, hand/foot IK and pixel pins, expression, gaze, mouth, foreground hand'
+        self.root['controls']='head angle/lag/view, body lean, squash, hand/foot IK and pixel pins, expression, gaze, mouth, front/rear hand'
 
     def _object(self,key,data,color):
         obj=bpy.data.objects.new(self.name+'_'+key,data);bpy.context.scene.collection.objects.link(obj);obj.parent=self.root
@@ -125,6 +129,7 @@ class HeroRig:
         p=self.pose_state;r=p.radius;cx,cy=p.center;x,y=xy
         angle=p.head_angle if head else 0;c,s=math.cos(angle),math.sin(angle)
         x,y=x*c-y*s,x*s+y*c
+        if head:x+=p.head_offset[0];y+=p.head_offset[1]
         return cx+x*r*p.squash[0],cy+y*r*p.squash[1]
 
     def _contact_pixel(self,pins,side,fallback):
@@ -134,7 +139,17 @@ class HeroRig:
             raise ValueError(f'{side} contact pin requires two finite drawing-pixel coordinates')
         return pixel
 
+    def _face_local(self,xy):
+        """A separate drawing for each view, rather than rotating the face plane."""
+        x,y=xy;p=self.pose_state
+        if p.face_view=='three_quarter':x=p.facing*(.78*x+.25)
+        elif p.face_view=='profile':x=p.facing*(.50*x+.48)
+        return self._local((x,y),True)
+
     def update(self,pose):
+        if pose.face_view not in ('front','three_quarter','profile','back'):
+            raise ValueError('Unknown authored face view: '+pose.face_view)
+        if pose.facing not in (-1,1):raise ValueError('Facing must be -1 or 1')
         self.pose_state=pose
         for obj in self.objects.values():obj.hide_render=True
         r=pose.radius;stroke=.205*r
@@ -146,7 +161,7 @@ class HeroRig:
             knee=tuple((Vector(hip)+Vector(foot))*.5+normal*pose.knee_bend.get(side,0)*r)
             self._stroke('leg_'+side,[hip,knee,foot],stroke,.07)
             shoulder=self._local(shoulders[side]);hand=self._contact_pixel(pose.hand_pins,side,pose.hands[side]);elbow=solve_joint(shoulder,hand,.75*r,.75*r,pose.bend.get(side,1))
-            z=.54 if pose.foreground_hand==side else .17
+            z=.54 if pose.foreground_hand==side else .08 if pose.rear_hand==side else .17
             self._stroke('arm_'+side,[shoulder,elbow,hand],stroke,z)
             self.hand_pixels[side]=hand;self.foot_pixels[side]=foot;self.hand_depths[side]=z
         torso=[shoulders['L'],shoulders['R'],hips['R'],hips['L']]
@@ -155,17 +170,25 @@ class HeroRig:
         outline=[]
         for i in range(64):
             a=i*math.tau/64;wobble=1+.008*math.sin(3*a+.3)+.005*math.sin(5*a)
-            outline.append(self._local((math.cos(a)*wobble,math.sin(a)*wobble),head=True))
+            x,y=math.cos(a)*wobble,math.sin(a)*wobble
+            if pose.face_view=='profile':x=.88*x+.055*pose.facing*(1+y)
+            elif pose.face_view=='three_quarter':x=.98*x+.018*pose.facing*(1+y)
+            outline.append(self._local((x,y),head=True))
         self._fill('head',outline,WHITE,.30);self._stroke('head_outline',outline,.20*r,.31,True)
+        self.root['face_view']=pose.face_view;self.root['facing']=pose.facing
+        if pose.face_view=='back':
+            self.root['expression']=pose.expression;self.root['mouth']='hidden_by_rear_view'
+            return self
         exp=EXPRESSIONS.get(pose.expression,EXPRESSIONS['smile']);gx,gy=pose.gaze
         eyes=[(-.29+gx*.12,-.10+gy*.10),(.27+gx*.12,.025+gy*.10)]
         for i,(center,opening) in enumerate(zip(eyes,exp['eyes'])):
+            if pose.face_view=='profile' and i==0:continue
             opening*=1-max(0,min(1,pose.blink))
             if opening<.04:
                 pts=[(center[0]-.16,center[1]+.04),(center[0],center[1]-.09),(center[0]+.16,center[1]+.04)]
-                self._stroke(f'closed_eye{i}',[self._local(p,True) for p in pts],.075*r,.43)
+                self._stroke(f'closed_eye{i}',[self._face_local(p) for p in pts],.075*r,.43)
             else:
-                pts=[self._local(p,True) for p in _circle(*center,.16,.16*opening,40)]
+                pts=[self._face_local(p) for p in _circle(*center,.16,.16*opening,40)]
                 self._fill(f'eye{i}',pts,BLACK,.42)
         brows=exp.get('brows')
         if brows and brows!='none':
@@ -175,8 +198,10 @@ class HeroRig:
              'angry':[((-.48,-.43),(-.29,-.33),(-.10,-.21)),((.09,-.15),(.28,-.25),(.46,-.37))],
              'skeptical':[((-.48,-.29),(-.29,-.25),(-.10,-.25)),((.09,-.40),(.28,-.48),(.46,-.43))],
              'tired':[((-.48,-.25),(-.29,-.24),(-.10,-.22)),((.09,-.13),(.28,-.15),(.46,-.17))]}
-            for i,points in enumerate(definitions[brows]):self._stroke(f'brow{i}',[self._local(p,True) for p in points],.075*r,.45)
-        mode=pose.mouth or exp['mouth'];mouth=[self._local(p,True) for p in _mouth(mode)]
+            for i,points in enumerate(definitions[brows]):
+                if pose.face_view=='profile' and i==0:continue
+                self._stroke(f'brow{i}',[self._face_local(p) for p in points],.075*r,.45)
+        mode=pose.mouth or exp['mouth'];mouth=[self._face_local(p) for p in _mouth(mode)]
         self._fill('mouth',mouth,BLACK if mode=='open' else WHITE,.46);self._stroke('mouth_outline',mouth,.07*r,.47,True)
         self.root['expression']=pose.expression;self.root['mouth']=mode
         return self

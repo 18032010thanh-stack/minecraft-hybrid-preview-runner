@@ -34,7 +34,7 @@ class PoseTrack:
                 u=progress(t,a.time,b.time)
                 u=0 if a.interpolation=='hold' else (u if a.interpolation=='linear' else smooth(u))
                 result=deepcopy(a.pose)
-                for field in ('center','radius','head_angle','body_lean','squash','hands','feet','hip','gaze','blink','knee_bend'):
+                for field in ('center','radius','head_angle','head_offset','body_lean','squash','hands','feet','hip','gaze','blink','knee_bend'):
                     setattr(result,field,blend(getattr(a.pose,field),getattr(b.pose,field),u))
                 # Emotional beats and phonemes switch intentionally, not as RGB morphs.
                 result.expression=a.pose.expression;result.mouth=a.pose.mouth;result.foreground_hand=a.pose.foreground_hand

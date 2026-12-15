@@ -1,0 +1,2424 @@
+{
+  "schema": "original07-build-preflight/1",
+  "status": "BUILD_ONLY_PASS",
+  "source_base": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+  "blender_version": "4.3.2",
+  "execution_scope": "Cloud Blender build-only; no render/image export",
+  "semantic_frames_checked": 660,
+  "distinct_native_frames_built": 37,
+  "native_builds_including_targeted_recheck": 42,
+  "production_frames_rendered": 0,
+  "visual_approval": false,
+  "audio_complete": false,
+  "existing_contact_regression": "BUILD_ONLY_PASS",
+  "changes_after_initial_pass": "Moved gentle-bliss left arm to belly with opposite elbow bend, clear of plate; repeated every previously sampled affected frame. Added PoseTrack interpolation of head_offset and rig control metadata; Python compiled.",
+  "source_sha256": {
+    "src/ideas/original/rig.py": "b9dedbb8a82f8428637e9310d15f8581a17dfcea08a61a29fd8728c982d03073",
+    "src/ideas/original/motion.py": "0090c51db814d5631d8b6efb81d1f05634d75edc0c5afd951e646300c485c0e2",
+    "src/ideas/original/chicken.py": "a200fed824d32ad2bea90af03d286a52439761bcc87010569b1f5b763ad49b69",
+    "src/ideas/original/piston_story.py": "0885926dcbbe0f4b0fe367929af060362fb63d8dfd93be50e2adaeeb2aef2ff2",
+    "src/ideas/original/scenes.py": "04b56297070f014f62004ab03cb630d68039d5e819181ee520a511d4ed22ab7a",
+    "src/ideas/original/contact_proof07.py": "a82eae8ab556cc1cf8e30993afd432be4ad2d4e99d00668d69d0317c8c143442",
+    "tools/check_original07_story.py": "1a19a0e87d84af1da10cb8105cc69a337e062580197ffce444d13aa1271644c1"
+  },
+  "initial_pass": {
+    "status": "BUILD_ONLY_PASS",
+    "blender_version": "4.3.2",
+    "semantic_frames_checked": 660,
+    "native_frames_built": 37,
+    "build_seconds_total": 47.19994336898526,
+    "build_seconds_median": 1.0450314720001188,
+    "production_frames_rendered": 0,
+    "visual_approval": false,
+    "audio_complete": false,
+    "checked_cc0_assets": [
+      "block/piston_side.png",
+      "block/piston_top.png",
+      "block/piston_inner.png",
+      "block/piston_bottom.png",
+      "block/lever.png",
+      "block/cobblestone.png",
+      "block/oak_planks.png"
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "seconds_build_only": 0.4660253520050901,
+        "objects": 56,
+        "meshes": 33,
+        "curves": 17,
+        "metrics": {
+          "beat": "itch",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "worry",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 0,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.1089613318233393,
+            "R": 1.2285510423464354
+          },
+          "piston": {
+            "back_target_pixels": [
+              619.7865464953222,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 184.77793481624508
+          },
+          "time_seconds": 0.0
+        }
+      },
+      {
+        "frame": 74,
+        "seconds_build_only": 0.2769324209948536,
+        "objects": 61,
+        "meshes": 33,
+        "curves": 24,
+        "metrics": {
+          "beat": "itch",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "worry",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 74,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.1089613318233393,
+            "R": 1.2285510423464354
+          },
+          "piston": {
+            "back_target_pixels": [
+              619.7865464953222,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 184.77793481624508
+          },
+          "time_seconds": 2.466666666666667
+        }
+      },
+      {
+        "frame": 90,
+        "seconds_build_only": 0.5980547409999417,
+        "objects": 57,
+        "meshes": 30,
+        "curves": 23,
+        "metrics": {
+          "beat": "failed_scratch_and_lever",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "determined",
+          "face_view": "profile",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 90,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.9569815364774634,
+            "R": 1.1909426052771843
+          },
+          "piston": {
+            "back_target_pixels": [
+              614.3208698633732,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 179.31225818429607
+          },
+          "time_seconds": 3.0
+        }
+      },
+      {
+        "frame": 104,
+        "seconds_build_only": 0.7568819599982817,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "failed_scratch_and_lever",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 104,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.9264551341636444,
+            "R": 0.572940272509605
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 3.466666666666667
+        }
+      },
+      {
+        "frame": 131,
+        "seconds_build_only": 1.5794309319971944,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "failed_scratch_and_lever",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "determined",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 131,
+          "hand_contact_expected": "R",
+          "hand_to_lever_world_distance": {
+            "L": 2.6485230733049328,
+            "R": 0.0
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 4.366666666666666
+        }
+      },
+      {
+        "frame": 144,
+        "seconds_build_only": 2.509570669004461,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "failed_scratch_and_lever",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "determined",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 144,
+          "hand_contact_expected": "R",
+          "hand_to_lever_world_distance": {
+            "L": 3.205297849609955,
+            "R": 0.0
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 4.8
+        }
+      },
+      {
+        "frame": 174,
+        "seconds_build_only": 0.9411062979997951,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "gentle_bliss",
+          "camera_shot": "bliss_push",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "shock",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 174,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.225006236210789,
+            "R": 1.1881632207655617
+          },
+          "piston": {
+            "back_target_pixels": [
+              637.7275269552254,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              637.7275252342224,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 1.721002945487271e-06
+          },
+          "time_seconds": 5.8
+        }
+      },
+      {
+        "frame": 190,
+        "seconds_build_only": 1.5467738719962654,
+        "objects": 50,
+        "meshes": 31,
+        "curves": 15,
+        "metrics": {
+          "beat": "gentle_bliss",
+          "camera_shot": "bliss_push",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "bliss",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 190,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.225006236210789,
+            "R": 1.1881632207655617
+          },
+          "piston": {
+            "back_target_pixels": [
+              637.7275269552254,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              637.7275252342224,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 1.721002945487271e-06
+          },
+          "time_seconds": 6.333333333333333
+        }
+      },
+      {
+        "frame": 250,
+        "seconds_build_only": 1.0450314720001188,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "three_accelerating_scratches",
+          "camera_shot": "accelerating_contact_closeup",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "skeptical",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 250,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.463697732071941,
+            "R": 1.6644667729836782
+          },
+          "piston": {
+            "back_target_pixels": [
+              646.373857378109,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              646.3738703727722,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": -1.299466316595499e-05
+          },
+          "time_seconds": 8.333333333333334
+        }
+      },
+      {
+        "frame": 284,
+        "seconds_build_only": 1.8359286870036158,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "three_accelerating_scratches",
+          "camera_shot": "accelerating_contact_closeup",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "worry",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 284,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.4593750072365532,
+            "R": 1.7152947547482575
+          },
+          "piston": {
+            "back_target_pixels": [
+              652.7953617474249,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              652.79536485672,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": -3.109295107606158e-06
+          },
+          "time_seconds": 9.466666666666667
+        }
+      },
+      {
+        "frame": 316,
+        "seconds_build_only": 0.9176109379986883,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "three_accelerating_scratches",
+          "camera_shot": "accelerating_contact_closeup",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "shock",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 316,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.4570868449940217,
+            "R": 1.7569595556359014
+          },
+          "piston": {
+            "back_target_pixels": [
+              657.8143432940994,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.9760152740943958,
+            "plate_corner_pixels": [
+              652.4704003334045,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 5.343942960694903
+          },
+          "time_seconds": 10.533333333333333
+        }
+      },
+      {
+        "frame": 330,
+        "seconds_build_only": 1.812124672003847,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "determined",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 330,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7515203334562868,
+            "R": 1.2250256234038794
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 11.0
+        }
+      },
+      {
+        "frame": 360,
+        "seconds_build_only": 0.8653630389962927,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "determined",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 360,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7515203334562868,
+            "R": 0.4294181282824693
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 12.0
+        }
+      },
+      {
+        "frame": 365,
+        "seconds_build_only": 1.6186238549998961,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 365,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.720241672205341,
+            "R": 1.7357341149345131
+          },
+          "piston": {
+            "back_target_pixels": [
+              658.5866866060389,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              658.5866951942444,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": -8.588205446358188e-06
+          },
+          "time_seconds": 12.166666666666666
+        }
+      },
+      {
+        "frame": 400,
+        "seconds_build_only": 1.0327310590000707,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 400,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7515203334562868,
+            "R": 0.5910939237234862
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 13.333333333333334
+        }
+      },
+      {
+        "frame": 403,
+        "seconds_build_only": 0.5767143680059235,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 403,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7515203334562868,
+            "R": 0.3962322993491711
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 13.433333333333334
+        }
+      },
+      {
+        "frame": 405,
+        "seconds_build_only": 1.2369909999979427,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 405,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7515203334562868,
+            "R": 0.3962322993491711
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 13.5
+        }
+      },
+      {
+        "frame": 407,
+        "seconds_build_only": 0.8411803400013014,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 407,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.720241672205341,
+            "R": 1.3860351166865923
+          },
+          "piston": {
+            "back_target_pixels": [
+              658.5866866060389,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              658.5866951942444,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": -8.588205446358188e-06
+          },
+          "time_seconds": 13.566666666666666
+        }
+      },
+      {
+        "frame": 411,
+        "seconds_build_only": 0.35907080699689686,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "two_failed_stop_reaches",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 411,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.726014334870169,
+            "R": 1.6759852927593712
+          },
+          "piston": {
+            "back_target_pixels": [
+              650.3305862627022,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.743286288194428,
+            "plate_corner_pixels": [
+              595.0544857978821,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 55.27610046482016
+          },
+          "time_seconds": 13.7
+        }
+      },
+      {
+        "frame": 450,
+        "seconds_build_only": 0.5410905160024413,
+        "objects": 83,
+        "meshes": 51,
+        "curves": 27,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.659567623581094,
+          "chicken_feet_pixels": {
+            "L": [
+              1128.0,
+              1325
+            ],
+            "R": [
+              1192,
+              1325.0
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 450,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7330798293299075,
+            "R": 2.066343050532911
+          },
+          "piston": {
+            "back_target_pixels": [
+              630.6676865669817,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.12892189430677592,
+            "plate_corner_pixels": [
+              460.23335695266724,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 170.4343296143145
+          },
+          "time_seconds": 15.0
+        }
+      },
+      {
+        "frame": 486,
+        "seconds_build_only": 1.0034505680014263,
+        "objects": 83,
+        "meshes": 51,
+        "curves": 27,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.8697700525166154,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 486,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7559928136361735,
+            "R": 2.0809174039929856
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 16.2
+        }
+      },
+      {
+        "frame": 494,
+        "seconds_build_only": 0.884682576994237,
+        "objects": 83,
+        "meshes": 51,
+        "curves": 27,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.8511855478838566,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 494,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.6332866154227816,
+            "R": 2.0079236797617432
+          },
+          "piston": {
+            "back_target_pixels": [
+              648.7153945535965,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.6929788593154278,
+            "plate_corner_pixels": [
+              583.1028932332993,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 65.61250132029727
+          },
+          "time_seconds": 16.466666666666665
+        }
+      },
+      {
+        "frame": 497,
+        "seconds_build_only": 1.230041713999526,
+        "objects": 83,
+        "meshes": 51,
+        "curves": 27,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.04529439611957088,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "panic",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 497,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.751127494748894,
+            "R": 2.077788089029914
+          },
+          "piston": {
+            "back_target_pixels": [
+              627.4304607919844,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.027356950267502733,
+            "plate_corner_pixels": [
+              440.2726912498474,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 187.15776954213698
+          },
+          "time_seconds": 16.566666666666666
+        }
+      },
+      {
+        "frame": 498,
+        "seconds_build_only": 1.7150484770027106,
+        "objects": 83,
+        "meshes": 51,
+        "curves": 27,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": true,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.0,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": true,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": false,
+          "expression": "shock",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 498,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7559928136361735,
+            "R": 2.0809174039929856
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 16.6
+        }
+      },
+      {
+        "frame": 499,
+        "seconds_build_only": 1.4581195790015045,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": true,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.0,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "shock",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 499,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7559928136361735,
+            "R": 2.0809174039929856
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 16.633333333333333
+        }
+      },
+      {
+        "frame": 501,
+        "seconds_build_only": 1.9019097089985735,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": true,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.0,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "shock",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 501,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.7559928136361735,
+            "R": 2.0809174039929856
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 16.7
+        }
+      },
+      {
+        "frame": 505,
+        "seconds_build_only": 1.388765069998044,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.07776856295498226,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "shock",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 505,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.699163136371344,
+            "R": 1.995103011638752
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.260082806128,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.25147112705088
+          },
+          "time_seconds": 16.833333333333332
+        }
+      },
+      {
+        "frame": 539,
+        "seconds_build_only": 0.9986787480011117,
+        "objects": 79,
+        "meshes": 47,
+        "curves": 27,
+        "metrics": {
+          "beat": "chicken_stops_clock",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 0.9354262747112732,
+          "chicken_feet_pixels": {
+            "L": [
+              902,
+              1325
+            ],
+            "R": [
+              938,
+              1325
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "smile",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 539,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 3.169618677856817,
+            "R": 1.1328629054990016
+          },
+          "piston": {
+            "back_target_pixels": [
+              623.019997811685,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 188.01138613260787
+          },
+          "time_seconds": 17.966666666666665
+        }
+      },
+      {
+        "frame": 555,
+        "seconds_build_only": 0.7313107879963354,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.9746120650742025,
+          "chicken_feet_pixels": {
+            "L": [
+              861.4142708891628,
+              1129.6707060725062
+            ],
+            "R": [
+              824.2142708891628,
+              1129.6707060725062
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              996.288,
+              1308.0040653093777
+            ]
+          },
+          "frame": 555,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 2.571371805183214,
+            "R": 0.9043307782073318
+          },
+          "piston": {
+            "back_target_pixels": [
+              703.2562937685799,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 268.24768208950275
+          },
+          "time_seconds": 18.5
+        }
+      },
+      {
+        "frame": 573,
+        "seconds_build_only": 1.3911364129962749,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 3.7696319408507803,
+          "chicken_feet_pixels": {
+            "L": [
+              699.2165801503129,
+              1111.863065059717
+            ],
+            "R": [
+              662.0165801503128,
+              1111.863065059717
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 573,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.4570291432219709,
+            "R": 1.2226432336473925
+          },
+          "piston": {
+            "back_target_pixels": [
+              816.5591523544972,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 381.55054067542005
+          },
+          "time_seconds": 19.1
+        }
+      },
+      {
+        "frame": 574,
+        "seconds_build_only": 3.152807432001282,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.9290954144133456,
+          "chicken_feet_pixels": {
+            "L": [
+              662,
+              1120
+            ],
+            "R": [
+              698,
+              1120
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 574,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.4570291432219709,
+            "R": 1.2226432336473925
+          },
+          "piston": {
+            "back_target_pixels": [
+              619.5899253801639,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "chicken",
+            "silhouette_gap_pixels": 184.58131370108674
+          },
+          "time_seconds": 19.133333333333333
+        }
+      },
+      {
+        "frame": 584,
+        "seconds_build_only": 2.935353048000252,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.9290954144133456,
+          "chicken_feet_pixels": {
+            "L": [
+              662,
+              1120
+            ],
+            "R": [
+              698,
+              1120
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 584,
+          "hand_contact_expected": "L",
+          "hand_to_lever_world_distance": {
+            "L": 0.0,
+            "R": 1.2226432336473925
+          },
+          "piston": {
+            "back_target_pixels": [
+              619.5899253801639,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "chicken",
+            "silhouette_gap_pixels": 184.58131370108674
+          },
+          "time_seconds": 19.466666666666665
+        }
+      },
+      {
+        "frame": 600,
+        "seconds_build_only": 0.9791496299949358,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.9290954144133456,
+          "chicken_feet_pixels": {
+            "L": [
+              662,
+              1120
+            ],
+            "R": [
+              698,
+              1120
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 600,
+          "hand_contact_expected": "L",
+          "hand_to_lever_world_distance": {
+            "L": 0.0,
+            "R": 1.5258609373941987
+          },
+          "piston": {
+            "back_target_pixels": [
+              619.5899253801639,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "chicken",
+            "silhouette_gap_pixels": 184.58131370108674
+          },
+          "time_seconds": 20.0
+        }
+      },
+      {
+        "frame": 607,
+        "seconds_build_only": 2.0998653609931353,
+        "objects": 85,
+        "meshes": 51,
+        "curves": 29,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.9299211103760117,
+          "chicken_feet_pixels": {
+            "L": [
+              662,
+              1120
+            ],
+            "R": [
+              698,
+              1120
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 607,
+          "hand_contact_expected": "L",
+          "hand_to_lever_world_distance": {
+            "L": 0.0,
+            "R": 1.2226432336473925
+          },
+          "piston": {
+            "back_target_pixels": [
+              620.2501227570531,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.08941278901943452,
+            "plate_corner_pixels": [
+              451.5715742111206,
+              1025.3880023956299
+            ],
+            "recipient": "chicken",
+            "silhouette_gap_pixels": 168.67854854593247
+          },
+          "time_seconds": 20.233333333333334
+        }
+      },
+      {
+        "frame": 618,
+        "seconds_build_only": 1.7928956149989972,
+        "objects": 87,
+        "meshes": 52,
+        "curves": 30,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.939600046737996,
+          "chicken_feet_pixels": {
+            "L": [
+              662,
+              1120
+            ],
+            "R": [
+              698,
+              1120
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 618,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.4570291432219709,
+            "R": 1.2226432336473925
+          },
+          "piston": {
+            "back_target_pixels": [
+              627.0628543382626,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              627.0628476142883,
+              1025.3880023956299
+            ],
+            "recipient": "chicken",
+            "silhouette_gap_pixels": 6.723974252054177e-06
+          },
+          "time_seconds": 20.6
+        }
+      },
+      {
+        "frame": 636,
+        "seconds_build_only": 1.656404597000801,
+        "objects": 87,
+        "meshes": 52,
+        "curves": 30,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.939600046737996,
+          "chicken_feet_pixels": {
+            "L": [
+              662,
+              1120
+            ],
+            "R": [
+              698,
+              1120
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "embarrassed",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 636,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.4570291432219709,
+            "R": 1.1776778680457816
+          },
+          "piston": {
+            "back_target_pixels": [
+              627.0628543382626,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              627.0628476142883,
+              1025.3880023956299
+            ],
+            "recipient": "chicken",
+            "silhouette_gap_pixels": 6.723974252054177e-06
+          },
+          "time_seconds": 21.2
+        }
+      },
+      {
+        "frame": 659,
+        "seconds_build_only": 0.5230870450031944,
+        "objects": 87,
+        "meshes": 52,
+        "curves": 30,
+        "metrics": {
+          "beat": "chicken_takes_the_spot",
+          "camera_shot": "final_two_shot",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": 2.9290954144133456,
+          "chicken_feet_pixels": {
+            "L": [
+              662,
+              1120
+            ],
+            "R": [
+              698,
+              1120
+            ]
+          },
+          "chicken_peck_contact_expected": false,
+          "chicken_present": true,
+          "clock_disabled": true,
+          "clock_loop_broken": true,
+          "expression": "embarrassed",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              860,
+              1325.0
+            ],
+            "R": [
+              998,
+              1325
+            ]
+          },
+          "frame": 659,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.4570291432219709,
+            "R": 1.1776778680457816
+          },
+          "piston": {
+            "back_target_pixels": [
+              619.5899253801639,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "chicken",
+            "silhouette_gap_pixels": 184.58131370108674
+          },
+          "time_seconds": 21.966666666666665
+        }
+      }
+    ],
+    "source_base": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+    "execution_scope": "Cloud Blender build-only, no render and no image export",
+    "source_sha256": {
+      "src/ideas/original/rig.py": "577b25f26e9bd0668bdd9fc8c68b471b31a1308d59923f3da7a3b2456fbfcb0f",
+      "src/ideas/original/chicken.py": "a200fed824d32ad2bea90af03d286a52439761bcc87010569b1f5b763ad49b69",
+      "src/ideas/original/piston_story.py": "d643cf4b3b04eb6123a2f55ddd711e725843b6c9d24644c8f7a48d29ee231975",
+      "src/ideas/original/scenes.py": "04b56297070f014f62004ab03cb630d68039d5e819181ee520a511d4ed22ab7a",
+      "src/ideas/original/contact_proof07.py": "a82eae8ab556cc1cf8e30993afd432be4ad2d4e99d00668d69d0317c8c143442",
+      "tools/check_original07_story.py": "1a19a0e87d84af1da10cb8105cc69a337e062580197ffce444d13aa1271644c1"
+    }
+  },
+  "targeted_recheck": {
+    "status": "BUILD_ONLY_PASS",
+    "blender_version": "4.3.2",
+    "semantic_frames_checked": 660,
+    "native_frames_built": 5,
+    "build_seconds_total": 1.7041058610047912,
+    "build_seconds_median": 0.29412795600364916,
+    "production_frames_rendered": 0,
+    "visual_approval": false,
+    "audio_complete": false,
+    "checked_cc0_assets": [
+      "block/piston_side.png",
+      "block/piston_top.png",
+      "block/piston_inner.png",
+      "block/piston_bottom.png",
+      "block/lever.png",
+      "block/cobblestone.png",
+      "block/oak_planks.png"
+    ],
+    "frames": [
+      {
+        "frame": 104,
+        "seconds_build_only": 0.27416921500116587,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "failed_scratch_and_lever",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "skeptical",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 104,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 1.925996362150922,
+            "R": 0.572940272509605
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 3.466666666666667
+        }
+      },
+      {
+        "frame": 131,
+        "seconds_build_only": 0.31946928500110516,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "failed_scratch_and_lever",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "determined",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 131,
+          "hand_contact_expected": "R",
+          "hand_to_lever_world_distance": {
+            "L": 1.6984442337871235,
+            "R": 0.0
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 4.366666666666666
+        }
+      },
+      {
+        "frame": 144,
+        "seconds_build_only": 0.26042440599849215,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "failed_scratch_and_lever",
+          "camera_shot": "workshop_wide",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "determined",
+          "face_view": "three_quarter",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 144,
+          "hand_contact_expected": "R",
+          "hand_to_lever_world_distance": {
+            "L": 2.281723796293199,
+            "R": 0.0
+          },
+          "piston": {
+            "back_target_pixels": [
+              626.5591511825301,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": false,
+            "extension_fraction": 0.0,
+            "plate_corner_pixels": [
+              435.00861167907715,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 191.5505395034529
+          },
+          "time_seconds": 4.8
+        }
+      },
+      {
+        "frame": 174,
+        "seconds_build_only": 0.29412795600364916,
+        "objects": 52,
+        "meshes": 33,
+        "curves": 15,
+        "metrics": {
+          "beat": "gentle_bliss",
+          "camera_shot": "bliss_push",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "shock",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 174,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 2.2121070895485486,
+            "R": 1.1881632207655617
+          },
+          "piston": {
+            "back_target_pixels": [
+              637.7275269552254,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              637.7275252342224,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 1.721002945487271e-06
+          },
+          "time_seconds": 5.8
+        }
+      },
+      {
+        "frame": 190,
+        "seconds_build_only": 0.5559149990003789,
+        "objects": 50,
+        "meshes": 31,
+        "curves": 15,
+        "metrics": {
+          "beat": "gentle_bliss",
+          "camera_shot": "bliss_push",
+          "chicken_beak_held_at_breakpoint": false,
+          "chicken_beak_to_wire_breakpoint_world_distance": null,
+          "chicken_feet_pixels": {},
+          "chicken_peck_contact_expected": false,
+          "chicken_present": false,
+          "clock_disabled": false,
+          "clock_loop_broken": false,
+          "expression": "bliss",
+          "face_view": "front",
+          "feet_pixels": {
+            "L": [
+              660,
+              1325
+            ],
+            "R": [
+              798,
+              1325
+            ]
+          },
+          "frame": 190,
+          "hand_contact_expected": "",
+          "hand_to_lever_world_distance": {
+            "L": 2.2121070895485486,
+            "R": 1.1881632207655617
+          },
+          "piston": {
+            "back_target_pixels": [
+              637.7275269552254,
+              1025.3880023956299
+            ],
+            "contact_is_projected_2_5d": true,
+            "expected_contact": true,
+            "extension_fraction": 1.0,
+            "plate_corner_pixels": [
+              637.7275252342224,
+              1025.3880023956299
+            ],
+            "recipient": "hero",
+            "silhouette_gap_pixels": 1.721002945487271e-06
+          },
+          "time_seconds": 6.333333333333333
+        }
+      }
+    ]
+  }
+}

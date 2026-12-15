@@ -1,0 +1,90 @@
+{
+  "schema": "original-native-canary/1",
+  "video": "video07",
+  "scope": "original",
+  "renderer": "native",
+  "input_mode": "public_sources",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "engine": "BLENDER_EEVEE_NEXT",
+  "samples": 32,
+  "save_blend": true,
+  "production_approval": false,
+  "first_continuous_segment": {
+    "frames": [
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411
+    ],
+    "frames_csv": "400,401,402,403,404,405,406,407,408,409,410,411",
+    "time_seconds": [
+      13.333333333333334,
+      13.7
+    ],
+    "purpose": "Second stop attempt reaches its near miss, piston interrupts it, hand recoils upward. Feet remain pinned. Actual evaluated shirt ink defines projected piston contact."
+  },
+  "next_continuous_segment": {
+    "frames": [
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "frames_csv": "494,495,496,497,498,499,500,501,502,503,504,505",
+    "purpose": "Beak approaches wire, exact hit at498, loop opens at499, head withdraws and clock stays disabled."
+  },
+  "representative_story_frames": [
+    0,
+    90,
+    138,
+    174,
+    250,
+    316,
+    405,
+    498,
+    570,
+    618,
+    659
+  ],
+  "acceptance": [
+    "No missing/placeholder textures or stretched raster backplates",
+    "Piston remains a volumetric cuboid and its leading corner reaches the actual ink edge without visible body penetration",
+    "First canary shows two distinguishable arm intentions: near-miss reach then involuntary recoil",
+    "Feet remain at authored contacts; final chicken feet land on the wooden step top",
+    "Beak reaches intact loop at498; gap/debris appears only after the hit",
+    "Rear/profile/three-quarter facial drawings have no duplicate hidden eyes or mouth",
+    "Readability of the complete gag still needs full continuous review after targeted canary fixes"
+  ],
+  "cost_status": "Build-only timing recorded separately; render/encode/QA cost unknown until GitHub canary",
+  "build_report": "evidence/original07_story_build_only.json",
+  "assets": [
+    "block/piston_side.png",
+    "block/piston_top.png",
+    "block/piston_inner.png",
+    "block/piston_bottom.png",
+    "block/lever.png",
+    "block/cobblestone.png",
+    "block/oak_planks.png"
+  ],
+  "asset_rights": "Existing checked Textureless CC0 subset; chicken and geometry authored in code; no reference audio/images read"
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "authored-sound-cues/1",
+  "video": "video07",
+  "status": "CUES_ONLY_NO_AUDIO_GENERATED",
+  "source_recording_reuse": false,
+  "voice": "Optional English drafts retained in originals_07_12.json; no reference-performer imitation",
+  "events": [
+    {
+      "time": 0.75,
+      "kind": "cloth_scratch",
+      "level": 0.25
+    },
+    {
+      "time": 1.35,
+      "kind": "cloth_scratch",
+      "level": 0.25
+    },
+    {
+      "time": 4.5,
+      "kind": "lever_click",
+      "level": 0.45
+    },
+    {
+      "time": 5.8,
+      "kind": "piston_soft",
+      "level": 0.35
+    },
+    {
+      "time": 8.25,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 9.44,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 10.41,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 11.31,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 12.11,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 12.86,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 13.56,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 14.18,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 14.78,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 15.36,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 15.92,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 16.32,
+      "kind": "piston_clack",
+      "level": 0.55
+    },
+    {
+      "time": 16.6,
+      "kind": "peck_and_wire_snap",
+      "level": 0.45
+    },
+    {
+      "time": 16.73,
+      "kind": "silence_hold",
+      "duration": 0.65
+    },
+    {
+      "time": 19.12,
+      "kind": "light_wood_landing",
+      "level": 0.35
+    },
+    {
+      "time": 19.6,
+      "kind": "lever_click",
+      "level": 0.35
+    },
+    {
+      "time": 20.08,
+      "kind": "lever_click",
+      "level": 0.35
+    },
+    {
+      "time": 20.6,
+      "kind": "piston_soft",
+      "level": 0.35
+    }
+  ]
+}

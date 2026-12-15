@@ -6,7 +6,7 @@
     1080,
     1920
   ],
-  "stage": "PREPRODUCTION_EDITABLE_SCRIPTS_NO_FINAL_RENDER",
+  "stage": "V07_FULL_NATIVE_STORY_CANDIDATE; V08_V12_PREPRODUCTION; NO_FINALS_ACCEPTED",
   "styles": "Native drawn character/expressions plus native Minecraft props/environments; no AI imagery; no rendered-reference replay",
   "dialogue": "English drafts are optional; stories remain legible visually. New voice/audio must not reuse original spoken lines or claim the reference creator performed them.",
   "videos": [
@@ -92,7 +92,7 @@
             540,
             660
           ],
-          "action": "Chicken hops in front of piston. One slow extension comforts chicken; hero watches, resigned."
+          "action": "Chicken hops onto the wooden step in front of the piston. With the fast clock loop disabled, hero reluctantly toggles the manual lever once; one slow extension comforts the chicken. Hero looks at camera, resigned."
         }
       ],
       "camera": [
@@ -124,7 +124,22 @@
       ],
       "risk": "hand/back contact and fast squash; keep piston a true 3D moving cuboid",
       "video_id": 7,
-      "frames": 660
+      "frames": 660,
+      "implementation": {
+        "module": "src.ideas.original.piston_story",
+        "frame_coverage": [
+          0,
+          659
+        ],
+        "fps": 30,
+        "native_timeline_implemented": true,
+        "visual_approval": false,
+        "audio_complete": false,
+        "production_frames_rendered": 0,
+        "prior_diagnostic_module": "src.ideas.original.contact_proof07",
+        "canary_spec": "specs/original07_canary.json",
+        "build_preflight": "tools/check_original07_story.py"
+      }
     },
     {
       "title": "Inventory Magnet",
