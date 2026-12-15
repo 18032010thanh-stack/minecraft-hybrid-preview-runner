@@ -31,17 +31,28 @@ def main():
     else:
         assert video <= (6 if args.scope == 'replica' else 11)
         module='src.drawn.cushions_environment' if video == 1 else 'src.drawn.builders' if video <=4 else 'src.standalone.production' if video<=7 else 'src.ideas.scenes'
+    frames=list(map(int,args.frames.split(',')))
+    native_inputs=None
+    if args.scope != 'original' and video in (1,5,6):
+        from tools.native_input_overlay import prepare_native_inputs, validate_built_scene
+        native_inputs=prepare_native_inputs(ROOT,os.environ.get('MINECRAFT_PRIVATE_INPUT'),video,frames)
+        # Fix the existing loader's search root to the checked CC0 dependency
+        # set; unrelated installed resource packs cannot change these frames.
+        production=importlib.import_module('src.standalone.production')
+        production.TEXTURE_ROOTS=[ROOT/'assets/textureless/assets/minecraft/textures/block']
+        foregrounds={item['frame']:item for item in native_inputs['foregrounds']}
     builder=importlib.import_module(module)
     fps=60 if video==7 and args.scope == 'reference_study' else 30
     args.out.mkdir(parents=True,exist_ok=True)
     receipts=[]
     begun=time.time()
-    for frame in map(int,args.frames.split(',')):
+    for frame in frames:
         start=time.monotonic()
         ctx={'frame':frame,'fps':fps,'width':1080,'height':1920}
         builder.build(video,frame/fps,ctx)
         built=time.monotonic()
         scene=bpy.context.scene
+        appearance_gaps=validate_built_scene(scene,video,foregrounds[frame]) if native_inputs else []
         if args.samples is not None:
             assert 1 <= args.samples <= 1024
             if scene.render.engine == 'BLENDER_EEVEE_NEXT':
@@ -67,10 +78,13 @@ def main():
                          'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                          'size':[scene.render.resolution_x,scene.render.resolution_y],
                          'engine':scene.render.engine,'samples_override':args.samples,
+                         'native_foreground':foregrounds[frame] if native_inputs else None,
+                         'known_appearance_gaps':appearance_gaps,
                          'image_sha256':hashlib.sha256(output.read_bytes()).hexdigest()})
         temporary=args.out/'receipt.json.tmp'
         temporary.write_text(json.dumps({'status':'TECHNICAL_PREVIEW_NOT_FINAL','video':video,
             'scope':args.scope,'fps':fps,
+            'native_input_preflight':native_inputs,
             'run_id':os.environ.get('GITHUB_RUN_ID'),'github_sha':os.environ.get('GITHUB_SHA'),
             'blender':bpy.app.version_string,'started_at_unix':begun,'updated_at_unix':time.time(),
             'frames':receipts},indent=2)+'\n')

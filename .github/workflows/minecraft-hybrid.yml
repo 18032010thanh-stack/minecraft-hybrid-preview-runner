@@ -111,7 +111,7 @@ jobs:
             args+=(--scope "$SCOPE")
             if [[ -n "$SAMPLES" ]]; then args+=(--samples "$SAMPLES"); fi
           fi
-          xvfb-run -a blender -b --factory-startup -t 4 --python "$script" -- "${args[@]}"
+          xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python "$script" -- "${args[@]}"
       - name: Verify contiguous lossless transport when applicable
         if: success() && matrix.renderer == 'vectors'
         run: |

@@ -1,0 +1,554 @@
+{
+  "format": "minecraft-native-input-dependencies-v1",
+  "scope": [
+    1,
+    5,
+    6
+  ],
+  "source_checkout": "18a80fb9fff3c9f43b4c18a414e6ec9b229ccf49",
+  "policy": "Exact existing candidate assets only. Technical availability does not approve reference likeness. No new downloaded assets.",
+  "license_evidence": [
+    "assets/textureless/LICENSE.txt",
+    "assets/sky/ASSET_REGISTRY.json"
+  ],
+  "foregrounds": {
+    "video01": {
+      "path": "src/drawn/data/video01/{frame:06d}.json.gz",
+      "frames": 269
+    },
+    "video05": {
+      "path": "src/standalone/data/video05/{frame:06d}.json.gz",
+      "frames": 734
+    },
+    "video06": {
+      "path": "src/standalone/data/video06/{frame:06d}.json.gz",
+      "frames": 489
+    }
+  },
+  "assets": [
+    {
+      "path": "assets/sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "videos": [
+        1
+      ],
+      "bytes": 5451493,
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+      "license": "CC0",
+      "provenance": "Poly Haven Kloofendal48d"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/acacia_leaves.png",
+      "videos": [
+        6
+      ],
+      "bytes": 820,
+      "sha256": "2b7cd8735fee7f82fb4881ecae2c018a2a2154134e7898594d50d1a55cc01cb1",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/acacia_log.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1470,
+      "sha256": "e73db1a48bf62ab44c810a41a3a8ae195d2db36861bf1a75e783a86c69c3bce9",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/acacia_log_top.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1343,
+      "sha256": "8986afe89328e0fee66d3288dc3975dd729f7c573f74ae75af23712a6b90df0b",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/birch_leaves.png",
+      "videos": [
+        1,
+        6
+      ],
+      "bytes": 983,
+      "sha256": "a197b2367a21bf6b57a2177b92b6e48c52a2b0e56e7b7921d33f6a8236ed541e",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/birch_log.png",
+      "videos": [
+        1,
+        6
+      ],
+      "bytes": 1448,
+      "sha256": "fc5e5e2990f362f80af44e7cd242ca41bc1f9dd3818b52aef2b52aa107ada379",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/birch_log_top.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1334,
+      "sha256": "74c8c36341c9c5658b32824b46fee56dc52ab5c19e475ee45973a1d2f761692f",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/cobblestone.png",
+      "videos": [
+        1
+      ],
+      "bytes": 1282,
+      "sha256": "7f15e630cd704b4a042f1c1857d6aacbc05952eb66c2825f6b38497951598e47",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/crafting_table_front.png",
+      "videos": [
+        5
+      ],
+      "bytes": 873,
+      "sha256": "91471b2016bbad2f22550a8e2ce23aef8f4105e5532d4181d7b09ceb6502a4e3",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/crafting_table_side.png",
+      "videos": [
+        5
+      ],
+      "bytes": 828,
+      "sha256": "c020846c6d42f9afcc40c21f398db2b58ad04ce70ae71c5c64987ff0ec5b5e1a",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/crafting_table_top.png",
+      "videos": [
+        5
+      ],
+      "bytes": 847,
+      "sha256": "95198fa7760572ed74c67251078e1d4972946df8b827025c0be6e68b34de6c01",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/dark_oak_leaves.png",
+      "videos": [
+        6
+      ],
+      "bytes": 806,
+      "sha256": "8cf4dd29316ff397ae81e5f5e95ae9d93e7e3d6a04a21c4bb9bf3b0947e3b2f9",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/dark_oak_log.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1325,
+      "sha256": "a470b772a9e45f2af72de5b952d3af28b75db289f9a8b43eb7e92517c2c72bbb",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/dark_oak_log_top.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1275,
+      "sha256": "2dd36c44c7bb7537063dd6bd0c9bde5a042677c10a5a91108deb6901708270ef",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/dirt.png",
+      "videos": [
+        1,
+        6
+      ],
+      "bytes": 989,
+      "sha256": "0e4c54c6d9120cd1ad349ba27a6f625c2652e4803549c2d58075b613f603c5fb",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/furnace_front.png",
+      "videos": [
+        5
+      ],
+      "bytes": 756,
+      "sha256": "e72e74984ead9145df6e94b5cf2e538c41bfcd2803c9f627d83c1bdde2cf79ec",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/furnace_side.png",
+      "videos": [
+        5
+      ],
+      "bytes": 723,
+      "sha256": "1b2914f165dbcd600043e9c7009b997b95029fa44a1f06a4901369fd8d2087fd",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/furnace_top.png",
+      "videos": [
+        5
+      ],
+      "bytes": 717,
+      "sha256": "49c05464b650dfea1c09c77ff891375e0cde59492521b1a719cc1a5b47652856",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/grass.png",
+      "videos": [
+        1
+      ],
+      "bytes": 1188,
+      "sha256": "e8170ef52105e911b0b501c017f58e7091fca1d8c7e4f8e6c51d1531b00aa02e",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+      "videos": [
+        1,
+        6
+      ],
+      "bytes": 1159,
+      "sha256": "0dc068c58f2f161f38da751b99017e2b5e40141daca7db4070884ccbb8e11b5e",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/grass_block_top.png",
+      "videos": [
+        1,
+        6
+      ],
+      "bytes": 1005,
+      "sha256": "089f3bfa6379c2a31e2f039701601f026df85bbb33751f9ee0421f41da8ecf0a",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/mossy_cobblestone.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1447,
+      "sha256": "162b1bce7c32dd38875f3c2ec6679b5aa380a1d710bd9e62e513320011e0d6c8",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/netherrack.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1311,
+      "sha256": "9a4fcfa0829511a23464aeba5424be317213e6e8378a14823b9bacd4d69405b0",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_door_bottom.png",
+      "videos": [
+        1
+      ],
+      "bytes": 1085,
+      "sha256": "5fba5d01ab9b1e7c86c630af7a2b17f6ad1e57e137614c55cf735b5e4aa56e8a",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_door_top.png",
+      "videos": [
+        1
+      ],
+      "bytes": 1076,
+      "sha256": "b69ba79c59f8fe2f06c50f17cc0f0bb87b2c3a25feca02f69cf63bc560914613",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_leaves.png",
+      "videos": [
+        1,
+        5,
+        6
+      ],
+      "bytes": 806,
+      "sha256": "3f640db98510a2b5e47c34e2bbb72a254d05503fd5f4d39ad7542e045ed8d9b4",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+      "videos": [
+        1,
+        5,
+        6
+      ],
+      "bytes": 1341,
+      "sha256": "b1b4b7be65e85bbb22eefa67244d06aabda63a1d0f66e1c77484731ab21cb762",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_log_top.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1293,
+      "sha256": "d350fe97f213b92a173fc047f2927ddfe4352ac301dace54cb392564715e1e34",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_planks.png",
+      "videos": [
+        1,
+        5
+      ],
+      "bytes": 1120,
+      "sha256": "a270d7e28eeae1579aab028a4326499780919dad5efc6845354d12299f35b9b9",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/podzol_top.png",
+      "videos": [
+        6
+      ],
+      "bytes": 963,
+      "sha256": "7e5a8b1f1a93fa27fae83706a8df4301c544ea2aaa2f2d9c6c07435390b92eee",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/polished_andesite.png",
+      "videos": [
+        5
+      ],
+      "bytes": 1179,
+      "sha256": "19babd92e61fb59a15e1e4a2632ee8c2e3093dc3a4a892d3bd8c65c5cc095566",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/sand.png",
+      "videos": [
+        1
+      ],
+      "bytes": 1033,
+      "sha256": "2295d9a93488e9409d9e82c40a2b277ac42a789e43168da34c09d397abca1391",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/shroomlight.png",
+      "videos": [
+        6
+      ],
+      "bytes": 701,
+      "sha256": "5cd638570708125826ef1dfba227f822b4a46599b3c6a87aaea0d580ab76ab56",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/spruce_leaves.png",
+      "videos": [
+        6
+      ],
+      "bytes": 813,
+      "sha256": "3cb270d966d544ad140ea20fc9fe08cfd4f895f2ee7d3c51c0e1c6f779d22f50",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/spruce_log.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1435,
+      "sha256": "ffce78a4b35c3647ffa0baca7b5cf0291c4939eb4bea6a15d24410ae23bc7ca2",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/spruce_log_top.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1334,
+      "sha256": "03fac0aa3c0bd1735ef96c64f36faff3d2b60340d0002c6dfe443c8a3bf97be8",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/stone.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1046,
+      "sha256": "9add92a84b27f64c74dab35e1e2cd0ccb245e9cff804e4b8e321e0ff86c752b9",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/stone_bricks.png",
+      "videos": [
+        5
+      ],
+      "bytes": 1199,
+      "sha256": "122e45e6e633434a5a1dbd56b1a0a19a44310496d15deec9f542a9934e5380e4",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/warped_nylium.png",
+      "videos": [
+        6
+      ],
+      "bytes": 832,
+      "sha256": "41d73d90ac6e373192f6a7acf95203a4d402286b95190114a4c3b8f6f620702a",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/warped_nylium_side_overlay.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1403,
+      "sha256": "61fad4f96c14437ddced5bdc8ebb7ec20b03bb394766130d7e7c20d9fb3b4352",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/warped_stem.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1534,
+      "sha256": "ca7a9a2b3bdaa550d5fe341835ad9824855e3d4572d65fe13b6b7367ea1f02f1",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/warped_stem_top.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1334,
+      "sha256": "89612cbc1fea9f511429340addc88c61511eb7e9e855ad0fbc174b5ef4beacae",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/warped_wart_block.png",
+      "videos": [
+        6
+      ],
+      "bytes": 1284,
+      "sha256": "7339a991c6a7b17ae8a9aee874d150d875f5ad5e3e9b83ec36f54c0c7e187fcc",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/entity/chest/normal.png",
+      "videos": [
+        5
+      ],
+      "bytes": 2257,
+      "sha256": "1e357d3ea1db3a170cf28e7041e7d84110f430bff415d0ed1b978bacd681c689",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/item/iron_axe.png",
+      "videos": [
+        5,
+        6
+      ],
+      "bytes": 1125,
+      "sha256": "3714126e37d2b2eb7d646fbb528efd76243a123d60432904d5baf54d31c83cac",
+      "license": "CC0",
+      "provenance": "Null-MC Textureless v115"
+    }
+  ],
+  "known_appearance_gaps": {
+    "video01": [
+      "Red cushion authored procedural material is not likeness-approved; candidate sky/texture appearance still requires visual QA."
+    ],
+    "video05": [
+      "note_block is an existing authored pixel fallback, not a missing external download.",
+      "painting_match_video05 remains an explicit native draft."
+    ],
+    "video06": [
+      "EXACT_AUTUMN_MOD_BIOME and ZOMBIE_SKIN_MATCH remain explicit native drafts."
+    ]
+  },
+  "candidate_frames": [
+    {
+      "video": "video01",
+      "frame": 194,
+      "purpose": "Exact door-opening cut and current house camera; private foreground required."
+    },
+    {
+      "video": "video05",
+      "frame": 681,
+      "purpose": "22.7 second chest far-half break; chest atlas and preserved final-room camera."
+    },
+    {
+      "video": "video06",
+      "frame": 180,
+      "purpose": "Spruce terrain and heavy leaf geometry; matched opaque-face-culling benchmark with existing leaf optimization unchanged."
+    }
+  ],
+  "benchmark": {
+    "status": "PROPOSED_NOT_RUN",
+    "video": "video06",
+    "frame": 180,
+    "variants": [
+      "current geometry with Voxels cull_solids=False",
+      "same current geometry with Voxels cull_solids=True"
+    ],
+    "settings": {
+      "blender": "4.3.2",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "samples": 64,
+      "runner": "ubuntu-24.04",
+      "blender_threads": 4
+    },
+    "controls": [
+      "same source commit except explicit culling mode",
+      "same foreground and asset hashes",
+      "same camera and previous leaf-pixel geometry",
+      "same engine and render settings"
+    ],
+    "record": [
+      "solid faces before/removed/kept",
+      "vertices and objects",
+      "build/render/total seconds",
+      "peak RSS",
+      "PNG hash and pixel difference",
+      "selected image pair QA"
+    ],
+    "historical_baseline_excluded": "310 to 91.396827522 seconds is an older leaf optimization at f27 and predates later geometry/camera changes; it is not a controlled baseline for this culling change."
+  }
+}
