@@ -1,0 +1,113 @@
+{
+  "episode": "EP17",
+  "revision": "R02",
+  "knowledge_read": true,
+  "scope": "560x720 preview only",
+  "proof_commit": "7930ed1827ba420443e004462ff016e3092ea122",
+  "proof_run": 49565355039,
+  "source_changed_after_proof": false,
+  "actual_blender_stills_reviewed": 19,
+  "canary_frames_reviewed_by_decoding": 840,
+  "visual_samples_in_continuous_sequences": 42,
+  "full_analytic_frames": 4200,
+  "pose_checks": {
+    "max_bone_error": 4.263256414560601e-13,
+    "max_joint_step": 31.287968666641433,
+    "planted_drift": 0,
+    "rung_error": 0,
+    "gap_clearance": 77.33221374488136
+  },
+  "quality_limits": "Visual inspection of extracted sequences; not human real-time playback. Original fictional 2.5D action, not physical simulation; approval pending.",
+  "reusable": [
+    {
+      "start": 120,
+      "end": 240,
+      "artifact_id": 16891718444
+    },
+    {
+      "start": 450,
+      "end": 570,
+      "artifact_id": 16891299095
+    },
+    {
+      "start": 1140,
+      "end": 1260,
+      "artifact_id": 16893113149
+    },
+    {
+      "start": 1800,
+      "end": 1920,
+      "artifact_id": 16890724760
+    },
+    {
+      "start": 2460,
+      "end": 2580,
+      "artifact_id": 16893341972
+    },
+    {
+      "start": 3360,
+      "end": 3480,
+      "artifact_id": 16892403151
+    },
+    {
+      "start": 3780,
+      "end": 3900,
+      "artifact_id": 16892123281
+    }
+  ],
+  "planned_new_ranges": [
+    [
+      0,
+      120
+    ],
+    [
+      240,
+      450
+    ],
+    [
+      570,
+      855
+    ],
+    [
+      855,
+      1140
+    ],
+    [
+      1260,
+      1530
+    ],
+    [
+      1530,
+      1800
+    ],
+    [
+      1920,
+      2190
+    ],
+    [
+      2190,
+      2460
+    ],
+    [
+      2580,
+      2840
+    ],
+    [
+      2840,
+      3100
+    ],
+    [
+      3100,
+      3360
+    ],
+    [
+      3480,
+      3780
+    ],
+    [
+      3900,
+      4200
+    ]
+  ],
+  "approved_1080p": false
+}
