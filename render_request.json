@@ -1,0 +1,16 @@
+{
+  "authorized": true,
+  "phase": "native_contour_canary",
+  "quality_gate": "NOT_REVIEWED",
+  "maximum_parallel_jobs": 3,
+  "tasks": [
+    {"video": "video04", "frames": "0", "save_blend": true}
+  ],
+  "pre_render_comparison": {
+    "source_video": "Every car sunshade ever",
+    "source_frame": 0,
+    "source_timestamp": 0.0,
+    "inspection": "VideoTool full frame reviewed at native aspect ratio. Blue sedan frontal composition, white title margin, orange driver, blue bunny passenger, translucent windshield and highlights retained by native traced contours.",
+    "remaining_risk": "Blender curve hole filling, edge seams, sRGB and smooth gradient quantization must be visually checked on GitHub result. This is not a final."
+  }
+}

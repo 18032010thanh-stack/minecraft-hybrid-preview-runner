@@ -1,0 +1,10 @@
+{
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 Linux x64 EEVEE_NEXT; Mesa software OpenGL; native 1080x1920 Standard sRGB",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "checksum_source": "https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256"
+}

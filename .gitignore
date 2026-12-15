@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.deps/
+.DS_Store
+private/
+outputs/
+cache/
+*.blend1
+*.mp4
+*.m4a
+*.wav
+*.log
+render_control/evidence/
+render_control/examples/
+render_control/tests/
+render_control/.github/

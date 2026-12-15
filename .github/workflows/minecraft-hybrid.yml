@@ -1,0 +1,82 @@
+name: Minecraft Hybrid Native Render
+
+on:
+  push:
+    branches: [minecraft-hybrid-11-20261215]
+    paths: [render_request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: minecraft-hybrid-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.scope.outputs.matrix }}
+      parallel: ${{ steps.scope.outputs.parallel }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: scope
+        name: Validate exact authorized reconstruction scope
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          r=json.load(open('render_request.json'))
+          assert r['authorized'] is True
+          assert 1 <= len(r['tasks']) <= 64
+          for task in r['tasks']:
+              assert task['video'] in ['video02','video03','video04']
+              for frame in task['frames'].split(','):
+                  assert frame.isdecimal()
+                  assert pathlib.Path('data/drawn_vectors',task['video'],f'{int(frame):06d}.json.gz').is_file()
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps({'include':r['tasks']},separators=(',',':')),file=f)
+              print('parallel='+str(min(r['maximum_parallel_jobs'],8)),file=f)
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: minecraft-blender-4.3.2-linux-x64-4da1c956
+      - name: Install verified Blender
+        timeout-minutes: 15
+        run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Reconstruct native curves and render exact source frames
+        env:
+          VIDEO: ${{ matrix.video }}
+          FRAMES: ${{ matrix.frames }}
+          SAVE_BLEND: ${{ matrix.save_blend }}
+        run: |
+          args=()
+          if [[ "$SAVE_BLEND" == true ]]; then args+=(--save-blend); fi
+          xvfb-run -a blender -b --factory-startup -t 4 --python render_vectors.py -- --video "$VIDEO" --frames "$FRAMES" --out outputs "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-${{ matrix.video }}-${{ github.run_id }}-${{ strategy.job-index }}
+          path: outputs
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 14
