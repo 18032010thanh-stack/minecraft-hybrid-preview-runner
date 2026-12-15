@@ -1,0 +1,57 @@
+{
+  "filter": "aresample=192000,volume=5dB,alimiter=limit=0.794328234724:attack=5:release=50:level=false:latency=true,aresample=48000",
+  "source_sha256": "9dfad4c459353d8b75debec492b1631ead6b0c06c2e7df80548da623a0bad5bb",
+  "master_sha256": "a77fedfed733ea30652dfea086388fa0f131ce6f2a4caa7daa730e7dd3a504cd",
+  "loudness": {
+    "integrated_lufs": -16.9,
+    "loudness_range_lu": 6.9,
+    "true_peak_dbtp": -1.9,
+    "method": "FFmpeg ebur128=peak=true, measured from this file's decoded audio"
+  },
+  "timing": {
+    "original_samples_per_channel": 1920000,
+    "mastered_samples_per_channel": 1920000,
+    "event_window_checks": [
+      {
+        "event_time_seconds": 1.2,
+        "event_type": "tom",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 12.675,
+        "event_type": "rim",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 23.15,
+        "event_type": "palm",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 29.35,
+        "event_type": "rim",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 33.55,
+        "event_type": "clap",
+        "lag_samples": 0
+      },
+      {
+        "event_time_seconds": 38.1,
+        "event_type": "applause",
+        "lag_samples": 0
+      }
+    ],
+    "permitted_measurement_tolerance_samples": 2,
+    "authored_silence_windows": [
+      {
+        "start_seconds": 18.55,
+        "end_seconds": 21.8,
+        "original_rms_dbfs": -52.11533788566044,
+        "mastered_rms_dbfs": -47.11683002925665
+      }
+    ],
+    "timeline_edits": false
+  }
+}

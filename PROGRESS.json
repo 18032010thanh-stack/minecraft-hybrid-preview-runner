@@ -5,27 +5,68 @@
   "references_available": 5,
   "missing_reference": null,
   "final_count": 0,
-  "native_rendered_frames": 28,
+  "native_rendered_frames": 6000,
   "qa_passed_seconds": 0,
   "credit_usage": null,
   "token_usage": null,
   "episodes": {
-    "01": "R02_targeted_image_pass_full_motion_pending",
-    "02": "R02_targeted_image_pass_full_motion_pending",
-    "03": "R02_targeted_image_pass_full_motion_pending",
-    "04": "R02_image_pass_new_knee_fix_awaits_native_full",
-    "05": "R02_images_reviewed_seat_fix_awaits_native_full"
+    "01": "R03_native_visual_sample_review_complete_audio_master_pending",
+    "02": "R03_native_visual_sample_review_complete_audio_master_pending",
+    "03": "R03_native_visual_sample_review_complete_audio_master_pending",
+    "04": "R03_native_visual_sample_review_complete_audio_master_pending",
+    "05": "R03_motion_defect_R04_bounded_repair_running"
   },
   "evidence_runs": [
     49577025296,
     49579251145,
-    49582614856
+    49582614856,
+    49584188237,
+    49591721553
   ],
   "audio_subjectively_auditioned": false,
-  "status": "R03_full_native_render_requested",
-  "native_rendered_frames_across_revisions": 572,
-  "native_frame_metric_scope": "R02 targeted images; run receipts retain prior revisions separately. Full6000frame production requested, no full film yet.",
+  "status": "R04_native_repair_complete_final_patch_review_and_audio_master_next",
+  "native_rendered_frames_across_revisions": 6992,
+  "native_frame_metric_scope": "R03 full native candidate: exact 6000 unique production frame positions. Prior completed proof frames counted separately across revisions. R04 adds only observed completed patch frames, never elapsed-time estimates.",
   "workflow_issue": "Azure transfer bottleneck diagnosed; bounded download-only mirror fallback implemented. Actual fallback performance not yet measured.",
   "full_target_frames": 6000,
-  "full_target_seconds": 200
+  "full_target_seconds": 200,
+  "full_run_id": 49584188237,
+  "full_source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+  "full_run_url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49584188237",
+  "full_run_created_utc": "2026-12-15T16:03:51Z",
+  "full_peak_observed_native_parallelism": 20,
+  "latest_observed_status_utc": "2026-12-15T16:50:19Z",
+  "full_jobs_rendering": 0,
+  "full_jobs_failed": 0,
+  "full_completed_frames_from_uploaded_artifacts": 6000,
+  "full_frame_progress_inside_running_jobs": "unknown through current API; do not infer percent from elapsed time",
+  "full_install_duration_seconds_range": [
+    26,
+    68
+  ],
+  "mirror_fallback_used": false,
+  "qa_passed_seconds_scope": "Complete delivery QA, including final audio container and mixed-source splice verification, remains pending.",
+  "visual_sample_review_complete_seconds": 186,
+  "visual_sample_review_scope": "EP01\u201304 complete 160 s plus EP05 unchanged 26 s, using sparse full-story views and dense critical action samples; not every frame or subjective audio audition.",
+  "full_candidate_artifact_id": 16903354772,
+  "full_run_completed_utc": "2026-12-15T16:35:44Z",
+  "full_run_wall_seconds": 1913,
+  "repair_run_id": 49591721553,
+  "repair_source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+  "repair_ranges_frames": [
+    [
+      300,
+      480
+    ],
+    [
+      780,
+      1020
+    ]
+  ],
+  "repair_target_frames": 420,
+  "repair_jobs_rendering": 0,
+  "repair_jobs_failed": 0,
+  "repair_completed_frames_from_uploaded_artifacts": 420,
+  "repair_auxiliary_proof_collection": "failed before collection because unused Microsoft apt repository returned HTTP403; all four native and compact artifacts preserved; post install scoped to signed Ubuntu sources",
+  "repair_editable_artifact_id": 16904494322
 }

@@ -1,0 +1,139 @@
+name: Five stickman films - bounded repair and audio mastering
+
+on:
+  push:
+    branches: [stickman-originals-5-20261215]
+    paths:
+      - '.github/workflows/stickman_audio_master.yml'
+      - 'delivery_tools/**'
+      - 'audio_master_request.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: stickman-audio-master-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: '1'
+  OMP_NUM_THREADS: '2'
+
+jobs:
+  master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate the native source request
+        id: request
+        run: |
+          mkdir -p out/check
+          python3 - <<'PY'
+          import json,os,re,time
+          from pathlib import Path
+          request=json.loads(Path('audio_master_request.json').read_text())
+          source_run=int(request['source_run_id'])
+          assert source_run>0
+          artifact=str(request['source_artifact_name'])
+          assert artifact==f'stickman-full-native-candidates-{source_run}',artifact
+          commit=str(request['source_commit'])
+          assert re.fullmatch(r'[0-9a-f]{40}',commit),commit
+          patch_run=int(request['patch_run_id'])
+          patch_commit=str(request['patch_source_commit'])
+          patch_pattern=str(request['patch_artifact_pattern'])
+          assert patch_run>0 and patch_run!=source_run
+          assert re.fullmatch(r'[0-9a-f]{40}',patch_commit),patch_commit
+          assert patch_pattern==f'stickman-encoded-{patch_run}-*',patch_pattern
+          assert request['patch_ranges']==[[300,420],[420,480],[780,900],[900,1020]]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write(f'source_run_id={source_run}\n')
+              out.write(f'source_artifact_name={artifact}\n')
+              out.write(f'patch_run_id={patch_run}\n')
+              out.write(f'patch_artifact_pattern={patch_pattern}\n')
+          Path('out/check/AUDIO_MASTER_REQUEST.json').write_text(json.dumps(request,indent=2)+'\n')
+          context={'master_commit':os.environ['GITHUB_SHA'],'master_run_id':os.environ['GITHUB_RUN_ID'],'base_source_commit':commit,'base_run_id':source_run,'source_artifact_name':artifact,'patch_source_commit':patch_commit,'patch_run_id':patch_run,'patch_artifact_pattern':patch_pattern,'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          Path('out/check/WORKFLOW_CONTEXT.json').write_text(json.dumps(context,indent=2)+'\n')
+          PY
+      - name: Install audio and verification tools
+        timeout-minutes: 5
+        run: |
+          # These tools are Ubuntu packages. Scope this invocation to Ubuntu's
+          # signed sources so an unrelated optional vendor repository cannot
+          # block it (R04 proof collection hit a Microsoft InRelease HTTP 403).
+          apt_source_dir="$RUNNER_TEMP/stickman-ubuntu-sources"
+          mkdir -p "$apt_source_dir"
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          cp /etc/apt/sources.list.d/ubuntu.sources "$apt_source_dir/ubuntu.sources"
+          apt_options=(-o Dir::Etc::sourcelist=/dev/null -o "Dir::Etc::sourceparts=$apt_source_dir" -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20)
+          sudo apt-get "${apt_options[@]}" update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get "${apt_options[@]}" install -y --no-install-recommends ffmpeg python3-numpy
+      - name: Download the completed native candidates
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ steps.request.outputs.source_artifact_name }}
+          run-id: ${{ steps.request.outputs.source_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: inputs/base
+          digest-mismatch: error
+      - name: Download only the approved native repair compacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ${{ steps.request.outputs.patch_artifact_pattern }}
+          run-id: ${{ steps.request.outputs.patch_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: inputs/patches
+          merge-multiple: false
+          digest-mismatch: error
+      - name: Check original run and commit provenance
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          request=json.loads(Path('audio_master_request.json').read_text())
+          indices=list(Path('inputs/base').rglob('ASSEMBLY_INDEX.json'))
+          assert len(indices)==1,indices
+          index=json.loads(indices[0].read_text())
+          assert str(index['github_run_id'])==str(request['source_run_id'])
+          assert index['github_sha']==request['source_commit']
+          assert index['stage']=='FULL_NATIVE_TECHNICAL_CANDIDATE'
+          assert len(index['episodes'])==5
+          assert {str(item['episode']).zfill(2) for item in index['episodes']}=={'01','02','03','04','05'}
+          Path('out/check/VERIFIED_NATIVE_SOURCE.json').write_text(json.dumps({'source_run_id':index['github_run_id'],'source_commit':index['github_sha'],'episodes':len(index['episodes']),'index_path':str(indices[0])},indent=2)+'\n')
+          PY
+      - name: Prove exact geometry for every preserved EP05 frame
+        run: |
+          set -o pipefail
+          python3 delivery_tools/verify_ep05_equivalence.py 2>&1 | tee out/check/GEOMETRY_EQUIVALENCE_LOG.txt
+          cp qa/EP05_R04_GEOMETRY_EQUIVALENCE.json out/check/
+      - name: Apply verified native patches without image reencoding
+        run: |
+          set -o pipefail
+          python3 delivery_tools/overlay_native.py --base inputs/base --patches inputs/patches --request audio_master_request.json --out out/native_overlay 2>&1 | tee out/check/OVERLAY_LOG.txt
+          cp out/native_overlay/EP05_OVERLAY_RECEIPT.json out/native_overlay/EP05_OVERLAY_PIXEL_PROOF.json out/check/
+      - name: Master the original audio and verify preserved video
+        run: |
+          set -o pipefail
+          python3 delivery_tools/master_audio.py --input out/native_overlay --request audio_master_request.json --out out/final 2>&1 | tee out/check/MASTER_LOG.txt
+          cp out/check/AUDIO_MASTER_REQUEST.json out/check/WORKFLOW_CONTEXT.json out/check/VERIFIED_NATIVE_SOURCE.json out/final/
+      - name: Preserve mastering audit
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: stickman-audio-master-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/check/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Publish mastered films and receipts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-audio-mastered-${{ github.run_id }}
+          overwrite: true
+          path: out/final/
+          if-no-files-found: error
+          retention-days: 30

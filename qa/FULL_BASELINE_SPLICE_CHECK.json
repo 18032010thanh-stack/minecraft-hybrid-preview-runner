@@ -1,0 +1,51 @@
+{
+  "purpose": "Actual R03 EP05 1200-frame cut/join control using unchanged R03 chunks as stand-in patches; not a repaired deliverable.",
+  "source_sha256": "85ad5e33d86f6694b0084b72e7402c91c1b991ee8c9f008bfd9d2937a6472501",
+  "segments": [
+    [
+      0,
+      300
+    ],
+    [
+      300,
+      420
+    ],
+    [
+      420,
+      480
+    ],
+    [
+      480,
+      780
+    ],
+    [
+      780,
+      900
+    ],
+    [
+      900,
+      1020
+    ],
+    [
+      1020,
+      1200
+    ]
+  ],
+  "base_packet_indices_are_verified_display_ranges": true,
+  "preserved_base_frames": 780,
+  "stand_in_patch_frames": 420,
+  "all1200_decoded_frames_identical_to_original": true,
+  "all780_base_packet_payloads_identical": true,
+  "all420_inserted_packet_payloads_identical": true,
+  "compatible_h264_headers": true,
+  "profile": {
+    "frames": 1200,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration_seconds": 40.0,
+    "h264_extradata_sha256": "SHA256:db9d6b6e9dbfbc5c171d520db6a142bab5926ef9c22e429a8cdbb36f286c4460"
+  },
+  "image_reencoding": false,
+  "elapsed_seconds": 183.69832343699818
+}

@@ -111,8 +111,49 @@ retains its five-minute step limit.
 | `stickman-encoded-RUN-LABEL` | Compact video shard, range/checksum record and source receipts | 14 days |
 | `stickman-native-proof-RUN` | Inspection sheets, native samples and synchronized proof clips when requested | 30 days |
 | `stickman-full-native-candidates-RUN` | Five assembled candidates, original WAV scores and assembly receipts | 30 days |
+| `stickman-audio-mastered-RUN` | Five mastered MP4s, original/master WAVs and exact image-preservation proofs | 30 days |
+| `stickman-audio-master-check-RUN-ATTEMPT` | Geometry equivalence, overlay and audio verification logs/receipts | 30 days |
 
 Save the source, all five editable scenes and accepted final videos in permanent
 storage before artifact expiry. A renderer receipt identifies engine, Blender
 version, sample count, source commit and frame timings; the manifest records each
 PNG checksum. Retain both beside recovered pixels so their origin can be checked.
+
+## Exact bounded repair used for the delivery
+
+R03 rendered the complete five-film source at
+`2172fb133047ac87e5812f2198e27234f37b8775`, run `49584188237`.
+Full-film review found an insufficiently established listener and an abrupt
+background walk-to-clap transition in EP05. R04 source
+`b77be4ba7f74a53fa894aa68908d645dda30c287`, run `49591721553`, changes only that
+episode's `[10,16)` and `[26,34)` second spans. It does not alter the sound-event
+or shot timeline.
+
+`delivery_tools/verify_ep05_equivalence.py` evaluates the original checkpoint and
+the repaired episode at all 1,200 frame positions. It rejects any geometry,
+color, depth or label change outside the explicitly replaced 420 frames.
+`delivery_tools/overlay_native.py` then verifies all 780 retained decoded frames
+against R03 and all 420 replacement frames against R04, checks encoded packet
+identity and copies the streams without image reencoding. The original normal
+full assembler still rejects mixed commits. The separate repair path requires
+its independent source, geometry and pixel proofs and records both origins.
+
+`delivery_tools/master_audio.py` masters the original PCM WAVs, verifies sample
+timing and silence windows, replaces the AAC soundtrack and proves the encoded
+video stream is unchanged. The final MASTER_INDEX and per-film receipts retain
+both render commits/runs, the post-production commit/run, source hashes, image
+proofs, actual AAC loudness and true peak. Numerical audio checks do not certify
+subjective musical or mix quality.
+
+The checked full request is preserved in `checkpoints/R03/render_request.json`.
+For a new complete render of the currently edited source, copy that request to
+the active `render_request.json`, give the request an appropriate new revision
+label and run preflight before committing. That intentionally starts a new full
+five-film render. The active R04 request instead selects only the four bounded
+EP05 motion spans.
+
+The post workflow can consume the retained compact artifacts while they remain
+available. After their expiry, the included source, five editable scenes, audio
+generator and full request permit new native rendering; the expired artifact
+URLs themselves cannot restore deleted bytes. Final videos and the editable
+recovery archive are separately saved in Library.

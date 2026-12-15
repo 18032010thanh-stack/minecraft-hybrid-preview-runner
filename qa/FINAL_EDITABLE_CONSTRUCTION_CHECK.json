@@ -1,0 +1,634 @@
+{
+  "status": "construction_only_pass",
+  "scope": "Actual delivered native editable .blend construction checks: R03 EP01\u201304 and revised R04 EP05.",
+  "renderer_called": false,
+  "blend_save_called": false,
+  "limitations": [
+    "No image rendering or visual equivalence claim from this construction check.",
+    "No audio playback or final mux check.",
+    "Font test reuses the packed font datablock after replacing its filepath with a nonexistent path.",
+    "Representative opening, middle and ending states plus a return scrub are rebuilt; EP05 also includes both repaired story spans."
+  ],
+  "episodes": [
+    {
+      "episode": "01",
+      "status": "construction_only_pass",
+      "path": "analysis/r03_delivery/ep01/EP01_EDITABLE.blend",
+      "blend_sha256": "a41bd4c5f162c567015fc5df2f20a85e48cbf88b45fb1783e50be1a62be1ae86",
+      "blend_file_unchanged": true,
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "native_run": "49584188237",
+      "native_blender": "4.0.2",
+      "associated_manifest_frames": [
+        0,
+        300
+      ],
+      "local_blender": "4.3.2",
+      "embedded_sources": {
+        "stickman/art.py": {
+          "sha256": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/rig.py": {
+          "sha256": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/world.py": {
+          "sha256": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/ep01.py": {
+          "sha256": "7e14e925db74502225cc637e459cd70020dfb5b176ec6beab5c851c3b7d7013a",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "tools/blend_runtime.py": {
+          "sha256": "6d5ca4e9bf63aa2703e0e082c286bba51beafb99a5e322031bc98fa5f4295b2b",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        }
+      },
+      "bootstrap_enabled": true,
+      "embedded_only_import": true,
+      "packed_font_bytes": 759720,
+      "font_filepath_test": "/__deliberately_missing_native_font__/DejaVuSans.ttf",
+      "scrub_rebuilds_distinct_geometry": true,
+      "return_to_opening_deterministic": true,
+      "frames": [
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 1705,
+          "vertices": 9950,
+          "labels": [
+            {
+              "text": "CARRY EACH OTHER",
+              "evaluated_glyph_vertices": 628,
+              "visible_in_render": true
+            },
+            {
+              "text": "AN ORIGINAL SHORT",
+              "evaluated_glyph_vertices": 684,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "6d3d245108fd64609661d3c5c6e6bebf306975e269111219a1b82151bd30064e",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 661,
+          "production_frame": 660,
+          "polygons": 1136,
+          "vertices": 7884,
+          "labels": [],
+          "geometry_sha256": "d54ee2aa8a873625c5848171a3d7f64e31e64fd28b69a621b01c725701d9e369",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 1200,
+          "production_frame": 1199,
+          "polygons": 1628,
+          "vertices": 9258,
+          "labels": [
+            {
+              "text": "WE GET FURTHER TOGETHER.",
+              "evaluated_glyph_vertices": 746,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "94c9622484b5214ddc3409d80acde200fadcceb1651346845cdc7a77e6b31fd8",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 1705,
+          "vertices": 9950,
+          "labels": [
+            {
+              "text": "CARRY EACH OTHER",
+              "evaluated_glyph_vertices": 628,
+              "visible_in_render": true
+            },
+            {
+              "text": "AN ORIGINAL SHORT",
+              "evaluated_glyph_vertices": 684,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "6d3d245108fd64609661d3c5c6e6bebf306975e269111219a1b82151bd30064e",
+          "packed_font_reused": true
+        }
+      ],
+      "renderer_called": false,
+      "blend_save_called": false
+    },
+    {
+      "episode": "02",
+      "status": "construction_only_pass",
+      "path": "analysis/r03_delivery/ep02/EP02_EDITABLE.blend",
+      "blend_sha256": "c79aa435c5300566d30928ed04f54acab8b25d314f27d1cc781be4ee9e45a887",
+      "blend_file_unchanged": true,
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "native_run": "49584188237",
+      "native_blender": "4.0.2",
+      "associated_manifest_frames": [
+        0,
+        300
+      ],
+      "local_blender": "4.3.2",
+      "embedded_sources": {
+        "stickman/art.py": {
+          "sha256": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/rig.py": {
+          "sha256": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/world.py": {
+          "sha256": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/ep02.py": {
+          "sha256": "5a19b5695bbc4342f8e16f5067d9091918625225c9774e0a42a11d8793c577b3",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "tools/blend_runtime.py": {
+          "sha256": "6d5ca4e9bf63aa2703e0e082c286bba51beafb99a5e322031bc98fa5f4295b2b",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        }
+      },
+      "bootstrap_enabled": true,
+      "embedded_only_import": true,
+      "packed_font_bytes": 759720,
+      "font_filepath_test": "/__deliberately_missing_native_font__/DejaVuSans.ttf",
+      "scrub_rebuilds_distinct_geometry": true,
+      "return_to_opening_deterministic": true,
+      "frames": [
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 1057,
+          "vertices": 6972,
+          "labels": [
+            {
+              "text": "FIND THE RHYTHM",
+              "evaluated_glyph_vertices": 247,
+              "visible_in_render": true
+            },
+            {
+              "text": "AN ORIGINAL SHORT",
+              "evaluated_glyph_vertices": 684,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "b2bedc9d73a4bdd73c4502260b7ae889f5eb2f73d9b1628ff62bbf985b90aa21",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 661,
+          "production_frame": 660,
+          "polygons": 977,
+          "vertices": 6257,
+          "labels": [],
+          "geometry_sha256": "bc7b139a1956b9f0a9ab0026cf98a6ccc3eea912a62ec9efc4427ec543541974",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 1200,
+          "production_frame": 1199,
+          "polygons": 998,
+          "vertices": 6449,
+          "labels": [
+            {
+              "text": "ONE BOAT. ONE RHYTHM.",
+              "evaluated_glyph_vertices": 601,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "2d566f99cd6c60f1d21f639031738070f79ec3d169969c8552667cf930eae82e",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 1057,
+          "vertices": 6972,
+          "labels": [
+            {
+              "text": "FIND THE RHYTHM",
+              "evaluated_glyph_vertices": 247,
+              "visible_in_render": true
+            },
+            {
+              "text": "AN ORIGINAL SHORT",
+              "evaluated_glyph_vertices": 684,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "b2bedc9d73a4bdd73c4502260b7ae889f5eb2f73d9b1628ff62bbf985b90aa21",
+          "packed_font_reused": true
+        }
+      ],
+      "renderer_called": false,
+      "blend_save_called": false
+    },
+    {
+      "episode": "03",
+      "status": "construction_only_pass",
+      "path": "analysis/r03_delivery/ep03/EP03_EDITABLE.blend",
+      "blend_sha256": "7c1e871aa75052892125e82c57ebbde6c10a04b23759c5f3513f87f594a0dde6",
+      "blend_file_unchanged": true,
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "native_run": "49584188237",
+      "native_blender": "4.0.2",
+      "associated_manifest_frames": [
+        0,
+        300
+      ],
+      "local_blender": "4.3.2",
+      "embedded_sources": {
+        "stickman/art.py": {
+          "sha256": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/rig.py": {
+          "sha256": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/world.py": {
+          "sha256": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/ep03.py": {
+          "sha256": "b34a48bb894b2d79d811ccf38135c18b2f6031ffda2edfc4c3fbd2e37b41c769",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "tools/blend_runtime.py": {
+          "sha256": "6d5ca4e9bf63aa2703e0e082c286bba51beafb99a5e322031bc98fa5f4295b2b",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        }
+      },
+      "bootstrap_enabled": true,
+      "embedded_only_import": true,
+      "packed_font_bytes": 759720,
+      "font_filepath_test": "/__deliberately_missing_native_font__/DejaVuSans.ttf",
+      "scrub_rebuilds_distinct_geometry": true,
+      "return_to_opening_deterministic": true,
+      "frames": [
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 734,
+          "vertices": 4575,
+          "labels": [
+            {
+              "text": "AFTER THE BREAK",
+              "evaluated_glyph_vertices": 378,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "50bf59a344592df4c8f6efef291d95fee22981c1bbe4cef2601793c3e7ae1c15",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 661,
+          "production_frame": 660,
+          "polygons": 435,
+          "vertices": 3700,
+          "labels": [],
+          "geometry_sha256": "bd21a8ac5102aa256ce992dc4ab9cb11c557314d05c22e8fb5c17026317089c7",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 1200,
+          "production_frame": 1199,
+          "polygons": 881,
+          "vertices": 6460,
+          "labels": [
+            {
+              "text": "NOT WASTED.",
+              "evaluated_glyph_vertices": 364,
+              "visible_in_render": true
+            },
+            {
+              "text": "Made into something new.",
+              "evaluated_glyph_vertices": 1471,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "5159e6d31d58e1ad7e90fe893d471ef981ee8ce6a5c0871112fd594614810664",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 734,
+          "vertices": 4575,
+          "labels": [
+            {
+              "text": "AFTER THE BREAK",
+              "evaluated_glyph_vertices": 378,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "50bf59a344592df4c8f6efef291d95fee22981c1bbe4cef2601793c3e7ae1c15",
+          "packed_font_reused": true
+        }
+      ],
+      "renderer_called": false,
+      "blend_save_called": false
+    },
+    {
+      "episode": "04",
+      "status": "construction_only_pass",
+      "path": "analysis/r03_delivery/ep04/EP04_EDITABLE.blend",
+      "blend_sha256": "91ce34b45e5b2a764d9283e1d0cb1312efc0281027c3427f21f3f7e7e3b4cc41",
+      "blend_file_unchanged": true,
+      "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+      "native_run": "49584188237",
+      "native_blender": "4.0.2",
+      "associated_manifest_frames": [
+        0,
+        300
+      ],
+      "local_blender": "4.3.2",
+      "embedded_sources": {
+        "stickman/art.py": {
+          "sha256": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/rig.py": {
+          "sha256": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/world.py": {
+          "sha256": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/ep04.py": {
+          "sha256": "0db71f52d5ea2a4220c965e356ba3b5bbc6486a0e74834c07785be59f1068490",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "tools/blend_runtime.py": {
+          "sha256": "6d5ca4e9bf63aa2703e0e082c286bba51beafb99a5e322031bc98fa5f4295b2b",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        }
+      },
+      "bootstrap_enabled": true,
+      "embedded_only_import": true,
+      "packed_font_bytes": 759720,
+      "font_filepath_test": "/__deliberately_missing_native_font__/DejaVuSans.ttf",
+      "scrub_rebuilds_distinct_geometry": true,
+      "return_to_opening_deterministic": true,
+      "frames": [
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 1206,
+          "vertices": 7014,
+          "labels": [],
+          "geometry_sha256": "3e7934daab25ed962865443bbcc91e10cd74ebf4d5c24e72e9d1753817f7d87e",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 661,
+          "production_frame": 660,
+          "polygons": 1205,
+          "vertices": 6980,
+          "labels": [
+            {
+              "text": "TRAM",
+              "evaluated_glyph_vertices": 115,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "37a5a07431df03e00a1a59e08080e216f4ac784669b2012b7ccc1c6bd4eedb98",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 1200,
+          "production_frame": 1199,
+          "polygons": 1323,
+          "vertices": 8045,
+          "labels": [
+            {
+              "text": "WINDOW GARDEN",
+              "evaluated_glyph_vertices": 462,
+              "visible_in_render": true
+            },
+            {
+              "text": "THE WAY BACK.",
+              "evaluated_glyph_vertices": 294,
+              "visible_in_render": true
+            },
+            {
+              "text": "Kindness keeps moving.",
+              "evaluated_glyph_vertices": 1515,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "05e1d9140f9022bb184d6853d0cebc83bf81f597c8bc9439b2e2ac516cf9113a",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 1206,
+          "vertices": 7014,
+          "labels": [],
+          "geometry_sha256": "3e7934daab25ed962865443bbcc91e10cd74ebf4d5c24e72e9d1753817f7d87e",
+          "packed_font_reused": true
+        }
+      ],
+      "renderer_called": false,
+      "blend_save_called": false
+    },
+    {
+      "episode": "05",
+      "status": "construction_only_pass",
+      "path": "analysis/r04_editable/ep05/EP05_EDITABLE.blend",
+      "blend_sha256": "29cd17105aacf8e156ecd477311c9797db258d73f8d20a7702a6a9f357b10fbf",
+      "blend_file_unchanged": true,
+      "source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+      "native_run": "49591721553",
+      "native_blender": "4.0.2",
+      "associated_manifest_frames": [
+        300,
+        420
+      ],
+      "saved_blender_frame": 301,
+      "saved_production_frame": 300,
+      "local_blender": "4.3.2",
+      "embedded_sources": {
+        "stickman/art.py": {
+          "sha256": "57976c869c170c051a5cf4553ceb3c540298d3929872ae805f4fc9f59b0e2960",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/rig.py": {
+          "sha256": "540edcb62a1d429f8a0a027f3abf7b9e39950da7008c15ba2453bcbdcd1d66dd",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/world.py": {
+          "sha256": "86869320240197fe21211f1af2d2ce01f389dd1867069ebbe4a1d065e6bc3059",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "stickman/ep05.py": {
+          "sha256": "8658362328fb73fbe8e4ab951f4fc9912ca51b5073aacd1b85e37cb883c206f6",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        },
+        "tools/blend_runtime.py": {
+          "sha256": "6d5ca4e9bf63aa2703e0e082c286bba51beafb99a5e322031bc98fa5f4295b2b",
+          "manifest_match": true,
+          "receipt_match": true,
+          "canonical_file_match": true
+        }
+      },
+      "bootstrap_enabled": true,
+      "embedded_only_import": true,
+      "packed_font_bytes": 759720,
+      "font_filepath_test": "/__deliberately_missing_native_font__/DejaVuSans.ttf",
+      "scrub_rebuilds_distinct_geometry": true,
+      "return_to_opening_deterministic": true,
+      "frames": [
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 2063,
+          "vertices": 9413,
+          "labels": [
+            {
+              "text": "KEEP THE BEAT",
+              "evaluated_glyph_vertices": 259,
+              "visible_in_render": true
+            },
+            {
+              "text": "05",
+              "evaluated_glyph_vertices": 198,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "67bab2708d36a5a1ff9da2c69761026d2248155f75e8ce4064fa37fbd8683a20",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 391,
+          "production_frame": 390,
+          "polygons": 2336,
+          "vertices": 11584,
+          "labels": [],
+          "geometry_sha256": "8ce9e33800d2efef8801dc7954d19b49831b2ea5cbff22cc09ab8ff0c9dd0156",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 661,
+          "production_frame": 660,
+          "polygons": 1903,
+          "vertices": 9124,
+          "labels": [],
+          "geometry_sha256": "2f312c70591bfab39df1f1b7a7c401c09d010c780da5a5823e51dd7e52172e05",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 841,
+          "production_frame": 840,
+          "polygons": 2281,
+          "vertices": 10799,
+          "labels": [],
+          "geometry_sha256": "179d8ab0cae0ed8cb07a23d111523f222c22e6220bc430a42f50965c6dc5cc9e",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 1200,
+          "production_frame": 1199,
+          "polygons": 3442,
+          "vertices": 23966,
+          "labels": [
+            {
+              "text": "STILL PLAYING.",
+              "evaluated_glyph_vertices": 374,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "ca74a5a6ed50df716b0108a65161b17e996cd7db6dc6d5669c9fa853bd55aef3",
+          "packed_font_reused": true
+        },
+        {
+          "blender_frame": 31,
+          "production_frame": 30,
+          "polygons": 2063,
+          "vertices": 9413,
+          "labels": [
+            {
+              "text": "KEEP THE BEAT",
+              "evaluated_glyph_vertices": 259,
+              "visible_in_render": true
+            },
+            {
+              "text": "05",
+              "evaluated_glyph_vertices": 198,
+              "visible_in_render": true
+            }
+          ],
+          "geometry_sha256": "67bab2708d36a5a1ff9da2c69761026d2248155f75e8ce4064fa37fbd8683a20",
+          "packed_font_reused": true
+        }
+      ],
+      "renderer_called": false,
+      "blend_save_called": false
+    }
+  ],
+  "preserved_prior_episode_records": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source_run_id": 49584188237,
+  "source_artifact_name": "stickman-full-native-candidates-49584188237",
+  "source_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+  "patch_run_id": 49591721553,
+  "patch_source_commit": "b77be4ba7f74a53fa894aa68908d645dda30c287",
+  "patch_artifact_pattern": "stickman-encoded-49591721553-*",
+  "patch_ranges": [
+    [
+      300,
+      420
+    ],
+    [
+      420,
+      480
+    ],
+    [
+      780,
+      900
+    ],
+    [
+      900,
+      1020
+    ]
+  ],
+  "geometry_equivalence_path": "qa/EP05_R04_GEOMETRY_EQUIVALENCE.json",
+  "gain_db": 5,
+  "limit_dbfs": -2
+}
