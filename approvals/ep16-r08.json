@@ -1,0 +1,23 @@
+{
+  "episode": "EP16",
+  "revision": "R08",
+  "user_approval": "Duyệt EP16 R08, render final 1080p.",
+  "approved_commit": "025e51c124155a02152f3dcbb9cddcc160d2bc65",
+  "preview_run_id": 49555748035,
+  "preview_sha256": "819e0db3af3400be6cb02810960bcaa4c92d3a180e75a2f18927f9bc7ab545b5",
+  "approved_visual_sha256": "822c09e14aaeb2aeb2234f1ff88c55fb4aac5b91a99661c5b69e2c73113f5b36",
+  "approved_audio_packet_sha256": "57e8a8a3740ebdae49ba6f4e99ff6b68aef59ee91542aa8dd850eb217903eff2",
+  "frames": 1920,
+  "fps": 60,
+  "duration": 32,
+  "output": [
+    1080,
+    1920
+  ],
+  "allowed_changes": [
+    "native raster resolution",
+    "scale existing typography and progress cue proportionally",
+    "H264 final CRF16 encoding"
+  ],
+  "audio_policy": "private packet copy of approved soundtrack; do not publish user supplied music on public repo"
+}

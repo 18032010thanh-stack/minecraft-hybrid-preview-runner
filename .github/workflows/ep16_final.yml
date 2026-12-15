@@ -1,0 +1,177 @@
+name: WILLFORGE EP16 R08 approved native 1080p final
+on:
+  push:
+    branches: [willforge-ep16-r08-final-1080p]
+    paths: ['.github/workflows/ep16_final.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep16-r08-approved-final
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Lock approved R08 geometry, motion, weather, effects and timing
+        run: |
+          sha256sum -c ep16_preview.sha256
+          git diff --exit-code 025e51c124155a02152f3dcbb9cddcc160d2bc65 HEAD -- src render.py tools/ep16_blender.py tools/ep16_render.py tools/ep16_weather_qa.py ep16_preview.sha256 requirements-render.txt assets_manifest.json tools/fetch_fonts.py
+          python -c 'import json; a=json.load(open("approvals/ep16-r08.json")); assert a["approved_commit"]=="025e51c124155a02152f3dcbb9cddcc160d2bc65" and a["preview_run_id"]==49555748035 and a["frames"]==1920 and a["output"]==[1080,1920]'
+          PYTHONPATH=. python tools/ep16_weather_qa.py
+          python -m py_compile tools/ep16_blender_final.py tools/ep16_render_final.py tools/ep16_final_qa.py tools/ep16_final_shard.py
+  proof:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install the approved Blender and compositor stack
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: WILLFORGE-EP16-R08-560x720-review
+          run-id: 49555748035
+          github-token: ${{ github.token }}
+          path: approved
+      - name: Native 1080p proof against approved exact frame samples
+        run: |
+          PYTHONPATH=. python tools/ep16_render_final.py --frames 45,240,590,810,1140,1440,1649,1760,1919 --out out/proof --save-scene
+          python tools/ep16_final_qa.py --ref approved/WILLFORGE_EP16_R08_VISUAL_560x720.mp4 --proof out/proof --out out/compare
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ep16-r08-final-proof-${{ github.run_id }}
+          path: |
+            out/proof/receipt.json
+            out/proof/manifest.json
+            out/proof/EP16_BLENDER_ATLAS.blend
+            out/compare/
+          if-no-files-found: error
+          retention-days: 14
+  full:
+    needs: [check,proof]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include:
+          - {start: 0, end: 120}
+          - {start: 120, end: 240}
+          - {start: 240, end: 360}
+          - {start: 360, end: 480}
+          - {start: 480, end: 600}
+          - {start: 600, end: 720}
+          - {start: 720, end: 840}
+          - {start: 840, end: 960}
+          - {start: 960, end: 1080}
+          - {start: 1080, end: 1200}
+          - {start: 1200, end: 1320}
+          - {start: 1320, end: 1440}
+          - {start: 1440, end: 1560}
+          - {start: 1560, end: 1680}
+          - {start: 1680, end: 1800}
+          - {start: 1800, end: 1920}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install the approved Blender and compositor stack
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - name: Native full-resolution Cycles animation
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          PYTHONPATH=. python tools/ep16_render_final.py --start "$START" --end "$END" --out out/frames
+          python tools/ep16_final_shard.py --frames out/frames --start "$START" --end "$END" --out out/deliver
+          ffmpeg -v error -xerror -framerate 60 -start_number "$START" -i out/frames/%06d.png -frames:v "$((END-START))" -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -g 60 -keyint_min 60 -sc_threshold 0 -video_track_timescale 60000 -movflags +faststart "out/deliver/EP16_s${START}.mp4"
+          ffmpeg -v error -xerror -i "out/deliver/EP16_s${START}.mp4" -f null -
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep16-r08-final-${{ github.run_id }}-s${{ matrix.start }}
+          path: out/deliver/
+          if-no-files-found: error
+          retention-days: 14
+  assemble:
+    needs: full
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep16-r08-final-${{ github.run_id }}-s*
+          path: inputs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: WILLFORGE-EP16-R08-560x720-review
+          run-id: 49555748035
+          github-token: ${{ github.token }}
+          path: approved
+      - name: Assemble exact 1920 native frames
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --only-binary=:all: Pillow==13.0.0 numpy==2.3.5
+          mkdir -p out/final
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          from fractions import Fraction
+          run=os.environ['RUN_ID'];files=[];frames=[]
+          for a in range(0,1920,120):
+              p=Path('inputs')/f'ep16-r08-final-{run}-s{a}'
+              m=json.loads((p/'manifest.json').read_text());r=json.loads((p/'receipt.json').read_text())
+              assert [m['width'],m['height'],m['fps']]==[1080,1920,60]
+              assert [x['frame'] for x in m['frames']]==list(range(a,a+120))
+              assert r['engine']=='CYCLES' and r['samples']==4 and [r['width'],r['height']]==[1080,1920]
+              v=p/f'EP16_s{a}.mp4'
+              s=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',str(v)]))['streams'][0]
+              assert int(s['nb_frames'])==120 and Fraction(s['r_frame_rate'])==60 and [s['width'],s['height']]==[1080,1920]
+              frames+=m['frames'];files.append(v)
+          assert [x['frame'] for x in frames]==list(range(1920))
+          Path('list.txt').write_text(''.join("file '"+str(p.resolve())+"'\n" for p in files))
+          Path('out/final/SOURCE_MANIFEST.json').write_text(json.dumps({'approved_commit':'025e51c124155a02152f3dcbb9cddcc160d2bc65','preview_run':49555748035,'frames':frames,'width':1080,'height':1920,'fps':60,'seconds':32,'shards':16,'engine':'CYCLES'},indent=2))
+          PY
+          ffmpeg -v error -xerror -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/final/WILLFORGE_EP16_R08_VISUAL_1080P60.mp4
+      - name: Compare every decoded final frame with the approved preview and check all 15 seams
+        run: |
+          python tools/ep16_final_qa.py --ref approved/WILLFORGE_EP16_R08_VISUAL_560x720.mp4 --video out/final/WILLFORGE_EP16_R08_VISUAL_1080P60.mp4 --out out/final
+          cp approvals/ep16-r08.json out/final/APPROVAL.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: WILLFORGE-EP16-R08-FINAL-1080P60
+          path: out/final/
+          if-no-files-found: error
+          retention-days: 30
