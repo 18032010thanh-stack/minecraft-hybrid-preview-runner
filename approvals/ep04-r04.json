@@ -1,0 +1,23 @@
+{
+  "episode": "EP04",
+  "revision": "R04",
+  "scope": "Full-resolution render of exactly the previously delivered EP04 R04 review, not EP05",
+  "approval": "User replied '.' after delivery of the complete 560x720 EP04 R04 review, using established approval shorthand",
+  "preview_commit": "94fdecd882b2c4866815442667241057e3fc6075",
+  "preview_run": 49353911128,
+  "preview_artifact": 16792895670,
+  "preview_video_stream_sha256": "0b1c59a2b05c68d235da106d79339c5f0921e355d7e41bb793bf2831e07b5c4f",
+  "preview_delivered_file_sha256": "11b5016eacbfe3f41a73465258adaf6a05e23586ec9da347888a0cb2d7e8010e",
+  "review_dimensions": [
+    560,
+    720
+  ],
+  "final_dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 60,
+  "frames": 3000,
+  "private_audio": "Reuse the verified review audio; do not publish source music to GitHub",
+  "ep05_full_render_authorized": false
+}
