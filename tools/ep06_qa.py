@@ -12,4 +12,9 @@ for n in range(N_FRAMES):
             rounding+=not(0<=x<=1080 and 1100<=y<=1580)
     polygons+=len(g)
 report.update(polygons=polygons,clipping_roundoff_vertices=rounding)
+from src.ep06 import actor
+apex=max((a for n in range(1770,3000) for a in evaluate_frame(n)['actors'] if a['name']=='obsession'),key=lambda a:a['air_lift'])
+offsets=[apex['world']['knee_'+k][1]-apex['world']['hip_'+k][1] for k in 'lr']
+assert apex['air_lift']>165 and min(offsets)<0
+report.update(apex_foot_lift_px=apex['air_lift'],apex_knee_hip_offsets_px=offsets)
 print(json.dumps(report,indent=2))

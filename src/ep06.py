@@ -31,8 +31,8 @@ def squat_pose(name,day,t):
     # Grounded descent and acceleration, then flight/landing for jump modes.
     d=cycle(p,.36 if jump else .57,.55 if jump else 1.) if not jump or p<.55 else 0.
     flight=clamp((p-.55)/.45) if jump else 0.;z=sin(pi*flight)**2 if jump else 0.
-    lift=(45. if day==30 else 58. if day==100 else 74.)*z if jump else 0.
-    tuck=(33.*z if day==365 and jump else 0.)
+    lift=(45. if day==30 else 58. if day==100 else 78.)*z if jump else 0.
+    tuck=(90.*z if day==365 and jump else 0.)
     depth=68. if day==1 else 81. if day==30 else 72. if day==100 else 88.
     if name=='motivation':depth=57.
     if pistol:depth=80.
@@ -56,12 +56,13 @@ def squat_pose(name,day,t):
         else:
             footx=x0+sign*(49*switch if split else 22.)
             if pistol:footx=x0+5
+            if jump and day==365:footx+=30*z
             ankle=(footx,SOLE-lift-tuck)
             knee=two_bone(hp,ankle,'r',84,84)
             if abs(ankle[1]-SOLE)<1e-7:contacts.append('ankle_'+k)
         # Reach forward during squat; arms swing up during flight, and recoil on landing.
         if jump:
-            a=pi/2-.75*d-.95*z; b=a-.35-.30*d
+            a=pi/2-.75*d-(1.15 if day==365 else .95)*z; b=a-.35-.30*d
         elif pistol:
             a=pi/2-1.27*d-.20; b=a-.38
         else:

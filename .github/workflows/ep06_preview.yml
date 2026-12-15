@@ -1,4 +1,4 @@
-name: WILLFORGE EP06 R01 560x720 review only
+name: WILLFORGE EP06 R02 Day365 patch 560x720 only
 on:
   push:
     branches: [willforge-ep06-squats-preview-560]
@@ -35,15 +35,12 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 3
       matrix:
         include:
-          - {ep: '06', start: 0, end: 500}
-          - {ep: '06', start: 500, end: 1000}
-          - {ep: '06', start: 1000, end: 1500}
-          - {ep: '06', start: 1500, end: 2000}
-          - {ep: '06', start: 2000, end: 2500}
-          - {ep: '06', start: 2500, end: 3000}
+          - {ep: '06', start: 1770, end: 2180}
+          - {ep: '06', start: 2180, end: 2590}
+          - {ep: '06', start: 2590, end: 3000}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -83,19 +80,19 @@ jobs:
         with:
           pattern: preview-ep*
           path: inputs
-      - name: Assemble full EP06 R01 review
+      - name: Assemble changed Day365 only
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg
           mkdir -p out/review
-          for n in 0 500 1000 1500 2000 2500; do printf "file '%s'\n" "$PWD/inputs/preview-ep06-s$n/EP06_s$n.mp4"; done > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/review/WILLFORGE_EP06_R01_VISUAL_560x720.mp4
-          ffmpeg -v error -i out/review/WILLFORGE_EP06_R01_VISUAL_560x720.mp4 -f null -
-          ffprobe -v error -show_streams -of json out/review/WILLFORGE_EP06_R01_VISUAL_560x720.mp4 > out/review/EP06_QA.json
-          python -c 'import json; v=json.load(open("out/review/EP06_QA.json"))["streams"][0]; assert v["width"]==560 and v["height"]==720 and v["r_frame_rate"]=="60/1" and int(v["nb_frames"])==3000 and abs(float(v["duration"])-50)<.001'
+          for n in 1770 2180 2590; do printf "file '%s'\n" "$PWD/inputs/preview-ep06-s$n/EP06_s$n.mp4"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart out/review/WILLFORGE_EP06_R02_DAY365_PATCH_560x720.mp4
+          ffmpeg -v error -i out/review/WILLFORGE_EP06_R02_DAY365_PATCH_560x720.mp4 -f null -
+          ffprobe -v error -show_streams -of json out/review/WILLFORGE_EP06_R02_DAY365_PATCH_560x720.mp4 > out/review/EP06_PATCH_QA.json
+          python -c 'import json; v=json.load(open("out/review/EP06_PATCH_QA.json"))["streams"][0]; assert v["width"]==560 and v["height"]==720 and v["r_frame_rate"]=="60/1" and int(v["nb_frames"])==1230 and abs(float(v["duration"])-20.5)<.001'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: WILLFORGE-EP06-R01-560x720-review
+          name: WILLFORGE-EP06-R02-DAY365-PATCH-560x720
           path: out/review/
           if-no-files-found: error
           retention-days: 14
