@@ -40,7 +40,10 @@ def stone(anchor):
     d=grade(anchor);q=sqrt(1+d*d)
     return anchor+R*d/q,ground(anchor)-R/q
 def choose_elbow(a,b):
-    return max((two_bone(a,b,'l',77,78),two_bone(a,b,'r',77,78)),key=lambda p:p[1])
+    # Continuous signed perpendicular: never choose an elbow by per-frame sort.
+    dx,dy=b[0]-a[0],b[1]-a[1];d=hypot(dx,dy);ex,ey=dx/d,dy/d
+    q=(77*77-78*78+d*d)/(2*d);h=sqrt(max(0.,77*77-q*q))
+    return (a[0]+q*ex-h*ey,a[1]+q*ey+h*ex)
 def arm_target(sh,target):
     d=dist(sh,target)
     if d>=154.8:
@@ -55,7 +58,7 @@ def evaluate_frame(n):
     setback=ease(19.1,20.3,t)*(1-ease(23.2,24.7,t))
     fatigue=ease(22.6,23.8,t)*(1-ease(26.15,28.0,t))
     drive=ease(27.4,38.0,t)*(1-ease(44.0,46.2,t))
-    root=anchor-mix(397,278,ease(0.10,2.8,t))-31*retreat
+    root=anchor-mix(397,278,ease(0.10,2.8,t))-15*retreat
     breath=sin(2*pi*t/1.75)
     # Hip sits low while bracing; head leads the uphill push.
     hip=(root,ground(root)-140+grip*(5+15*setback+12*fatigue-4*drive)+2.1*breath)
@@ -92,7 +95,7 @@ def evaluate_frame(n):
     return {'frame':n,'time':t,'anchor':anchor,'camera':(camx,camy),'project':project,'stone_world':(cx,cy),'stone':project((cx,cy)),'rotation':angle,'points':screen,'world':points,'contacts':contacts,'hands':hands,'grip':grip,'state':state,'hero_root':root,'strain':grip*(.5+.25*drive+.25*fatigue),'dawn':ease(25,46,t)}
 def qa():
     from math import dist
-    maxbone=maxstep=maxground=maxcontact=maxdrift=0.;minclear=1e9;last=None;states=set();grips=0;steps=0
+    maxbone=maxstep=maxground=maxcontact=maxdrift=0.;minclear=1e9;minseg=1e9;last=None;states=set();grips=0;steps=0
     for n in range(N_FRAMES):
         f=evaluate_frame(n);p=f['world'];s=f['points'];cx,cy=f['stone_world'];states.add(f['state'])
         assert f['contacts'],(n,'no planted foot')
@@ -105,6 +108,12 @@ def qa():
                 rr=HEAD_RADIUS if k=='head' else LINE_WIDTH/2
                 minclear=min(minclear,hypot(x-cx,y-cy)-R-rr)
             assert 20<s[k][0]<1060 and 710<s[k][1]<1680,(n,k,s[k])
+        for chain in FULL_CHAINS:
+            for a,b in zip(chain,chain[1:]):
+                ax,ay=p[a];bx,by=p[b];dx,dy=bx-ax,by-ay;den=dx*dx+dy*dy
+                u=clamp(((cx-ax)*dx+(cy-ay)*dy)/den) if den else 0
+                minseg=min(minseg,hypot(cx-ax-u*dx,cy-ay-u*dy)-R-LINE_WIDTH/2)
+        if n==N_FRAMES-1:assert len(f['contacts'])==2
         for k in f['hands']:
             maxcontact=max(maxcontact,abs(dist(p[k],(cx,cy))-(R+LINE_WIDTH/2)));grips+=1
         if last:
@@ -114,10 +123,10 @@ def qa():
                 else:steps+=1
         last=f
     assert maxbone<1e-7 and maxcontact<1e-6 and maxdrift<1e-6 and maxground<1e-6,(maxbone,maxcontact,maxdrift,maxground)
-    assert minclear>=-1e-6 and maxstep<45,(minclear,maxstep)
+    assert minclear>=-1e-6 and minseg>=-1e-6 and maxstep<45,(minclear,minseg,maxstep)
     assert states=={'APPROACH','PUSH','SETBACK','RECOVER','ASCEND','SUMMIT'}
     assert progress(19.5)>progress(23) and progress(46)>2000
-    return {'frames':N_FRAMES,'max_bone_error':maxbone,'max_hand_contact_error':maxcontact,'max_planted_foot_drift':maxdrift,'max_ground_penetration':maxground,'min_body_stone_clearance':minclear,'max_visible_joint_step':maxstep,'gripped_hand_frames':grips,'foot_contact_events':steps,'states':sorted(states),'scope':'analytic QA; visual and listening approval required'}
+    return {'frames':N_FRAMES,'max_bone_error':maxbone,'max_hand_contact_error':maxcontact,'max_planted_foot_drift':maxdrift,'max_ground_penetration':maxground,'min_body_stone_clearance':minclear,'min_segment_stone_clearance':minseg,'max_visible_joint_step':maxstep,'gripped_hand_frames':grips,'foot_contact_events':steps,'states':sorted(states),'scope':'analytic QA; visual and listening approval required'}
 if __name__=='__main__':
     import json
     print(json.dumps(qa(),indent=2))

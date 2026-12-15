@@ -38,7 +38,7 @@ def shapes(f):
     for j in range(60):
         q=j/59;h=q*q
         night=mix((8,12,22),(47,54,66),h);day=mix((17,27,43),(141,108,77),h)
-        rect(0,j*32,W,33,mix(night,day,d),-4)
+        rect(0,j*32,W,32,mix(night,day,d),-4)
     sunx=850-camx*.046;suny=1100-220*d
     for j in range(9,0,-1):
         rr=55+j*18;col=mix((34,39,52),(95+3*(9-j),77+3*(9-j),63+2*(9-j)),d)
