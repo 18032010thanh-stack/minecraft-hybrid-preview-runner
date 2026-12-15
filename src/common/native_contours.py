@@ -33,7 +33,15 @@ def reset_scene(width=1080, height=1920, fps=30):
             if item.users == 0:
                 group.remove(item)
     scene = bpy.context.scene
-    scene.render.engine = 'BLENDER_EEVEE_NEXT'
+    scene.render.engine = 'BLENDER_WORKBENCH'
+    scene.display.shading.light = 'FLAT'
+    scene.display.shading.color_type = 'MATERIAL'
+    scene.display.shading.show_shadows = False
+    scene.display.shading.show_cavity = False
+    scene.display.shading.show_specular_highlight = False
+    scene.display.shading.show_object_outline = False
+    scene.display.shading.background_type = 'WORLD'
+    scene.display.render_aa = '32'
     scene.render.resolution_x, scene.render.resolution_y = width, height
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
@@ -42,7 +50,7 @@ def reset_scene(width=1080, height=1920, fps=30):
     scene.render.fps = fps
     scene.render.fps_base = 1
     scene.view_settings.view_transform = 'Standard'
-    scene.view_settings.look = 'Medium High Contrast' if False else 'None'
+    scene.view_settings.look = 'None'
     scene.view_settings.exposure = 0
     scene.view_settings.gamma = 1
     scene.world.color = (1,1,1)
@@ -62,11 +70,29 @@ def reset_scene(width=1080, height=1920, fps=30):
     return scene
 
 
-def build_contours(data_path):
+def build_contours(data_path, reset=True):
     with gzip.open(data_path, 'rt') as handle:
         data = json.load(handle)
     width, height = data['size']
-    scene = reset_scene(width, height, int(data['source_fps']))
+    scene = reset_scene(width, height, int(data['source_fps'])) if reset else bpy.context.scene
+    if data['schema'] == 'native-drawing-contours/2':
+        vertices, faces, face_materials = [], [], []
+        mesh = bpy.data.meshes.new('SourceDrawingGeometry')
+        for number, shape in enumerate(data['shapes']):
+            offset = len(vertices)
+            vertices.extend(((x+.5-width/2)/100, (height/2-y-.5)/100, number*.001)
+                            for x,y in shape['vertices'])
+            faces.extend(tuple(offset+i for i in face) for face in shape['triangles'])
+            face_materials.extend([number] * len(shape['triangles']))
+            mesh.materials.append(material(shape['rgb']))
+        mesh.from_pydata(vertices, [], faces)
+        mesh.polygons.foreach_set('material_index', face_materials)
+        mesh.update()
+        obj = bpy.data.objects.new('NativeDrawing', mesh)
+        scene.collection.objects.link(obj)
+        scene['source_frame'] = data['source_frame']
+        scene['reconstruction_method'] = 'Native triangulated vector regions; no raster planes'
+        return scene
     for number, shape in enumerate(data['shapes']):
         curve = bpy.data.curves.new(f'InkRegion_{number:03d}', 'CURVE')
         curve.dimensions = '2D'

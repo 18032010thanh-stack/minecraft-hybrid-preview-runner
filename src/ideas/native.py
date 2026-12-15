@@ -1,0 +1,230 @@
+"""Native Blender drawing and block primitives for Ideas shots.
+
+Only geometry, authored procedural colors, and caller-provided licensed textures
+are used. Pixel artwork is not a raster backplate. These constructions are
+production candidates; shot fidelity is independently gated by the manifest.
+"""
+import math, random
+from pathlib import Path
+import bpy
+from mathutils import Vector
+
+WIDTH,HEIGHT=1080,1920
+
+def point(x,y,z=0): return ((x-WIDTH/2)/100,(HEIGHT/2-y)/100,z)
+
+def linear(v):
+    s=v/255
+    return s/12.92 if s<=.04045 else ((s+.055)/1.055)**2.4
+
+def material(color, name=None):
+    if isinstance(color,str):
+        color=tuple(int(color.lstrip('#')[i:i+2],16) for i in (0,2,4))
+    name=name or 'ideas_'+''.join(f'{v:02x}' for v in color[:3])
+    mat=bpy.data.materials.get(name)
+    if mat: return mat
+    mat=bpy.data.materials.new(name); mat.use_nodes=True
+    nodes=mat.node_tree.nodes;nodes.clear()
+    em=nodes.new('ShaderNodeEmission');em.inputs[0].default_value=(*(linear(v) for v in color[:3]),1)
+    out=nodes.new('ShaderNodeOutputMaterial');mat.node_tree.links.new(em.outputs[0],out.inputs[0])
+    mat.diffuse_color=(*(linear(v) for v in color[:3]),1)
+    return mat
+
+def mesh(name, verts, faces, colors=None, mats=None, indices=None):
+    data=bpy.data.meshes.new(name);data.from_pydata(verts,[],faces);data.update()
+    obj=bpy.data.objects.new(name,data);bpy.context.scene.collection.objects.link(obj)
+    if mats is None: mats=[material(c) for c in colors or [(255,255,255)]]
+    for m in mats:data.materials.append(m)
+    if indices:
+        for polygon,index in zip(data.polygons,indices):polygon.material_index=index
+    return obj
+
+def polygon(name,points,color,z=0):
+    curve=bpy.data.curves.new(name,'CURVE');curve.dimensions='2D';curve.fill_mode='BOTH';curve.resolution_u=1
+    spl=curve.splines.new('POLY');spl.points.add(len(points)-1)
+    for p,xy in zip(spl.points,points):p.co=(*point(*xy)[:2],0,1)
+    spl.use_cyclic_u=True
+    obj=bpy.data.objects.new(name,curve);bpy.context.scene.collection.objects.link(obj);obj.location.z=z;curve.materials.append(material(color))
+    return obj
+
+def line(name, points, color=(0,0,0), width=20, z=.2, cyclic=False):
+    curve=bpy.data.curves.new(name,'CURVE');curve.dimensions='3D';curve.resolution_u=12;curve.bevel_depth=width/200;curve.resolution_u=12;curve.bevel_resolution=3;curve.use_fill_caps=True
+    sp=curve.splines.new('POLY');sp.points.add(len(points)-1)
+    for p,xy in zip(sp.points,points):p.co=(*point(*xy),1)
+    sp.use_cyclic_u=cyclic
+    ob=bpy.data.objects.new(name,curve);bpy.context.scene.collection.objects.link(ob);ob.location.z=z;curve.materials.append(material(color))
+    if not cyclic:
+        for x,y in (points[0],points[-1]):ellipse(name+'_cap',x,y,width/2,width/2,color,z=z)
+    return ob
+
+def bezier(name, knots, color=(0,0,0), width=20, z=.2, cyclic=False):
+    c=bpy.data.curves.new(name,'CURVE');c.dimensions='3D';c.resolution_u=20;c.bevel_depth=width/200;c.bevel_resolution=4;c.use_fill_caps=True
+    s=c.splines.new('BEZIER');s.bezier_points.add(len(knots)-1)
+    for p,(x,y) in zip(s.bezier_points,knots):p.co=point(x,y);p.handle_left_type='AUTO';p.handle_right_type='AUTO'
+    s.use_cyclic_u=cyclic
+    ob=bpy.data.objects.new(name,c);bpy.context.scene.collection.objects.link(ob);ob.location.z=z;c.materials.append(material(color))
+    if not cyclic:
+        for x,y in (knots[0],knots[-1]):ellipse(name+'_cap',x,y,width/2,width/2,color,z=z)
+    return ob
+
+def ellipse(name,cx,cy,rx,ry,color=(255,255,255),stroke=None,width=20,z=.3,n=64):
+    pts=[(cx+rx*math.cos(i*2*math.pi/n),cy+ry*math.sin(i*2*math.pi/n)) for i in range(n)]
+    ob=polygon(name,pts,color,z)
+    if stroke:line(name+'_outline',pts,stroke,width,z+.001,True)
+    return ob
+
+def rounded_box(name,x,y,w,h,r,color,stroke=None,width=10,z=.2):
+    points=[]
+    for cx,cy,start in ((x+w-r,y+r,-math.pi/2),(x+w-r,y+h-r,0),(x+r,y+h-r,math.pi/2),(x+r,y+r,math.pi)):
+        points.extend((cx+r*math.cos(start+k*math.pi/12),cy+r*math.sin(start+k*math.pi/12)) for k in range(7))
+    polygon(name,points,color,z)
+    if stroke:line(name+'_outline',points,stroke,width,z+.001,True)
+
+def text(name,body,x,y,size,color=(0,0,0),align='LEFT',z=.6):
+    c=bpy.data.curves.new(name,'FONT');c.body=body;c.size=size/100;c.align_x=align
+    ob=bpy.data.objects.new(name,c);bpy.context.scene.collection.objects.link(ob);ob.location=point(x,y,z);c.materials.append(material(color));return ob
+
+def _tile(kind,size=16,seed=1):
+    """Original deterministic pixels; never substituted silently for matched art."""
+    rng=random.Random(seed)
+    base={'wood':(132,94,52),'wood_top':(170,127,76),'sand':(218,209,156),'stone':(116,117,117),'red_wool':(174,43,34),'green_wool':(113,172,25),'blue_wool':(34,64,133),'white_wool':(209,216,215),'metal':(92,98,99),'grass':(98,135,64),'cyan_grass':(83,182,165),'red_rock':(131,54,43)}.get(kind,(128,128,128))
+    pixels=[]
+    for y in range(size):
+        row=[]
+        for x in range(size):
+            d=rng.choice([-17,-10,-5,0,5,10,16])
+            if kind.startswith('wood'):
+                d+=-23 if y in (3,7,11,15) else 0
+                if (y//4)%2==0 and x in (0,9):d-=25
+            row.append(tuple(max(0,min(255,v+d)) for v in base))
+        pixels.append(row)
+    return pixels
+
+TILES={}
+def tiled_face(name, a,b,c,d,kind='wood',shade=1,z=0,seed=1):
+    """Subdivided real quad with pixel material indices, no image sampling."""
+    key=(kind,seed)
+    if key not in TILES:TILES[key]=_tile(kind,seed=seed)
+    tile=TILES[key];verts=[];faces=[];palette=[];inds=[];lookup={}
+    A,B,C,D=(Vector(p) for p in (a,b,c,d))
+    for iy,row in enumerate(tile):
+        for ix,col in enumerate(row):
+            us=(ix/16,(ix+1)/16);vs=(iy/16,(iy+1)/16)
+            corners=[]
+            for u,v in ((us[0],vs[0]),(us[1],vs[0]),(us[1],vs[1]),(us[0],vs[1])):
+                corners.append(tuple(A*(1-u)*(1-v)+B*u*(1-v)+C*u*v+D*(1-u)*v))
+            offset=len(verts);verts.extend(corners);faces.append((offset,offset+1,offset+2,offset+3))
+            color=tuple(round(v*shade) for v in col)
+            if color not in lookup:lookup[color]=len(palette);palette.append(color)
+            inds.append(lookup[color])
+    return mesh(name,verts,faces,colors=palette,indices=inds)
+
+def cuboid(name, origin, u, v, h, top='wood_top', side='wood', z=0, seed=1):
+    """Screen-calibrated orthographic cuboid with three noncoplanar faces.
+
+    origin is far top corner; u/v are visible top edges in pixels; h is drop.
+    All eight vertices have depth, making contact and foreground occlusion real.
+    """
+    o=Vector(point(origin[0],origin[1],z));U=Vector((u[0]/100,-u[1]/100,-.12));V=Vector((v[0]/100,-v[1]/100,-.13));H=Vector((h[0]/100,-h[1]/100,-.35))
+    a,b,c,d=o,o+U,o+U+V,o+V
+    objs=[tiled_face(name+'_top',a,b,c,d,top,1,seed=seed),tiled_face(name+'_right',b,b+H,c+H,c,side,.70,seed=seed+2),tiled_face(name+'_left',d,c,c+H,d+H,side,.83,seed=seed+3)]
+    for obj in objs:obj['geometry_type']='native cuboid';obj['texture_provenance']='original procedural; needs matched licensed texture before final'
+    return objs
+
+def glass_block(origin=(294,933),scale=1,z=0):
+    ox,oy=origin;u=(178*scale,85*scale);v=(-155*scale,90*scale);h=(0,208*scale)
+    a=(ox,oy);b=(ox+u[0],oy+u[1]);d=(ox+v[0],oy+v[1]);c=(b[0]+v[0],b[1]+v[1]);corn=[a,b,c,d]
+    # Transparent cube is represented by open edge geometry, not opaque fills.
+    for i,p in enumerate(corn):line('GlassEdgeTop',[p,corn[(i+1)%4]],(197,229,234),7*scale,z+.05)
+    for p in (b,c,d):line('GlassEdgeVertical',[p,(p[0],p[1]+h[1])],(192,220,224),7*scale,z+.07)
+    for p,q in ((b,c),(c,d)):line('GlassEdgeBottom',[(p[0],p[1]+h[1]),(q[0],q[1]+h[1])],(192,220,224),7*scale,z+.07)
+    for p in ((210,1040),(370,1080)):line('GlassSpecular',[(p[0]*scale,p[1]*scale),(p[0]*scale+27*scale,p[1]*scale-15*scale)],(213,241,244),11*scale,z+.08)
+
+def bed(origin=(522,1077),scale=1,z=0):
+    ox,oy=origin;u=(188*scale,95*scale);v=(-381*scale,194*scale)
+    def p(a,b,down=0):return (ox+u[0]*a+v[0]*b,oy+u[1]*a+v[1]*b+down)
+    for a,b in ((0,0),(.87,0),(0,.9),(.87,.9)):
+        cuboid('BedLeg',p(a,b,30*scale),(u[0]*.13,u[1]*.13),(v[0]*.10,v[1]*.10),(0,77*scale),top='wood',side='wood',z=z-.1)
+    cuboid('BedFrame',p(0,0,45*scale),u,v,(0,19*scale),z=z)
+    bands=[(0,.22,'white_wool'),(.22,.27,'blue_wool'),(.49,.26,'green_wool'),(.75,.25,'red_wool')]
+    for start,length,kind in bands:
+        cuboid('Bed_'+kind,p(0,start),u,(v[0]*length,v[1]*length),(0,52*scale),top=kind,side=kind,z=z+.1+start*.01,seed=31)
+
+
+def cushion(origin=(500,950),u=(160,35),v=(-35,65),thick=38,z=.1):
+    return cuboid('RedCushion',origin,u,v,(0,thick),top='red_wool',side='red_wool',z=z,seed=71)
+
+
+def anvil(origin=(337,1030),scale=1,z=.05):
+    ox,oy=origin
+    def block(name,x,y,w,d,h):
+        return cuboid(name,(ox+x*scale,oy+y*scale),(w*scale,w*.35*scale),(-d*scale,d*.48*scale),(0,h*scale),top='metal',side='metal',z=z)
+    block('AnvilFoot',-12,125,150,90,30);block('AnvilStem',45,75,45,45,76);block('AnvilHead',-20,0,200,70,62)
+
+# Shared licensed resource pack, supplied by root's ASSET_REGISTRY.
+TEXTURE_ROOT=Path(__file__).resolve().parents[2]/'assets'/'textureless'/'assets'/'minecraft'/'textures'
+
+def licensed_texture_material(filename,shade=1):
+    path=TEXTURE_ROOT/filename
+    if not path.is_file():raise FileNotFoundError(f'Licensed candidate asset unavailable: {path}')
+    name='licensed_'+str(filename).replace('/','_')+f'_{shade}'
+    cached=bpy.data.materials.get(name)
+    if cached:return cached
+    mat=bpy.data.materials.new(name);mat.use_nodes=True;nodes=mat.node_tree.nodes;nodes.clear()
+    tex=nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(path),check_existing=True);tex.interpolation='Closest';tex.extension='REPEAT'
+    em=nodes.new('ShaderNodeEmission');em.inputs[1].default_value=shade
+    out=nodes.new('ShaderNodeOutputMaterial');mat.node_tree.links.new(tex.outputs['Color'],em.inputs[0]);mat.node_tree.links.new(em.outputs[0],out.inputs[0])
+    mat['asset_author']='Null-MC';mat['asset_source']='https://github.com/Null-MC/Textureless';mat['license']='CC0 per root registry; visual candidate pending QA'
+    return mat
+
+def textured_face(name,a,b,c,d,filename,shade=1):
+    ob=mesh(name,[a,b,c,d],[(0,1,2,3)],mats=[licensed_texture_material(filename,shade)])
+    uv=ob.data.uv_layers.new(name='UVMap')
+    for loop,coord in zip(uv.data,((0,1),(1,1),(1,0),(0,0))):loop.uv=coord
+    ob['geometry_type']='native textured block face';return ob
+
+# Replace the procedural table with the available rights-verified candidate.
+def crafting_table(origin=(334,1050),scale=1,z=0):
+    o=Vector(point(*origin,z));U=Vector((166*scale/100,-80*scale/100,-.12));V=Vector((-166*scale/100,-81*scale/100,-.13));H=Vector((0,-210*scale/100,-.35))
+    a,b,c,d=o,o+U,o+U+V,o+V
+    parts=[textured_face('CraftingTableTop',a,b,c,d,'block/crafting_table_top.png',1),textured_face('CraftingTableRight',b,b+H,c+H,c,'block/crafting_table_side.png',.70),textured_face('CraftingTableLeft',d,c,c+H,d+H,'block/crafting_table_front.png',.86)]
+    for pts in ([a,b,c,d,a],[b,b+H,c+H,d+H,d],[c,c+H]):
+        pixel=[(p[0]*100+WIDTH/2,HEIGHT/2-p[1]*100) for p in pts]
+        line('TableHardEdge',pixel,(42,33,14),7*scale,z+.1)
+    return parts
+
+
+def chain_strip(name,start,end,z=1.7):
+    """Three-dimensional rectangular steel links, screen matched to table prop."""
+    dx,dy=end[0]-start[0],end[1]-start[1];length=math.hypot(dx,dy);ux,uy=dx/length,dy/length;nx,ny=-uy,ux
+    for n in range(max(1,int(length/27))):
+        cx=start[0]+ux*(n*27+10);cy=start[1]+uy*(n*27+10)
+        w,h=(30,18) if n%2==0 else (30,10)
+        def q(a,b):return (cx+ux*a+nx*b,cy+uy*a+ny*b)
+        corners=[q(-w/2,-h/2),q(w/2,-h/2),q(w/2,h/2),q(-w/2,h/2)]
+        # Four solid bars leave genuine open hole, no texture/alpha dependency.
+        for k in range(4):
+            p1,p2=corners[k],corners[(k+1)%4]
+            line(name+'_bar',[p1,p2],(73,83,101) if k%2 else (105,117,132),6,z+.002*k)
+
+
+def licensed_block(name,origin,u,v,h,top_texture,side_texture,front_texture=None,z=0):
+    """Geometry with only caller-selected licensed files; no fallback on absence."""
+    o=Vector(point(*origin,z));U=Vector((u[0]/100,-u[1]/100,-.12));V=Vector((v[0]/100,-v[1]/100,-.13));H=Vector((h[0]/100,-h[1]/100,-.35))
+    a,b,c,d=o,o+U,o+U+V,o+V
+    return [textured_face(name+'Top',a,b,c,d,top_texture,1),textured_face(name+'Right',b,b+H,c+H,c,side_texture,.70),textured_face(name+'Left',d,c,c+H,d+H,front_texture or side_texture,.86)]
+
+
+def sifter(origin=(267,1044),scale=1,z=.2):
+    """Source-specific prototype: dark cubic sifter, grate lid and idk label."""
+    u=(190*scale,62*scale);v=(-130*scale,80*scale);h=(0,198*scale)
+    blocks=licensed_block('Sifter',origin,u,v,h,'block/iron_block.png','block/gray_concrete.png',z=z)
+    ox,oy=origin
+    def p(a,b,drop=0):return(ox+u[0]*a+v[0]*b,oy+u[1]*a+v[1]*b+drop)
+    # Recessed lid frame and visible orthogonal wire lattice.
+    for q in (.14,.28,.42,.56,.70,.84):
+        line('SifterGridU',[p(q,.1),p(q,.9)],(43,48,50),7*scale,z+.12)
+        line('SifterGridV',[p(.1,q),p(.9,q)],(54,59,61),7*scale,z+.12)
+    polygon('SifterPlate',[p(.13,1,55*scale),p(.85,1,55*scale),p(.85,1,148*scale),p(.13,1,148*scale)],(64,65,66),z+.15)
+    text('SifterText','idk',p(.47,1)[0],p(.47,1)[1]+120*scale,50*scale,(230,230,230),align='CENTER',z=z+.2)
+    return blocks

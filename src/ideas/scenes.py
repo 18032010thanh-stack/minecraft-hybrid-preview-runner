@@ -1,0 +1,64 @@
+"""Blender scene entry point for Ideas 08–11.
+
+build(video_id,t,ctx) matches the production dispatcher API. The supplied source
+contains real native mesh props, a layered native drawing loader, and a first
+hybrid fidelity canary. It never silently promotes a scaffold to final.
+"""
+import gzip,json,math
+from pathlib import Path
+import bpy
+from . import native as N
+
+HERE=Path(__file__).resolve().parent
+
+
+def add_contours(path,z=2):
+    with gzip.open(path,'rt') as f:data=json.load(f)
+    if data['schema']!='native-drawing-contours/2':
+        raise ValueError('Ideas layered reconstruction requires triangulated v2 geometry')
+    width,height=data['size'];vertices=[];faces=[];materials=[];indices=[]
+    for number,shape in enumerate(data['shapes']):
+        offset=len(vertices)
+        vertices.extend(((x+.5-width/2)/100,(height/2-y-.5)/100,z+number*.001) for x,y in shape['vertices'])
+        faces.extend(tuple(offset+i for i in face) for face in shape['triangles'])
+        indices.extend([number]*len(shape['triangles']))
+        materials.append(N.material(shape['rgb']))
+    obj=N.mesh('IdeasNativeDrawing',vertices,faces,mats=materials,indices=indices)
+    obj['method']='triangulated native vectors, reference-derived isolated drawn layer'
+    bg=data.get('layer_policy',{}).get('outside_background_rgb',[253,253,253])
+    N.polygon('DrawingBackground',[(0,0),(1080,0),(1080,1920),(0,1920)],bg,z=-10)
+    return data
+
+
+def _table_chain():
+    N.chain_strip('TopChain',(247,1124),(447,1091),1.8)
+    N.chain_strip('FallingChain',(359,1212),(408,1422),1.8)
+    N.chain_strip('GroundChain',(174,1404),(377,1457),1.8)
+
+
+def build(video_id:int,t:float,ctx:dict):
+    frame=int(ctx.get('frame',round(t*30)))
+    from ..common.native_contours import reset_scene
+    scene=reset_scene(ctx.get('width',1080),ctx.get('height',1920),ctx.get('fps',30))
+    scene.render.engine='BLENDER_EEVEE_NEXT'
+    contours=ctx.get('contour_path')
+    if contours:
+        add_contours(contours,z=2)
+    elif (HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.json.gz').exists():
+        candidate=HERE/'canary_data'/f'video{video_id:02d}'/f'{frame:06d}.json.gz'
+        if not candidate.exists():raise FileNotFoundError('Run trace_layers.py for the canary first')
+        add_contours(candidate,z=2)
+    else:
+        raise RuntimeError(f'Ideas {video_id} frame {frame} has no approved drawing layer. Do not substitute a generic figure.')
+    if video_id==11 and 384<=frame<476:
+        N.crafting_table();_table_chain()
+    elif video_id==11 and 230<=frame<310:
+        # Wood block visible through / below the breakable glass.
+        N.cuboid('OakPlank',(294,1141),(178,85),(-155,90),(0,211),z=.1)
+        if frame<285:N.glass_block()
+    elif video_id==8 and 800<=frame<938:
+        N.bed()
+    scene['reference_video_id']=video_id;scene['reference_frame_zero_based']=frame
+    scene['production_status']='CONSTRUCTED_CANDIDATE_NOT_APPROVED'
+    scene['unresolved']='MC texture matching and tracked prop motion; see shot manifest'
+    return scene

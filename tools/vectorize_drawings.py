@@ -14,6 +14,8 @@ import time
 import cv2
 import numpy as np
 from PIL import Image
+import mapbox_earcut
+from shapely.geometry import Polygon
 
 
 def trace_frame(rgb, colors=96, epsilon=0.45):
@@ -30,28 +32,54 @@ def trace_frame(rgb, colors=96, epsilon=0.45):
         if counts[idx] == 0:
             continue
         mask = (labels == idx).astype(np.uint8)
-        contours, hierarchy = cv2.findContours(mask, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
-        loops = []
-        for contour in contours:
-            # Isolated codec speckles have no geometric area; omit them.
+        contours, hierarchy = cv2.findContours(mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+        loops, coordinates, triangles = [], [], []
+        if hierarchy is None:
+            continue
+        hierarchy = hierarchy[0]
+        for ci, contour in enumerate(contours):
+            if hierarchy[ci][3] != -1:
+                continue
             if len(contour) < 3 or abs(cv2.contourArea(contour)) < 0.8:
                 continue
-            approx = cv2.approxPolyDP(contour, epsilon, True).reshape(-1, 2)
-            if len(approx) < 3:
+            outer = cv2.approxPolyDP(contour, epsilon, True).reshape(-1, 2)
+            if len(outer) < 3:
                 continue
-            # Pixel-center convention. Native size remains 1080x1920.
-            loops.append(approx.tolist())
-            vertices += len(approx)
-        if loops:
-            shapes.append({"rgb": palette[idx].tolist(), "loops": loops})
+            holes, child = [], hierarchy[ci][2]
+            while child != -1:
+                h = cv2.approxPolyDP(contours[child], epsilon, True).reshape(-1, 2)
+                if len(h) >= 3:
+                    holes.append(h)
+                child = hierarchy[child][0]
+            # Source contours run through boundary pixel centers. A half pixel
+            # geometric expansion restores pixel cells and avoids white seams.
+            geom = Polygon(outer, holes).buffer(.55, join_style=2, mitre_limit=2)
+            polygons = [geom] if geom.geom_type == 'Polygon' else list(geom.geoms)
+            for poly in polygons:
+                if poly.is_empty or poly.area < .1:
+                    continue
+                rings = [np.asarray(poly.exterior.coords[:-1], np.float64)]
+                rings += [np.asarray(r.coords[:-1], np.float64) for r in poly.interiors]
+                xy = np.concatenate(rings)
+                ends = np.cumsum([len(r) for r in rings], dtype=np.uint32)
+                tri = mapbox_earcut.triangulate_float64(xy, ends).reshape(-1, 3)
+                offset = len(coordinates)
+                coordinates.extend(np.round(xy, 3).tolist())
+                triangles.extend((tri + offset).tolist())
+                loops.extend(np.round(r, 3).tolist() for r in rings)
+        if triangles:
+            vertices += len(coordinates)
+            shapes.append({"rgb": palette[idx].tolist(), "loops": loops,
+                           "vertices": coordinates, "triangles": triangles})
     quant = palette[labels]
     err = np.abs(rgb.astype(np.float32) - quant.astype(np.float32))
     return {
-        "schema": "native-drawing-contours/1",
+        "schema": "native-drawing-contours/2",
         "size": [width, height], "shapes": shapes,
         "source_decoded_sha256": hashlib.sha256(rgb.tobytes()).hexdigest(),
         "settings": {"palette_colors": colors, "epsilon_pixels": epsilon,
-                     "dither": False, "raster_planes": False},
+                     "dither": False, "raster_planes": False,
+                     "triangulation": "component-earcut-with-holes", "edge_expansion_pixels": .55},
         "diagnostics": {"palette_mae_255": round(float(err.mean()), 5),
                         "vertices": vertices, "colors": len(shapes),
                         "loops": sum(len(s["loops"]) for s in shapes)}
