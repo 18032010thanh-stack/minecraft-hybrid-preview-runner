@@ -109,12 +109,20 @@ def _plaza(c,cam,t,warm):
     for x in [-1120,-730,-340,50,440,830,1220]:
         c.wl(cam,(x,-13),(x+42,-13),3.5,mix((125,163,184),(230,198,129),warm),-.65)
 
-def _spectator(c,cam,t,x,scale,level=0,clapping=False,z=0,walking=False,face=1,phase_shift=0):
+def _spectator(c,cam,t,x,scale,level=0,clapping=False,z=0,walking=False,face=1,phase_shift=0,settle=0,clap_weight=1):
     hip=(x,170);h1=(x-25,132);h2=(x+25,136)
     if clapping:
         phase=(t-26.95+phase_shift)% .6;gap=20*(1-ease(0,.16,phase))+20*ease(.20,.47,phase)
-        h1=(x+11-gap,225);h2=(x+15+gap,225)
-    p=walk(x,face=face,energy=.32) if walking else pose(hip,.02,[(x-15,10),(x+15,10)],[h1,h2],face=face)
+        if clap_weight>=1:h1=(x+11-gap,225);h2=(x+15+gap,225)
+        else:h1=mix(h1,(x+11-gap,225),clap_weight);h2=mix(h2,(x+15+gap,225),clap_weight)
+    standing=pose(hip,.02,[(x-15,10),(x+15,10)],[h1,h2],face=1 if walking and settle else face)
+    p=walk(x,face=face,energy=.32) if walking else standing
+    if walking and settle>0:
+        # Deceleration ends with a supported settling step and a gradual turn.
+        # The entire pose, including knee, hip and hands, shares this transition;
+        # there is no one-frame replacement at the end of the entrance.
+        p={k:mix(v,standing[k],settle) if k!='_meta' else dict(v) for k,v in p.items()}
+        p['_meta']['face']=mix(face,1,settle)
     if scale!=1:
         p={k:((v[0]-x)*scale+x,v[1]*scale+level) if k!='_meta' else v for k,v in p.items()}
         p['_meta']=dict(p['_meta']);p['_meta']['floor']=level
@@ -138,13 +146,15 @@ def frame(t):
         if t<entry:continue
         target=-310+j*43;direction=1 if j<8 else -1
         progress=ease(entry,entry+1.6,t);x=mix(-730 if direction==1 else 730,target,progress)
-        _spectator(c,cam,t,x,.54+.13*rnd(j,16),level=38,z=-.15+j*.003,clapping=progress>=1,walking=progress<1,face=direction if progress<1 else 1,phase_shift=.012*(j%4))
+        settle=ease(entry+1.12,entry+1.6,t)
+        _spectator(c,cam,t,x,.54+.13*rnd(j,16),level=38,z=-.15+j*.003,clapping=settle>0,walking=progress<1,face=direction if progress<1 else 1,phase_shift=.012*(j%4),settle=settle)
     if 10<t<16.5:
         x=560-1240*ease(10,16.5,t);p=walk(x,energy=.55,face=-1)
         draw_actor(c,cam,p,color=(119,141,156),accent=(137,152,156),z=-.2)
-    if t>=12.2:
-        entry=ease(12.2,15.2,t);x=mix(-580,-205,entry)
-        _spectator(c,cam,t,x,.73,0,clapping=t>=26.7,z=1,walking=entry<1)
+    if t>=10.2:
+        # Establish the first listener in the wide shot, before the 14 s cut.
+        entry=ease(10.2,12.7,t);x=mix(-580,-205,entry)
+        _spectator(c,cam,t,x,.73,0,clapping=t>=26.6,z=1,walking=entry<1,settle=ease(12.22,12.7,t),clap_weight=ease(26.6,27.1,t))
     _drums(c,cam,t)
     palms=t>=21.8;left,ltip,ldelta=_hand(t,0,palms);right,rtip,rdelta=_hand(t,1,palms)
     if 18.55<=t<21.8:

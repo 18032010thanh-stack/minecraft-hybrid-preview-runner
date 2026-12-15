@@ -1,131 +1,37 @@
 {
-  "mode": "full",
-  "revision": "R03_FULL_NATIVE_5_FILMS",
+  "mode": "proof",
+  "revision": "R04_EP05_BOUNDED_MOTION_REPAIR",
   "width": 1080,
   "height": 1920,
   "fps": 30,
   "samples": 16,
-  "max_parallel": 20,
+  "max_parallel": 4,
+  "repair_base_commit": "2172fb133047ac87e5812f2198e27234f37b8775",
+  "repair_base_run_id": 49584188237,
   "jobs": [
     {
-      "episode": "01",
-      "start": 0,
-      "end": 300,
-      "label": "ep01-full-f0000-f0299"
-    },
-    {
-      "episode": "01",
+      "episode": "05",
       "start": 300,
-      "end": 600,
-      "label": "ep01-full-f0300-f0599"
-    },
-    {
-      "episode": "01",
-      "start": 600,
-      "end": 900,
-      "label": "ep01-full-f0600-f0899"
-    },
-    {
-      "episode": "01",
-      "start": 900,
-      "end": 1200,
-      "label": "ep01-full-f0900-f1199"
-    },
-    {
-      "episode": "02",
-      "start": 0,
-      "end": 300,
-      "label": "ep02-full-f0000-f0299"
-    },
-    {
-      "episode": "02",
-      "start": 300,
-      "end": 600,
-      "label": "ep02-full-f0300-f0599"
-    },
-    {
-      "episode": "02",
-      "start": 600,
-      "end": 900,
-      "label": "ep02-full-f0600-f0899"
-    },
-    {
-      "episode": "02",
-      "start": 900,
-      "end": 1200,
-      "label": "ep02-full-f0900-f1199"
-    },
-    {
-      "episode": "03",
-      "start": 0,
-      "end": 300,
-      "label": "ep03-full-f0000-f0299"
-    },
-    {
-      "episode": "03",
-      "start": 300,
-      "end": 600,
-      "label": "ep03-full-f0300-f0599"
-    },
-    {
-      "episode": "03",
-      "start": 600,
-      "end": 900,
-      "label": "ep03-full-f0600-f0899"
-    },
-    {
-      "episode": "03",
-      "start": 900,
-      "end": 1200,
-      "label": "ep03-full-f0900-f1199"
-    },
-    {
-      "episode": "04",
-      "start": 0,
-      "end": 300,
-      "label": "ep04-full-f0000-f0299"
-    },
-    {
-      "episode": "04",
-      "start": 300,
-      "end": 600,
-      "label": "ep04-full-f0300-f0599"
-    },
-    {
-      "episode": "04",
-      "start": 600,
-      "end": 900,
-      "label": "ep04-full-f0600-f0899"
-    },
-    {
-      "episode": "04",
-      "start": 900,
-      "end": 1200,
-      "label": "ep04-full-f0900-f1199"
+      "end": 420,
+      "label": "ep05-r04-repair-f0300-f0419"
     },
     {
       "episode": "05",
-      "start": 0,
-      "end": 300,
-      "label": "ep05-full-f0000-f0299"
+      "start": 420,
+      "end": 480,
+      "label": "ep05-r04-repair-f0420-f0479"
     },
     {
       "episode": "05",
-      "start": 300,
-      "end": 600,
-      "label": "ep05-full-f0300-f0599"
-    },
-    {
-      "episode": "05",
-      "start": 600,
+      "start": 780,
       "end": 900,
-      "label": "ep05-full-f0600-f0899"
+      "label": "ep05-r04-repair-f0780-f0899"
     },
     {
       "episode": "05",
       "start": 900,
-      "end": 1200,
-      "label": "ep05-full-f0900-f1199"
+      "end": 1020,
+      "label": "ep05-r04-repair-f0900-f1019"
     }
   ]
 }
