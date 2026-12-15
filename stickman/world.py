@@ -31,7 +31,7 @@ def city(c,cam,t=0,palette='night',base=1160,density=1.0):
             c.rect(x,yy,w,h+450,col,z)
             c.rect(x+w*.77,yy,w*.23,h+450,mix(col,(0,9,18),.33),z+.002)
             if rnd(i,88)>.5:c.rect(x+w*.3,yy-28,w*.44,28,col,z+.004)
-            if rnd(i,89)>.75:c.line((x+w*.5,yy-28),(x+w*.5,yy-73),2.4,col,z+.005)
+            if rnd(i,89)>.75:c.line((x+w*.5,yy),(x+w*.5,yy-73),2.4,col,z+.005)
             step=26+layer*5
             for r in range(int(h/step)):
                 for k in range(max(1,int(w/(step+3)))):

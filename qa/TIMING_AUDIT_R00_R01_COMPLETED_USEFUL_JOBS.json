@@ -1,0 +1,405 @@
+{
+  "runs": [
+    {
+      "run_id": 49577025296,
+      "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49577025296",
+      "head_sha": "022294237c3784542135eabf4b169ea04c75b30d",
+      "status": "completed",
+      "conclusion": "success",
+      "latest_attempt": 1,
+      "observed_attempts": [
+        1
+      ],
+      "fetched_at": "2026-12-15T15:42:05Z",
+      "workflow_wall_seconds": 277.0,
+      "workflow_wall_is_final": true,
+      "summed_runner_seconds_observed": 320.0,
+      "union_of_job_intervals_seconds": 267.0,
+      "peak_simultaneous_jobs": 2,
+      "mean_active_job_parallelism": 1.1985,
+      "native_job_union_seconds": 194.0,
+      "native_job_runner_seconds": 247.0,
+      "peak_simultaneous_native_jobs": 2,
+      "workflow_seconds_without_an_observed_job": 10.0,
+      "summed_job_stage_seconds": {
+        "preflight_job": 13.0,
+        "native_shard_jobs": 247.0,
+        "proof_collection_job": 60.0
+      },
+      "summed_step_seconds": {
+        "other_steps": 9.0,
+        "checkout": 17.0,
+        "artifact_upload": 13.0,
+        "dependency_install": 115.0,
+        "native_render_step_including_wrapper": 148.0,
+        "chunk_validation_and_encode": 4.0,
+        "artifact_download": 3.0,
+        "proof_audio_and_inspection": 2.0
+      },
+      "job_status_counts": {
+        "success": 4,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 152657762029,
+          "name": "check",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 13.0
+        },
+        {
+          "id": 152657977646,
+          "name": "Native EP05 - ep05-stills",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 54.0
+        },
+        {
+          "id": 152657977705,
+          "name": "Native EP05 - ep05-drumming-motion",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 193.0
+        },
+        {
+          "id": 152660614767,
+          "name": "proof",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 60.0
+        }
+      ],
+      "coverage_warnings": []
+    },
+    {
+      "run_id": 49579251145,
+      "url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49579251145",
+      "head_sha": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "status": "in_progress",
+      "conclusion": null,
+      "latest_attempt": 1,
+      "observed_attempts": [
+        1
+      ],
+      "fetched_at": "2026-12-15T15:52:21Z",
+      "workflow_wall_seconds": 643.0,
+      "workflow_wall_is_final": false,
+      "summed_runner_seconds_observed": 3160.0,
+      "union_of_job_intervals_seconds": 637.0,
+      "peak_simultaneous_jobs": 8,
+      "mean_active_job_parallelism": 4.9608,
+      "native_job_union_seconds": 624.0,
+      "native_job_runner_seconds": 3147.0,
+      "peak_simultaneous_native_jobs": 8,
+      "workflow_seconds_without_an_observed_job": 6.0,
+      "summed_job_stage_seconds": {
+        "preflight_job": 13.0,
+        "native_shard_jobs": 3147.0
+      },
+      "summed_step_seconds": {
+        "other_steps": 19.0,
+        "checkout": 21.0,
+        "artifact_upload": 43.0,
+        "dependency_install": 979.0,
+        "native_render_step_including_wrapper": 2047.0,
+        "chunk_validation_and_encode": 23.0
+      },
+      "job_status_counts": {
+        "success": 10,
+        "in_progress": 1
+      },
+      "jobs": [
+        {
+          "id": 152665769065,
+          "name": "check",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 13.0
+        },
+        {
+          "id": 152665979145,
+          "name": "Native EP05 - ep05-recovery-motion",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 401.0
+        },
+        {
+          "id": 152665979156,
+          "name": "Native EP03 - ep03-stills",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 78.0
+        },
+        {
+          "id": 152665979167,
+          "name": "Native EP01 - ep01-rescue-motion",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 470.0
+        },
+        {
+          "id": 152665979180,
+          "name": "Native EP02 - ep02-stills",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 96.0
+        },
+        {
+          "id": 152665979184,
+          "name": "Native EP03 - ep03-collapse-motion",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 511.0
+        },
+        {
+          "id": 152665979254,
+          "name": "Native EP05 - ep05-stills",
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "runner_seconds_observed": 624.0
+        },
+        {
+          "id": 152665979323,
+          "name": "Native EP01 - ep01-stills",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 83.0
+        },
+        {
+          "id": 152665979332,
+          "name": "Native EP04 - ep04-scooter-motion",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 427.0
+        },
+        {
+          "id": 152665979349,
+          "name": "Native EP04 - ep04-stills",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 91.0
+        },
+        {
+          "id": 152665979352,
+          "name": "Native EP02 - ep02-sync-motion",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds_observed": 366.0
+        }
+      ],
+      "coverage_warnings": []
+    }
+  ],
+  "across_observed_runs": {
+    "observed_workflow_window_seconds": 1245.0,
+    "sum_workflow_wall_seconds": 920.0,
+    "union_workflow_lifetimes_seconds": 920.0,
+    "gaps_between_observed_workflows_seconds": 325.0,
+    "summed_runner_seconds_observed": 3480.0,
+    "union_of_running_job_intervals_seconds": 904.0,
+    "peak_simultaneous_jobs": 8
+  },
+  "native_receipts_available_locally": [
+    {
+      "path": "analysis/canary_stills/receipt.json",
+      "receipt_sha256": "9e3cde4188883ceabad72ccc3bed62fb8ab6e779cb5f4ea8bf0c7be8ac062f70",
+      "run_id": "49577025296",
+      "source_commit": "022294237c3784542135eabf4b169ea04c75b30d",
+      "episode": "05",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 4,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 8,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 16.6336,
+      "blender_batch_geometry_build_seconds": 0.2555,
+      "blender_process_reported_elapsed_seconds": 16.889546999999993,
+      "wrapper_wall_seconds": 19.468708394000004,
+      "batch_render_seconds_per_frame": 2.0792
+    },
+    {
+      "path": "analysis/r01_stills/ep04/receipt.json",
+      "receipt_sha256": "5c0ffde196eecce8872488fa6a007aac836753f401dcf55a77192ef862fbf2a5",
+      "run_id": "49579251145",
+      "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "episode": "04",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 16,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 8,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 44.7578,
+      "blender_batch_geometry_build_seconds": 0.3267,
+      "blender_process_reported_elapsed_seconds": 45.08508617899999,
+      "wrapper_wall_seconds": 47.988937029,
+      "batch_render_seconds_per_frame": 5.59473
+    },
+    {
+      "path": "analysis/r01_stills/ep03/receipt.json",
+      "receipt_sha256": "0e1c27d9f8a6361f5f16c8d53b57dbafda09a64daf20a223c2b54afb4af358b1",
+      "run_id": "49579251145",
+      "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "episode": "03",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 16,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 8,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 34.4979,
+      "blender_batch_geometry_build_seconds": 0.1668,
+      "blender_process_reported_elapsed_seconds": 34.665115724,
+      "wrapper_wall_seconds": 37.171993975999996,
+      "batch_render_seconds_per_frame": 4.31224
+    },
+    {
+      "path": "analysis/r01_stills/ep01/receipt.json",
+      "receipt_sha256": "99aa24ed72f11b5cd7346d827a4e657195fa7798fcfaefbe0e22744f74a2d9b0",
+      "run_id": "49579251145",
+      "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "episode": "01",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 16,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 8,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 28.6234,
+      "blender_batch_geometry_build_seconds": 0.2949,
+      "blender_process_reported_elapsed_seconds": 28.91873533499995,
+      "wrapper_wall_seconds": 31.623965926000096,
+      "batch_render_seconds_per_frame": 3.57792
+    },
+    {
+      "path": "analysis/r01_stills/ep02/receipt.json",
+      "receipt_sha256": "d19eb1f002819056cced7289af5c7661ad7b40580562150f95c4eb081b192a72",
+      "run_id": "49579251145",
+      "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "episode": "02",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 16,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 8,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 43.2855,
+      "blender_batch_geometry_build_seconds": 0.2764,
+      "blender_process_reported_elapsed_seconds": 43.56232342200002,
+      "wrapper_wall_seconds": 47.13959304699998,
+      "batch_render_seconds_per_frame": 5.41069
+    },
+    {
+      "path": "analysis/r01_motion/ep01/receipt.json",
+      "receipt_sha256": "f2808109c7fdb4d153fbb1c4d752b0192a5aa5e7381737f682a480498cdea6d7",
+      "run_id": "49579251145",
+      "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "episode": "01",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 16,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 75,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 404.8271,
+      "blender_batch_geometry_build_seconds": 4.2145,
+      "blender_process_reported_elapsed_seconds": 409.05897932600004,
+      "wrapper_wall_seconds": 423.50882484500005,
+      "batch_render_seconds_per_frame": 5.39769
+    },
+    {
+      "path": "analysis/r01_motion/ep02/receipt.json",
+      "receipt_sha256": "a1f8d98552c43d05de90ee2d5d5d96ab30e55cede638c6a3718fad666f862f14",
+      "run_id": "49579251145",
+      "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "episode": "02",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 16,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 81,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 279.1437,
+      "blender_batch_geometry_build_seconds": 1.8027,
+      "blender_process_reported_elapsed_seconds": 280.96082506600004,
+      "wrapper_wall_seconds": 293.42439772899996,
+      "batch_render_seconds_per_frame": 3.44622
+    },
+    {
+      "path": "analysis/r01_motion/ep05/receipt.json",
+      "receipt_sha256": "62891ca19353f30f1161623e0a407a5ae3fea013d8f4b622b722e1bc051f0bc7",
+      "run_id": "49579251145",
+      "source_commit": "0be23ae63a7dfee6408859268c1919b17c92786f",
+      "episode": "05",
+      "profile": {
+        "engine": "CYCLES",
+        "blender": "4.0.2",
+        "samples": 16,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "receipt_frame_count": 90,
+      "exit_code": 0,
+      "blender_batch_render_seconds": 323.1068,
+      "blender_batch_geometry_build_seconds": 4.475,
+      "blender_process_reported_elapsed_seconds": 327.59881061100003,
+      "wrapper_wall_seconds": 340.99717851400004,
+      "batch_render_seconds_per_frame": 3.59008
+    }
+  ],
+  "interpretation": {
+    "runner_seconds": "Sum of job start-to-finish intervals, including setup, render, encoding and transfer. Parallel jobs overlap in wall time.",
+    "workflow_wall": "created_at to updated_at for a completed run; created_at to snapshot time for an active run. It is not the whole project duration.",
+    "gaps": "No activity in the observed workflows during these intervals. Coding, review, asset work, other repos and user activity are not measured. These are not proven idle time.",
+    "render_step": "The native-render workflow step includes Python wrapper, Blender startup, geometry, rendering, cropping and manifest work. Use receipt batch metrics for narrower render timing.",
+    "receipt_coverage": "Only explicitly supplied local receipts are included. Missing receipts do not imply missing frames. Workflow success and numeric counts do not establish aesthetic approval.",
+    "benchmark": "Different samples, geometry, source, resolution or frame mix are not a like-for-like speed comparison.",
+    "usage_and_credit": "UNKNOWN: no usage source was provided."
+  }
+}

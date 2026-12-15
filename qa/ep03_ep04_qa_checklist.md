@@ -1,6 +1,6 @@
 # EP03 / EP04 native review checklist
 
-Status: source authored and analytic checks passed; visual, motion and integrated audio QA are **pending native GitHub renders**. Do not turn a successful workflow or zero reach errors into a visual quality pass.
+Status: R01 native still review and the two targeted R01 motion windows are complete. Bounded fixes are in source; focused native R02 rechecks and full integrated audio/story QA remain pending. Do not turn a successful workflow or zero reach errors into a visual quality pass.
 
 ## Verified before native rendering
 
@@ -57,4 +57,32 @@ Additional focused windows only if stills or the first proof expose a concrete u
 
 ## Review recording
 
-For each native revision record only the actual issue, affected frame/time interval, severity, correction and recheck result. Re-render changed intervals only when possible. Current visual QA: **pending**. Current motion QA: **pending**. Current integrated audio/story QA: **pending**.
+For each native revision record only the actual issue, affected frame/time interval, severity, correction and recheck result. Re-render changed intervals only when possible. Current visual QA: **R01 reviewed; R02 fixes pending**. Current motion QA: **two targeted R01 windows reviewed**. Current integrated audio/story QA: **pending**.
+
+### R01 native still review
+
+All eight full-resolution PNGs for each episode were visually inspected: F0030, F0190, F0370, F0520, F0660, F0800, F1000 and F1170. Files: `analysis/r01_stills/ep03/` and `analysis/r01_stills/ep04/`.
+
+| Confirmed issue | Native evidence | Bounded correction | Affected range | Status |
+| --- | --- | --- | --- | --- |
+| EP03 clay/bowl appeared above its wheel support | Clear gap in F0520, F0660, F0800, F1000 and F1170 | Raised wheel plates, spokes, tools and pedestal by 10 world units so support centre equals the unchanged clay base y133. Added a narrow contact shadow; settled loose fragments onto the same support plane. | Entire wheel; fragments 8.25–18 s | Source fixed; native R02 pending. |
+| EP03 inserted flower stem continued down the front of the bowl | F1000 and F1170 | Clipped the submerged stem below the mouth during lowering and after placement. Added a lift–carry–lower path: lift31.0–31.5, carry31.5–32.35 with cut-end exactly at mouth height, lower32.35–32.8. Flower height and final hand position are unchanged. | 31.0–40 s | Source fixed; native R02 pending. |
+| EP03 room wall and hanging cable ended within wide views | F0030 and F1170 show a dark strip above the wall; cable starts in midair | Extended wall panels and cable above the visible viewport. | Most visible 0–4 s and final wide shot | Source fixed; native R02 pending. |
+| EP04 shop foreground mask clipped courier's leg/resting hand | F1000 and F1170 | Moved delivery/aftermath courier root and feet 40 world units left, with a smooth approach from 29.7 s. Fixed handoff/window targets remain unchanged; rest hands and bag take-out start move with the body. | 29.7–40 s | Source fixed; native R02 pending. |
+| EP04 scooter shadow floated at elevated foot height | F0800 | Explicit ground plane y0 for the scooter rider shadow, independent of elevated feet. | 22.3–29.7 s | Source fixed; native R02 pending. |
+| Offscreen labels leaked into adjacent atlas tiles | EP04 F0190/F0660/F1000 have extra floating TRAM labels | Reported to root for shared font/tile clipping. No duplicate episode workaround. | Shared renderer issue | Root owns correction. |
+
+Post-fix analytic evidence: zero reach errors across 1,200 revised EP03 potter samples and 1,200 revised EP04 courier samples. EP03 maximum right-leg outer edge remains x=-12.68, with pedestal edge x=-9. EP04 maximum delivery leg and toe outer edge is x=1093.67, with foreground wall edge x=1095. Changed contact points and frame construction pass focused checks. The flower path has zero endpoint clamping and exact wrist attachment through90native-frame samples; its cut-end remains at or above the rim before lowering.
+
+EP04 F0370 has dense bodies and props, but the two heads, active notebook and open bag remain distinguishable. No unsupported whole-shot layout change was made. F0660's close offer pose has not yet been covered by a moving proof. The subsequent scooter motion was inspected as recorded below.
+
+### R01 targeted native motion review
+
+Both raw clips are1080×1920,30fps,2.8s with no audio. They were inspected through Video Tool at10fps across the complete clip window, four cursor pages per clip. This is temporal frame inspection, not an integrated audio or final-speed playback pass.
+
+- EP03 source`sediment://file_00000000de3082118844ab4d20a8e1c2`, local`analysis/r01_motion/ep03/chunk.mp4`, original time7.2–10.0s. At7.2–8.2 the working hands trace the tall vessel surface. First visible chips appear by8.3; wrists release and the torso withdraws as the form compresses through9.1. Feet/stool remain stable. A clear recoil hold begins by9.3. Existing base/fragment support-plane issues match the already fixed R01 still findings; no additional source edit was needed for this window.
+- EP04 source`sediment://file_000000006fa882a78f113dda3b23ff41`, local`analysis/r01_motion/ep04/chunk.mp4`, original time22.5–25.3s. The deck foot stays on the deck, both hands stay on the handlebar, the pushing foot remains in a ground stance then recovers, and the companion changes into walking while the tracking camera preserves direction. At24.0–24.1 and25.0–25.1 the recovery knee visibly crossed the scooter stem. The existing elevated-shadow and floating text problems also appear and are already addressed by the R02 fixes/shared font clipping.
+
+The EP04 knee issue received one bounded motion correction: acceptance now rises tohip y159; push retains that supported height, and recovery rises over the deck leg before settling for the next push. The fixed ankle paths, grip paths, scooter displacement and story times are unchanged. Braking settles tohip y160. Affected interval21.2–29.7s. A300fps analytical sweep of2,550samples found zero reach clamps. The knee outer edge previously reached13.79world units beyond the stem centre; after correction it stays at or behind−6.49, leaving2.49world units to the stem's left border at−4. Grip contact is exact after22.3s; the declared final acceptance transition differs by at most0.076world units before22.3s. This geometric result awaits native R02 F0800 recheck.
+
+Recommended R02 witness frames: EP03 F0030/F0520/F0957/F1000/F1170; EP04 F0190/F0800/F1000/F1170. EP04 F0723 is an optional additional witness for the former recovery-knee crossing. Sources are frozen following this bounded correction; no other polish edits are proposed.

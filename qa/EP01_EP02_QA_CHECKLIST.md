@@ -2,9 +2,9 @@
 
 Prepared 2026-12-15. Scope: the two original 40-second episodes authored in production/stickman/ep01.py and ep02.py.
 
-**Native review status: PENDING for every item below.** The earlier pose/contact sweeps establish analytic consistency only. They do not establish rendered visibility, convincing movement, story clarity, or sound quality. The EP05 canary was seen as a shared style baseline; it is not evidence that either episode below passes.
+**Native review status: R01 reviewed; bounded corrections frozen for R02.** See `analysis/EP01_EP02_R01_REVIEW.md` for all 16 still observations, the two short silent motion windows, concrete failures and exact corrections. The checklist items below remain pending for complete-shot/final acceptance where coverage is partial. Analytic pose/contact sweeps establish consistency only; they do not establish rendered visibility, convincing movement, story clarity, or sound quality.
 
-Episode sources are held stable pending cloud-rendered evidence. No local production/proof rendering is permitted.
+Episode sources are frozen for focused cloud-rendered R02 evidence. No local production/proof rendering is permitted.
 
 ## How to record a decision
 
@@ -119,11 +119,11 @@ Shared cycle duration is 1.35 s; first cycle starts at t=20.0 s.
 
 | Round | Required evidence and purpose | EP01 status | EP02 status |
 |---|---|---|---|
-| Native round 1 | 16-sample still coverage across all nine shots, plus EP01 624:699 and EP02 600:681 moving proofs. Diagnose framing, depth and physical readability. Unsynchronized EP02 stills must also be inspected. | PENDING | PENDING |
-| Native round 2 | Review corrected native frames/motion at every failed risk window; compare each correction to its recorded observation. A changed shared material requires fresh native evidence. | PENDING | PENDING |
+| Native round 1 | 16-sample still coverage across all nine shots, plus EP01 624:699 and EP02 600:681 moving proofs. Diagnose framing, depth and physical readability. Unsynchronized EP02 stills must also be inspected. | REVIEWED; rope/fastening/framing defects recorded | REVIEWED; active blade crop/label/chimney defects recorded |
+| Native round 2 | Review corrected native frames/motion at every failed risk window; compare each correction to its recorded observation. A changed shared material requires fresh native evidence. | FROZEN, native correction proof pending | FROZEN, native correction proof pending |
 | Native round 3 | Review assembled final full-length MP4 with original sound. Check causal continuity, complete pace arc, captions, sound timing, final technical format and source/build identity. | PENDING | PENDING |
 
 Analytic checks already completed: 1,200 poses per episode, no unreachable limbs, no principal actor bounds violations after camera corrections, deterministic sampled geometry, serializable metadata and valid shape depth. These are prerequisites only.
 
-**Current decision: EP01 native quality NOT YET ASSESSED. EP02 native quality NOT YET ASSESSED. Neither is final.**
+**Current decision: R01 native defects were assessed and bounded source corrections completed. Focused R02 native proof and full-length R03 with audio remain pending. Neither episode is final.**
 

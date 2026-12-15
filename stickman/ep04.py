@@ -417,7 +417,7 @@ def _courier(t):
         k = ease(21.2, 22.3, t)
         grip = _scooter_geometry(t)[2]
         targets = [(grip[0] - 12, grip[1]), (grip[0] + 12, grip[1])]
-        p = pose(hip=(x, mix(111, 145, k)), lean=mix(.04, .25, k),
+        p = pose(hip=(x, mix(111, 159, k)), lean=mix(.04, .25, k),
                  feet=[mix((185, 10), (100, 40), k), mix((258, 10), (145, 10), k)],
                  hands=[mix((195, 139), targets[0], k), mix((244, 139), targets[1], k)], head_tilt=.04, face=1)
         if t >= 22.28:
@@ -436,7 +436,12 @@ def _courier(t):
             push = mix(push, (sx - 27, 10), ease(29, 29.7, t))
         feet = [(sx - 85, 40), push]
         hands = [(grip[0] - 12, grip[1]), (grip[0] + 12, grip[1])]
-        p = pose(hip=(sx - 65, 145 + 2.5 * sin(pi * f)), lean=.25, feet=feet, hands=hands, head_tilt=.04, face=1)
+        # Rise over the supporting deck leg as the pushing foot recovers.
+        # This transfers weight visibly and keeps both knees behind the stem.
+        recovery = max(0., (f - .55) / .45)
+        hip_y = 159 + 2.5 * sin(pi * f) + 30 * sin(pi * recovery)
+        hip_y = mix(hip_y, 160, ease(29, 29.7, t))
+        p = pose(hip=(sx - 65, hip_y), lean=.25, feet=feet, hands=hands, head_tilt=.04, face=1)
         p["_meta"]["floor"] = 0  # Shadow belongs to the pavement even when both feet are above it.
         con = [("wrist_l", hands[0], "scooter_grip"), ("wrist_r", hands[1], "scooter_grip"),
                ("ankle_l", feet[0], "scooter_deck")]

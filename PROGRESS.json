@@ -5,24 +5,27 @@
   "references_available": 5,
   "missing_reference": null,
   "final_count": 0,
-  "native_rendered_frames": 446,
+  "native_rendered_frames": 28,
   "qa_passed_seconds": 0,
   "credit_usage": null,
   "token_usage": null,
   "episodes": {
-    "01": "R01_images_reviewed_motion_review_pending_R02_fixes",
-    "02": "R01_images_reviewed_motion_review_pending_R02_fixes",
-    "03": "R01_images_reviewed_motion_review_pending_R02_fixes",
-    "04": "R01_images_reviewed_motion_review_pending_R02_fixes",
-    "05": "R01_motion_reviewed_stills_recovered_by_R02"
+    "01": "R02_targeted_image_pass_full_motion_pending",
+    "02": "R02_targeted_image_pass_full_motion_pending",
+    "03": "R02_targeted_image_pass_full_motion_pending",
+    "04": "R02_image_pass_new_knee_fix_awaits_native_full",
+    "05": "R02_images_reviewed_seat_fix_awaits_native_full"
   },
   "evidence_runs": [
     49577025296,
-    49579251145
+    49579251145,
+    49582614856
   ],
   "audio_subjectively_auditioned": false,
-  "status": "R02_targeted_native_corrections",
-  "native_rendered_frames_across_revisions": 544,
-  "native_frame_metric_scope": "R01 completed native samples; 32 stills plus 414 motion frames. R00 has 98 separate revision frames.",
-  "workflow_issue": "R01 EP05 stills installation stalled; render never started. Completed artifacts preserved before controlled supersession."
+  "status": "R03_full_native_render_requested",
+  "native_rendered_frames_across_revisions": 572,
+  "native_frame_metric_scope": "R02 targeted images; run receipts retain prior revisions separately. Full6000frame production requested, no full film yet.",
+  "workflow_issue": "Azure transfer bottleneck diagnosed; bounded download-only mirror fallback implemented. Actual fallback performance not yet measured.",
+  "full_target_frames": 6000,
+  "full_target_seconds": 200
 }

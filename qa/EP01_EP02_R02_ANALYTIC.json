@@ -1,0 +1,19 @@
+{
+  "ep01": {
+    "frames": 1200,
+    "reach_failures": 0,
+    "principal_bounds_failures": 0,
+    "max_bone_length_error": 5.684341886080802e-14,
+    "prop_contacts_max_error": 2.842170943040401e-14,
+    "working_blade_bounds_failures": 0,
+    "min_attached_rope_head_clearance_world": 43.4251591118522
+  },
+  "ep02": {
+    "frames": 1200,
+    "reach_failures": 0,
+    "principal_bounds_failures": 0,
+    "max_bone_length_error": 3.552713678800501e-13,
+    "prop_contacts_max_error": 1.1368683772161603e-13,
+    "working_blade_bounds_failures": 0
+  }
+}

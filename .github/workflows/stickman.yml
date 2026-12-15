@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: stickman-originals-${{ github.ref }}
-  cancel-in-progress: true # R02 supersedes only the stalled R01 installation after useful outputs were saved.
+  cancel-in-progress: false
 
 env:
   PYTHONUNBUFFERED: '1'
@@ -122,10 +122,49 @@ jobs:
         with:
           persist-credentials: false
       - name: Install native renderer and frame tools
-        timeout-minutes: 5
+        timeout-minutes: 6
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender ffmpeg python3-pil fonts-dejavu-core
+          apt_started=$SECONDS
+          apt_phase() { printf 'APT_PHASE %s elapsed_total_seconds=%s\n' "$1" "$((SECONDS-apt_started))"; }
+          apt_options=(-o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20)
+          packages=(blender ffmpeg python3-pil fonts-dejavu-core)
+          apt_phase update_start
+          sudo timeout --kill-after=5s 30s apt-get "${apt_options[@]}" update -qq
+          apt_phase download_start
+          # Bound package transfer separately so a slow mirror never interrupts
+          # dpkg configuration. Completed archives remain available for retry.
+          if sudo timeout --kill-after=5s 150s apt-get "${apt_options[@]}" install -y --download-only --no-install-recommends "${packages[@]}"; then
+            apt_phase download_complete
+          else
+            apt_status=$?
+            if [ "$apt_status" -ne 124 ] && [ "$apt_status" -ne 137 ]; then
+              exit "$apt_status"
+            fi
+            apt_phase azure_transfer_timeout_switching_ubuntu_mirror
+            sudo python3 - <<'PY'
+          from pathlib import Path
+          files=[Path('/etc/apt/apt-mirrors.txt'),Path('/etc/apt/sources.list')]
+          files+=list(Path('/etc/apt/sources.list.d').glob('*.sources'))
+          files+=list(Path('/etc/apt/sources.list.d').glob('*.list'))
+          changed=[]
+          for path in files:
+              if not path.is_file():continue
+              original=path.read_text()
+              updated=original.replace('azure.archive.ubuntu.com/ubuntu','archive.ubuntu.com/ubuntu')
+              if updated!=original:
+                  path.write_text(updated);changed.append(str(path))
+          if not changed:raise SystemExit('Timed-out Azure mirror was not found in the expected Ubuntu source files')
+          print('Ubuntu mirror fallback updated:',', '.join(changed))
+          PY
+            apt_phase fallback_update_start
+            sudo timeout --kill-after=5s 30s apt-get "${apt_options[@]}" update -qq
+            apt_phase fallback_download_start
+            sudo timeout --kill-after=5s 90s apt-get "${apt_options[@]}" install -y --download-only --no-install-recommends "${packages[@]}"
+            apt_phase fallback_download_complete
+          fi
+          apt_phase configure_start
+          sudo env DEBIAN_FRONTEND=noninteractive timeout --kill-after=5s 45s apt-get "${apt_options[@]}" install -y --no-download --no-install-recommends "${packages[@]}"
+          apt_phase complete
       - name: Render requested native geometry
         env:
           EPISODE: ${{ matrix.episode }}

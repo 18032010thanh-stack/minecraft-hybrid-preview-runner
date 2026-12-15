@@ -68,8 +68,8 @@ def _drums(c,cam,t):
     for a,b in [((40,35),(26,8)),((113,35),(132,8))]:c.wl(cam,a,b,6,(114,133,144),.95)
     c.wl(cam,(32,28),(123,28),6,(171,179,177),1.0)
     # Two realistic planted stool legs and a warm wood seat.
-    c.wl(cam,(-38,93),(-51,8),7,(53,68,81),.3);c.wl(cam,(7,93),(17,8),7,(80,95,107),.31)
-    c.wr(cam,-49,91,68,11,(131,95,61),.32);c.wr(cam,-47,101,64,4,(198,147,87),.33)
+    c.wl(cam,(-38,104),(-51,8),7,(53,68,81),.3);c.wl(cam,(7,104),(17,8),7,(80,95,107),.31)
+    c.wr(cam,-49,102,68,11,(131,95,61),.32);c.wr(cam,-47,112,64,4,(198,147,87),.33)
 
 def _plaza(c,cam,t,warm):
     sky(c,t,palette='night',sun=warm*.8,camera_x=cam.cx);city(c,cam,t,palette='warm' if warm>.7 else 'night',base=1000)

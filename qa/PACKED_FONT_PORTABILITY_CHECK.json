@@ -1,0 +1,12 @@
+[
+  {
+    "saved_font_datablock": "DejaVu Sans Book",
+    "runtime_lookup_matches": true,
+    "packed_file_present": true,
+    "packed_font_bytes": 759720,
+    "packed_font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "font_magic_hex": "00010000",
+    "source_scene": "analysis/r01_stills/ep01/EP01_EDITABLE.blend",
+    "method": "Read-only parse of compressed Blender block and DNA metadata; no Blender execution or image rendering."
+  }
+]

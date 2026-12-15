@@ -16,6 +16,10 @@ def main():
     s['source_commit']=os.environ.get('GITHUB_SHA','UNKNOWN');s['run_id']=os.environ.get('GITHUB_RUN_ID','UNKNOWN')
     if a.save_scene:
         fill_scene([ep.frame(frames[0]/30)])
+        # A frame-zero scene may have no visible titles yet. Preserve the font
+        # anyway so later timeline titles work when opened on another machine.
+        packed_font=bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',check_existing=True)
+        packed_font.use_fake_user=True
         for name in ['art','rig','world',f'ep{episode}']:
             text=bpy.data.texts.new(f'source/stickman/{name}.py');text.write((ROOT/'stickman'/f'{name}.py').read_text())
         runtime=bpy.data.texts.new('source/blend_runtime.py');runtime.write((ROOT/'tools'/'blend_runtime.py').read_text())

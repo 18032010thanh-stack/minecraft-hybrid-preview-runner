@@ -1,0 +1,39 @@
+{
+  "run_id": 49579251145,
+  "job_id": 152665979254,
+  "source_url": "https://github.com/lufyffq/T-m-t-i-nguy-n-x-n/actions/runs/49579251145/job/152665979254",
+  "stages": {
+    "install_start": "2026-12-15T15:41:59Z",
+    "first_package_get": "2026-12-15T15:42:05.2716402Z",
+    "package_transfer_done": "2026-12-15T15:56:25.0237143Z",
+    "install_step_done": "2026-12-15T15:56:37Z"
+  },
+  "evidence": [
+    "2026-12-15T15:42:05.2337999Z Need to get 187 MB of archives.",
+    "2026-12-15T15:51:17.2157565Z Get:160 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 blender amd64 4.0.2+dfsg-1ubuntu8 [25.6 MB]",
+    "2026-12-15T15:55:59.3866782Z Get:161 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ffmpeg amd64 7:6.1.1-3ubuntu5 [1879 kB]",
+    "2026-12-15T15:56:25.0237143Z Fetched 187 MB in 14min 20s (217 kB/s)"
+  ],
+  "conclusion": "The delay was archive transfer from azure.archive.ubuntu.com; the package manager reported 14min 20s for 187 MB. Update plus dependency resolution preceded that transfer by roughly 6s, and unpack/configuration followed it by roughly 12s. This does not identify the underlying server, connection or regional cause of the low transfer rate.",
+  "implemented_mitigation": {
+    "packages_unchanged": [
+      "blender",
+      "ffmpeg",
+      "python3-pil",
+      "fonts-dejavu-core"
+    ],
+    "overall_native_install_timeout_minutes": 6,
+    "initial_download_timeout_seconds": 150,
+    "fallback_download_timeout_seconds": 90,
+    "fallback_condition": "GNU timeout exit 124 or 137 during the download-only phase",
+    "mirror_change": "Only azure.archive.ubuntu.com/ubuntu to archive.ubuntu.com/ubuntu in Ubuntu apt mirror/source files",
+    "configuration": "Separate no-download install with 45s bound",
+    "validation": "YAML parsed and shell syntax checked locally. Package installation/fallback speed awaits a real GitHub runner; no timing improvement claimed."
+  },
+  "r02_ep05": {
+    "install_seconds": 146,
+    "render_step_seconds": 49,
+    "native_artifact_id": 16901102248,
+    "editable_artifact_id": 16902061748
+  }
+}
