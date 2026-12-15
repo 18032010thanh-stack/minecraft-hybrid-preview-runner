@@ -37,6 +37,8 @@ def shapes(f):
         for a,b in zip(pts,pts[1:]):line(a,b,w,c,z)
         for x,y in pts:disc(x,y,w/2,c,z+.0001,16)
     t=f['time'];sc=f['scene'];s=f['local'];power=f['power'];pr=f['project'];S=f['scale'];cx,cy=f['camera']
+    # Visible opening blackout is a local light failure, not a change to story power.
+    if sc==0:power=max(power,.85*(1-ease0(s/.72)))
     def world_rect(x,y,w,h,c,z):
         a,b=pr((x,y));rect(a,b,w*S,h*S,c,z)
     def wl(a,b,w,c,z):line(pr(a),pr(b),w*S,c,z)
@@ -46,6 +48,7 @@ def shapes(f):
     for j in range(48):
         y=H*j/48;v=j/47
         c=mix((8,20,37),(54,86,107),min(1,v*1.35))
+        if sc==4:c=mix((19,21,42),(76,69,100),min(1,v*1.4))
         c=theme(c,mix((20,42,69),(134,117,107),v))
         rect(0,y,W,H/48+1,c,-4+j*.00001)
     if sc in (0,5):
@@ -77,6 +80,7 @@ def shapes(f):
                 x=i*spacing-offset;w=spacing*(.61+.28*rnd(i,layer));bh=100+amp*rnd(i,layer+11)
                 y=base-bh+(-cy*.018 if sc==2 else 0)
                 col=theme(mix((28,52,74),(11,28,46),layer/2),mix((62,83,105),(30,55,72),layer/2))
+                if sc==4:col=mix(col,(48,43,67),.43)
                 rect(x,y,w,bh+50,col,z)
                 rect(x+w*.73,y,w*.27,bh+50,mix(col,(6,16,29),.35),z+.002)
                 if rnd(i,8)>.52:rect(x+w*.34,y-49,w*.29,49,col,z+.003)
@@ -152,6 +156,12 @@ def shapes(f):
                     world_rect(x-5,-hh*.68-8,178,10,(82,102,110),-1.29)
                     for k in range(7):world_rect(x+12+k*19,-hh*.52,12,4,(19,43,61),-1.28)
                     wp([(x+40,-hh*.68),(x+40,-hh*.68-31),(x+103,-hh*.68-31)],7,(57,86,99),-1.27)
+                    # Roof-specific satellite dishes and ducts, not cargo containers.
+                    if j%2==0:
+                        yy=-hh*.68-18;wl((x+115,yy),(x+115,yy-72),5,(92,107,128),-1.25)
+                        poly([pr((x+115+45*cos(-2.78+k*.155),yy-78+29*sin(-2.78+k*.155))) for k in range(17)]+[pr((x+151,yy-72)),pr((x+75,yy-72))],(89,105,125),-1.24)
+                        wl((x+115,yy-72),(x+143,yy-117),3,(142,148,156),-1.23)
+                        disc(*pr((x+143,yy-117)),3*S,(196,196,178),-1.22,12)
     if sc==2:
         # Tall vertical steel structure. Rungs align exactly to contact coordinates.
         yy0=cy-900/S;yy1=cy+1100/S
@@ -196,7 +206,7 @@ def shapes(f):
         x,y=pr((74,-235));disc(x,y,37*S,theme((16,39,53),(82,158,130)),-.39,48);disc(x,y,23*S,(16,29,38),-.38,48)
         for i in range(4):world_rect(106+20*i,-204,13,9,theme((76,57,46),(132,255,171)),-.40)
         wp([(145,-163),(145,-42),(205,-42),(205,0)],6,theme((53,79,91),(242,187,82)),-.38)
-        ly=-145-60*f['lever'];wl((74,-145),(74,-205),12,(26,45,57),-.31)
+        ly=-174-51*f['lever'];wl((74,-174),(74,-225),12,(26,45,57),-.31)
         xx,yy=pr((74,ly));disc(xx,yy,14*S,theme((191,89,50),(252,208,109)),-.30)
     if sc==6:
         # Payoff: balcony, energized beacon and sweeping soft geometric rays.

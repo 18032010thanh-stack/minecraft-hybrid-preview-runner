@@ -1,6 +1,6 @@
 {
   "episode": "EP17",
-  "revision": "R01",
+  "revision": "R02",
   "scope": "full_560_preview_only",
   "knowledge": {
     "repo": "18032010thanh-stack/robot-seed-animation-farm",
@@ -43,5 +43,15 @@
   "frames": 4200,
   "fps": 60,
   "seconds": 70,
-  "approval": "NOT_APPROVED_1080P"
+  "approval": "NOT_APPROVED_1080P",
+  "visual_preflight": {
+    "proof_run": 49564460490,
+    "reviewed_stills": 19,
+    "findings": [
+      "knees bent backward in run, crouched standing",
+      "overhead pose too contracted",
+      "roof silhouette needs differentiation"
+    ],
+    "action": "raise hips, select correct knee IK branch, extend hanging posture, add roof-specific dishes and visible opening blackout"
+  }
 }

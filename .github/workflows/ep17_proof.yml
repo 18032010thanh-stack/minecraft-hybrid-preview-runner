@@ -1,4 +1,4 @@
-name: WILLFORGE EP17 R01 preflight and native 560 proof
+name: WILLFORGE EP17 R02 preflight and native 560 proof
 on:
   push:
     branches: [willforge-ep17-last-light-preview-560]
@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ep17-r01-proof
+  group: ep17-r02-proof
   cancel-in-progress: false
 jobs:
   check:

@@ -31,7 +31,7 @@ def gap_arc(x,scene):
     return height,near
 def gait(x,scene,blend=1.):
     jump,near=gap_arc(x,scene);stride=158.;ph=x/stride
-    hip=(x,-139-jump+blend*4.0*cos(4*pi*ph))
+    hip=(x,-157-jump+blend*3.2*cos(4*pi*ph))
     targets={};contacts=[]
     for k,off in [('l',0.),('r',.5)]:
         u=ph+off;i=floor(u);q=u-i;base=(i-off+.24)*stride
@@ -44,11 +44,11 @@ def gait(x,scene,blend=1.):
         targets['ankle_'+k]=(ax,ay)
         if q<=.50 and jump<1e-8:contacts.append('ankle_'+k)
         targets['arm_'+k]=(sin(2*pi*(ph+off)),cos(2*pi*(ph+off)))
-    return hip,targets,contacts,.25+.09*sin(2*pi*ph),jump
+    return hip,targets,contacts,.37+.085*sin(2*pi*ph),jump
 def walk_pose(root,s,scene,stand=0.):
     hip,t,c,lean,jump=gait(root,scene)
     if stand>0:
-        hip=lerp(hip,(root,-144),stand);lean=mix(lean,.08,stand)
+        hip=lerp(hip,(root,-166),stand);lean=mix(lean,.08,stand)
         for k,sg in [('l',-1),('r',1)]:
             t['ankle_'+k]=lerp(t['ankle_'+k],(root+sg*31,-11),stand)
             t['arm_'+k]=lerp(t['arm_'+k],(0.,0.),stand)
@@ -69,7 +69,7 @@ def evaluate_frame(n):
         camx=root+37;camy=-.20*jump;screenx=455.;screeny=1340.;scale=1.57 if sc==1 else 1.45
         stage='JUMP' if jump>8 else 'SPRINT'
     elif sc==2:
-        root=-65.;d=133*s+24*sin(1.5*s)+8*sin(3.1*s)
+        root=-82.;d=133*s+24*sin(1.5*s)+8*sin(3.1*s)
         hip=(root+2*sin(2*pi*d/120),-d-156.);lean=.22
         for k,off in [('l',0.),('r',.5)]:
             u=d/120+off;i=floor(u);ph=u-i;w=clamp((ph-.64)/.36)
@@ -82,7 +82,7 @@ def evaluate_frame(n):
         camx=-35;camy=-d;screenx=540.;screeny=1300.;scale=1.65;stage='LADDER'
     elif sc==3:
         root=177*s+34*sin(1.7*s)+10*sin(3.2*s);ph=root/140
-        hip=(root,83+6*cos(2*pi*ph));lean=.12+.11*sin(2*pi*ph)
+        hip=(root,110+4*cos(2*pi*ph));lean=.12+.11*sin(2*pi*ph)
         for k,off in [('l',0.),('r',.5)]:
             u=ph+off;i=floor(u);q=u-i;w=clamp((q-.62)/.38)
             targets['wrist_'+k]=((i-off+.5)*140+140*smooth(w),-107+36*sin(pi*w)**2)
@@ -96,7 +96,7 @@ def evaluate_frame(n):
         camx=min(0.,root+55);camy=0.;screenx=485.;screeny=1360.;scale=1.63;stage='INSTALL' if s>=4.1 else 'SPRINT'
         lever=ease(9.4,11.15,s)
     else:
-        root=-50.;hip=(root,-146);lean=.06
+        root=-50.;hip=(root,-166);lean=.06
         for k,sg in [('l',-1),('r',1)]:targets['ankle_'+k]=(root+sg*34,-11)
         camx=55+70*ease(0,3.4,s);camy=0.;screenx=480.;screeny=1410.;scale=mix(1.65,.98,ease(0,3.8,s));stage='RESTORE'
     chest=add(hip,(92*sin(lean),-92*cos(lean)));neck=add(chest,(12*sin(lean),-12*cos(lean)));head=add(neck,(8+8*sin(lean),-38))
@@ -105,7 +105,7 @@ def evaluate_frame(n):
     for k,sg in [('l',-1),('r',1)]:
         hp=add(hip,(sg*6,0));sh=add(chest,(sg*7,0))
         an=targets['ankle_'+k]
-        knee=ik(hp,an,84,84,-1 if sc==2 else 1)
+        knee=ik(hp,an,84,84,-1)
         if 'wrist_'+k in targets:wr=targets['wrist_'+k]
         else:
             a,b=targets.get('arm_'+k,(0.,0.))
@@ -121,13 +121,13 @@ def evaluate_frame(n):
                 wr=lerp(wr,lerp(waist,socket,insert),take*(1-release))
                 if 5.3<=s<8.3:core=wr;held=True
                 elif s>=8.3:core=socket
-                press=(74.,-145-60*lever)
+                press=(74.,-174-51*lever)
                 wr=lerp(wr,press,ease(8.9,9.4,s)*(1-ease(11.4,12.2,s)))
             if sc==6:
                 raise_=ease(1.1,2.6,s)*(1-.38*ease(4.8,6.6,s))
                 wr=lerp(wr,add(sh,(sg*86,-120 if k=='r' else -69)),raise_)
         wr=bounded(sh,wr)
-        el=ik(sh,wr,77,78,1 if k=='r' else -1)
+        el=ik(sh,wr,77,78,(-1 if sc==2 else (1 if k=='r' else -1)) if sc in (2,3) else 1)
         pts.update({'hip_'+k:hp,'knee_'+k:knee,'ankle_'+k:an,'shoulder_'+k:sh,'elbow_'+k:el,'wrist_'+k:wr})
     if core is None:core=socket if sc==6 else waist
     if held:core=pts['wrist_r']
@@ -165,7 +165,7 @@ def qa():
     assert maxbone<1e-7 and maxstep<50 and maxdrift<1e-6 and contact_error<1e-6 and mingap>12,(maxbone,maxstep,maxdrift,contact_error,mingap)
     for n in range(3564,3669):
         f=evaluate_frame(n);s=f['local']
-        assert dist(f['world']['wrist_r'],(74.,-145-60*f['lever']))<1e-6,(n,'switch contact')
+        assert dist(f['world']['wrist_r'],(74.,-174-51*f['lever']))<1e-6,(n,'switch contact')
     assert evaluate_frame(0)['power']==0 and evaluate_frame(N_FRAMES-1)['power']==1
     return {'frames':N_FRAMES,'fps':FPS,'seconds':70,'scene_cuts':CUTS,'states':poses,'max_bone_error':maxbone,'max_screen_joint_step_excluding_cuts':maxstep,'max_planted_drift':maxdrift,'max_rung_error':contact_error,'minimum_gap_ankle_clearance':mingap,'contact_events':steps,'foot_events':foot_events,'scope':'analytic, does not prove aesthetics or every collision'}
 if __name__=='__main__':
