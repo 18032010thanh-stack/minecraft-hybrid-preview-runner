@@ -1,12 +1,12 @@
 {
   "schema": "minecraft-private-native-request/1",
   "authorized": true,
-  "phase": "STAGE2_VIDEO04_FULL_NATIVE_REUSING_VERIFIED_CANARY",
+  "phase": "STAGE2_VIDEO04_FULL_NATIVE_REUSING_VERIFIED_CANARY_DELIVERY_RETRY_1",
   "quality_gate": "STAGED_TRANSPORT_PASS_F0_IDENTICAL_TO_R6_F0_TO_F3_HASH_VERIFIED_FULL_VIDEO_NOT_QA",
   "maximum_parallel_jobs": 3,
   "estimated_new_artifact_bytes": 150000000,
   "max_new_artifact_bytes": 240000000,
-  "created_at_utc": "2026-12-15T15:36:56.751Z",
+  "created_at_utc": "2026-12-15T15:40:37.500Z",
   "tasks": [
     {
       "task_id": "v04-b000",
