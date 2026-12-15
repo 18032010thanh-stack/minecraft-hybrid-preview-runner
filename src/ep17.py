@@ -110,7 +110,7 @@ def evaluate_frame(n):
         else:
             a,b=targets.get('arm_'+k,(0.,0.))
             wr=add(sh,(12+sg*9-72*a,104+18*b))
-            if jump>8:wr=lerp(wr,add(sh,(52 if k=='r' else -53,-24)),clamp(jump/90))
+            if jump>0:wr=lerp(wr,add(sh,(70 if k=='r' else -65,35)),ease(0,90,jump))
             if k=='r' and sc==0:
                 reach=ease(1.15,2.6,s);bring=ease(2.8,4.0,s)
                 wr=lerp(wr,lerp(pickup,waist,bring),reach*(1-ease(4.0,4.7,s)))
@@ -121,7 +121,7 @@ def evaluate_frame(n):
                 wr=lerp(wr,lerp(waist,socket,insert),take*(1-release))
                 if 5.3<=s<8.3:core=wr;held=True
                 elif s>=8.3:core=socket
-                press=(74.,-113-92*lever)
+                press=(74.,-145-60*lever)
                 wr=lerp(wr,press,ease(8.9,9.4,s)*(1-ease(11.4,12.2,s)))
             if sc==6:
                 raise_=ease(1.1,2.6,s)*(1-.38*ease(4.8,6.6,s))
@@ -163,6 +163,9 @@ def qa():
                     if k.startswith('ankle'):foot_events.append([n,k,sc])
         old=f
     assert maxbone<1e-7 and maxstep<50 and maxdrift<1e-6 and contact_error<1e-6 and mingap>12,(maxbone,maxstep,maxdrift,contact_error,mingap)
+    for n in range(3564,3669):
+        f=evaluate_frame(n);s=f['local']
+        assert dist(f['world']['wrist_r'],(74.,-145-60*f['lever']))<1e-6,(n,'switch contact')
     assert evaluate_frame(0)['power']==0 and evaluate_frame(N_FRAMES-1)['power']==1
     return {'frames':N_FRAMES,'fps':FPS,'seconds':70,'scene_cuts':CUTS,'states':poses,'max_bone_error':maxbone,'max_screen_joint_step_excluding_cuts':maxstep,'max_planted_drift':maxdrift,'max_rung_error':contact_error,'minimum_gap_ankle_clearance':mingap,'contact_events':steps,'foot_events':foot_events,'scope':'analytic, does not prove aesthetics or every collision'}
 if __name__=='__main__':
