@@ -1,0 +1,93 @@
+name: WILLFORGE EP16 R06 objective and reward patch 560x720 only
+on:
+  push:
+    branches: [willforge-ep16-the-weight-preview-560]
+    paths: ['.github/workflows/ep16_preview.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep16-preview-reward
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Enforce exact visually checked R06 source and low-resolution gate
+        run: |
+          sha256sum -c ep16_preview.sha256
+          git diff --exit-code 33990d6c57c446eafe6c0c04859786b059915f11 HEAD -- src tools/ep16_blender.py tools/ep16_render.py ep16_preview.sha256
+          python -m src.ep16
+          python -c 'from src.ep16 import evaluate_frame; from src.ep16_geometry import shapes; assert min(len(shapes(evaluate_frame(n))) for n in range(0,3000,10))>1000'
+  preview:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {start: 0, end: 300}
+          - {start: 2400, end: 2580}
+          - {start: 2580, end: 2760}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install verified Blender and compositor
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+          python tools/fetch_fonts.py
+      - name: Native 405x720 Cycles raster inside 560x720 preview canvas
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          PYTHONPATH=. python tools/ep16_render.py --start "$START" --end "$END" --out out/frames
+          mkdir -p out/deliver
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from PIL import Image
+          p=Path("out/frames");a=int(os.environ["START"]);b=int(os.environ["END"]);m=json.loads((p/"manifest.json").read_text());r=json.loads((p/"receipt.json").read_text())
+          assert r["engine"]=="CYCLES" and r["samples"]==4 and [r["width"],r["height"]]==[405,720]
+          assert [m["width"],m["height"],m["fps"]]==[560,720,60]
+          assert [x["frame"] for x in m["frames"]]==list(range(a,b))
+          assert sorted(int(x.stem) for x in p.glob("*.png"))==list(range(a,b))
+          for x in m["frames"]:
+              q=p/f'{x["frame"]:06d}.png'
+              assert hashlib.sha256(q.read_bytes()).hexdigest()==x["sha256"]
+              with Image.open(q) as im: assert im.size==(560,720)
+          print("Verified",b-a,"native frames")
+          PY
+          ffmpeg -v error -xerror -framerate 60 -start_number "$START" -i out/frames/%06d.png -frames:v "$((END-START))" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -g 60 -keyint_min 60 -sc_threshold 0 -video_track_timescale 60000 -movflags +faststart "out/deliver/EP16_s${START}.mp4"
+          ffmpeg -v error -xerror -i "out/deliver/EP16_s${START}.mp4" -f null -
+          cp out/frames/manifest.json out/frames/receipt.json out/deliver/
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          start=int(os.environ["START"]);end=int(os.environ["END"]);p=Path("out/frames")
+          frames=[start+(end-start-1)*i//4 for i in range(5)]
+          s=Image.new("RGB",(5*168,240),(18,22,29));d=ImageDraw.Draw(s)
+          for i,n in enumerate(frames):
+              with Image.open(p/f"{n:06d}.png") as im:s.paste(im.resize((168,216)),(i*168,24))
+              d.text((i*168+4,3),f"F{n}",fill="white")
+          s.save("out/deliver/PROOF.jpg",quality=92)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep16-r06-patch-${{ github.run_id }}-s${{ matrix.start }}
+          path: out/deliver/
+          if-no-files-found: error
+          retention-days: 7
