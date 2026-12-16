@@ -7,6 +7,7 @@ import bpy
 from ...common.native_contours import reset_scene
 from .. import native as draw
 from .motion import Key, PoseTrack, blend, blink, ease, progress
+from .preview_costumes import sky_pilot
 from .rig import HeroRig, Pose
 
 INK = (35, 49, 55)
@@ -175,6 +176,7 @@ class Receipt:
             u = ease(progress(t, .93, 1.17))
             p.hand_pins["R"] = blend((510, 1087), (645, 973), u)
         self.hero.update(p)
+        sky_pilot(self.hero)
         self.hero_shadow.location.x = (p.center[0]-380)/100
         self.update_paper(t)
         camera = self.scene.camera

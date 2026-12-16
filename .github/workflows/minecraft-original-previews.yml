@@ -1,4 +1,4 @@
-name: Minecraft Preview Stills
+name: Minecraft Costume Preview Stills
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/minecraft-original-previews.yml'
       - 'src/ideas/original/preview_bridge.py'
+      - 'src/ideas/original/preview_receipt.py'
+      - 'src/ideas/original/preview_costumes.py'
       - 'tools/render_original_previews.py'
 
 permissions:
@@ -16,25 +18,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  hybrid-stills:
-    name: Hybrid stills (${{ matrix.batch }})
+  costume-stills:
+    name: Costume stills (${{ matrix.batch }})
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         include:
-          - batch: approach
-            frames: '12,48,58'
-          - batch: drop
-            frames: '68,91,128'
-          - batch: crossing
-            frames: '168,210,253'
+          - batch: receipt-sky-pilot
+            video: A
+            frames: '35,169'
+          - batch: bridge-workshop-tech
+            video: B
+            frames: '58,210'
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       LP_NUM_THREADS: '4'
       OMP_NUM_THREADS: '4'
+      PREVIEW_VIDEO: ${{ matrix.video }}
       PREVIEW_STILLS: ${{ matrix.frames }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -68,19 +71,20 @@ jobs:
       - name: Render the selected stills in one Blender process
         run: |
           work="$RUNNER_TEMP/preview-stills"
-          xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python tools/render_original_previews.py -- B "$work/media" --stills "$PREVIEW_STILLS"
+          xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python tools/render_original_previews.py -- "$PREVIEW_VIDEO" "$work/media" --stills "$PREVIEW_STILLS"
           python - "$work/media" <<'PY'
           import json, os, pathlib, struct, sys
           root = pathlib.Path(sys.argv[1])
+          video = os.environ["PREVIEW_VIDEO"]
           selected = {int(x) for x in os.environ["PREVIEW_STILLS"].split(",")}
-          paths = list((root / "frames-B").glob("*.png"))
+          paths = list((root / f"frames-{video}").glob("*.png"))
           assert {int(p.stem) for p in paths} == selected
           for path in paths:
               with path.open("rb") as handle:
                   header = handle.read(24)
               assert header[:8] == b"\x89PNG\r\n\x1a\n"
               assert struct.unpack(">II", header[16:24]) == (1080, 1920)
-          (root / "source.json").write_text(json.dumps({"sha": os.environ["GITHUB_SHA"], "frames": sorted(selected)}))
+          (root / "source.json").write_text(json.dumps({"sha": os.environ["GITHUB_SHA"], "video": video, "frames": sorted(selected)}))
           PY
           python tools/private_artifact.py pack --source "$work/media" --certificate control/codex-preview-recipient.pem --output "$work/stills.cms" --receipt "$work/stills.receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

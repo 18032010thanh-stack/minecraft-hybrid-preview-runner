@@ -17,6 +17,7 @@ CORE = (
     "src/common/native_contours.py", "src/ideas/__init__.py", "src/ideas/native.py",
     "src/ideas/original/__init__.py", "src/ideas/original/contact_proof07.py",
     "src/ideas/original/motion.py", "src/ideas/original/rig.py",
+    "src/ideas/original/preview_costumes.py",
     "src/ideas/original/preview_receipt.py", "src/ideas/original/preview_bridge.py",
     "assets/textureless/LICENSE.txt",
 )

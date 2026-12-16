@@ -11,6 +11,7 @@ from ...common.native_contours import reset_scene
 from .. import native as draw
 from .contact_proof07 import _lit_material
 from .motion import blend, blink, ease, progress
+from .preview_costumes import workshop_tech
 from .rig import HeroRig, Pose
 
 FACES = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4),
@@ -253,6 +254,7 @@ class Bridge:
         elif t >= 7.75:
             p.hands = {"L": (-.71, 2.25), "R": (.73+at(8.11, 8.6)*.45, 2.29-at(8.11, 8.6)*.91)}
         self.hero.update(p)
+        workshop_tech(self.hero)
         self.hero.billboard_to_camera(camera, depth=depth-.025)
         # Preserve the puppet's draw order at this camera distance. The layer
         # separation remains under two centimeters and leaves its design intact.

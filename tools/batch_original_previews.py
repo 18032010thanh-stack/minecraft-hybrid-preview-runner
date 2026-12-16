@@ -17,7 +17,7 @@ from render_control import renderctl
 
 SCENE = {"A": "receipt", "B": "bridge"}
 CODE = ("src/common/native_contours.py", "src/ideas/native.py", "src/ideas/original/rig.py",
-        "src/ideas/original/motion.py", "tools/render_original_previews.py",
+        "src/ideas/original/motion.py", "src/ideas/original/preview_costumes.py", "tools/render_original_previews.py",
         "tools/package_original_previews.py", "tools/batch_original_previews.py",
         "specs/original_preview_pair.json", "runtime.json")
 
