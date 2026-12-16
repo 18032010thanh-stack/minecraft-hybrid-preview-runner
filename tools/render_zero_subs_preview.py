@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from src.common.native_contours import reset_scene
 from src.ideas import native
 from src.ideas.original.rig import HeroRig, Pose
-from zero_subs_stage_assets import prop, texture
+from tools.zero_subs_stage_assets import prop, texture
 
 
 def surface(name, color, emission=False):
