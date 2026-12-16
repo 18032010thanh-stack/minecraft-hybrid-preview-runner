@@ -177,6 +177,9 @@ def puppet(scene, camera, name, x, y, expression, color, hand=None, desk=False):
         pose.hand_pins["R"] = (hand_x,hand_y)
     actor = HeroRig(name)
     actor.update(pose)
+    face = native.material((255,249,239), "Zero Subs face highlight")
+    face.node_tree.nodes.get("Emission").inputs["Strength"].default_value = 1.55
+    actor.objects["head"].data.materials[0] = face
     actor.billboard_to_camera(camera, depth=depth)
     actor.root.matrix_world @= Matrix.Diagonal((1,1,18,1))
     return actor
