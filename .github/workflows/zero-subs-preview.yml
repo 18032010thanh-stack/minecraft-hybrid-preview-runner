@@ -5,8 +5,7 @@ on:
     branches: [codex-zero-subs-review]
     paths:
       - .github/workflows/zero-subs-preview.yml
-      - tools/render_zero_subs_preview.py
-      - control/zero-subs-preview-recipient.pem
+      - tools/*zero_subs*.py
 
 concurrency:
   group: zero-subs-review
@@ -18,7 +17,21 @@ permissions:
 jobs:
   stills:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: hallway
+            frames: '2 6'
+          - name: studio
+            frames: '11 18 24'
+          - name: ending
+            frames: '28 31'
+    env:
+      ZERO_SUBS_ASSETS: ${{ runner.temp }}/zero-subs-assets
+      REVIEW_FRAMES: ${{ matrix.frames }}
+      REVIEW_SHARD: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -30,23 +43,23 @@ jobs:
             /src/ideas/__init__.py
             /src/ideas/native.py
             /src/ideas/original/rig.py
-            /tools/render_zero_subs_preview.py
+            /tools/*zero_subs*.py
             /tools/private_artifact.py
             /control/zero-subs-preview-recipient.pem
       - name: Install Blender from Ubuntu
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends blender
-          blender --version | head -n 1
+          sudo apt-get install -y -qq --no-install-recommends blender ffmpeg
+      - name: Download Poly Haven CC0 assets
+        run: python tools/fetch_zero_subs_assets.py "$ZERO_SUBS_ASSETS"
       - name: Render review images
         run: |
-          frames=()
-          title="$(jq -r '.head_commit.message // ""' "$GITHUB_EVENT_PATH")"
-          if [[ "$title" == "Reframe the phone and subscription close-up" ]]; then
-            frames=(24 28)
-          fi
+          read -r -a frames <<< "$REVIEW_FRAMES"
           blender --background --factory-startup --python-exit-code 1 \
             --python tools/render_zero_subs_preview.py -- "$RUNNER_TEMP/zero-subs-frames" "${frames[@]}"
+      - name: Encode the phone push-in
+        if: matrix.name == 'ending'
+        run: python tools/zoom_zero_subs_phone.py "$RUNNER_TEMP/zero-subs-frames"
       - name: Encrypt preview for local review
         run: |
           python tools/private_artifact.py pack \
@@ -56,7 +69,7 @@ jobs:
             --receipt "$RUNNER_TEMP/zero-subs.receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: zero-subs-preview
+          name: zero-subs-preview-${{ matrix.name }}
           path: |
             ${{ runner.temp }}/zero-subs.cms
             ${{ runner.temp }}/zero-subs.receipt.json

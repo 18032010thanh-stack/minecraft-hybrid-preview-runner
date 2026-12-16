@@ -1,4 +1,5 @@
 """Cloud-rendered Zero Subs review stills."""
+import json
 import sys
 from pathlib import Path
 
@@ -11,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 from src.common.native_contours import reset_scene
 from src.ideas import native
 from src.ideas.original.rig import HeroRig, Pose
+from zero_subs_stage_assets import prop, texture
 
 
 def surface(name, color, emission=False):
@@ -56,12 +58,28 @@ def stage(hall):
     accent = surface("Ceramic accent", (.58, .22, .076))
     fixture = surface("Diffusers", (.91, .72, .54), True)
     wood = surface("Desk walnut", (.34, .16, .075))
+    texture(wall, "painted_plaster_wall", (3,3,1))
+    texture(wood, "wood_floor", (2,2,1))
+    if not hall:
+        texture(floor, "wood_floor", (7,7,1))
     box("Floor", (0, 2, -.14), (7.4, 17, .26), floor)
     box("Back wall", (0, 9.6 if hall else 4.8, 2.5), (7.5, .24, 5), wall)
     for x in (-3.6, 3.6):
         box("Side wall", (x, 2, 2.5), (.18, 17, 5), wall)
         box("Baseboard", (x*.965, 2, .13), (.10, 17, .24), trim)
     if hall:
+        banner = surface("School ochre", (.72,.32,.064))
+        ivory = surface("School ivory", (.72,.69,.57))
+        ceiling = surface("Ceiling", (.49,.48,.43))
+        box("Ceiling", (0,3,4.16),(7.4,16,.27),ceiling)
+        for side in (-1,1):
+            box("Upper wall belt",(side*3.48,2,2.72),(.045,15,.13),banner,.012)
+            box("Locker cap",(side*3.31,2.73,2.36),(.53,10.55,.12),trim)
+        for x in (-2.2,2.2):
+            box("Long floor inlay",(x,2,.009),(.24,15,.013),banner,0)
+        for y in (-4.5,-.65,3.35,7.3):
+            for x in (-3.43,3.43):
+                box("Hall column",(x,y,2.03),(.32,.24,4.05),ivory)
         for side in (-1, 1):
             for i in range(12):
                 y = -2+i*.88
@@ -75,6 +93,18 @@ def stage(hall):
         for y in range(-5, 10):
             box("Floor joint", (0, y, .001), (6.5, .016, .006), trim, 0)
         box("Exit door", (0, 9.42, 1.28), (1.56, .12, 2.55), metal)
+        for x in (-.36,.36):
+            box("Wired glass door panel",(x,9.351,1.78),(.45,.03,.64),fixture)
+            box("Door push bar",(x,9.23,1.03),(.52,.18,.055),trim)
+        for i,y in enumerate((-.9,2.30,6.0)):
+            side = (-1)**i
+            for z in (2.77,2.97,3.21):
+                box("Notice card",(side*3.48,y+(z-3)*.8,z),(.055,.46,.17),
+                    ivory if z<3.2 else banner)
+        prop("metal_trash_can",(-2.01,2.85,.015),.66,12)
+        prop("potted_plant_01",(2.44,4.88,.015),1.47,-15)
+        prop("wall_clock",(1.50,9.31,2.79),.51,0)
+        area("Warm daylight from side hall",(-2.92,3.1,2.82),(.75,1.2,.55),410,(1,.65,.35),2.1)
     else:
         box("Desk top", (0, -.13, .95), (3.4, 1.02, .14), wood)
         for x in (-1.49, 1.49):
@@ -102,6 +132,20 @@ def stage(hall):
             a, b = Vector((x,y,1.03)), Vector((-1.23,-.36,1.41))
             leg = box("Tripod leg",(a+b)/2,(.046,.046,(b-a).length),trim)
             leg.rotation_euler = (b-a).to_track_quat("Z","Y").to_euler()
+        prop("desk_lamp_arm_01",(-1.40,.11,1.02),.90,-24)
+        prop("classic_laptop",(1.05,-.27,1.03),.60,-25)
+        prop("binder_notebook",(-.48,-.48,1.035),.33,18)
+        prop("cardboard_box_01",(-1.88,1.70,.02),.75,-12)
+        prop("potted_plant_01",(2.13,2.13,.01),1.24,18)
+        pinboard = surface("Cork pinboard",(.35,.16,.072))
+        paper = surface("Notes ivory",(.81,.72,.45))
+        teal = surface("Notes aqua",(.09,.48,.48))
+        box("Pinboard",(-1.72,4.49,2.88),(1.70,.091,.92),pinboard)
+        for i,(x,z) in enumerate(((-2.21,3.03),(-1.77,2.79),(-1.26,2.98),(-2.24,2.67),(-1.25,2.61))):
+            note=box("Pinned note",(x,4.437,z),(.35,.013,.25),paper if i%2 else teal,.008)
+            note.rotation_euler.y=(i-2)*.065
+        box("Window sill",(1.70,4.43,1.66),(2.16,.37,.09),wood)
+        area("Desk practical",(-1.22,.09,1.78),(-.68,-.29,1.01),26,(1,.58,.30),.38)
         area("Window bounce", (2.2,2.6,3.25), (0,0,1), 460, (.38,.60,1), 2.2)
         area("Warm desk key", (-2,-1.8,2.8), (0,.4,1.16), 270, (1,.65,.38), 1.3)
 
@@ -150,6 +194,7 @@ def phone(camera, hand, number):
     camera_text(camera,"Channel heading","CHANNEL",-depth_pos.z,depth_pos.x,depth_pos.y+.15,.041,(43,43,68))
     camera_text(camera,"Count",number,-depth_pos.z,depth_pos.x,depth_pos.y+.016,.084,(39,39,65))
     camera_text(camera,"Count label","SUBSCRIBERS",-depth_pos.z,depth_pos.x,depth_pos.y-.12,.032,(43,43,68))
+    return center
 
 
 SHOTS = {
@@ -165,15 +210,17 @@ SHOTS = {
 
 def render_frame(seconds, output):
     hall = seconds in (2,6,28,31)
-    scene = reset_scene(486,864,30)
+    scene = reset_scene(648,1152,30) if seconds==31 else reset_scene(486,864,30)
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 32
+    scene.cycles.samples = 24
+    scene.cycles.adaptive_threshold = .12
     scene.cycles.use_denoising = False
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 4
     scene.world.node_tree.nodes["Background"].inputs[0].default_value = (.28,.39,.60,1)
     scene.world.node_tree.nodes["Background"].inputs[1].default_value = .21
     scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
     stage(hall)
     camera = scene.camera
     position,target,lens,mood,count,caption = SHOTS[seconds]
@@ -193,7 +240,11 @@ def render_frame(seconds, output):
         if seconds==6:
             puppet(scene,camera,"Second Classmate",1.24,1.67,"smile",(119,194,158))
     if count:
-        phone(camera,Vector(hand) if seconds==24 else hero.hand_world("R"),count)
+        center = phone(camera,Vector(hand) if seconds==24 else hero.hand_world("R"),count)
+        if seconds==31:
+            target = world_to_camera_view(scene,camera,center)
+            (output/"phone_target.json").write_text(
+                json.dumps([target.x,1-target.y]),encoding="utf-8")
     if caption and seconds not in (24,28):
         depth = 1.25
         view = camera.data.view_frame(scene=scene)
