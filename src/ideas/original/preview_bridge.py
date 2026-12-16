@@ -46,7 +46,7 @@ class Bridge:
     def __init__(self, width, height, fps):
         self.width, self.height = width, height
         self.scene = reset_scene(width, height, fps)
-        self.scene.render.engine = "BLENDER_EEVEE_NEXT"
+        self.scene.render.engine = ("BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2) else "BLENDER_EEVEE")
         self.scene.eevee.taa_render_samples = 12
         self.scene["preview_title"] = "B | Bridge Test"
         self.scene["character_source"] = "src/ideas/original/rig.py"

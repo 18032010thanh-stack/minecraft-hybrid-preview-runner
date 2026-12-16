@@ -39,6 +39,7 @@ class Pose:
     facing:int=1
     rear_hand:str=''
     head_offset:tuple=(0,0)
+    face_color:tuple=WHITE
 
 EXPRESSIONS={
  'neutral':{'eyes':(1,1),'mouth':'small'},
@@ -174,7 +175,7 @@ class HeroRig:
             if pose.face_view=='profile':x=.88*x+.055*pose.facing*(1+y)
             elif pose.face_view=='three_quarter':x=.98*x+.018*pose.facing*(1+y)
             outline.append(self._local((x,y),head=True))
-        self._fill('head',outline,WHITE,.30);self._stroke('head_outline',outline,.20*r,.31,True)
+        self._fill('head',outline,pose.face_color,.30);self._stroke('head_outline',outline,.20*r,.31,True)
         self.root['face_view']=pose.face_view;self.root['facing']=pose.facing
         if pose.face_view=='back':
             self.root['expression']=pose.expression;self.root['mouth']='hidden_by_rear_view'

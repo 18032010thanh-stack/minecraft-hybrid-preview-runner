@@ -1,0 +1,100 @@
+name: Bridge Test red full preview
+
+on:
+  push:
+    branches: [codex-bridge-red-full-preview]
+    paths:
+      - .github/workflows/bridge-red-full-preview.yml
+      - src/ideas/original/preview_bridge*.py
+      - tools/*bridge_red.py
+
+concurrency:
+  group: bridge-red-full-preview
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - { start: 0, end: 44 }
+          - { start: 44, end: 88 }
+          - { start: 88, end: 132 }
+          - { start: 132, end: 176 }
+          - { start: 176, end: 220 }
+          - { start: 220, end: 264 }
+          - { start: 264, end: 308 }
+          - { start: 308, end: 352 }
+          - { start: 352, end: 396 }
+          - { start: 396, end: 440 }
+          - { start: 440, end: 484 }
+          - { start: 484, end: 528 }
+    env:
+      FIRST: ${{ matrix.start }}
+      LAST: ${{ matrix.end }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/__init__.py
+            /src/common/*.py
+            /src/ideas/__init__.py
+            /src/ideas/native.py
+            /src/ideas/vanilla_materials.py
+            /src/ideas/original/*.py
+            /tools/prepare_vanilla_blocks.py
+            /tools/*bridge_red.py
+            /tools/private_artifact.py
+            /control/zero-subs-preview-recipient.pem
+      - name: Install the preview runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends blender xvfb xauth ffmpeg fonts-dejavu-core
+          python -m pip install --quiet Pillow==11.3.0
+      - name: Extract official vanilla textures
+        run: |
+          curl --fail --retry 3 -L https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar -o "$RUNNER_TEMP/client.jar"
+          echo "4c2bf9e253762186ec9d85a4583ace96caa2a82e  $RUNNER_TEMP/client.jar" | sha1sum -c -
+          python tools/prepare_vanilla_blocks.py
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          root=tmp/"vanilla-blocks"
+          files=["entity/zombie/zombie.png","item/stone_pickaxe.png"]
+          files.extend(f"block/destroy_stage_{i}.png" for i in range(10))
+          with zipfile.ZipFile(tmp/"client.jar") as jar:
+              for entry in files:
+                  (root/Path(entry).name).write_bytes(jar.read(f"assets/minecraft/textures/{entry}"))
+          PY
+          echo "VANILLA_BLOCK_ROOT=$RUNNER_TEMP/vanilla-blocks" >> "$GITHUB_ENV"
+      - name: Render and encode this range
+        run: |
+          work="$RUNNER_TEMP/bridge-preview"
+          xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 \
+            --python tools/render_bridge_red.py -- "$work/raw" "$FIRST" "$LAST"
+          printf -v name 'B_%04d' "$FIRST"
+          python tools/encode_bridge_red.py "$work/raw" "$work/media/$name.mkv" "$FIRST" "$LAST"
+          python tools/private_artifact.py pack --source "$work/media" \
+            --certificate control/zero-subs-preview-recipient.pem \
+            --output "$work/bridge.cms" --receipt "$work/bridge.receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bridge-red-${{ matrix.start }}
+          path: |
+            ${{ runner.temp }}/bridge-preview/bridge.cms
+            ${{ runner.temp }}/bridge-preview/bridge.receipt.json
+          if-no-files-found: error
+          retention-days: 7
