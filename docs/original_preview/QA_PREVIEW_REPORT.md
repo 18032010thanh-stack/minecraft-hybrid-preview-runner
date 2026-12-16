@@ -14,3 +14,7 @@ Every selected source image is 1080 × 1920. The encrypted GitHub artifacts pass
 | P2 | Ground color and farther terrain were updated together. Full motion and Foley acceptance are outside this still-image review. |
 
 User approval is pending.
+
+## Full review after the vanilla lock
+
+Run 49807785607 at 85bd8d27cfb7650ede5517daade436c63f3ee6df produced both review clips. A has 282 frames (9.4 s), B has 270 frames (9.0 s), and the combined review has 552 frames (18.4 s). All are 1080 × 1920 at 30 fps. The completed ranges were authenticated and joined without re-rendering. The user has yet to approve FINAL.
