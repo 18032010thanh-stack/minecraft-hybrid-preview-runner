@@ -29,7 +29,6 @@ jobs:
           - name: ending
             frames: '28 31'
     env:
-      ZERO_SUBS_ASSETS: ${{ runner.temp }}/zero-subs-assets
       REVIEW_FRAMES: ${{ matrix.frames }}
       REVIEW_SHARD: ${{ matrix.name }}
     steps:
@@ -51,7 +50,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends blender ffmpeg
       - name: Download Poly Haven CC0 assets
-        run: python tools/fetch_zero_subs_assets.py "$ZERO_SUBS_ASSETS"
+        run: |
+          asset_dir="$RUNNER_TEMP/zero-subs-assets"
+          python tools/fetch_zero_subs_assets.py "$asset_dir"
+          echo "ZERO_SUBS_ASSETS=$asset_dir" >> "$GITHUB_ENV"
       - name: Render review images
         run: |
           read -r -a frames <<< "$REVIEW_FRAMES"
