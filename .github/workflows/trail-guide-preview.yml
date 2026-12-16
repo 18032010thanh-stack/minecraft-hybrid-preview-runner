@@ -1,0 +1,135 @@
+name: Trail Guide reference situations preview
+on:
+  push:
+    branches: [codex-trail-guide-invention-preview]
+    paths:
+      - '.github/workflows/trail-guide-preview.yml'
+      - 'original_lab/**'
+      - 'render-project-trail.json'
+permissions:
+  contents: read
+concurrency:
+  group: trail-guide-preview
+  cancel-in-progress: false
+env:
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  LP_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      canary: ${{ steps.p.outputs.canary }}
+      parallel: ${{ steps.p.outputs.parallel }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install -r render_control/requirements.txt
+      - run: python original_lab/foley.py
+      - id: p
+        run: |
+          python render_control/renderctl.py freeze --manifest render-project-trail.json
+          python render_control/renderctl.py plan --manifest render-project-trail.json --github-output --canary-first
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: trail-plan
+          path: |
+            render-lock.json
+            render-plan.json
+          if-no-files-found: error
+  canary:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - run: echo "RENDERCTL_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: trail-plan
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09
+          key: trail-blender-5.0.1-8019580e
+      - run: bash render_control/runtime/setup_blender.sh render-project-trail.json
+      - name: Fetch pinned official Minecraft texture subset privately on runner
+        run: |
+          curl --fail --retry 3 -L https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar -o "$RUNNER_TEMP/client.jar"
+          python original_lab/vanilla_assets.py "$RUNNER_TEMP/client.jar" "$RUNNER_TEMP/trail-assets"
+          echo "TRAIL_ASSET_ROOT=$RUNNER_TEMP/trail-assets" >> "$GITHUB_ENV"
+      - run: python -m pip install -r render_control/requirements.txt && python original_lab/foley.py
+      - run: python render_control/renderctl.py run --manifest render-project-trail.json --batch '${{ needs.plan.outputs.canary }}' --out render_frames
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trail-frame-${{ needs.plan.outputs.canary }}
+          path: render_frames
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 2
+  render:
+    needs: [plan,canary]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - run: echo "RENDERCTL_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: trail-plan
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09
+          key: trail-blender-5.0.1-8019580e
+      - run: bash render_control/runtime/setup_blender.sh render-project-trail.json
+      - name: Fetch pinned official Minecraft texture subset privately on runner
+        run: |
+          curl --fail --retry 3 -L https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar -o "$RUNNER_TEMP/client.jar"
+          python original_lab/vanilla_assets.py "$RUNNER_TEMP/client.jar" "$RUNNER_TEMP/trail-assets"
+          echo "TRAIL_ASSET_ROOT=$RUNNER_TEMP/trail-assets" >> "$GITHUB_ENV"
+      - run: python -m pip install -r render_control/requirements.txt && python original_lab/foley.py
+      - run: python render_control/renderctl.py run --manifest render-project-trail.json --batch '${{ matrix.id }}' --out render_frames
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trail-frame-${{ matrix.id }}
+          path: render_frames
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 2
+  assemble:
+    needs: [plan,canary,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: trail-plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: trail-frame-*
+          path: rendered
+      - run: python -m pip install -r render_control/requirements.txt && python original_lab/foley.py
+      - run: python render_control/renderctl.py assemble --manifest render-project-trail.json --cache rendered --out delivery
+      - run: python original_lab/contact.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: TRAIL_GUIDE_PREVIEW_1080P30
+          path: delivery
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

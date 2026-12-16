@@ -1,0 +1,368 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1080,
+    1920
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 5.0.1 Linux x64; GitHub Ubuntu 24.04; Mesa software EEVEE",
+    "version": "5.0.1",
+    "sha256": "8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09",
+    "url": "https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz"
+  },
+  "quality_identity": "1080x1920 native emissive vector and pixel-cell geometry, EEVEE 4 samples, Standard view, 30 fps; official client 4c2bf9e253762186ec9d85a4583ace96caa2a82e texture subset",
+  "shared_dependencies": [
+    "original_lab/render.py",
+    "original_lab/foley.py",
+    "src/ideas/native.py",
+    "src/ideas/original/rig.py",
+    "src/ideas/original/motion.py",
+    "src/ideas/original/preview_costumes.py",
+    "render_control/renderctl.py",
+    "original_lab/vanilla_assets.py"
+  ],
+  "limits": {
+    "runners": 12,
+    "batch_seconds": 410,
+    "runner_setup_seconds": 35,
+    "chunk_timeout_seconds": 1800,
+    "job_timeout_seconds": 2700,
+    "deadline_reserve_seconds": 150,
+    "canary_shot": "trim"
+  },
+  "shots": [
+    {
+      "id": "intro",
+      "frames": [
+        0,
+        59
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "intro",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "cake",
+      "frames": [
+        60,
+        239
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "cake",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "glass",
+      "frames": [
+        240,
+        309
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "glass",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "tag",
+      "frames": [
+        310,
+        383
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "tag",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "flail",
+      "frames": [
+        384,
+        494
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "flail",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "milk",
+      "frames": [
+        495,
+        593
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "milk",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "fort",
+      "frames": [
+        594,
+        644
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "fort",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "trim",
+      "frames": [
+        645,
+        677
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "trim",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "wolf",
+      "frames": [
+        678,
+        824
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "wolf",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "carrot",
+      "frames": [
+        825,
+        953
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "carrot",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "outro",
+      "frames": [
+        954,
+        1005
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "outro",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    }
+  ],
+  "qa_required_rounds": 1,
+  "timeline": [
+    0,
+    1005
+  ],
+  "audio": "original_lab/foley.wav",
+  "encoding": {
+    "crf": 17,
+    "preset": "fast"
+  }
+}
