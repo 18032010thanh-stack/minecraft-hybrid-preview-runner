@@ -1,0 +1,76 @@
+name: Bridge B Final production
+on:
+  push:
+    branches: [codex-bridge-red-full-preview]
+    paths:
+      - .github/workflows/bridge-b-final.yml
+concurrency:
+  group: bridge-b-final
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  canary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: chase-sand, frames: "30,195,255,354" }
+          - { name: stone-cross, frames: "396,540,750,834" }
+          - { name: mining-end, frames: "996,1098,1155,1260" }
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '4'
+      FRAMES: ${{ matrix.frames }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/__init__.py
+            /src/common/*.py
+            /src/ideas/__init__.py
+            /src/ideas/native.py
+            /src/ideas/vanilla_materials.py
+            /src/ideas/original/*.py
+            /tools/prepare_vanilla_blocks.py
+            /tools/*bridge_red.py
+            /tools/render_bridge_b_final.py
+      - name: Install the preview runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends blender xvfb xauth ffmpeg fonts-dejavu-core
+          python -m pip install --quiet Pillow==11.3.0
+      - name: Extract official vanilla textures
+        run: |
+          curl --fail --retry 3 -L https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar -o "$RUNNER_TEMP/client.jar"
+          echo "4c2bf9e253762186ec9d85a4583ace96caa2a82e  $RUNNER_TEMP/client.jar" | sha1sum -c -
+          python tools/prepare_vanilla_blocks.py
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          root=tmp/"vanilla-blocks"
+          files=["entity/zombie/zombie.png","item/stone_pickaxe.png"]
+          files.extend(f"block/destroy_stage_{i}.png" for i in range(10))
+          with zipfile.ZipFile(tmp/"client.jar") as jar:
+              for entry in files:
+                  (root/Path(entry).name).write_bytes(jar.read(f"assets/minecraft/textures/{entry}"))
+          PY
+          echo "VANILLA_BLOCK_ROOT=$RUNNER_TEMP/vanilla-blocks" >> "$GITHUB_ENV"
+      - name: Render final resolution canary
+        run: |
+          work="$RUNNER_TEMP/bridge-final-canary"
+          time xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 \
+            --python tools/render_bridge_b_final.py -- "$work" "$FRAMES"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: B-FINAL-CANARY-${{ matrix.name }}
+          path: ${{ runner.temp }}/bridge-final-canary/*.png
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
