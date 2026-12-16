@@ -45,7 +45,7 @@ def open_editable(video):
     return production
 
 
-def render(video, dest, mode):
+def render(video, dest, mode, start=None, end=None):
     spec = SPEC["videos"][video]
     started = perf_counter()
     production = create(video)
@@ -59,7 +59,11 @@ def render(video, dest, mode):
     remaining = [i for i in range(spec["frames"]) if i not in canary_set]
     ranges = {"canary": [("canary", canary)], "full": [("full", range(spec["frames"]))],
               "both": [("canary", canary), ("production", remaining)]}[mode]
-    if mode != "canary":
+    if start is not None:
+        if not 0 <= start <= end < spec["frames"]:
+            raise ValueError("Requested shard is outside the preview")
+        ranges = [("shard", range(start, end+1))]
+    if mode != "canary" and start in (None, 0):
         bpy.ops.file.pack_all()
         bpy.context.preferences.filepaths.save_version = 0
         bpy.ops.wm.save_as_mainfile(filepath=str(dest/(spec["file"]+".blend")))
@@ -88,10 +92,14 @@ def main():
     parser.add_argument("video", choices=("A", "B"))
     parser.add_argument("dest", type=Path)
     parser.add_argument("--mode", choices=("canary", "full", "both"), default="both")
+    parser.add_argument("--start", type=int)
+    parser.add_argument("--end", type=int)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     args.dest = args.dest.resolve()
     args.dest.mkdir(parents=True, exist_ok=True)
-    render(args.video, args.dest, args.mode)
+    if (args.start is None) != (args.end is None):
+        parser.error("--start and --end must be supplied together")
+    render(args.video, args.dest, args.mode, args.start, args.end)
 
 
 if __name__ == "__main__":

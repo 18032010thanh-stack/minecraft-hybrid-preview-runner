@@ -1,0 +1,80 @@
+name: Minecraft Preview Range Worker
+
+on:
+  workflow_call:
+    inputs:
+      task:
+        type: string
+        required: true
+      chunks:
+        type: string
+        required: true
+      lock:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '4'
+      PREVIEW_TASK: ${{ inputs.task }}
+      PREVIEW_CHUNKS: ${{ inputs.chunks }}
+      PREVIEW_LOCK: ${{ inputs.lock }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/__init__.py
+            /src/common/*.py
+            /src/ideas/__init__.py
+            /src/ideas/native.py
+            /src/ideas/original/*.py
+            /tools/*original_previews.py
+            /tools/private_artifact.py
+            /render_control/renderctl.py
+            /render_control/runtime/setup_blender.sh
+            /runtime.json
+            /specs/original_preview_pair.json
+            /control/codex-preview-recipient.pem
+            /assets/textureless/assets/minecraft/textures/block/
+      - name: Check disk and recipient
+        run: |
+          test "$(df --output=avail -B1 . | tail -1)" -gt 4000000000
+          test -s control/codex-preview-recipient.pem
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
+      - name: Restore verified Blender
+        run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Render and encode assigned preview ranges
+        run: |
+          work="$RUNNER_TEMP/preview-shard"
+          timeout --signal=TERM --kill-after=15s 18m python tools/batch_original_previews.py render "$work/raw" "$work/media"
+      - name: Encrypt recoverable shards
+        if: success() || failure()
+        run: |
+          work="$RUNNER_TEMP/preview-shard"
+          if test -d "$work/media" && find "$work/media" -name shard.json -print -quit | grep -q .; then
+            python tools/private_artifact.py pack --source "$work/media" --certificate control/codex-preview-recipient.pem --output "$work/shards.cms" --receipt "$work/shards.receipt.json"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success() || failure()
+        with:
+          name: preview-${{ github.run_id }}-${{ inputs.task }}
+          path: |
+            ${{ runner.temp }}/preview-shard/shards.cms
+            ${{ runner.temp }}/preview-shard/shards.receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true
