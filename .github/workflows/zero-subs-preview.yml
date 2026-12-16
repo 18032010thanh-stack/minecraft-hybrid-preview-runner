@@ -48,7 +48,7 @@ jobs:
       - name: Install Blender from Ubuntu
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends blender ffmpeg
+          sudo apt-get install -y -qq --no-install-recommends blender ffmpeg python3-numpy
       - name: Download Poly Haven CC0 assets
         run: |
           asset_dir="$RUNNER_TEMP/zero-subs-assets"
