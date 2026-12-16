@@ -8,6 +8,10 @@ on:
       - tools/render_zero_subs_preview.py
       - control/zero-subs-preview-recipient.pem
 
+concurrency:
+  group: zero-subs-review
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

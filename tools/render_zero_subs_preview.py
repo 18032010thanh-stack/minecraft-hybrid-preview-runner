@@ -125,6 +125,9 @@ def puppet(scene, camera, name, x, y, expression, color, hand=None, desk=False):
     _,top,_ = project((x,y,head+.25))
     pose = Pose(center=(px,py), radius=abs(top-py), expression=expression, shirt=color,
                 foreground_hand="R", head_angle=.09 if expression=="embarrassed" else -.04)
+    if not desk:
+        pose.foot_pins = {side: project((x+offset,y,.035))[:2]
+                          for side,offset in (("L",-.15),("R",.15))}
     if hand:
         hand_x,hand_y,_ = project(hand)
         pose.hand_pins["R"] = (hand_x,hand_y)
@@ -193,8 +196,9 @@ def render_frame(seconds, output):
         depth = 1.25
         view = camera.data.view_frame(scene=scene)
         extent = max(abs(vertex.y/vertex.z) for vertex in view)*depth
-        camera_text(camera,"Review caption",caption,depth,0,-.72*extent,
-                    .029 if seconds==28 else .031,(255,239,199))
+        width = 2*max(abs(vertex.x/vertex.z) for vertex in view)*depth
+        size = min(.031,.86*width/(.62*len(caption)))
+        camera_text(camera,"Review caption",caption,depth,0,-.72*extent,size,(255,239,199))
     scene.frame_set(seconds*30+1)
     scene.render.filepath = str(output/f"C_{seconds:02}.png")
     bpy.ops.render.render(write_still=True)
