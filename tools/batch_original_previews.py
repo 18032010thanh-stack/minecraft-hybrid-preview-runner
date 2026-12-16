@@ -25,7 +25,12 @@ CODE = ("src/common/native_contours.py", "src/ideas/native.py", "src/ideas/origi
 def make_batches():
     manifest = ROOT/".preview-renderctl.json"
     shots = []
+    selected = os.environ.get("PREVIEW_VIDEO_SELECTION", "AB")
+    if selected not in ("A", "B", "AB"):
+        raise ValueError("Unknown preview scope")
     for video, spec in SPEC["videos"].items():
+        if video not in selected:
+            continue
         begin, end = spec["canary"]
         textures = SPEC["provenance"]["textureless"]["files"] if video == "B" else []
         closure = [f"src/ideas/original/preview_{SCENE[video]}.py"]
@@ -35,12 +40,12 @@ def make_batches():
         for part, bounds in (("before", [0, begin-1]), ("canary", [begin, end]),
                              ("after", [end+1, spec["frames"]-1])):
             shots.append({"id": f"{video}-{part}", "frames": bounds, "range_mode": "independent",
-                          "dependencies": closure, "seconds_per_frame": 1.8 if video == "A" else 5.2,
+                          "dependencies": closure, "seconds_per_frame": 1.8 if video == "A" else 15.35,
                           "startup_seconds": 18,
                           "command": ["xvfb-run", "-a", "blender", "-b", "--factory-startup", "-t", "4",
                                       "--python-exit-code", "1", "--python", "tools/render_original_previews.py",
                                       "--", video, "{out}", "--start", "{start}", "--end", "{end}"]})
-    limits = {"runners": 8, "batch_seconds": 450, "runner_setup_seconds": 65, "matrix_cap": 16,
+    limits = {"runners": 8, "batch_seconds": 580, "runner_setup_seconds": 65, "matrix_cap": 16,
               "chunk_timeout_seconds": 840, "job_timeout_seconds": 1250, "deadline_reserve_seconds": 160}
     content = {"schema": "renderctl/1", "authorized": True, "stage": "preview", "fps": "30/1",
                "size": SPEC["size"], "runtime": json.loads((ROOT/"runtime.json").read_text())["runtime"],
@@ -50,7 +55,7 @@ def make_batches():
     try:
         for stage, is_canary in (("canary", True), ("production", False)):
             content["shots"] = [shot for shot in shots if shot["id"].endswith("-canary") == is_canary]
-            content["limits"] = dict(limits, batch_seconds=194 if is_canary else limits["batch_seconds"])
+            content["limits"] = dict(limits, batch_seconds=430 if is_canary else limits["batch_seconds"])
             renderctl.write(manifest, content)
             lock = renderctl.freeze(manifest)
             plan = renderctl.make_plan(lock)
@@ -125,13 +130,13 @@ def render_chunks(work, dest):
 def join_shards(roots, destination):
     destination.mkdir(parents=True, exist_ok=True)
     receipts = [(renderctl.read(path), path.parent) for path in roots.rglob("shard.json")]
-    if len({m["source"] for m, _ in receipts}) != 1:
-        raise ValueError("Mixed source commits or missing shards")
     metrics = {"clips": {}, "shards": [metadata for metadata, _ in receipts]}
     full = []
     for video, spec in SPEC["videos"].items():
         shards = sorted((item for item in receipts if item[0]["video"] == video),
                         key=lambda item: item[0]["start"])
+        if len({m["source"] for m, _ in shards}) != 1:
+            raise ValueError(f"Mixed source commits or missing shards within {video}")
         cursor = 0
         for meta, folder in shards:
             if meta["start"] != cursor or digest(folder/"video.mp4") != meta["sha256"]:

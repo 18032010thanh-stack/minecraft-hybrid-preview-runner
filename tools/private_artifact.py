@@ -128,6 +128,27 @@ def pack(source, certificate, output, receipt):
         raise
 
 
+def verify_private_key_access(private_key):
+    if os.name != "nt":
+        if private_key.stat().st_mode & 0o077:
+            raise ValueError("Private key permissions must be 0600 or stricter")
+        return
+    script = """
+        $ErrorActionPreference = 'Stop'
+        $key = [System.IO.File]::GetAccessControl($env:CODEX_ARTIFACT_KEY_PATH)
+        $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
+        $allow = @($key.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier]) |
+                   Where-Object { $_.AccessControlType -eq 'Allow' })
+        $other = @($allow | Where-Object { $_.IdentityReference.Value -ne $identity.Value })
+        if (!$key.AreAccessRulesProtected -or $key.GetOwner([System.Security.Principal.SecurityIdentifier]).Value -ne $identity.Value -or !$allow.Count -or $other.Count) { exit 1 }
+    """
+    checked = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+                             env={**os.environ, "CODEX_ARTIFACT_KEY_PATH": str(private_key)},
+                             stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
+    if checked.returncode:
+        raise ValueError("Windows private key must have a protected ACL owned by and limited to the current account")
+
+
 def unpack(ciphertext, certificate, private_key, receipt, destination, max_bytes=MAX_BYTES, timeout=300):
     deadline = time.monotonic() + timeout
 
@@ -143,8 +164,7 @@ def unpack(ciphertext, certificate, private_key, receipt, destination, max_bytes
     destination = Path(destination).resolve()
     if destination.exists():
         raise ValueError("Restore destination must not exist")
-    if private_key.stat().st_mode & 0o077:
-        raise ValueError("Private key permissions must be 0600 or stricter")
+    verify_private_key_access(private_key)
     public = json.loads(Path(receipt).read_text(encoding="utf-8"))
     if public.get("format") != FORMAT or public.get("certificate_sha256") != sha256(certificate) or public.get("ciphertext_sha256") != sha256(ciphertext) or public.get("ciphertext_bytes") != ciphertext.stat().st_size:
         raise ValueError("Ciphertext or recipient certificate does not match the expected receipt")

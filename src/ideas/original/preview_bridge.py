@@ -5,7 +5,7 @@ from random import Random
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from ...common.native_contours import reset_scene
 from .. import native as draw
@@ -68,6 +68,20 @@ def authored_sand():
     return material
 
 
+def tint_grass_top(material):
+    nodes = material.node_tree.nodes
+    links = material.node_tree.links
+    shader = nodes.get("Principled BSDF")
+    texture = next(node for node in nodes if node.type == "TEX_IMAGE")
+    ramp = nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = .04
+    ramp.color_ramp.elements[0].color = (*(draw.linear(c) for c in (67, 93, 40)), 1)
+    ramp.color_ramp.elements[1].position = .56
+    ramp.color_ramp.elements[1].color = (*(draw.linear(c) for c in (151, 176, 84)), 1)
+    links.new(texture.outputs["Color"], ramp.inputs["Fac"])
+    links.new(ramp.outputs["Color"], shader.inputs["Base Color"])
+
+
 class Bridge:
     def __init__(self, width, height, fps):
         self.width, self.height = width, height
@@ -79,8 +93,10 @@ class Bridge:
         self.scene.camera.data.type = "PERSP"
         self.scene.camera.data.sensor_fit = "VERTICAL"
         self.scene.camera.data.lens = 34
+        self.scene.camera.data.clip_start = .15
         self.meshes = {}
         self.materials = {name: _lit_material("block/"+name+".png") for name in TEXTURES}
+        tint_grass_top(self.materials["grass_block_top"])
         self.materials.update(sand=authored_sand(),
                               water=colored_material("River turquoise", (69, 154, 160), .29),
                               moss=colored_material("Moss green", (106, 131, 69)),
@@ -140,6 +156,9 @@ class Bridge:
             self.block("Square trunk", (x, y, height+1.25), (.6, .6, 2.5), "oak_log", "oak_log_top")
             for z, half in ((2.05, 1.0), (2.70, .69), (3.35, .35)):
                 self.block("Tiered canopy", (x, y, height+z), (2*half, 2*half, .65), "needles" if half>.8 else "moss")
+        for x, height in enumerate((1, 2, 3, 2, 2, 3, 4, 3, 2, 2, 1, 1), start=-4):
+            self.block("Far ridge voxel column", (x, 9.5, height/2-1), (1, 2, height),
+                       "dirt", "grass_block_top")
         for x, y, z in ((-6, -1.0, 0), (-3, 1.3, 0), (-1.42, 1.75, 0), (2.15, 1.25, 0),
                         (2.36, -.7, 0), (5.1, -.4, 0), (6.6, 1.4, 0)):
             for dx in (-.11, 0, .13):
@@ -235,3 +254,6 @@ class Bridge:
             p.hands = {"L": (-.71, 2.25), "R": (.73+at(8.11, 8.6)*.45, 2.29-at(8.11, 8.6)*.91)}
         self.hero.update(p)
         self.hero.billboard_to_camera(camera, depth=depth-.025)
+        # Preserve the puppet's draw order at this camera distance. The layer
+        # separation remains under two centimeters and leaves its design intact.
+        self.hero.root.matrix_world @= Matrix.Diagonal((1, 1, 24, 1))

@@ -47,6 +47,8 @@ jobs:
           python tools/storage_control.py preflight --incoming-bytes 125000000 --max-batch-bytes 125000000 --runner ubuntu-24.04 --output "$RUNNER_TEMP/preview-storage.json"
       - id: ranges
         name: Freeze source and split ranges with Render Control V2
+        env:
+          PREVIEW_VIDEO_SELECTION: B
         run: |
           python -m pip install --disable-pip-version-check Pillow==11.3.0
           python tools/batch_original_previews.py plan
