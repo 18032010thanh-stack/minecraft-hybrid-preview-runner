@@ -157,7 +157,7 @@ SHOTS = {
     6: ((-1.28,-5.2,2.78),(.16,.62,1.50),37,"embarrassed","0","Wait. Zero subscribers?"),
     11: ((-2.75,-4.55,2.54),(-.34,.02,1.40),36,"determined",None,"Then I'll make another."),
     18: ((1.82,-4.05,2.72),(-.18,.17,1.28),38,"tired",None,"TAKE 23"),
-    24: ((-.84,-3.85,2.22),(.16,.59,1.52),43,"shock","1,000","Wait. People are watching?"),
+    24: ((-.84,-3.85,2.22),(-.18,.30,1.59),40,"shock","1,000","Wait. People are watching?"),
     28: ((.15,-2.72,1.81),(-.30,.29,1.57),56,"smile",None,"Started at zero too? Subscribe."),
     31: ((.87,-4.1,2.25),(.05,.37,1.47),44,"grin","100K",None),
 }
@@ -185,14 +185,16 @@ def render_frame(seconds, output):
     scene.view_layers[0].update()
     hx, hy = (-.32,.32) if hall else (-.38,.73)
     hand = (hx+.42,hy-.32,1.31 if seconds!=24 else 1.47) if count else None
+    if seconds==24:
+        hand = (hx+.15,-.76,1.66)
     hero = puppet(scene,camera,"Creator",hx,hy,mood,(235,86,83),hand)
     if seconds in (6,31):
         puppet(scene,camera,"Classmate",.79,1.01,"grin" if seconds==6 else "shock",(99,143,222))
         if seconds==6:
             puppet(scene,camera,"Second Classmate",1.24,1.67,"smile",(119,194,158))
     if count:
-        phone(camera,hero.hand_world("R"),count)
-    if caption:
+        phone(camera,Vector(hand) if seconds==24 else hero.hand_world("R"),count)
+    if caption and seconds not in (24,28):
         depth = 1.25
         view = camera.data.view_frame(scene=scene)
         extent = max(abs(vertex.y/vertex.z) for vertex in view)*depth
@@ -207,5 +209,6 @@ def render_frame(seconds, output):
 if __name__ == "__main__":
     output = Path(sys.argv[sys.argv.index("--")+1]).resolve()
     output.mkdir(parents=True,exist_ok=True)
-    for seconds in SHOTS:
+    selected = sys.argv[sys.argv.index("--")+2:]
+    for seconds in (map(int,selected) if selected else SHOTS):
         render_frame(seconds,output)

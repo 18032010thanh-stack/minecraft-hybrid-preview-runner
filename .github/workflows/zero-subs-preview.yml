@@ -40,8 +40,13 @@ jobs:
           blender --version | head -n 1
       - name: Render review images
         run: |
+          frames=()
+          if [[ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]] &&
+             [[ "${{ github.event.head_commit.message }}" == "Reframe the phone and subscription close-up" ]]; then
+            frames=(24 28)
+          fi
           blender --background --factory-startup --python-exit-code 1 \
-            --python tools/render_zero_subs_preview.py -- "$RUNNER_TEMP/zero-subs-frames"
+            --python tools/render_zero_subs_preview.py -- "$RUNNER_TEMP/zero-subs-frames" "${frames[@]}"
       - name: Encrypt preview for local review
         run: |
           python tools/private_artifact.py pack \
