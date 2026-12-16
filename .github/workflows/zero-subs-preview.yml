@@ -41,8 +41,8 @@ jobs:
       - name: Render review images
         run: |
           frames=()
-          if [[ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]] &&
-             [[ "${{ github.event.head_commit.message }}" == "Reframe the phone and subscription close-up" ]]; then
+          title="$(jq -r '.head_commit.message // ""' "$GITHUB_EVENT_PATH")"
+          if [[ "$title" == "Reframe the phone and subscription close-up" ]]; then
             frames=(24 28)
           fi
           blender --background --factory-startup --python-exit-code 1 \
