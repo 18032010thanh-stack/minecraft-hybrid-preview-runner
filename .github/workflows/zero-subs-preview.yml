@@ -1,0 +1,58 @@
+name: Zero Subs review stills
+
+on:
+  push:
+    branches: [codex-zero-subs-review]
+    paths:
+      - .github/workflows/zero-subs-preview.yml
+      - tools/render_zero_subs_preview.py
+      - control/zero-subs-preview-recipient.pem
+
+permissions:
+  contents: read
+
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/__init__.py
+            /src/common/*.py
+            /src/ideas/__init__.py
+            /src/ideas/native.py
+            /src/ideas/original/rig.py
+            /tools/render_zero_subs_preview.py
+            /tools/private_artifact.py
+            /render_control/runtime/setup_blender.sh
+            /runtime.json
+            /control/zero-subs-preview-recipient.pem
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
+      - name: Restore verified Blender
+        run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Render review images
+        run: |
+          blender --background --factory-startup --python-exit-code 1 \
+            --python tools/render_zero_subs_preview.py -- "$RUNNER_TEMP/zero-subs-frames"
+      - name: Encrypt preview for local review
+        run: |
+          python tools/private_artifact.py pack \
+            --source "$RUNNER_TEMP/zero-subs-frames" \
+            --certificate control/zero-subs-preview-recipient.pem \
+            --output "$RUNNER_TEMP/zero-subs.cms" \
+            --receipt "$RUNNER_TEMP/zero-subs.receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zero-subs-preview
+          path: |
+            ${{ runner.temp }}/zero-subs.cms
+            ${{ runner.temp }}/zero-subs.receipt.json
+          if-no-files-found: error
+          retention-days: 7
