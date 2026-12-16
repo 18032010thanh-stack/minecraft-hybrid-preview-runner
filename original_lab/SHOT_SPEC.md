@@ -17,3 +17,12 @@ Reference supplied by user: pt19, 1080x1920, nominal 30fps, 1006 video frames, d
 |954–1005|31.8–33.53|Outro|close face zoom and exasperation|
 
 Lighting: standard color transform + emissive 2D outline/shirt/face and shaded pixel cells. Orthographic camera, 1080x1920 30fps. Visual cues derived from reference, no private reference media pushed. Props are authored native shapes; official asset pack is private and not embedded. Foley procedural original, no voice. Technical build check across 11 scenes at start/middle/end via Blender local (no production render). Render control V2 manifest with 1006 exact frames, canary then parallel, actual MP4 decoding, contact sheet. After delivery compare frames at matched times, evaluate face/pose, material, contact, framing, timing, audio and cuts; workflow success != visual QA. Aesthetic limitations until inspected; do not mark approved/final. 
+
+## R2 correction scope (R1 canary + reference review)
+- Keep same actor, exact 1006-frame timeline and situation order. Enforce straight vest outline, not circular torso. Use existing rig unchanged outside costume layer.
+- Scale/shift cake shot after first reaction, add independently authored impact cues, snowy voxel intro and close face outro; use visual cues from time-aligned reference, not source frames.
+- Egg impact: separate wooden base, window, crack and dispersing shards. Name plaque follows companion. Flail uses individual chain links. Horse/wolf have four articulated legs, recognizable muzzle/ears/tail and return contact. Weapon uses existing official item asset plus trim accent; no raw textures committed.
+- R2 PNG output compression 65, lossless. Canary changed from 85-frame trim/outro batch to the shorter fort batch to shorten pre-fanout critical path. No frame drop or lower resolution.
+- Build-only local smoke test succeeded for every scene at representative frame times. Do not equate this or GitHub success with visual/motion approval.
+
+R1 infrastructure receipt: 49868773846, plan + all 13 render batches succeeded; assembly failed only because ffmpeg was absent on the runner. R2 makes ffmpeg/ffprobe installation explicit before assembly and reduces intermediate PNG volume without changing pixels. R1 visual canary is not accepted. R2 is a candidate until actual rendered video and comparison QA are reviewed.
