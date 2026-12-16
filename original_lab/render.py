@@ -175,7 +175,7 @@ class Production:
                 grp('title',lambda:(N.text('Title','BLOCK IDEAS',540,320,99,INK,'CENTER',.5),N.text('Subtitle','TRAIL GUIDE EXPERIMENTS',540,409,36,TEAL,'CENTER',.5)),(540,350))
         elif shot=='glass':
             grp('stand',lambda:textured_cube('WoodStand',278,1140,240,150,'block/oak_planks.png','block/oak_planks.png',-.2),(278,1140))
-            grp('window',lambda:glass(278,957),(278,1090));grp('egg',lambda:official('Egg','item/egg.png',0,0,90,90),(0,0))
+            grp('window',lambda:glass(278,957),(278,1090));grp('egg',lambda:official('Egg','item/egg.png',0,0,90,90,.63),(0,0))
             for i in range(12):
                 x=278+(i%4-1.5)*55;y=1030+(i//4)*55
                 grp('shard'+str(i),lambda x=x,y=y: outline('shard',[(x-18,y-23),(x+28,y-7),(x+5,y+31)],(196,228,228),.16,4,(105,164,168)),(x,y))
@@ -230,7 +230,7 @@ class Production:
                 u=e(t,0,1.65);p.center=(tlerp(900,620,u),tlerp(1330,900,u));p.radius=tlerp(73,121,u);p.head_angle=-.28*(1-u);p.expression='grin';p.body_lean=-.18*(1-u)
                 self.g['title'].set(dy=-90*(1-e(t,.3,.85)),scale=.82+.18*e(t,.3,.85),show=t>.26)
             else:
-                u=e(t,1.27,1.77);p.center=(tlerp(540,282,u),tlerp(865,990,u));p.radius=tlerp(121,79,u);p.expression='shock' if t<.7 else 'embarrassed' if t<1.6 else 'skeptical' if t<3.2 else 'panic'
+                u=e(t,1.27,1.77);p.center=(tlerp(540,282,u),tlerp(865,990,u));p.radius=tlerp(121,79,u);p.expression='shock' if t<.7 else 'neutral' if t<1.6 else 'skeptical' if t<3.2 else 'panic';p.mouth='ee' if .7<=t<1.6 else ''
                 p.head_angle=-.10*math.sin(t*2);p.gaze=(.35+.40*u,0);p.feet={'L':(-.52,3.94),'R':(.75+u*.3,3.99)}
                 self.g['card'].set(dx=-380*u,dy=35*u,scale=1-.27*u)
                 self.g['impact'].at(930,1070,scale=.65+.35*e(t,1.27,1.68),show=t>1.27)
@@ -240,7 +240,7 @@ class Production:
                 self.g['cake'+str(i)].at(px,py,angle=sgn*.09*math.sin(t*2),scale=r,show=shot=='cake' or i==1 or t>1.4)
                 hand(side,px-sgn*35*r,py+83*r)
         elif shot=='glass':
-            enter=e(t,0,.4);p.center=(tlerp(1100,714,enter),880);p.expression='shock' if t<.45 else 'grin' if t<1.60 else 'worry' if t<2.10 else 'grin';p.gaze=(-.85,-.13)
+            enter=e(t,0,.4);p.center=(tlerp(1100,714,enter),880);p.expression='shock' if t<.45 else 'grin' if t<1.60 else 'shock' if t<2.38 else 'grin';p.foreground_hand='R';p.gaze=(-.85,-.13)
             raise_=e(t,.65,1.65); release=e(t,2.06,2.38);hx=tlerp(p.center[0]+125,p.center[0]+55,raise_);hy=tlerp(1120,834,raise_)
             follow=e(t,2.06,2.38);hand('R',tlerp(hx,600,follow),tlerp(hy,1050,follow))
             ax=tlerp(hx,278,release);ay=tlerp(hy,1090,release)-85*math.sin(math.pi*release)
@@ -257,7 +257,7 @@ class Production:
         elif shot=='flail':
             p.center=(730,866);p.gaze=(-.65,.18);p.expression='shock' if t<.8 else 'grin' if t<1.9 else 'smile'
             q=e(t,.3,.95);r=e(t,1.05,1.8);s=e(t,1.85,2.75)
-            theta=-2.85+.9*q-.8*r+.3*s;grip=(tlerp(582,634,q)-45*s,1088-170*q+175*r-35*s)
+            theta=-2.9+.55*q-.6*r+.25*s;grip=(tlerp(582,634,q)-45*s,1088-170*q+175*r-35*s)
             hand('L',*grip);self.g['handle'].at(*grip,angle=-theta*.55)
             end=(grip[0]+180*math.cos(theta),grip[1]+180*math.sin(theta));self.g['head'].at(*end,angle=-theta)
             for i in range(9):
@@ -275,8 +275,8 @@ class Production:
                 q=e(t,0,.24+i*.008);self.g['p'+str(i)].set(dy=-40*(1-q),angle=(i%3-1)*.08)
         elif shot=='trim':
             p.center=(585,900);p.radius=202;p.expression='shock' if t<.39 else 'grin';p.gaze=(-.65,0);p.head_angle=-.06
-            x,y=410,1040;ang=.65+.035*math.sin(t*4);self.g['trim'].at(x,y,angle=ang,scale=.82)
-            def grip(dx,dy):return (x+.82*(dx*math.cos(ang)+dy*math.sin(ang)),y+.82*(-dx*math.sin(ang)+dy*math.cos(ang)))
+            x,y=420,1035;ang=1.18+.035*math.sin(t*4);self.g['trim'].at(x,y,angle=ang,scale=1.08)
+            def grip(dx,dy):return (x+1.08*(dx*math.cos(ang)+dy*math.sin(ang)),y+1.08*(-dx*math.sin(ang)+dy*math.cos(ang)))
             hand('L',*grip(-158,158));hand('R',*grip(-130,130));p.foreground_hand='L'
         elif shot=='wolf':
             p.center=(710,918);p.radius=99;p.gaze=(-1,0);p.expression='worry' if t<.7 else 'shock' if t<1.7 else 'grin'
@@ -290,12 +290,12 @@ class Production:
             if t<1.82:ax,ay=tlerp(bx,72,fly),tlerp(by,1315,fly)-100*math.sin(math.pi*fly)
             elif t<2.95:ax,ay=dogx+156,dogy+14
             else:ax,ay=dogx+150,1320
-            self.g['arrow'].at(ax,ay,angle=.72,scale=.7,show=t>.60)
+            self.g['arrow'].at(ax,ay,angle=-.78,scale=.9,show=t>.60)
         elif shot=='bridge':
             p.center=(540,885);p.radius=166;p.expression='grin' if t<.45 else 'skeptical';p.gaze=(.6,-.4);p.head_angle=.09*math.sin(t*5)
         elif shot=='carrot':
-            p.center=(620,900);p.radius=135;u=e(t,0,.7);v=e(t,1.2,2.9);X=520+20*u;Y=1080-80*u+65*v;ang=.10*math.sin(t*4)
-            self.g['armor'].at(X,Y,angle=ang,scale=1.05);hand('L',X-91,Y+80);hand('R',X+103,Y+64);p.foreground_hand='R';p.gaze=(-.9,0);p.expression='grin' if t<1.1 else 'skeptical' if t<2.1 else 'worry';p.head_angle=.10*math.sin(t*2.7)
+            p.center=(600,850);p.radius=140;u=e(t,0,.7);v=e(t,1.2,2.9);X=420+12*u;Y=1125-45*u+30*v;ang=.05*math.sin(t*4)
+            self.g['armor'].at(X,Y,angle=ang,scale=1.05);hand('L',X+105,Y+20);hand('R',X+128,Y+30);p.foreground_hand='R';p.gaze=(-.9,0);p.expression='grin' if t<1.1 else 'skeptical' if t<2.1 else 'worry';p.head_angle=.10*math.sin(t*2.7)
         elif shot=='burst':
             hide=True;self.g['impact'].set(scale=.94+.06*math.sin(t*13),angle=.013*math.sin(t*9))
             shade=255-int(48*e(t,.58,1.7));self.scene.world.node_tree.nodes['Background'].inputs[0].default_value=tuple([N.linear(shade)]*3+[1])
