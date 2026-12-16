@@ -167,8 +167,8 @@ def render_frame(seconds, output):
     hall = seconds in (2,6,28,31)
     scene = reset_scene(486,864,30)
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 10
-    scene.cycles.use_denoising = True
+    scene.cycles.samples = 32
+    scene.cycles.use_denoising = False
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 4
     scene.world.node_tree.nodes["Background"].inputs[0].default_value = (.28,.39,.60,1)
