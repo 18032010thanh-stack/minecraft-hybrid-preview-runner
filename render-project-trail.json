@@ -23,7 +23,8 @@
     "src/ideas/original/motion.py",
     "src/ideas/original/preview_costumes.py",
     "render_control/renderctl.py",
-    "original_lab/vanilla_assets.py"
+    "original_lab/vanilla_assets.py",
+    "original_lab/comment_cards.py"
   ],
   "limits": {
     "runners": 14,

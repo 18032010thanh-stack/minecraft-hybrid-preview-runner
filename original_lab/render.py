@@ -7,6 +7,7 @@ from src.ideas import native as N
 from src.ideas.original.rig import HeroRig,Pose
 from src.ideas.original.preview_costumes import _jacket,_headwear,_chamfer_box
 from src.ideas.original.motion import ease,progress,blink
+from original_lab.comment_cards import draw as draw_comment
 FPS=30; W,H=1080,1920
 if os.environ.get("TRAIL_ASSET_ROOT"):N.TEXTURE_ROOT=Path(os.environ["TRAIL_ASSET_ROOT"])
 ASSET_ROOT=N.TEXTURE_ROOT
@@ -58,9 +59,7 @@ def outline(name,pts,fill,z=.15,width=9,line=INK):
     poly(name,pts,fill,z);N.line(name+'_edge',pts,line,width,z+.008,True)
 
 def label(title,sub):
-    N.rounded_box('IdeaCard',80,420,920,150,28,(255,255,255),INK,10,-.3)
-    N.ellipse('Badge',152,495,33,33,TEAL,z=.1);N.text('BadgeText','+',152,509,40,(255,255,255),'CENTER',.25)
-    N.text('Idea',title,208,476,39,INK,z=.1);N.text('Caption',sub,208,523,28,(85,94,91),z=.1)
+    draw_comment(title,sub)
 
 def impact(name,x,y,w=800,h=190):
     # Independently designed directional punctuation; no sourced artwork.
