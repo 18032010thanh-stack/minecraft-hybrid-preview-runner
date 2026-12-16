@@ -1,0 +1,23 @@
+MINECRAFT HYBRID ORIGINAL PREVIEWS V1
+
+Handoff commit: 27fb28b89a6d52fe913974680cd319d4db8f5a77
+Local branch: codex-minecraft-two-original-previews
+Runs and media artifacts: pending authorized cloud submission
+
+Visual reference grouping came from representative frames in all six clips.
+V02, V03 and V04 use authored-looking flat acting, expressive silhouette and
+hard cuts or impact inserts. V01, V05 and V06 rely on real block perspective,
+foreground occlusion and contact with the drawn character.
+
+The Receipt applies the drawn grouping through a setup hold, a held facial
+reaction, a paper-motion cutaway, and a single readable receipt gag.
+Bridge Test applies the hybrid grouping through voxel banks and creek depth,
+projected hand and planted-foot targets, a close falling-block shot and a wider
+payoff angle. Both scenes use the inherited HeroRig and native motion controls.
+
+Retain material and mesh reuse when adding terrain. Keep the camera cut timing,
+foley cues and contact check ranges tied to each scene's shot specification.
+Preserve the verified prior branch and privately stored reference media.
+
+Current blocker: GitHub CLI saw READ on the production repository, its
+connector returned 403 on branch creation, and Kaggle did not authenticate.

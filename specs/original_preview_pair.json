@@ -1,0 +1,51 @@
+{
+  "stage": "PREVIEW",
+  "fps": 30,
+  "size": [1080, 1920],
+  "videos": {
+    "A": {
+      "title": "The Receipt",
+      "file": "VIDEO_A_2D_PREVIEW",
+      "frames": 282,
+      "canary": [89, 103],
+      "stills": [12, 35, 71, 101, 142, 169, 220, 257],
+      "representative": 169,
+      "action": "An ordinary purchase sends a checkout printer into overdrive. A hard cut shows the tiny purchase hidden inside the enormous receipt.",
+      "shots": [
+        [0, 96, "Mid-wide. Locked-off pose, button contact, first strip, skeptical hold and tug."],
+        [97, 157, "Printer insert. Speed jump, paper unfurls, then gust pushes into the wider floor area."],
+        [158, 240, "Return to wide. Hero jumps back, recoils, inspects the paper, then looks up."],
+        [241, 281, "Full-screen receipt insert. 1 GUM, $0.05."]
+      ]
+    },
+    "B": {
+      "title": "Bridge Test",
+      "file": "VIDEO_B_MINECRAFT_HYBRID_PREVIEW",
+      "frames": 270,
+      "canary": [58, 78],
+      "stills": [12, 48, 68, 91, 128, 168, 210, 253],
+      "representative": 210,
+      "action": "A hero learns why a sand block makes a poor bridge. The cobblestone replacement works. The next gap is twice as wide.",
+      "shots": [
+        [0, 68, "Three-quarter wide. Present sand above the gap and show the moment of release."],
+        [69, 95, "High insert. Follow the falling cube and impact in the creek."],
+        [96, 179, "Return to wide. Hero reacts and places the stable cobblestone block flush with the banks."],
+        [180, 269, "Tracking shot. Cross the bridge, settle, and discover the wider gap."]
+      ]
+    }
+  },
+  "character": {
+    "source": "src/ideas/original/rig.py",
+    "controls": "Original HeroRig, Pose and Motion helpers. Existing model and palette. Animate poses, hands, feet, gaze and expressions."
+  },
+  "provenance": {
+    "original_drawings_and_models": "Authored Blender geometry in the two preview scene modules. No reference media inputs.",
+    "textureless": {
+      "license": "CC0-1.0",
+      "files": ["cobblestone", "dirt", "grass_block_side", "grass_block_top", "oak_log", "oak_log_top", "stone_bricks"],
+      "source": "https://github.com/Null-MC/Textureless"
+    },
+    "render_lite": "Verified supplied archive. Mojang pack redistribution was not established. Use the individually documented CC0 texture subset instead.",
+    "audio": "Original procedural Foley. English titles and props. No dialogue."
+  }
+}

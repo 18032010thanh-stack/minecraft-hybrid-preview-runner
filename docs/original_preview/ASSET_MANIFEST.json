@@ -1,0 +1,58 @@
+{
+  "schema": "minecraft-original-previews/assets-v1",
+  "base_commit": "27fb28b89a6d52fe913974680cd319d4db8f5a77",
+  "source_texture_license": "CC0-1.0",
+  "texture_provenance": "Textureless files checked against verified private recovery pack and base repository",
+  "files": [
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/cobblestone.png",
+      "bytes": 1282,
+      "sha256": "7f15e630cd704b4a042f1c1857d6aacbc05952eb66c2825f6b38497951598e47"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/dirt.png",
+      "bytes": 989,
+      "sha256": "0e4c54c6d9120cd1ad349ba27a6f625c2652e4803549c2d58075b613f603c5fb"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/grass_block_side.png",
+      "bytes": 1159,
+      "sha256": "0dc068c58f2f161f38da751b99017e2b5e40141daca7db4070884ccbb8e11b5e"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/grass_block_top.png",
+      "bytes": 1005,
+      "sha256": "089f3bfa6379c2a31e2f039701601f026df85bbb33751f9ee0421f41da8ecf0a"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_log.png",
+      "bytes": 1341,
+      "sha256": "b1b4b7be65e85bbb22eefa67244d06aabda63a1d0f66e1c77484731ab21cb762"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/oak_log_top.png",
+      "bytes": 1293,
+      "sha256": "d350fe97f213b92a173fc047f2927ddfe4352ac301dace54cb392564715e1e34"
+    },
+    {
+      "path": "assets/textureless/assets/minecraft/textures/block/stone_bricks.png",
+      "bytes": 1199,
+      "sha256": "122e45e6e633434a5a1dbd56b1a0a19a44310496d15deec9f542a9934e5380e4"
+    },
+    {
+      "path": "assets/textureless/LICENSE.txt",
+      "bytes": 7167,
+      "sha256": "a19d58aaab15c4d0019e569d1c073d1b5286fdd37dbeee7a58a7d1ae76045ae1"
+    },
+    {
+      "path": "src/ideas/original/rig.py",
+      "bytes": 12691,
+      "sha256": "9b0f7ffe79ec092d64d0cad129ad93feb006437ce5d74f8155b29663886fd871"
+    },
+    {
+      "path": "src/ideas/original/motion.py",
+      "bytes": 4148,
+      "sha256": "2ff37ce66064aa8f0094f6e552d512b3ce67981ff67a7917a444f013d28b7677"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+name: Minecraft Original Pair Previews
+
+on:
+  push:
+    branches: [codex-minecraft-two-original-previews]
+    paths:
+      - '.github/workflows/minecraft-original-previews.yml'
+      - 'src/ideas/original/preview_*.py'
+      - 'tools/*original_previews.py'
+      - 'specs/original_preview_pair.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: minecraft-original-pair-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/minecraft-original-previews.yml
+            /src/__init__.py
+            /src/common/*.py
+            /src/ideas/__init__.py
+            /src/ideas/native.py
+            /src/ideas/original/*.py
+            /specs/original_preview_pair.json
+            /tools/*original_previews.py
+            /tools/private_artifact.py
+            /tools/storage_control.py
+            /runtime.json
+            /render_control/runtime/setup_blender.sh
+            /control/codex-preview-recipient.pem
+            /assets/textureless/LICENSE.txt
+            /assets/textureless/assets/minecraft/textures/block/cobblestone.png
+            /assets/textureless/assets/minecraft/textures/block/dirt.png
+            /assets/textureless/assets/minecraft/textures/block/grass_block_side.png
+            /assets/textureless/assets/minecraft/textures/block/grass_block_top.png
+            /assets/textureless/assets/minecraft/textures/block/oak_log.png
+            /assets/textureless/assets/minecraft/textures/block/oak_log_top.png
+            /assets/textureless/assets/minecraft/textures/block/stone_bricks.png
+      - name: Preflight public runner and output storage
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          test "${{ github.event.repository.private }}" = "false"
+          test "$(df --output=avail -B1 . | tail -1)" -gt 4000000000
+          test -s control/codex-preview-recipient.pem
+          python tools/storage_control.py preflight --incoming-bytes 125000000 --max-batch-bytes 125000000 --runner ubuntu-24.04 --output "$RUNNER_TEMP/preview-storage.json"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
+      - name: Install verified Blender 4.3.2
+        run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Render preview footage with continuous canaries
+        run: |
+          work="$RUNNER_TEMP/original-previews"
+          mkdir -p "$work"
+          xvfb-run -a blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/render_original_previews.py -- A "$work" > "$work/A.log" 2>&1 &
+          pid_a=$!
+          xvfb-run -a blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/render_original_previews.py -- B "$work" > "$work/B.log" 2>&1 &
+          pid_b=$!
+          code=0
+          wait "$pid_a" || { tail -70 "$work/A.log"; code=1; }
+          wait "$pid_b" || { tail -70 "$work/B.log"; code=1; }
+          exit "$code"
+      - name: Encode, probe, and encrypt unpublished preview media
+        run: |
+          work="$RUNNER_TEMP/original-previews"
+          python tools/package_original_previews.py "$work" "$work/delivery"
+          cp "$RUNNER_TEMP/preview-storage.json" "$work/delivery/"
+          printf '%s\n' "$GITHUB_SHA" > "$work/delivery/SOURCE_COMMIT.txt"
+          python tools/private_artifact.py pack --source "$work/delivery" --certificate control/codex-preview-recipient.pem --output "$work/preview-pair.cms" --receipt "$work/preview-pair.receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-preview-pair-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/original-previews/preview-pair.cms
+            ${{ runner.temp }}/original-previews/preview-pair.receipt.json
+          if-no-files-found: error
+          retention-days: 14
