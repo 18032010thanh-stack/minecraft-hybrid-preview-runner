@@ -10,21 +10,39 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  canary:
+  render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 45
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix:
         include:
-          - { name: chase-sand, frames: "30,195,255,354" }
-          - { name: stone-cross, frames: "396,540,750,834" }
-          - { name: mining-end, frames: "996,1098,1155,1260" }
+          - { start: 0, end: 75 }
+          - { start: 75, end: 150 }
+          - { start: 150, end: 225 }
+          - { start: 225, end: 300 }
+          - { start: 300, end: 375 }
+          - { start: 375, end: 450 }
+          - { start: 450, end: 510 }
+          - { start: 510, end: 570 }
+          - { start: 570, end: 630 }
+          - { start: 630, end: 690 }
+          - { start: 690, end: 750 }
+          - { start: 750, end: 810 }
+          - { start: 810, end: 885 }
+          - { start: 885, end: 960 }
+          - { start: 960, end: 1030 }
+          - { start: 1030, end: 1100 }
+          - { start: 1100, end: 1170 }
+          - { start: 1170, end: 1245 }
+          - { start: 1245, end: 1320 }
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       LP_NUM_THREADS: '4'
       OMP_NUM_THREADS: '4'
-      FRAMES: ${{ matrix.frames }}
+      FIRST: ${{ matrix.start }}
+      LAST: ${{ matrix.end }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -40,6 +58,7 @@ jobs:
             /tools/prepare_vanilla_blocks.py
             /tools/*bridge_red.py
             /tools/render_bridge_b_final.py
+            /tools/encode_bridge_b_final.py
       - name: Install the preview runtime
         run: |
           sudo apt-get update -qq
@@ -62,15 +81,73 @@ jobs:
                   (root/Path(entry).name).write_bytes(jar.read(f"assets/minecraft/textures/{entry}"))
           PY
           echo "VANILLA_BLOCK_ROOT=$RUNNER_TEMP/vanilla-blocks" >> "$GITHUB_ENV"
-      - name: Render final resolution canary
+      - name: Render and encode native full-resolution shot
         run: |
-          work="$RUNNER_TEMP/bridge-final-canary"
+          set -euo pipefail
+          work="$RUNNER_TEMP/bridge-final"
           time xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 \
-            --python tools/render_bridge_b_final.py -- "$work" "$FRAMES"
+            --python tools/render_bridge_b_final.py -- "$work/raw" "$FIRST" "$LAST"
+          test "$(find "$work/raw" -maxdepth 1 -name '*.png' | wc -l)" -eq "$((LAST-FIRST))"
+          printf -v name 'B_%04d_%04d' "$FIRST" "$LAST"
+          python tools/encode_bridge_b_final.py encode "$work/raw" "$work/shots/$name.mp4" "$FIRST" "$LAST"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: B-FINAL-CANARY-${{ matrix.name }}
-          path: ${{ runner.temp }}/bridge-final-canary/*.png
+          name: B-FINAL-SHOT-${{ matrix.start }}
+          path: ${{ runner.temp }}/bridge-final/shots/B_*.mp4
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/encode_bridge_red.py
+            /tools/encode_bridge_b_final.py
+      - uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16
+        with:
+          pattern: B-FINAL-SHOT-*
+          path: ${{ runner.temp }}/bridge-final/shots
+          merge-multiple: true
+      - name: Install assembly runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          python -m pip install --quiet Pillow==11.3.0
+      - name: Assemble and verify native 1080p30
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/bridge-final"
+          mkdir -p "$work/delivery"
+          python tools/encode_bridge_b_final.py assemble "$work/shots" "$work/delivery/B_BRIDGE_TEST_FINAL_1080P30.mp4"
+          python - <<'PY'
+          import os, subprocess, io
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          work=Path(os.environ["RUNNER_TEMP"])/"bridge-final"
+          video=work/"delivery/B_BRIDGE_TEST_FINAL_1080P30.mp4"
+          times=[1,4,6.5,8.5,10.5,11.8,13.2,15.8,18,19.5,22,25,27.8,30,33.2,36.6,38.5,40,42,43.5]
+          board=Image.new("RGB",(5*274,4*512),(20,23,29))
+          draw=ImageDraw.Draw(board)
+          font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",18)
+          for i,t in enumerate(times):
+              f=subprocess.check_output(["ffmpeg","-v","error","-ss",str(t),"-i",str(video),"-frames:v","1","-vf","scale=270:480","-f","image2pipe","-vcodec","png","-"])
+              x=(i%5)*274+2; y=(i//5)*512+2
+              board.paste(Image.open(io.BytesIO(f)).convert("RGB"),(x,y))
+              draw.text((x+4,y+485),f"{t:05.1f}s",font=font,fill="white")
+          board.save(work/"delivery/B_BRIDGE_TEST_FINAL_CONTACT_SHEET.jpg",quality=95)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: B-BRIDGE-TEST-FINAL-1080P30
+          path: |
+            ${{ runner.temp }}/bridge-final/delivery/*.mp4
+            ${{ runner.temp }}/bridge-final/delivery/*.jpg
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
