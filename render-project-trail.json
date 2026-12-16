@@ -14,7 +14,7 @@
     "sha256": "8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09",
     "url": "https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz"
   },
-  "quality_identity": "1080x1920 native emissive vector and pixel-cell geometry, EEVEE 4 samples, Standard view, 30 fps; official client 4c2bf9e253762186ec9d85a4583ace96caa2a82e texture subset; R2 lossless PNG compression and rectilinear vest outline; revised native prop contacts",
+  "quality_identity": "R3 1080x1920 native EEVEE; vector vest; licensed vanilla pixel geometry and original illustrated inventions; explicit beat/timing and prop contacts",
   "shared_dependencies": [
     "original_lab/render.py",
     "original_lab/foley.py",
@@ -32,14 +32,14 @@
     "chunk_timeout_seconds": 1800,
     "job_timeout_seconds": 2700,
     "deadline_reserve_seconds": 150,
-    "canary_shot": "fort"
+    "canary_shot": "trim"
   },
   "shots": [
     {
       "id": "intro",
       "frames": [
         0,
-        59
+        71
       ],
       "range_mode": "independent",
       "dependencies": [],
@@ -67,8 +67,8 @@
     {
       "id": "cake",
       "frames": [
-        60,
-        239
+        72,
+        224
       ],
       "range_mode": "independent",
       "dependencies": [],
@@ -96,7 +96,7 @@
     {
       "id": "glass",
       "frames": [
-        240,
+        225,
         309
       ],
       "range_mode": "independent",
@@ -155,7 +155,7 @@
       "id": "flail",
       "frames": [
         384,
-        494
+        475
       ],
       "range_mode": "independent",
       "dependencies": [],
@@ -183,8 +183,8 @@
     {
       "id": "milk",
       "frames": [
-        495,
-        593
+        476,
+        594
       ],
       "range_mode": "independent",
       "dependencies": [],
@@ -212,7 +212,7 @@
     {
       "id": "fort",
       "frames": [
-        594,
+        595,
         644
       ],
       "range_mode": "independent",
@@ -242,7 +242,7 @@
       "id": "trim",
       "frames": [
         645,
-        677
+        676
       ],
       "range_mode": "independent",
       "dependencies": [],
@@ -270,8 +270,8 @@
     {
       "id": "wolf",
       "frames": [
-        678,
-        824
+        677,
+        770
       ],
       "range_mode": "independent",
       "dependencies": [],
@@ -297,10 +297,39 @@
       ]
     },
     {
+      "id": "bridge",
+      "frames": [
+        771,
+        802
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "bridge",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
       "id": "carrot",
       "frames": [
-        825,
-        953
+        803,
+        901
       ],
       "range_mode": "independent",
       "dependencies": [],
@@ -320,6 +349,35 @@
         "original_lab/render.py",
         "--",
         "carrot",
+        "{out}",
+        "{start}",
+        "{end}"
+      ]
+    },
+    {
+      "id": "burst",
+      "frames": [
+        902,
+        953
+      ],
+      "range_mode": "independent",
+      "dependencies": [],
+      "seconds_per_frame": 4.0,
+      "startup_seconds": 10,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "blender",
+        "-b",
+        "--factory-startup",
+        "-t",
+        "4",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "original_lab/render.py",
+        "--",
+        "burst",
         "{out}",
         "{start}",
         "{end}"
@@ -355,7 +413,7 @@
       ]
     }
   ],
-  "qa_required_rounds": 1,
+  "qa_required_rounds": 3,
   "timeline": [
     0,
     1005

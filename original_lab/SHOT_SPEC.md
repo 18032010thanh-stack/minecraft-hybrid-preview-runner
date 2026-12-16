@@ -26,3 +26,6 @@ Lighting: standard color transform + emissive 2D outline/shirt/face and shaded p
 - Build-only local smoke test succeeded for every scene at representative frame times. Do not equate this or GitHub success with visual/motion approval.
 
 R1 infrastructure receipt: 49868773846, plan + all 13 render batches succeeded; assembly failed only because ffmpeg was absent on the runner. R2 makes ffmpeg/ffprobe installation explicit before assembly and reduces intermediate PNG volume without changing pixels. R1 visual canary is not accepted. R2 is a candidate until actual rendered video and comparison QA are reviewed.
+
+## R3 implementation (2026-12-17)
+Source timeline now 13 groups F0000-1005, including separate bridge and burst. R2 rectilinear costume preserved, authored head-ring/distress variants, textured vanilla cake, glass and oak planks and heavy core, real HUD and bow draw states; independent soft cushion/companion geometry and original held carrot vest concept. No raw third-party pack included. Audio is original stereo foley, not official game audio or reference voice. Technical build passed at start/middle/end 13 scenes on Blender 4.3.2; actual GitHub Blender 5.0.1 frame QA is required. Native probes at 11 high-risk frames; candidate is not final until image, continuity and audio inspection.

@@ -63,6 +63,15 @@ jobs:
           python original_lab/vanilla_assets.py "$RUNNER_TEMP/client.jar" "$RUNNER_TEMP/trail-assets"
           echo "TRAIL_ASSET_ROOT=$RUNNER_TEMP/trail-assets" >> "$GITHUB_ENV"
       - run: python -m pip install -r render_control/requirements.txt && python original_lab/foley.py
+      - name: Native keyframe visual QA probe
+        run: xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python original_lab/qa_samples.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: trail-r3-native-qa-samples
+          path: qa_samples
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
       - run: python render_control/renderctl.py run --manifest render-project-trail.json --batch '${{ needs.plan.outputs.canary }}' --out render_frames
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
