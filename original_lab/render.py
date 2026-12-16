@@ -113,8 +113,8 @@ SHOTS=[('intro',0,59,'Idea experiments','A new trail of block ideas'),('cake',60
 class Production:
     def __init__(self,shot):
         bpy.ops.wm.read_factory_settings(use_empty=True);self.scene=bpy.context.scene
-        s=self.scene;s.render.engine='BLENDER_EEVEE_NEXT';s.render.resolution_x=W;s.render.resolution_y=H;s.render.resolution_percentage=100;s.render.fps=FPS
-        if hasattr(s,'eevee'):s.eevee.taa_render_samples=4
+        s=self.scene;s.render.engine='BLENDER_EEVEE' if bpy.app.version >= (5,0) else 'BLENDER_EEVEE_NEXT';s.render.resolution_x=W;s.render.resolution_y=H;s.render.resolution_percentage=100;s.render.fps=FPS
+        if hasattr(s,'eevee') and hasattr(s.eevee,'taa_render_samples'):s.eevee.taa_render_samples=4
         s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.compression=8;s.view_settings.view_transform='Standard';s.render.film_transparent=False
         world=bpy.data.worlds.new('White');world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(1,1,1,1);s.world=world
         cam=bpy.data.objects.new('Orthographic',bpy.data.cameras.new('Orthographic'));s.collection.objects.link(cam);cam.location=(0,0,20);cam.data.type='ORTHO';cam.data.ortho_scale=19.2;s.camera=cam;self.cam=cam
