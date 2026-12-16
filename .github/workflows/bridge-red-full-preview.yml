@@ -18,11 +18,29 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - { start: 0, end: 60 }
+          - { start: 60, end: 120 }
+          - { start: 120, end: 180 }
+          - { start: 180, end: 216 }
+          - { start: 216, end: 252 }
+          - { start: 252, end: 288 }
+          - { start: 288, end: 324 }
+          - { start: 324, end: 384 }
+          - { start: 384, end: 426 }
+          - { start: 426, end: 468 }
+          - { start: 468, end: 528 }
     env:
+      FIRST: ${{ matrix.start }}
+      LAST: ${{ matrix.end }}
       LIBGL_ALWAYS_SOFTWARE: '1'
-      LP_NUM_THREADS: '2'
-      OMP_NUM_THREADS: '2'
+      LP_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '4'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -37,7 +55,6 @@ jobs:
             /src/ideas/original/*.py
             /tools/prepare_vanilla_blocks.py
             /tools/*bridge_red.py
-            /tools/private_artifact.py
       - name: Install the preview runtime
         run: |
           sudo apt-get update -qq
@@ -60,21 +77,45 @@ jobs:
                   (root/Path(entry).name).write_bytes(jar.read(f"assets/minecraft/textures/{entry}"))
           PY
           echo "VANILLA_BLOCK_ROOT=$RUNNER_TEMP/vanilla-blocks" >> "$GITHUB_ENV"
-      - name: Render parallel shots and assemble private preview
+      - name: Render native shot frames
+        run: |
+          work="$RUNNER_TEMP/bridge-preview"
+          xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 \
+            --python tools/render_bridge_red.py -- "$work/raw" "$FIRST" "$LAST"
+          test "$(find "$work/raw" -maxdepth 1 -name '*.png' | wc -l)" -eq "$((LAST-FIRST))"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bridge-shot-${{ matrix.start }}
+          path: ${{ runner.temp }}/bridge-preview/raw/*.png
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  assemble:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/encode_bridge_red.py
+      - uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16
+        with:
+          pattern: bridge-shot-*
+          path: ${{ runner.temp }}/bridge-preview/raw
+          merge-multiple: true
+      - name: Install assembly runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          python -m pip install --quiet Pillow==11.3.0
+      - name: Assemble and verify complete preview
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/bridge-preview"
-          mkdir -p "$work/raw" "$work/private-media"
-          # Render actual shot intervals, two independent Blender processes concurrently.
-          render_shot() {
-            local first="$1" last="$2"
-            xvfb-run -a blender -b --factory-startup -t 2 --python-exit-code 1 \
-              --python tools/render_bridge_red.py -- "$work/raw" "$first" "$last" >"$work/shot-$first.log" 2>&1 || { tail -n 40 "$work/shot-$first.log"; return 1; }
-            echo "Rendered frames $first-$((last-1))"
-          }
-          export -f render_shot
-          export work
-          printf '%s\n' '0 60' '60 120' '120 180' '180 252' '252 324' '324 384' '384 468' '468 528' | xargs -n2 -P2 bash -c 'render_shot "$@"' _
+          mkdir -p "$work/review-media"
           python - <<'PY'
           import os
           from pathlib import Path
@@ -83,14 +124,14 @@ jobs:
           print("Verified 528 unique contiguous native frames")
           PY
           python tools/encode_bridge_red.py "$work/raw" "$work/mixdown/B_full.mkv" 0 528
-          ffmpeg -v error -y -i "$work/mixdown/B_full.mkv" -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart "$work/private-media/B_BRIDGE_TEST_PREVIEW_44S.mp4"
-          ffmpeg -v error -i "$work/private-media/B_BRIDGE_TEST_PREVIEW_44S.mp4" -f null -
+          ffmpeg -v error -y -i "$work/mixdown/B_full.mkv" -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart "$work/review-media/B_BRIDGE_TEST_PREVIEW_44S.mp4"
+          ffmpeg -v error -i "$work/review-media/B_BRIDGE_TEST_PREVIEW_44S.mp4" -f null -
           python - <<'PY'
           import os, json, subprocess, io
           from pathlib import Path
           from PIL import Image, ImageDraw, ImageFont
           work=Path(os.environ["RUNNER_TEMP"])/"bridge-preview"
-          video=work/"private-media/B_BRIDGE_TEST_PREVIEW_44S.mp4"
+          video=work/"review-media/B_BRIDGE_TEST_PREVIEW_44S.mp4"
           probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(video)]))
           v=next(s for s in probe["streams"] if s["codec_type"]=="video")
           a=next(s for s in probe["streams"] if s["codec_type"]=="audio")
@@ -106,44 +147,14 @@ jobs:
               x=(i%5)*184+2; y=(i//5)*352+2
               board.paste(im,(x,y))
               draw.text((x+4,y+325),f"{t:05.1f}s",font=font,fill="white")
-          board.save(work/"private-media/B_BRIDGE_TEST_CONTACT_SHEET.jpg",quality=94)
+          board.save(work/"review-media/B_BRIDGE_TEST_CONTACT_SHEET.jpg",quality=94)
           PY
-          cat > "$work/cloud-recipient.pem" <<'PEM'
-          -----BEGIN CERTIFICATE-----
-          MIIEKTCCApGgAwIBAgIUfAcqbV7ZSrsRGSWzVoa+76OCmOgwDQYJKoZIhvcNAQEL
-          BQAwJDEiMCAGA1UEAwwZQnJpZGdlIFRlc3QgQ2xvdWQgUHJldmlldzAeFw0yNjEy
-          MTYxNjM2NDJaFw0yNjEyMzAxNjM2NDJaMCQxIjAgBgNVBAMMGUJyaWRnZSBUZXN0
-          IENsb3VkIFByZXZpZXcwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCq
-          KpJDst4TOfxVh1qxkFchg/ynJE15FOmDUxJTLjo/BugEoYPjAlN8bWyqSaB1hOK3
-          QYNvM9EYbCHX5nP0DCTNACuXomK4uZYUjQt7h32tVqgVHMXpbvKBzVBD8xJq3W99
-          bES8jLNmft/t+YOPLo8RVgj1XPwN1j+Tlt8qIiNhC2BIbvZR5+L4LyuImzoGJNpM
-          cVzQQVjB7ukwkcfBCeRn6aAs+nqIQhZu4K3po0eEBbYF+IYpVWOgl0+aS86aXaPX
-          1qTUC+3G+8gLSFdR8fVeaL00eKFmlNz5LH6m3c4rotY2sLt+ajycSWRV2sheKXBX
-          9WpV5yhGcgzJbRWtZb4KTEnTecK29YYCvqIu7Lv49av9iwsZZQ2Z3Jpe7BbJa4px
-          NvRgezWyuCaXasb63aWoZTxWtxuu9BGJoheD95FdFEsjHSfFEoxVZpBsh838myGv
-          SiSQSlL27oWOOrIRcuqASnon1PvWWOzZ0ievgieHcrf34uR8PkA/XtMIenD+17EC
-          AwEAAaNTMFEwHQYDVR0OBBYEFEm5f0zkGiF4g/BuoieM5FCQrCjrMB8GA1UdIwQY
-          MBaAFEm5f0zkGiF4g/BuoieM5FCQrCjrMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
-          hvcNAQELBQADggGBAFEssyjr9mLX9G54rFzOmTgZBhyz8NlvGooXjDuZrgbOmKZN
-          8kMPNTx6j9tO8X9C12P3dhvMS3lFfb0O6eqReVrzGJz+n3aochsjOiHkw8qqY2Ot
-          9USt2jK+of5vPqaROiJ36WI/A/ovQ1MR8j9NqR76vn8prk+MfPtMbyTXTVnZNvP6
-          TNiH48uii0U9jREPHDm9vAODdbEQwV53nXqcQtGatbsmKiTQWVTy0NKp+MSR00CN
-          1FRcEn3YJ6sB5J/P5lCHMRxMe+nAkIpU4sxG4asOLlZ0dzYSwyWFajqqZPpaJ2x0
-          /1+bor3Ck6MoSOd9mKYcf7fQLpNoaKmk+mY+c17M/oZDUemcfBriC4QD/SXDklze
-          ycgKMq0LWgXE5WpNIUJ961NkW631v9/78hVmINNbgz0qrocXUEVQQseG3wlp5Hg0
-          /TYE412QaqJxJilg3Ky2z/pdGxYT02rb6pSkJg7HiHfXQnXpRYnJXGC2eh4a+rvG
-          E1DH6L1vjyGjxkJq3A==
-          -----END CERTIFICATE-----
-          PEM
-          python tools/private_artifact.py pack --source "$work/private-media" \
-            --certificate "$work/cloud-recipient.pem" \
-            --output "$work/bridge-cloud.cms" --receipt "$work/bridge-cloud.receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: bridge-red-cloud-preview
+          name: B-BRIDGE-TEST-PREVIEW-44S
           path: |
-            ${{ runner.temp }}/bridge-preview/bridge-cloud.cms
-            ${{ runner.temp }}/bridge-preview/bridge-cloud.receipt.json
+            ${{ runner.temp }}/bridge-preview/review-media/B_BRIDGE_TEST_PREVIEW_44S.mp4
+            ${{ runner.temp }}/bridge-preview/review-media/B_BRIDGE_TEST_CONTACT_SHEET.jpg
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
