@@ -1,0 +1,90 @@
+name: Minecraft 26.4 block asset preview
+on:
+  push:
+    branches: [asset-block-preview-26-4]
+    paths: ['.github/workflows/minecraft-block-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch vanilla client resources
+        run: |
+          curl --fail --retry 2 -L https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar -o client.jar
+          echo '4c2bf9e253762186ec9d85a4583ace96caa2a82e  client.jar' | sha1sum -c -
+      - run: python -m pip install --quiet pillow
+      - name: Render verified vanilla block specimens
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont, ImageChops
+          import zipfile, hashlib, io, json
+          z=zipfile.ZipFile('client.jar')
+          expected={
+            'grass_block_top':'52f44b64ce884a13dfe35e4b4da2e35898b790dd4d7a5ea536f1b0c0d56d29b4',
+            'grass_block_side':'76a677640eb91d6a9aed844bc66e329b1894f89e241a0071333b6678c0854580',
+            'grass_block_side_overlay':'872056682c3b059c04aba88f8b4e706f2526b907e1acef12626a9f912f573a85',
+            'stone':'b5e10adc72442bfb257ce7ba0b9bbe36475a0c8cdfec89b80dc9517203ff3e9f',
+            'oak_log':'61735859c9c9ea82601191a77c6f256d93619cbaf7cad998a3ed5762877a34e6',
+            'oak_log_top':'a520800a833ea0c6214481245ab40397aa0c08b4ffc909046dac266386f9fc01',
+            'oak_planks':'65665943ef9c8bcf63fc67d2083ed0c50243f724106d0e4bb1abea5d921b16d3',
+            'diamond_ore':'2ef421308b678d2225aef41affc087ae512a81213a24a98cf456dbe231884122',
+            'crafting_table_front':'1659c76a33039640e8bd5584af8db04bf626486432a389bcaf1567e1a45c6464',
+            'crafting_table_side':'e9755fc6da763909b285342eae12c5f7d1cc8462fab695bb157504ea207cda8c',
+            'crafting_table_top':'251e8aa014e30d040261022895853db3204bba241b9b44c11762628550986f2d',
+            'furnace_front':'aae808f71f1bddf4a25592f7dd3d7f6e9b3adaa739502170766424f4eb6bf9c5',
+            'furnace_side':'cada9065da8d26b3a7324a203edb42f2564975519e8504d520e10d530822bb5b',
+            'furnace_top':'59e26149cde8b86ea1d165c1a4ba5c44531a4b7be134b30c93120bba1cefb162',
+          }
+          textures={}
+          for n,h in expected.items():
+              b=z.read('assets/minecraft/textures/block/'+n+'.png')
+              assert hashlib.sha256(b).hexdigest()==h, n
+              textures[n]=Image.open(io.BytesIO(b)).convert('RGBA')
+          def tint(im,rgb):
+              result=ImageChops.multiply(im.convert('RGB'),Image.new('RGB',im.size,rgb)).convert('RGBA')
+              result.putalpha(im.getchannel('A'))
+              return result
+          grass_top=tint(textures['grass_block_top'],(145,189,89))
+          grass_side=Image.alpha_composite(textures['grass_block_side'],tint(textures['grass_block_side_overlay'],(145,189,89)))
+          def tex(n): return textures[n]
+          specimens=[
+              ('Grass block',grass_top,grass_side,grass_side),
+              ('Stone',tex('stone'),tex('stone'),tex('stone')),
+              ('Oak log',tex('oak_log_top'),tex('oak_log'),tex('oak_log')),
+              ('Oak planks',tex('oak_planks'),tex('oak_planks'),tex('oak_planks')),
+              ('Diamond ore',tex('diamond_ore'),tex('diamond_ore'),tex('diamond_ore')),
+              ('Crafting table',tex('crafting_table_top'),tex('crafting_table_front'),tex('crafting_table_side')),
+              ('Furnace',tex('furnace_top'),tex('furnace_front'),tex('furnace_side')),
+          ]
+          def face(canvas,im,p,u,v,shade):
+              im=tint(im,(shade,shade,shade))
+              a,b=u; c,d=v; x,y=p
+              det=a*d-b*c
+              w,h=im.size
+              coeff=(w*d/det,-w*c/det,w*(c*y-d*x)/det,-h*b/det,h*a/det,h*(b*x-a*y)/det)
+              canvas.alpha_composite(im.transform(canvas.size,Image.Transform.AFFINE,coeff,resample=Image.Resampling.NEAREST))
+          font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',22)
+          title=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',32)
+          sheet=Image.new('RGB',(1280,770),'#20252d')
+          draw=ImageDraw.Draw(sheet)
+          draw.text((36,24),'Minecraft 26.4 | Vanilla block asset test',font=title,fill='white')
+          draw.text((38,67),'Original texture hashes verified | Isometric asset renderer, not game capture',font=font,fill='#bcc7d3')
+          for i,(name,top,left,right) in enumerate(specimens):
+              tile=Image.new('RGBA',(300,310),'#303741')
+              face(tile,left,(42,88),(108,54),(0,124),204)
+              face(tile,right,(150,142),(108,-54),(0,124),153)
+              face(tile,top,(150,34),(108,54),(-108,54),255)
+              ImageDraw.Draw(tile).text((150,289),name,font=font,anchor='mm',fill='white')
+              tile.convert('RGB').save('output/'+name.lower().replace(' ','_')+'.png')
+              sheet.paste(tile.convert('RGB'),(25+(i%4)*312,105+(i//4)*324))
+          sheet.save('output/contact-sheet.png')
+          with open('output/verification.json','w') as f: json.dump({'texture_sha256_matches':expected,'renderer':'nearest-neighbor isometric asset test','grass_tint':'fixed plains-like tint'},f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minecraft-26-4-block-preview
+          path: output/
