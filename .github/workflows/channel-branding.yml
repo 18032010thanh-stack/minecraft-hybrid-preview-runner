@@ -1,0 +1,46 @@
+name: Channel branding Blender
+on:
+  push:
+    branches: [channel-branding-blender-v1]
+    paths: ['.github/workflows/channel-branding.yml','tools/render_channel_branding.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  logo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/__init__.py
+            /src/common/*.py
+            /src/ideas/__init__.py
+            /src/ideas/native.py
+            /src/ideas/original/*.py
+            /tools/render_channel_branding.py
+            /runtime.json
+            /render_control/runtime/setup_blender.sh
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
+      - name: Setup Blender
+        run: |
+          if ! bash render_control/runtime/setup_blender.sh runtime.json; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends blender xvfb xauth
+          fi
+      - name: Render native 2D logo
+        run: xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python tools/render_channel_branding.py -- "$RUNNER_TEMP/branding"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-channel-logo
+          path: ${{ runner.temp }}/branding/
+          if-no-files-found: error
