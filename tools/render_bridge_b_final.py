@@ -1,5 +1,5 @@
 """Bridge B final: existing native rig and vanilla set, reframed for readable action."""
-from math import atan2, pi
+from math import atan2, pi, sin
 from pathlib import Path
 import sys
 import bpy
@@ -19,7 +19,7 @@ class FinalBridge(RedBridge):
 
     def camera_at(self,shot,t,x):
         u=smooth(t,SHOTS[shot],SHOTS[shot+1])
-        bx=lerp(x+.66,0,smooth(t,8.4,11.15)) if t<15 else lerp(x+.62,0,smooth(t,17.2,19.05))
+        bx=lerp(x+1.18,0,smooth(t,8.4,11.15)) if t<15 else lerp(x+1.06,0,smooth(t,17.2,19.05))
         fall=progress(t,11.15,13.12)
         # Camera stays in front of the runner, dips towards the falling sand,
         # then closes on the original placed tile while keeping B's head in frame.
@@ -50,7 +50,7 @@ class FinalBridge(RedBridge):
         points=[(cx-r*1920/1080,cy+r),(cx+r*1920/1080,cy-r)]
         points.extend(proj((x+d,-.35,0)) for d in (-.43,.43))
         if 5.4<=t<14.6 or 16.05<=t<BREAK:
-            bz=.7-3.8*fall*fall if t<15 else lerp(.66,-.5,smooth(t,17.2,19.05))
+            bz=.7+.18*(1-smooth(t,8.4,11.15))-3.8*fall*fall if t<15 else lerp(.81,-.5,smooth(t,17.2,19.05))
             if t<13.12 or t>=15:
                 points.extend(proj((bx+dx,-.11+dy,bz+dz)) for dx in (-.5,.5) for dy in (-.5,.5) for dz in (-.5,.5))
         if t<5 or t>=39:
@@ -63,9 +63,20 @@ class FinalBridge(RedBridge):
 
     def update(self,t):
         super().update(t)
+        # Keep the water glints on the river rather than at the origin.
+        for i,wake in enumerate(self.wakes):
+            wake.location=(.13*sin(i*4),-.4+1.33*i+.06*sin(t*2+i),-2.60)
+            wake.scale.x=.14+.16*(.5+.5*sin(t*4+i))
+        pose=self.hero.pose_state
+        if 5.4<=t<11.15 or 16.05<=t<19.05:
+            block=self.sand if t<15 else self.stone
+            snap=smooth(t,8.4,11.15) if t<15 else smooth(t,17.2,19.05)
+            block.location.x+=(.52 if t<15 else .44)*(1-snap)
+            block.location.z+=(.18 if t<15 else .15)*(1-snap)
+            pose.hand_pins['R']=self.pixel(block.location+Vector((-.5,-.35,.04)))[:2]
+            self.hero.update(pose)
         if not 27.8<=t<40:
             return
-        pose=self.hero.pose_state
         cx,cy=pose.center
         r=pose.radius
         # The hand stays below eye level; at the impact it follows the actual stone top.
