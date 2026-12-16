@@ -150,13 +150,13 @@ def phone(camera, hand, number):
 
 
 SHOTS = {
-    2: ((1.03,-4,2.31),(.26,.20,1.52),44,"worry","0","Still zero."),
+    2: ((1.03,-4,2.31),(.02,.20,1.52),44,"worry","0","Still zero."),
     6: ((-1.28,-5.2,2.78),(.16,.62,1.50),37,"embarrassed","0","Wait. Zero subscribers?"),
     11: ((-2.75,-4.55,2.54),(-.34,.02,1.40),36,"determined",None,"Then I'll make another."),
     18: ((1.82,-4.05,2.72),(-.18,.17,1.28),38,"tired",None,"TAKE 23"),
     24: ((-.84,-3.85,2.22),(.16,.59,1.52),43,"shock","1,000","Wait. People are watching?"),
-    28: ((.15,-2.72,1.81),(-.09,.29,1.57),56,"smile",None,"Started at zero too? Subscribe."),
-    31: ((.87,-4.1,2.25),(.20,.37,1.47),44,"grin","100K",None),
+    28: ((.15,-2.72,1.81),(-.30,.29,1.57),56,"smile",None,"Started at zero too? Subscribe."),
+    31: ((.87,-4.1,2.25),(.05,.37,1.47),44,"grin","100K",None),
 }
 
 
@@ -186,7 +186,7 @@ def render_frame(seconds, output):
     if seconds in (6,31):
         puppet(scene,camera,"Classmate",.79,1.01,"grin" if seconds==6 else "shock",(99,143,222))
         if seconds==6:
-            puppet(scene,camera,"Second Classmate",1.86,1.54,"smile",(119,194,158))
+            puppet(scene,camera,"Second Classmate",1.24,1.67,"smile",(119,194,158))
     if count:
         phone(camera,hero.hand_world("R"),count)
     if caption:
