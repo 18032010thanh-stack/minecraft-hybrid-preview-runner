@@ -1,0 +1,54 @@
+name: Trail Guide official sound mix
+on:
+  push:
+    branches: [codex-trail-guide-invention-preview]
+    paths:
+      - '.github/workflows/trail-guide-audio-upgrade.yml'
+      - 'audio_plan/**'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch and mix pinned sound files privately
+        run: |
+          mkdir -p delivery
+          python audio_plan/mix_official_sfx.py "$RUNNER_TEMP/sfx" "$RUNNER_TEMP/foley.wav" delivery/sfx_receipt.json
+      - name: Await original render delivery (no new image render)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in $(seq 1 36); do
+            if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/49877601811/artifacts" --jq '.artifacts[].name' | grep -Fxq TRAIL_GUIDE_PREVIEW_1080P30; then
+              exit 0
+            fi
+            state=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/49877601811" --jq '.status + ":" + (.conclusion // "")')
+            echo "$state"
+            if [[ "$state" == completed:* ]]; then exit 1; fi
+            sleep 20
+          done
+          exit 1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 49877601811
+          name: TRAIL_GUIDE_PREVIEW_1080P30
+          path: input
+      - name: Remux and verify without re-encoding video
+        run: |
+          ffmpeg -y -v error -i input/proof.mp4 -i "$RUNNER_TEMP/foley.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest delivery/TRAIL_GUIDE_R3C_OFFICIAL_SFX_PREVIEW.mp4
+          ffprobe -v error -show_streams -show_format -of json delivery/TRAIL_GUIDE_R3C_OFFICIAL_SFX_PREVIEW.mp4 > delivery/ffprobe.json
+          ffmpeg -v error -i delivery/TRAIL_GUIDE_R3C_OFFICIAL_SFX_PREVIEW.mp4 -f null -
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: TRAIL_GUIDE_R3C_OFFICIAL_SFX_PREVIEW
+          path: delivery
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
