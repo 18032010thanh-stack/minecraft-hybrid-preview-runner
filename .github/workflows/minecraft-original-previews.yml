@@ -1,8 +1,8 @@
-name: Minecraft Preview Stills
+name: Bridge vanilla blocks comparison
 
 on:
   push:
-    branches: [codex-minecraft-two-original-previews]
+    branches: [bridge-vanilla-blocks-v1]
     paths:
       - '.github/workflows/minecraft-original-previews.yml'
       - 'src/ideas/original/preview_bridge.py'
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: minecraft-original-stills
+  group: bridge-vanilla-blocks-v1
   cancel-in-progress: false
 
 jobs:
@@ -26,11 +26,11 @@ jobs:
       matrix:
         include:
           - batch: approach
-            frames: '12,48,58'
+            frames: '12,58'
           - batch: drop
-            frames: '68,91,128'
+            frames: '68,128'
           - batch: crossing
-            frames: '168,210,253'
+            frames: '168,253'
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       LP_NUM_THREADS: '4'
@@ -65,6 +65,33 @@ jobs:
           key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
       - name: Restore Render Control Blender runtime
         run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Extract verified vanilla block assets (never commit game files)
+        run: |
+          curl --fail --retry 2 -L https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar -o "$RUNNER_TEMP/client.jar"
+          echo "4c2bf9e253762186ec9d85a4583ace96caa2a82e  $RUNNER_TEMP/client.jar" | sha1sum -c -
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          import os, pathlib, zipfile, io
+          from PIL import Image, ImageChops
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          dest=root/"vanilla-blocks"
+          dest.mkdir(exist_ok=True)
+          names="cobblestone dirt grass_block_side grass_block_side_overlay grass_block_top oak_log oak_log_top stone_bricks sand water_still oak_leaves".split()
+          with zipfile.ZipFile(root/"client.jar") as z:
+              for name in names:
+                  (dest/(name+".png")).write_bytes(z.read("assets/minecraft/textures/block/"+name+".png"))
+          def read(name): return Image.open(dest/(name+".png")).convert("RGBA")
+          overlay=read("grass_block_side_overlay")
+          tinted=ImageChops.multiply(overlay.convert("RGB"), Image.new("RGB",overlay.size,(145,189,89))).convert("RGBA")
+          tinted.putalpha(overlay.getchannel("A"))
+          Image.alpha_composite(read("grass_block_side"),tinted).save(dest/"grass_block_side_composited.png")
+          water=read("water_still")
+          water.crop((0,0,water.width,water.width)).save(dest/"water_still_frame.png")
+          leaves=read("oak_leaves")
+          base=Image.new("RGBA",leaves.size,(45,45,45,255))
+          Image.alpha_composite(base,leaves).save(dest/"oak_leaves_opaque.png")
+          PY
+          echo "VANILLA_BLOCK_ROOT=$RUNNER_TEMP/vanilla-blocks" >> "$GITHUB_ENV"
       - name: Render the selected stills in one Blender process
         run: |
           work="$RUNNER_TEMP/preview-stills"
