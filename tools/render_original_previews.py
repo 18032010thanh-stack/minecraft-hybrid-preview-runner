@@ -45,7 +45,7 @@ def open_editable(video):
     return production
 
 
-def render(video, dest, mode, start=None, end=None):
+def render(video, dest, mode, start=None, end=None, stills=None):
     spec = SPEC["videos"][video]
     started = perf_counter()
     production = create(video)
@@ -63,7 +63,13 @@ def render(video, dest, mode, start=None, end=None):
         if not 0 <= start <= end < spec["frames"]:
             raise ValueError("Requested shard is outside the preview")
         ranges = [("shard", range(start, end+1))]
-    if mode != "canary" and start in (None, 0):
+    if stills is not None:
+        if start is not None or not stills or len(stills) > 9 or len(set(stills)) != len(stills):
+            raise ValueError("A still batch needs up to nine distinct frames")
+        if any(not 0 <= frame < spec["frames"] for frame in stills):
+            raise ValueError("Requested still is outside the preview")
+        ranges = [("stills", stills)]
+    if stills is None and mode != "canary" and start in (None, 0):
         bpy.ops.file.pack_all()
         bpy.context.preferences.filepaths.save_version = 0
         bpy.ops.wm.save_as_mainfile(filepath=str(dest/(spec["file"]+".blend")))
@@ -94,12 +100,13 @@ def main():
     parser.add_argument("--mode", choices=("canary", "full", "both"), default="both")
     parser.add_argument("--start", type=int)
     parser.add_argument("--end", type=int)
+    parser.add_argument("--stills", type=lambda value: tuple(int(item) for item in value.split(",")))
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     args.dest = args.dest.resolve()
     args.dest.mkdir(parents=True, exist_ok=True)
     if (args.start is None) != (args.end is None):
         parser.error("--start and --end must be supplied together")
-    render(args.video, args.dest, args.mode, args.start, args.end)
+    render(args.video, args.dest, args.mode, args.start, args.end, args.stills)
 
 
 if __name__ == "__main__":

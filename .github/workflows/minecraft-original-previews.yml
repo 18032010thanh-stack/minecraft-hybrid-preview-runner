@@ -1,76 +1,93 @@
-name: Minecraft Original Pair Previews
+name: Minecraft Preview Stills
 
 on:
   push:
     branches: [codex-minecraft-two-original-previews]
     paths:
-      - '.github/workflows/minecraft-original-preview*.yml'
-      - 'src/ideas/original/preview_*.py'
-      - 'tools/*original_previews.py'
-      - 'specs/original_preview_pair.json'
+      - '.github/workflows/minecraft-original-previews.yml'
+      - 'src/ideas/original/preview_bridge.py'
+      - 'tools/render_original_previews.py'
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
-  group: minecraft-original-preview-v2
+  group: minecraft-original-stills
   cancel-in-progress: false
 
 jobs:
-  plan:
+  hybrid-stills:
+    name: Hybrid stills (${{ matrix.batch }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      canary: ${{ steps.ranges.outputs.canary }}
-      production: ${{ steps.ranges.outputs.production }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - batch: approach
+            frames: '12,48,58'
+          - batch: drop
+            frames: '68,91,128'
+          - batch: crossing
+            frames: '168,210,253'
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '4'
+      PREVIEW_STILLS: ${{ matrix.frames }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /src/__init__.py
+            /src/common/*.py
+            /src/ideas/__init__.py
             /src/ideas/native.py
             /src/ideas/original/*.py
-            /src/common/native_contours.py
-            /tools/*original_previews.py
-            /tools/storage_control.py
-            /render_control/renderctl.py
-            /specs/original_preview_pair.json
+            /tools/render_original_previews.py
+            /tools/private_artifact.py
             /runtime.json
+            /render_control/runtime/setup_blender.sh
+            /specs/original_preview_pair.json
+            /control/codex-preview-recipient.pem
             /assets/textureless/assets/minecraft/textures/block/
-      - name: Preflight standard public runners
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: Check the runner and recipient
         run: |
-          test "${{ github.event.repository.private }}" = "false"
-          python tools/storage_control.py preflight --incoming-bytes 125000000 --max-batch-bytes 125000000 --runner ubuntu-24.04 --output "$RUNNER_TEMP/preview-storage.json"
-      - id: ranges
-        name: Freeze source and split ranges with Render Control V2
-        env:
-          PREVIEW_VIDEO_SELECTION: B
+          test "${{ github.event.repository.private }}" = false
+          test "$(df --output=avail -B1 . | tail -1)" -gt 4000000000
+          test -s control/codex-preview-recipient.pem
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
+      - name: Restore Render Control Blender runtime
+        run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Render the selected stills in one Blender process
         run: |
-          python -m pip install --disable-pip-version-check Pillow==11.3.0
-          python tools/batch_original_previews.py plan
-  canaries:
-    needs: plan
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix: ${{ fromJSON(needs.plan.outputs.canary) }}
-    uses: ./.github/workflows/minecraft-original-preview-worker.yml
-    with:
-      task: ${{ matrix.id }}
-      chunks: ${{ matrix.chunks }}
-      lock: ${{ matrix.lock }}
-  production:
-    needs: [plan, canaries]
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix: ${{ fromJSON(needs.plan.outputs.production) }}
-    uses: ./.github/workflows/minecraft-original-preview-worker.yml
-    with:
-      task: ${{ matrix.id }}
-      chunks: ${{ matrix.chunks }}
-      lock: ${{ matrix.lock }}
+          work="$RUNNER_TEMP/preview-stills"
+          xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python tools/render_original_previews.py -- B "$work/media" --stills "$PREVIEW_STILLS"
+          python - "$work/media" <<'PY'
+          import json, os, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          selected = {int(x) for x in os.environ["PREVIEW_STILLS"].split(",")}
+          paths = list((root / "frames-B").glob("*.png"))
+          assert {int(p.stem) for p in paths} == selected
+          for path in paths:
+              with path.open("rb") as handle:
+                  header = handle.read(24)
+              assert header[:8] == b"\x89PNG\r\n\x1a\n"
+              assert struct.unpack(">II", header[16:24]) == (1080, 1920)
+          (root / "source.json").write_text(json.dumps({"sha": os.environ["GITHUB_SHA"], "frames": sorted(selected)}))
+          PY
+          python tools/private_artifact.py pack --source "$work/media" --certificate control/codex-preview-recipient.pem --output "$work/stills.cms" --receipt "$work/stills.receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stills-${{ github.run_id }}-${{ matrix.batch }}
+          path: |
+            ${{ runner.temp }}/preview-stills/stills.cms
+            ${{ runner.temp }}/preview-stills/stills.receipt.json
+          if-no-files-found: error
+          retention-days: 14
