@@ -9,9 +9,10 @@ from mathutils import Matrix, Vector
 
 from ...common.native_contours import reset_scene
 from .. import native as draw
-from .contact_proof07 import _lit_material
-from .motion import blend, blink, ease, progress
+from ..vanilla_materials import vanilla_material
 from .preview_costumes import workshop_tech
+
+from .motion import blend, blink, ease, progress
 from .rig import HeroRig, Pose
 
 FACES = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4),
@@ -41,48 +42,6 @@ def planted_foot(side, t):
     return x, y, 0
 
 
-def colored_material(name, rgb, roughness=1):
-    material = bpy.data.materials.new(name)
-    material.use_nodes = True
-    shader = material.node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Base Color"].default_value = (*[draw.linear(c) for c in rgb], 1)
-    shader.inputs["Roughness"].default_value = roughness
-    material.diffuse_color = shader.inputs["Base Color"].default_value
-    return material
-
-
-def authored_sand():
-    material = colored_material("Authored warm pixel sand", (218, 192, 135))
-    image = bpy.data.images.new("Original 16 px sand tiles", width=16, height=16)
-    random = Random(30)
-    data = []
-    for _ in range(256):
-        v = random.choice((-21, -13, -7, 0, 0, 4, 7, 14, 19))
-        data.extend(((219+v)/255, (192+v)/255, (135+v)/255, 1))
-    image.pixels.foreach_set(data)
-    image.update()
-    image.pack()
-    tex = material.node_tree.nodes.new("ShaderNodeTexImage")
-    tex.image, tex.interpolation = image, "Closest"
-    shader = material.node_tree.nodes.get("Principled BSDF")
-    material.node_tree.links.new(tex.outputs["Color"], shader.inputs["Base Color"])
-    return material
-
-
-def tint_grass_top(material):
-    nodes = material.node_tree.nodes
-    links = material.node_tree.links
-    shader = nodes.get("Principled BSDF")
-    texture = next(node for node in nodes if node.type == "TEX_IMAGE")
-    ramp = nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = .04
-    ramp.color_ramp.elements[0].color = (*(draw.linear(c) for c in (67, 93, 40)), 1)
-    ramp.color_ramp.elements[1].position = .56
-    ramp.color_ramp.elements[1].color = (*(draw.linear(c) for c in (151, 176, 84)), 1)
-    links.new(texture.outputs["Color"], ramp.inputs["Fac"])
-    links.new(ramp.outputs["Color"], shader.inputs["Base Color"])
-
-
 class Bridge:
     def __init__(self, width, height, fps):
         self.width, self.height = width, height
@@ -96,25 +55,27 @@ class Bridge:
         self.scene.camera.data.lens = 34
         self.scene.camera.data.clip_start = .15
         self.meshes = {}
-        self.materials = {name: _lit_material("block/"+name+".png") for name in TEXTURES}
-        tint_grass_top(self.materials["grass_block_top"])
-        self.materials.update(sand=authored_sand(),
-                              water=colored_material("River turquoise", (69, 154, 160), .29),
-                              moss=colored_material("Moss green", (106, 131, 69)),
-                              needles=colored_material("Deep needles", (39, 94, 70)),
-                              cloud=draw.material((222, 238, 229)),
-                              sky=draw.material((147, 198, 201)))
+        self.materials = {name: vanilla_material(name, name) for name in TEXTURES}
+        self.materials.update(
+            grass_block_top=vanilla_material("grass top", "grass_block_top", (145,189,89)),
+            grass_block_side=vanilla_material("grass side", "grass_block_side_composited"),
+            sand=vanilla_material("sand", "sand"),
+            water=vanilla_material("water", "water_still_frame", (63,118,228)),
+            moss=vanilla_material("oak leaves", "oak_leaves_opaque", (119,171,47)),
+            needles=vanilla_material("oak leaves dark", "oak_leaves_opaque", (119,171,47)),
+            cloud=draw.material((245,248,255)),
+            sky=draw.material((120,169,255)))
         self.hero = HeroRig("BridgeHero")
         self.build_valley()
-        self.sand = self.block("Loose sand", (0, 0, 0), (.91, .91, .91), "sand")
-        self.stone = self.block("Solid bridge tile", (-2.63, -.11, .46), (.99, .99, 1), "cobblestone")
+        self.sand = self.block("Loose sand", (0, 0, 0), (1, 1, 1), "sand")
+        self.stone = self.block("Solid bridge tile", (-2.63, -.11, .46), (1, 1, 1), "cobblestone")
         self.dust = [self.block(f"Sand grain {i}", (0, 0, 0), (.07, .07, .07), "sand") for i in range(16)]
         self.wakes = [self.block(f"Shallow-water glint {i}", (0, 0, 0), (.3, .012, .01), "cloud")
                       for i in range(7)]
         self.light()
 
     def block(self, name, center, size, material, top=None, bottom=None):
-        key = (material, top, bottom)
+        key = (material, top, bottom, tuple(size))
         if key not in self.meshes:
             mesh = bpy.data.meshes.new("Shared block "+material)
             mesh.from_pydata([(x/2, y/2, z/2) for x, y, z in CORNERS], [], FACES)
@@ -124,7 +85,12 @@ class Bridge:
             uv = mesh.uv_layers.new(name="Face UV")
             for face in mesh.polygons:
                 face.material_index = min(2, face.index)
-                for loop, xy in zip(face.loop_indices, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                for loop in face.loop_indices:
+                    vertex = mesh.vertices[mesh.loops[loop].vertex_index].co
+                    x,y,z = (v+.5 for v in vertex)
+                    if face.index in (0,1): xy = (x*size[0], y*size[1])
+                    elif face.index in (2,3): xy = ((x if face.index==2 else 1-x)*size[0], z*size[2])
+                    else: xy = ((y if face.index==5 else 1-y)*size[1], z*size[2])
                     uv.data[loop].uv = xy
             self.meshes[key] = mesh
         obj = bpy.data.objects.new(name, self.meshes[key])
@@ -150,16 +116,24 @@ class Bridge:
             for y in range(3, 11):
                 top = int(max(0, min(5, (y-2)*(.65+.3*sin(x*.73)) + random.uniform(-.65, .65))))
                 if top:
-                    self.block("Dirt bluff", (x, y, top/2-1), (1, 1, top), "dirt")
+                    for level in range(top):
+                        self.block("Dirt bluff", (x, y, level-.5), (1, 1, 1), "dirt")
                     self.block("Grass bluff rim", (x, y, top-.5), (1, 1, 1),
                                "grass_block_side", "grass_block_top", "dirt")
         for x, y, height in ((-4, 3, 3), (-7, 1, 0), (2, 4, 2), (5, 3, 2), (8, 5, 4), (-5, 7, 5)):
-            self.block("Square trunk", (x, y, height+1.25), (.6, .6, 2.5), "oak_log", "oak_log_top")
-            for z, half in ((2.05, 1.0), (2.70, .69), (3.35, .35)):
-                self.block("Tiered canopy", (x, y, height+z), (2*half, 2*half, .65), "needles" if half>.8 else "moss")
+            for level in range(3):
+                self.block("Oak log", (x, y, height+level+.5), (1,1,1), "oak_log", "oak_log_top", "oak_log_top")
+            for level, radius in ((2,1),(3,1),(4,0)):
+                for dx in range(-radius,radius+1):
+                    for dy in range(-radius,radius+1):
+                        if level==2 and dx==dy==0: continue
+                        self.block("Oak leaves", (x+dx,y+dy,height+level+.5), (1,1,1), "moss")
         for x, height in enumerate((1, 2, 3, 2, 2, 3, 4, 3, 2, 2, 1, 1), start=-4):
-            self.block("Far ridge voxel column", (x, 9.5, height/2-1), (1, 2, height),
-                       "dirt", "grass_block_top")
+            for y in (9,10):
+                for level in range(height):
+                    self.block("Far ridge voxel", (x,y,level-.5), (1,1,1),
+                               "grass_block_side" if level==height-1 else "dirt",
+                               "grass_block_top" if level==height-1 else "dirt", "dirt")
         for x, y, z in ((-6, -1.0, 0), (-3, 1.3, 0), (-1.42, 1.75, 0), (2.15, 1.25, 0),
                         (2.36, -.7, 0), (5.1, -.4, 0), (6.6, 1.4, 0)):
             for dx in (-.11, 0, .13):
@@ -175,12 +149,12 @@ class Bridge:
         background.inputs["Color"].default_value = (.39, .53, .66, 1)
         background.inputs["Strength"].default_value = .63
         sun = bpy.data.lights.new("Late-afternoon sun", "SUN")
-        sun.energy, sun.angle, sun.color = 2.4, .13, (1, .84, .67)
+        sun.energy, sun.angle, sun.color = 1.8, .05, (1, 1, 1)
         sun_obj = bpy.data.objects.new(sun.name, sun)
         self.scene.collection.objects.link(sun_obj)
         sun_obj.rotation_euler = Vector((-.68, .35, -1)).to_track_quat("-Z", "Y").to_euler()
         fill = bpy.data.lights.new("Diffuse sky fill", "SUN")
-        fill.energy, fill.angle, fill.color = .55, .40, (.66, .82, 1)
+        fill.energy, fill.angle, fill.color = .55, .40, (1, 1, 1)
         fill_obj = bpy.data.objects.new(fill.name, fill)
         self.scene.collection.objects.link(fill_obj)
         fill_obj.rotation_euler = Vector((.45, -.4, -1)).to_track_quat("-Z", "Y").to_euler()

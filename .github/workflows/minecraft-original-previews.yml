@@ -1,4 +1,4 @@
-name: Minecraft Costume Preview Stills
+name: Minecraft Vanilla Review
 
 on:
   push:
@@ -9,6 +9,8 @@ on:
       - 'src/ideas/original/preview_receipt.py'
       - 'src/ideas/original/preview_costumes.py'
       - 'tools/render_original_previews.py'
+      - 'tools/prepare_vanilla_blocks.py'
+      - 'src/ideas/vanilla_materials.py'
 
 permissions:
   contents: read
@@ -21,22 +23,24 @@ jobs:
   costume-stills:
     name: Costume stills (${{ matrix.batch }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3
       matrix:
         include:
-          - batch: receipt-sky-pilot
-            video: A
-            frames: '35,169'
           - batch: bridge-workshop-tech
             video: B
             frames: '58,210'
+          - batch: bridge-motion-proof
+            video: B
+            frames: '62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77'
+            motion: yes
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       LP_NUM_THREADS: '4'
       OMP_NUM_THREADS: '4'
+      PREVIEW_MOTION: ${{ matrix.motion }}
       PREVIEW_VIDEO: ${{ matrix.video }}
       PREVIEW_STILLS: ${{ matrix.frames }}
     steps:
@@ -49,6 +53,8 @@ jobs:
             /src/common/*.py
             /src/ideas/__init__.py
             /src/ideas/native.py
+            /src/ideas/vanilla_materials.py
+            /tools/prepare_vanilla_blocks.py
             /src/ideas/original/*.py
             /tools/render_original_previews.py
             /tools/private_artifact.py
@@ -56,7 +62,6 @@ jobs:
             /render_control/runtime/setup_blender.sh
             /specs/original_preview_pair.json
             /control/codex-preview-recipient.pem
-            /assets/textureless/assets/minecraft/textures/block/
       - name: Check the runner and recipient
         run: |
           test "${{ github.event.repository.private }}" = false
@@ -68,6 +73,13 @@ jobs:
           key: minecraft-blender-4.3.2-linux-x64-ready-v1-4da1c956
       - name: Restore Render Control Blender runtime
         run: bash render_control/runtime/setup_blender.sh runtime.json
+      - name: Extract verified vanilla block assets (never commit game files)
+        run: |
+          curl --fail --retry 2 -L https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar -o "$RUNNER_TEMP/client.jar"
+          echo "4c2bf9e253762186ec9d85a4583ace96caa2a82e  $RUNNER_TEMP/client.jar" | sha1sum -c -
+          python -m pip install --quiet pillow
+          python tools/prepare_vanilla_blocks.py
+          echo "VANILLA_BLOCK_ROOT=$RUNNER_TEMP/vanilla-blocks" >> "$GITHUB_ENV"
       - name: Render the selected stills in one Blender process
         run: |
           work="$RUNNER_TEMP/preview-stills"
@@ -86,6 +98,9 @@ jobs:
               assert struct.unpack(">II", header[16:24]) == (1080, 1920)
           (root / "source.json").write_text(json.dumps({"sha": os.environ["GITHUB_SHA"], "video": video, "frames": sorted(selected)}))
           PY
+          if [ "$PREVIEW_MOTION" = "yes" ]; then
+            ffmpeg -v error -framerate 30 -start_number 62 -i "$work/media/frames-B/%05d.png" -frames:v 16 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$work/media/MOTION_PREVIEW.mp4"
+          fi
           python tools/private_artifact.py pack --source "$work/media" --certificate control/codex-preview-recipient.pem --output "$work/stills.cms" --receipt "$work/stills.receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

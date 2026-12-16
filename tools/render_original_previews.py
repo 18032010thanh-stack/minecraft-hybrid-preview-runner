@@ -64,8 +64,8 @@ def render(video, dest, mode, start=None, end=None, stills=None):
             raise ValueError("Requested shard is outside the preview")
         ranges = [("shard", range(start, end+1))]
     if stills is not None:
-        if start is not None or not stills or len(stills) > 9 or len(set(stills)) != len(stills):
-            raise ValueError("A still batch needs up to nine distinct frames")
+        if start is not None or not stills or len(stills) > 16 or len(set(stills)) != len(stills):
+            raise ValueError("A still batch needs up to sixteen distinct frames")
         if any(not 0 <= frame < spec["frames"] for frame in stills):
             raise ValueError("Requested still is outside the preview")
         ranges = [("stills", stills)]
