@@ -1,6 +1,8 @@
 # Original preview pair checkpoint
 
-The local branch `codex-minecraft-two-original-previews` starts from the verified handoff commit `27fb28b89a6d52fe913974680cd319d4db8f5a77`. Source was prepared and syntax-checked for both clips. Cloud submission awaits writable GitHub access or a refreshed Kaggle sign-in. Both clips currently have zero rendered frames.
+The preview branch starts from handoff commit `27fb28b89a6d52fe913974680cd319d4db8f5a77`. The user's review scope is two still-image boards. The writable GitHub fork supplied eight existing drawn frames from run `49782125884` and nine new hybrid stills from run `49787824577`. The hybrid revision corrected face-layer depth, grass tint and distant terrain framing. The inherited rig file is identical to the source baseline. User review is pending.
+
+The three still jobs uploaded encrypted range bundles. The restored images and their hashes are listed in `STILL_PREVIEW_RECEIPT.json`. The sequence requests `49782125884` and `49785976110` were cancelled after preserving the required evidence. Continuing motion work requires a fresh user decision.
 
 ## Source and scope
 

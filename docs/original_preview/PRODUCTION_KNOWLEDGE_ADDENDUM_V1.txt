@@ -2,7 +2,10 @@ MINECRAFT HYBRID ORIGINAL PREVIEWS V1
 
 Handoff commit: 27fb28b89a6d52fe913974680cd319d4db8f5a77
 Local branch: codex-minecraft-two-original-previews
-Runs and media artifacts: pending authorized cloud submission
+Runner fork: 18032010thanh-stack/minecraft-hybrid-preview-runner
+Drawn source run: 49782125884 (eight frames reused)
+Hybrid still run: 49787824577 (nine selected frames, three parallel runners)
+Hybrid artifact IDs: 16994591684, 16995226299, 16993534752
 
 Visual reference grouping came from representative frames in all six clips.
 V02, V03 and V04 use authored-looking flat acting, expressive silhouette and
@@ -19,5 +22,8 @@ Retain material and mesh reuse when adding terrain. Keep the camera cut timing,
 foley cues and contact check ranges tied to each scene's shot specification.
 Preserve the verified prior branch and privately stored reference media.
 
-Current blocker: GitHub CLI saw READ on the production repository, its
-connector returned 403 on branch creation, and Kaggle did not authenticate.
+Hybrid face detail requires separation between billboard drawing layers at
+the production camera distance. The layer transform and camera clipping
+were corrected in the scene module while preserving the supplied rig.
+The approved review scope is stills. Retain the source and verified images
+while the user evaluates the two boards.

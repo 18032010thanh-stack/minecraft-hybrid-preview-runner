@@ -3,12 +3,12 @@
   "codex_original_previews": {
     "branch": "codex-minecraft-two-original-previews",
     "handoff_head": "27fb28b89a6d52fe913974680cd319d4db8f5a77",
-    "scope": "Two independently authored preview clips with the existing HeroRig",
-    "state": "SOURCE_PREPARED_CLOUD_AUTH_BLOCKED",
-    "A": {"title": "The Receipt", "planned_frames": 282, "rendered_frames": 0, "qa_frames": 0},
-    "B": {"title": "Bridge Test", "planned_frames": 270, "rendered_frames": 0, "qa_frames": 0},
-    "render_run": null,
-    "media_artifact": null,
+    "scope": "Two still-image previews using the existing HeroRig",
+    "state": "STILLS_VERIFIED_AWAITING_USER_REVIEW",
+    "A": {"title": "The Receipt", "source_commit": "331a25afb387ecc351bb531dd09b08ceee4807b2", "source_run": 49782125884, "reused_stills": 8},
+    "B": {"title": "Bridge Test", "source_commit": "b83849d8e24a18d67d0bc5957085299684be191b", "source_run": 49787824577, "new_stills": 9},
+    "render_run": 49787824577,
+    "media_artifacts": [16994591684, 16995226299, 16993534752],
     "user_approval": null
   },
   "accepted_final_videos": 0,

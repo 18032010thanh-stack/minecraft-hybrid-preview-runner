@@ -1,0 +1,74 @@
+{
+  "scope": "STILLS_ONLY",
+  "A": {
+    "source_commit": "331a25afb387ecc351bb531dd09b08ceee4807b2",
+    "run": 49782125884,
+    "reused_stills": 8
+  },
+  "B": {
+    "source_commit": "b83849d8e24a18d67d0bc5957085299684be191b",
+    "run": 49787824577,
+    "rendered_frames": [
+      12,
+      48,
+      58,
+      68,
+      91,
+      128,
+      168,
+      210,
+      253
+    ],
+    "size": [
+      1080,
+      1920
+    ],
+    "runner_timings": [
+      {
+        "frames": [
+          12,
+          48,
+          58
+        ],
+        "build_sec": 0.03190353300000481,
+        "render_sec": 57.13518813900001
+      },
+      {
+        "frames": [
+          168,
+          210,
+          253
+        ],
+        "build_sec": 0.04521500099997411,
+        "render_sec": 79.45252212600002
+      },
+      {
+        "frames": [
+          68,
+          91,
+          128
+        ],
+        "build_sec": 0.04402147600001172,
+        "render_sec": 71.96295268299997
+      }
+    ]
+  },
+  "files": {
+    "VIDEO_A_2D_STILL.png": {
+      "sha256": "297eac145688c359569061e6f421e37021d50f015c457fba9f185ce7e0d615ed",
+      "bytes": 1348596
+    },
+    "VIDEO_A_CONTACT_SHEET.jpg": {
+      "sha256": "38afcf43b2007b30bf62671d9b7d076e1826b90aa71343b2deaa6c8a049bae41",
+      "bytes": 187630
+    },
+    "VIDEO_B_CONTACT_SHEET.jpg": {
+      "sha256": "8cef42847410b7cd6fed51f1dd8281d905463a1103b451832dc3f822592b501c",
+      "bytes": 253510
+    },
+    "VIDEO_B_HYBRID_STILL.png": {
+      "sha256": "014d373675f5c61b9278b1a307597e18f585a262eb0617df83a6b89cbe69676b",
+      "bytes": 1980649
+    }
+  }
+}
