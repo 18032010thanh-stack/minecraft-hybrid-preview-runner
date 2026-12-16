@@ -1,4 +1,4 @@
-name: Minecraft Vanilla Review
+name: Minecraft Full Preview Pair
 
 on:
   push:
@@ -21,28 +21,64 @@ concurrency:
 
 jobs:
   costume-stills:
-    name: Costume stills (${{ matrix.batch }})
+    name: Preview range (${{ matrix.batch }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
         include:
-          - batch: bridge-workshop-tech
+          - batch: A-000
+            video: A
+            first: 0
+            last: 140
+          - batch: A-141
+            video: A
+            first: 141
+            last: 281
+          - batch: B-000
             video: B
-            frames: '58,210'
-          - batch: bridge-motion-proof
+            first: 0
+            last: 29
+          - batch: B-030
             video: B
-            frames: '62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77'
-            motion: yes
+            first: 30
+            last: 59
+          - batch: B-060
+            video: B
+            first: 60
+            last: 89
+          - batch: B-090
+            video: B
+            first: 90
+            last: 119
+          - batch: B-120
+            video: B
+            first: 120
+            last: 149
+          - batch: B-150
+            video: B
+            first: 150
+            last: 179
+          - batch: B-180
+            video: B
+            first: 180
+            last: 209
+          - batch: B-210
+            video: B
+            first: 210
+            last: 239
+          - batch: B-240
+            video: B
+            first: 240
+            last: 269
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       LP_NUM_THREADS: '4'
       OMP_NUM_THREADS: '4'
-      PREVIEW_MOTION: ${{ matrix.motion }}
-      PREVIEW_VIDEO: ${{ matrix.video }}
-      PREVIEW_STILLS: ${{ matrix.frames }}
+      PREVIEW_LOCK: vanilla-preview-pair
+      PREVIEW_CHUNKS: '[{"shot":"${{ matrix.video }}-preview","start":${{ matrix.first }},"end":${{ matrix.last }}}]'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -56,7 +92,8 @@ jobs:
             /src/ideas/vanilla_materials.py
             /tools/prepare_vanilla_blocks.py
             /src/ideas/original/*.py
-            /tools/render_original_previews.py
+            /tools/*original_previews.py
+            /render_control/renderctl.py
             /tools/private_artifact.py
             /runtime.json
             /render_control/runtime/setup_blender.sh
@@ -80,27 +117,10 @@ jobs:
           python -m pip install --quiet pillow
           python tools/prepare_vanilla_blocks.py
           echo "VANILLA_BLOCK_ROOT=$RUNNER_TEMP/vanilla-blocks" >> "$GITHUB_ENV"
-      - name: Render the selected stills in one Blender process
+      - name: Render and encode the assigned preview range
         run: |
           work="$RUNNER_TEMP/preview-stills"
-          xvfb-run -a blender -b --factory-startup -t 4 --python-exit-code 1 --python tools/render_original_previews.py -- "$PREVIEW_VIDEO" "$work/media" --stills "$PREVIEW_STILLS"
-          python - "$work/media" <<'PY'
-          import json, os, pathlib, struct, sys
-          root = pathlib.Path(sys.argv[1])
-          video = os.environ["PREVIEW_VIDEO"]
-          selected = {int(x) for x in os.environ["PREVIEW_STILLS"].split(",")}
-          paths = list((root / f"frames-{video}").glob("*.png"))
-          assert {int(p.stem) for p in paths} == selected
-          for path in paths:
-              with path.open("rb") as handle:
-                  header = handle.read(24)
-              assert header[:8] == b"\x89PNG\r\n\x1a\n"
-              assert struct.unpack(">II", header[16:24]) == (1080, 1920)
-          (root / "source.json").write_text(json.dumps({"sha": os.environ["GITHUB_SHA"], "video": video, "frames": sorted(selected)}))
-          PY
-          if [ "$PREVIEW_MOTION" = "yes" ]; then
-            ffmpeg -v error -framerate 30 -start_number 62 -i "$work/media/frames-B/%05d.png" -frames:v 16 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$work/media/MOTION_PREVIEW.mp4"
-          fi
+          python tools/batch_original_previews.py render "$work/raw" "$work/media"
           python tools/private_artifact.py pack --source "$work/media" --certificate control/codex-preview-recipient.pem --output "$work/stills.cms" --receipt "$work/stills.receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
